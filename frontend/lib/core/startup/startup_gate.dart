@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/services/startup_storage.dart';
+import 'package:frontend/core/splash-screen/on_boarding_screen.dart';
+import 'package:frontend/features/homepage/home_page.dart';
+import 'package:frontend/features/login/login_page.dart';
+import 'package:frontend/localization/app_localizations.dart';
+
+enum StartupDestination { onboarding, login, home }
+
+final startupDestinationProvider = FutureProvider<StartupDestination>((
+  ref,
+) async {
+  final storage = ref.read(startupStorageProvider);
+  if (!await storage.hasCompletedOnboarding()) {
+    return StartupDestination.onboarding;
+  }
+  if (await storage.hasAuthData()) {
+    return StartupDestination.home;
+  }
+  return StartupDestination.login;
+});
+
+class StartupGate extends ConsumerWidget {
+  const StartupGate({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final destination = ref.watch(startupDestinationProvider);
+    return destination.when(
+      loading: () => const _StartupLoading(),
+      error: (error, stackTrace) => _StartupError(
+        onRetry: () => ref.invalidate(startupDestinationProvider),
+        retryLabel: AppLocalizations.of(context)!.retry,
+      ),
+      data: (destination) {
+        switch (destination) {
+          case StartupDestination.onboarding:
+            return OnBoardingScreen(
+              onCompleted: () => ref.invalidate(startupDestinationProvider),
+            );
+          case StartupDestination.login:
+            return const LoginPage();
+          case StartupDestination.home:
+            return const HomePage();
+        }
+      },
+    );
+  }
+}
+
+class _StartupLoading extends StatelessWidget {
+  const _StartupLoading();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+  }
+}
+
+class _StartupError extends StatelessWidget {
+  const _StartupError({required this.onRetry, required this.retryLabel});
+
+  final VoidCallback onRetry;
+  final String retryLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: FilledButton(onPressed: onRetry, child: Text(retryLabel)),
+      ),
+    );
+  }
+}
