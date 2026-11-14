@@ -1,0 +1,265 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:frontend/features/homepage/home_page.dart';
+import 'package:frontend/features/login/login_view_model.dart';
+import 'package:frontend/features/login/signup_page.dart';
+import 'package:frontend/localization/app_localizations.dart';
+
+class LoginPage extends ConsumerStatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  ConsumerState<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends ConsumerState<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final success = await ref
+        .read(loginViewModelProvider)
+        .signIn(
+          email: _emailController.text,
+          password: _passwordController.text,
+          l10n: AppLocalizations.of(context)!,
+        );
+    if (success && mounted) {
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute<void>(builder: (_) => const HomePage()),
+        (_) => false,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = ref.watch(loginViewModelProvider);
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 430),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const _BrandHeader(),
+                    const SizedBox(height: 34),
+                    Text(
+                      l10n.welcomeBack,
+                      style: theme.textTheme.headlineSmall,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.signInSubtitle,
+                      style: theme.textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 28),
+                    TextFormField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      decoration: InputDecoration(
+                        labelText: l10n.email,
+                        prefixIcon: const Icon(Icons.email_outlined),
+                      ),
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? l10n.enterEmail
+                          : null,
+                    ),
+                    const SizedBox(height: 14),
+                    _PasswordField(
+                      controller: _passwordController,
+                      viewModel: viewModel,
+                      onSubmitted: (_) => _submit(),
+                    ),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton(
+                        onPressed: () {},
+                        child: Text(l10n.forgotPassword),
+                      ),
+                    ),
+                    _StatusMessage(message: viewModel.message),
+                    FilledButton(
+                      onPressed: viewModel.isLoading ? null : _submit,
+                      child: viewModel.isLoading
+                          ? const _LoadingIndicator()
+                          : Text(l10n.signIn),
+                    ),
+                    const SizedBox(height: 24),
+                    const _DividerLabel(),
+                    const SizedBox(height: 20),
+                    OutlinedButton.icon(
+                      onPressed: () {}, // TODO: Implement Google Sign-In
+                      icon: const Icon(Icons.g_mobiledata, size: 28),
+                      label: Text(l10n.continueWithGoogle),
+                    ),
+                    const SizedBox(height: 20),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const SignupPage(),
+                        ),
+                      ),
+                      child: Text(l10n.createNewAccount),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.legalNotice,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BrandHeader extends StatelessWidget {
+  const _BrandHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.extension<AppThemeColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      children: [
+        Container(
+          height: 68,
+          width: 68,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primary,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Icon(
+            Icons.alt_route_rounded,
+            color: colors.primaryIcon,
+            size: 38,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(l10n.brandName, style: theme.textTheme.headlineMedium),
+        Text(l10n.brandTagline),
+      ],
+    );
+  }
+}
+
+class _PasswordField extends StatelessWidget {
+  const _PasswordField({
+    required this.controller,
+    required this.viewModel,
+    required this.onSubmitted,
+  });
+
+  final TextEditingController controller;
+  final LoginViewModel viewModel;
+  final ValueChanged<String> onSubmitted;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return TextFormField(
+      controller: controller,
+      obscureText: viewModel.obscurePassword,
+      onFieldSubmitted: onSubmitted,
+      decoration: InputDecoration(
+        labelText: l10n.password,
+        prefixIcon: const Icon(Icons.lock_outline),
+        suffixIcon: IconButton(
+          tooltip: viewModel.obscurePassword
+              ? l10n.showPassword
+              : l10n.hidePassword,
+          onPressed: viewModel.togglePasswordVisibility,
+          icon: Icon(
+            viewModel.obscurePassword
+                ? Icons.visibility_outlined
+                : Icons.visibility_off_outlined,
+          ),
+        ),
+      ),
+      validator: (value) =>
+          value == null || value.length < 6 ? l10n.passwordTooShort : null,
+    );
+  }
+}
+
+class _StatusMessage extends StatelessWidget {
+  const _StatusMessage({required this.message});
+
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    if (message == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(
+        message!,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.labelLarge,
+      ),
+    );
+  }
+}
+
+class _LoadingIndicator extends StatelessWidget {
+  const _LoadingIndicator();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: 22,
+      width: 22,
+      child: CircularProgressIndicator(strokeWidth: 2),
+    );
+  }
+}
+
+class _DividerLabel extends StatelessWidget {
+  const _DividerLabel();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(child: Divider()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Text(
+            AppLocalizations.of(context)!.or,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+        const Expanded(child: Divider()),
+      ],
+    );
+  }
+}
