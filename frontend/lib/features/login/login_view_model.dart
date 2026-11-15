@@ -1,92 +1,49 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:dio/dio.dart';
-import 'package:frontend/core/API/api_client.dart';
-import 'package:frontend/core/services/startup_storage.dart';
-import 'package:frontend/features/login/login_service.dart';
-import 'package:frontend/localization/app_localizations.dart';
-
-final loginServiceProvider = Provider<LoginService>((ref) {
-  return LoginService(apiClient: ApiClient(Dio()));
-});
+import 'package:frontend/features/login/auth_repository.dart';
+import 'package:frontend/features/login/auth_state.dart';
 
 final loginViewModelProvider =
-    ChangeNotifierProvider.autoDispose<LoginViewModel>(
-      (ref) => LoginViewModel(
-        ref.read(startupStorageProvider),
-        ref.read(loginServiceProvider),
-      ),
+    NotifierProvider.autoDispose<LoginViewModel, AuthState>(
+      LoginViewModel.new,
     );
 
-class LoginViewModel extends ChangeNotifier {
-  LoginViewModel(this._storage, this._loginService);
-
-  final StartupStorage _storage;
-  final LoginService _loginService;
-  bool isLoading = false;
-  bool obscurePassword = true;
-  String? message;
-
-  void togglePasswordVisibility() {
-    obscurePassword = !obscurePassword;
-    notifyListeners();
-  }
+class LoginViewModel extends AutoDisposeNotifier<AuthState> {
+  @override
+  AuthState build() => const AuthState();
 
   Future<bool> signIn({
     required String email,
     required String password,
-    required AppLocalizations l10n,
   }) async {
-    if (email.trim().isEmpty) return _fail(l10n.enterEmail);
-    if (password.length < 6) return _fail(l10n.passwordTooShort);
-
-    isLoading = true;
-    message = null;
-    notifyListeners();
-    try {
-      await _loginService.signIn(email.trim(), password);
-      await _storage.saveAuthData(email: email.trim(), username: '');
-      isLoading = false;
-      message = l10n.signInRequestReceived;
-      notifyListeners();
-      return true;
-    } on DioException {
-      return _fail(l10n.authRequestFailed);
+    final normalizedEmail = email.trim();
+    if (normalizedEmail.isEmpty) {
+      _fail(AuthError.invalidEmail);
+      return false;
     }
-  }
+    if (password.length < 6) {
+      _fail(AuthError.passwordTooShort);
+      return false;
+    }
 
-  Future<bool> signUp({
-    required String username,
-    required String email,
-    required String password,
-    required AppLocalizations l10n,
-  }) async {
-    if (username.trim().isEmpty) return _fail(l10n.enterUsername);
-    if (email.trim().isEmpty) return _fail(l10n.enterEmail);
-    if (password.length < 6) return _fail(l10n.passwordTooShort);
-
-    isLoading = true;
-    message = null;
-    notifyListeners();
+    state = const AuthState(status: AuthStatus.loading);
     try {
-      await _loginService.signUp(email.trim(), username.trim(), password);
-      await _storage.saveAuthData(
-        email: email.trim(),
-        username: username.trim(),
+      await ref.read(authRepositoryProvider).signIn(
+        email: normalizedEmail,
+        password: password,
       );
-      isLoading = false;
-      message = l10n.signUpRequestReceived;
-      notifyListeners();
+      state = const AuthState(status: AuthStatus.success);
       return true;
-    } on DioException {
-      return _fail(l10n.authRequestFailed);
+    } on AuthFailure {
+      _fail(AuthError.requestFailed);
+      return false;
     }
   }
 
-  bool _fail(String error) {
-    isLoading = false;
-    message = error;
-    notifyListeners();
-    return false;
+  void togglePasswordVisibility() {
+    state = state.copyWith(passwordObscured: !state.passwordObscured);
+  }
+
+  void _fail(AuthError error) {
+    state = AuthState(status: AuthStatus.failure, error: error);
   }
 }

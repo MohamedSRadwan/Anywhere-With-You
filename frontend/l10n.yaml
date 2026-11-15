@@ -4,4 +4,4 @@ output-dir: lib/localization
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
 preferred-supported-locales: [ar]
-synthetic-package: false
+

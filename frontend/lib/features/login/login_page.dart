@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
 import 'package:frontend/features/homepage/home_page.dart';
+import 'package:frontend/features/login/auth_state.dart';
 import 'package:frontend/features/login/login_view_model.dart';
 import 'package:frontend/features/login/signup_page.dart';
 import 'package:frontend/localization/app_localizations.dart';
@@ -27,13 +28,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final success = await ref
-        .read(loginViewModelProvider)
-        .signIn(
-          email: _emailController.text,
-          password: _passwordController.text,
-          l10n: AppLocalizations.of(context)!,
-        );
+    final success = await ref.read(loginViewModelProvider.notifier).signIn(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
     if (success && mounted) {
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute<void>(builder: (_) => const HomePage()),
@@ -44,7 +42,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final viewModel = ref.watch(loginViewModelProvider);
+    final state = ref.watch(loginViewModelProvider);
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
@@ -90,7 +88,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     const SizedBox(height: 14),
                     _PasswordField(
                       controller: _passwordController,
-                      viewModel: viewModel,
+                      passwordObscured: state.passwordObscured,
+                      onTogglePasswordVisibility: () => ref
+                          .read(loginViewModelProvider.notifier)
+                          .togglePasswordVisibility(),
                       onSubmitted: (_) => _submit(),
                     ),
                     Align(
@@ -100,10 +101,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         child: Text(l10n.forgotPassword),
                       ),
                     ),
-                    _StatusMessage(message: viewModel.message),
+                    _StatusMessage(error: state.error),
                     FilledButton(
-                      onPressed: viewModel.isLoading ? null : _submit,
-                      child: viewModel.isLoading
+                      onPressed: state.isLoading ? null : _submit,
+                      child: state.isLoading
                           ? const _LoadingIndicator()
                           : Text(l10n.signIn),
                     ),
@@ -175,12 +176,14 @@ class _BrandHeader extends StatelessWidget {
 class _PasswordField extends StatelessWidget {
   const _PasswordField({
     required this.controller,
-    required this.viewModel,
+    required this.passwordObscured,
+    required this.onTogglePasswordVisibility,
     required this.onSubmitted,
   });
 
   final TextEditingController controller;
-  final LoginViewModel viewModel;
+  final bool passwordObscured;
+  final VoidCallback onTogglePasswordVisibility;
   final ValueChanged<String> onSubmitted;
 
   @override
@@ -188,18 +191,18 @@ class _PasswordField extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return TextFormField(
       controller: controller,
-      obscureText: viewModel.obscurePassword,
+      obscureText: passwordObscured,
       onFieldSubmitted: onSubmitted,
       decoration: InputDecoration(
         labelText: l10n.password,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
-          tooltip: viewModel.obscurePassword
+          tooltip: passwordObscured
               ? l10n.showPassword
               : l10n.hidePassword,
-          onPressed: viewModel.togglePasswordVisibility,
+          onPressed: onTogglePasswordVisibility,
           icon: Icon(
-            viewModel.obscurePassword
+            passwordObscured
                 ? Icons.visibility_outlined
                 : Icons.visibility_off_outlined,
           ),
@@ -212,17 +215,24 @@ class _PasswordField extends StatelessWidget {
 }
 
 class _StatusMessage extends StatelessWidget {
-  const _StatusMessage({required this.message});
+  const _StatusMessage({required this.error});
 
-  final String? message;
+  final AuthError? error;
 
   @override
   Widget build(BuildContext context) {
-    if (message == null) return const SizedBox.shrink();
+    if (error == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+    final message = switch (error!) {
+      AuthError.invalidUsername => l10n.enterUsername,
+      AuthError.invalidEmail => l10n.enterEmail,
+      AuthError.passwordTooShort => l10n.passwordTooShort,
+      AuthError.requestFailed => l10n.authRequestFailed,
+    };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
-        message!,
+        message,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.labelLarge,
       ),
