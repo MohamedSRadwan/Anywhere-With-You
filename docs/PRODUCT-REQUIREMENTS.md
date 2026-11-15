@@ -1,4 +1,4 @@
-# Product Requirements — Waslny
+# Product Requirements — Anywhere With You
 
 ## 1. Problem Statement
 
@@ -12,7 +12,7 @@ students, and residents traveling to unfamiliar neighborhoods. Fares change
 with fuel prices, lines shift with road works and seasonal demand, and even the
 hand gesture used to hail a specific microbus varies from line to line. There is
 no single platform where this collective knowledge can be captured, structured,
-kept up to date, and turned into actionable route suggestions. Waslny addresses
+kept up to date, and turned into actionable route suggestions. Anywhere With You addresses
 exactly this gap: it lets the community itself map the informal transit network
 of Alexandria, segment by segment, and gives every rider a clear, priced,
 step-by-step journey plan built from that community data.
@@ -29,7 +29,7 @@ step-by-step journey plan built from that community data.
 
 ## 3. Non-Goals (Out of Scope)
 
-- No driver/provider role, ride booking, or dispatching. Waslny is **purely
+- No driver/provider role, ride booking, or dispatching. Anywhere With You is **purely
   informational** — it never connects riders with drivers.
 - No ride-hailing integration (Uber/Careem). The target user is a public
   transport rider; Uber has no public API for listing live drivers/prices.
@@ -52,7 +52,7 @@ step-by-step journey plan built from that community data.
 - FR-A1: Sign up with username + password (email verification optional, deferred).
 - FR-A2: Sign up / sign in with Google (OAuth 2.0, Google Sign-In).
 - FR-A3: Admin signs in with basic auth using a **hardcoded** account
-  (`admin@waslny.local`, seeded at startup; not registrable).
+  (`admin@awy.local`, seeded at startup; not registrable).
 - FR-A4: Admin can list users, activate/deactivate accounts, and promote users
   to moderator.
 - FR-A5: User profile: full name, preferred language (ar/en), avatar (optional).

@@ -59,7 +59,7 @@ A crowdsourced platform where:
 
 ## Course Compliance Highlights
 
-- User management: Google OAuth sign-up/in, basic-auth sign-up/in, hardcoded admin (admin@waslny.local / admin) able to promote users. ✅
+- User management: Google OAuth sign-up/in, basic-auth sign-up/in, hardcoded admin (admin@awy.local / admin) able to promote users. ✅
 - 10+ UI forms/listings: see [TEN-UI-FORMS.md](TEN-UI-FORMS.md) (we have 13). ✅
 - Persistent relational store for site data and user data: PostgreSQL. ✅
 - Branching model: `main` ← `milestone_x` ← `milestone_x/feat-[JIRA_ID]-[DESC]`. ✅
