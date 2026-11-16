@@ -2,7 +2,7 @@ package com.AnywhereWithYou.Backend.Controller;
 
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
+import com.AnywhereWithYou.Backend.Enum.RoleEnum;
 import com.AnywhereWithYou.Backend.Entity.UserDetails;
 import com.AnywhereWithYou.Backend.Service.JwtService;
 import com.AnywhereWithYou.Backend.Service.UserDetailsService;

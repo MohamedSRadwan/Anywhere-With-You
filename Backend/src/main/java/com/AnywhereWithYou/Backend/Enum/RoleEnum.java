@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Entity;
+package com.AnywhereWithYou.Backend.Enum;
 
 public enum RoleEnum {
     USER,
