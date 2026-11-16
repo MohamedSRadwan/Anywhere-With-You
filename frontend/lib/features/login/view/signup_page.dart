@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
 import 'package:frontend/features/homepage/home_page.dart';
-import 'package:frontend/features/login/auth_state.dart';
-import 'package:frontend/features/login/login_view_model.dart';
-import 'package:frontend/features/login/signup_page.dart';
+import 'package:frontend/features/login/model/auth_state.dart';
+import 'package:frontend/features/login/presentation/signup_view_model.dart';
 import 'package:frontend/localization/app_localizations.dart';
 
-class LoginPage extends ConsumerStatefulWidget {
-  const LoginPage({super.key});
+class SignupPage extends ConsumerStatefulWidget {
+  const SignupPage({super.key});
 
   @override
-  ConsumerState<LoginPage> createState() => _LoginPageState();
+  ConsumerState<SignupPage> createState() => _SignupPageState();
 }
 
-class _LoginPageState extends ConsumerState<LoginPage> {
+class _SignupPageState extends ConsumerState<SignupPage> {
   final _formKey = GlobalKey<FormState>();
+  final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
   void dispose() {
+    _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -28,7 +28,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final success = await ref.read(loginViewModelProvider.notifier).signIn(
+    final success = await ref.read(signupViewModelProvider.notifier).signUp(
+      username: _usernameController.text,
       email: _emailController.text,
       password: _passwordController.text,
     );
@@ -42,15 +43,22 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(loginViewModelProvider);
+    final state = ref.watch(signupViewModelProvider);
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => Navigator.of(context).pop(),
+          icon: const Icon(Icons.arrow_back),
+        ),
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 430),
               child: Form(
@@ -58,20 +66,31 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const _BrandHeader(),
-                    const SizedBox(height: 34),
                     Text(
-                      l10n.welcomeBack,
+                      l10n.createYourAccount,
                       style: theme.textTheme.headlineSmall,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      l10n.signInSubtitle,
+                      l10n.signUpSubtitle,
                       style: theme.textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 28),
+                    TextFormField(
+                      controller: _usernameController,
+                      textInputAction: TextInputAction.next,
+                      decoration: InputDecoration(
+                        labelText: l10n.username,
+                        prefixIcon: const Icon(Icons.person_outline),
+                      ),
+                      validator: (value) =>
+                          value == null || value.trim().isEmpty
+                          ? l10n.enterUsername
+                          : null,
+                    ),
+                    const SizedBox(height: 14),
                     TextFormField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -90,40 +109,22 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       controller: _passwordController,
                       passwordObscured: state.passwordObscured,
                       onTogglePasswordVisibility: () => ref
-                          .read(loginViewModelProvider.notifier)
+                          .read(signupViewModelProvider.notifier)
                           .togglePasswordVisibility(),
                       onSubmitted: (_) => _submit(),
                     ),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: TextButton(
-                        onPressed: () {},
-                        child: Text(l10n.forgotPassword),
-                      ),
-                    ),
+                    const SizedBox(height: 8),
                     _StatusMessage(error: state.error),
                     FilledButton(
                       onPressed: state.isLoading ? null : _submit,
                       child: state.isLoading
                           ? const _LoadingIndicator()
-                          : Text(l10n.signIn),
+                          : Text(l10n.createAccount),
                     ),
-                    const SizedBox(height: 24),
-                    const _DividerLabel(),
-                    const SizedBox(height: 20),
-                    OutlinedButton.icon(
-                      onPressed: () {}, // TODO: Implement Google Sign-In
-                      icon: const Icon(Icons.g_mobiledata, size: 28),
-                      label: Text(l10n.continueWithGoogle),
-                    ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
                     TextButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const SignupPage(),
-                        ),
-                      ),
-                      child: Text(l10n.createNewAccount),
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(l10n.alreadyHaveAccount),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -138,37 +139,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _BrandHeader extends StatelessWidget {
-  const _BrandHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.extension<AppThemeColors>()!;
-    final l10n = AppLocalizations.of(context)!;
-    return Column(
-      children: [
-        Container(
-          height: 68,
-          width: 68,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Icon(
-            Icons.alt_route_rounded,
-            color: colors.primaryIcon,
-            size: 38,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(l10n.brandName, style: theme.textTheme.headlineMedium),
-        Text(l10n.brandTagline),
-      ],
     );
   }
 }
@@ -249,27 +219,6 @@ class _LoadingIndicator extends StatelessWidget {
       height: 22,
       width: 22,
       child: CircularProgressIndicator(strokeWidth: 2),
-    );
-  }
-}
-
-class _DividerLabel extends StatelessWidget {
-  const _DividerLabel();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const Expanded(child: Divider()),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            AppLocalizations.of(context)!.or,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-        ),
-        const Expanded(child: Divider()),
-      ],
     );
   }
 }

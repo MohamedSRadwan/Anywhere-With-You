@@ -21,11 +21,12 @@ class AuthRepository {
     required String password,
   }) async {
     try {
-      await apiClient.post(
+      final response = await apiClient.post(
         '/auth/signin',
         data: {'email': email, 'password': password},
       );
-      await storage.saveAuthData(email: email, username: '');
+      print("token: " + response.data['token']);
+      await storage.saveAuthData(email: email, username: '', authToken: response.data['token']); // Save the auth token if needed
     } on DioException {
       throw const AuthFailure();
     }
@@ -37,11 +38,12 @@ class AuthRepository {
     required String password,
   }) async {
     try {
-      await apiClient.post(
+      final response = await apiClient.post(
         '/auth/signup',
         data: {'email': email, 'username': username, 'password': password},
       );
-      await storage.saveAuthData(email: email, username: username);
+      print("token: " + response.data['token']);
+      await storage.saveAuthData(email: email, username: username, authToken: response.data['token']);
     } on DioException {
       throw const AuthFailure();
     }
