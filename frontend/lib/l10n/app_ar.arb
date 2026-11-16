@@ -33,5 +33,8 @@
   "passwordTooShort": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
   "authRequestFailed": "فشلت المصادقة. يرجى المحاولة مرة أخرى.",
   "signInRequestReceived": "مرحبًا بعودتك! تم استلام طلب تسجيل الدخول.",
-  "signUpRequestReceived": "تم استلام طلب إنشاء حسابك."
+  "signUpRequestReceived": "تم استلام طلب إنشاء حسابك.",
+  "home": "الرئيسية",
+  "contribute": "مساهمة",
+  "profile": "الملف الشخصي"
 }
