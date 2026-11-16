@@ -105,7 +105,7 @@ class LoginControllerTest {
         when(userDetailsService.doesUserExist(login.getEmail())).thenReturn(false);
         when(passwordEncoder.encode(login.getPassword())).thenReturn("hashed-password");
         when(userDetailsService.createUser(
-                login.getEmail(), login.getUsername(), "hashed-password")).thenReturn(user);
+                login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER)).thenReturn(user);
         when(jwtService.generateToken(user)).thenReturn("jwt-token");
 
         ResponseEntity<?> response = controller().signUp(login);
@@ -114,7 +114,7 @@ class LoginControllerTest {
         assertEquals(Map.of("token", "jwt-token"), response.getBody());
         verify(passwordEncoder).encode(login.getPassword());
         verify(userDetailsService).createUser(
-                eq(login.getEmail()), eq(login.getUsername()), eq("hashed-password"));
+                eq(login.getEmail()), eq(login.getUsername()), eq("hashed-password"),eq(RoleEnum.USER));
         assertInstanceOf(Map.class, response.getBody());
     }
 }

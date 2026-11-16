@@ -58,7 +58,8 @@ class MockUserDetailsServiceTest {
         UserDetails result = service.createUser(
                 "user@example.com",
                 "test_user",
-                "hashed-password");
+                "hashed-password",
+                RoleEnum.USER);
 
         assertSame(storedUser, result);
         verify(mockUserData).addUser(org.mockito.ArgumentMatchers.argThat(user ->
