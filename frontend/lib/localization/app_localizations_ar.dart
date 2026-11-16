@@ -112,4 +112,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signUpRequestReceived => 'تم استلام طلب إنشاء حسابك.';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get contribute => 'مساهمة';
+
+  @override
+  String get profile => 'الملف الشخصي';
 }

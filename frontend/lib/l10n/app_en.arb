@@ -33,5 +33,8 @@
   "passwordTooShort": "Password must be at least 6 characters.",
   "authRequestFailed": "Authentication failed. Please try again.",
   "signInRequestReceived": "Welcome back! Your sign in request was received.",
-  "signUpRequestReceived": "Your account request was received."
+  "signUpRequestReceived": "Your account request was received.",
+  "home": "Home",
+  "contribute": "Contribute",
+  "profile": "Profile"
 }

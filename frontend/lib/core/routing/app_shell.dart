@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:frontend/localization/app_localizations.dart';
 
 class AppShell extends StatelessWidget {
   /// A Shell is something common that is displayed across many different pages
@@ -25,6 +26,7 @@ class AppShell extends StatelessWidget {
     final theme = Theme.of(context);
     final appColors = theme.extension<AppThemeColors>()!;
     final colors = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     final currentIndex = navigationShell.currentIndex;
 
@@ -49,22 +51,68 @@ class AppShell extends StatelessWidget {
         animationDuration: const Duration(milliseconds: 300),
 
         items: [
-          Icon(
-            Icons.home,
-            size: 26,
-            color: currentIndex == 0 ? colors.onPrimary : colors.onSurface,
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.home,
+                size: 24,
+                color: currentIndex == 0
+                    ? theme.colorScheme.onPrimary
+                    : appColors.secondaryText,
+              ),
+              Text(
+                l10n.home,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: currentIndex == 0
+                      ? theme.colorScheme.onPrimary
+                      : appColors.secondaryText,
+                ),
+              ),
+            ],
           ),
-
-          Icon(
-            Icons.search,
-            size: 26,
-            color: currentIndex == 1 ? colors.onPrimary : colors.onSurface,
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.add,
+                size: 24,
+                color: currentIndex == 1
+                    ? theme.colorScheme.onPrimary
+                    : appColors.secondaryText,
+              ),
+              Text(
+                l10n.contribute,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: currentIndex == 1
+                      ? theme.colorScheme.onPrimary
+                      : appColors.secondaryText,
+                ),
+              ),
+            ],
           ),
-
-          Icon(
-            Icons.person,
-            size: 26,
-            color: currentIndex == 2 ? colors.onPrimary : colors.onSurface,
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.person,
+                size: 24,
+                color: currentIndex == 2
+                    ? theme.colorScheme.onPrimary
+                    : appColors.secondaryText,
+              ),
+              Text(
+                l10n.profile,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: currentIndex == 2
+                      ? theme.colorScheme.onPrimary
+                      : appColors.secondaryText,
+                ),
+              ),
+            ],
           ),
         ],
 
