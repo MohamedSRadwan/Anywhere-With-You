@@ -15,6 +15,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:frontend/features/login/widgets/google_sign_in_button.dart'
     if (dart.library.js_interop) 'package:frontend/features/login/widgets/google_sign_in_button_web.dart'
     as google_sign_in_button;
+import 'package:go_router/go_router.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -139,10 +141,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           password: _passwordController.text,
         );
     if (success && mounted) {
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const HomePage()),
-        (_) => false,
-      );
+      ref.invalidate(startupDestinationProvider);
     }
   }
 
