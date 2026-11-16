@@ -124,6 +124,7 @@ class LoginControllerTest {
         when(passwordEncoder.encode(login.getPassword())).thenReturn("hashed-password");
         when(userDetailsService.createUser(
                 login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER)).thenReturn(user);
+                login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER)).thenReturn(user);
         when(jwtService.generateToken(user)).thenReturn("jwt-token");
 
         ResponseEntity<?> response = controller().signUp(login);

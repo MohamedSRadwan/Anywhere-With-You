@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.AnywhereWithYou.Backend.DTO.GoogleAuthDTO;
+import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
 import com.AnywhereWithYou.Backend.Entity.RoleEnum;
 import com.AnywhereWithYou.Backend.Entity.UserDetails;
@@ -51,6 +52,10 @@ public class LoginController {
 
     @Autowired
     public LoginController(
+            AuthenticationManager authManager,
+            PasswordEncoder passwordEncoder,
+            UserDetailsService userDetailsService,
+            JwtService jwtService) {
             AuthenticationManager authManager,
             PasswordEncoder passwordEncoder,
             UserDetailsService userDetailsService,
