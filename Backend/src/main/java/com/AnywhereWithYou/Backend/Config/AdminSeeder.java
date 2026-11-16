@@ -9,14 +9,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
-public class AdminLoader implements ApplicationRunner {
+public class AdminSeeder implements ApplicationRunner {
     private final UserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
     private final String email;
     private final String username;
     private final String password;
 
-    public AdminLoader(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder,
+    public AdminSeeder(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder,
                        @Value("${awy.admin.email}") String email,
                        @Value("${awy.admin.username}") String username,
                        @Value("${awy.admin.password}") String password) {
