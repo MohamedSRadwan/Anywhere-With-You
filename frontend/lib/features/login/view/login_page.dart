@@ -37,6 +37,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           password: _passwordController.text,
         );
     if (success && mounted) {
+      // This simply returns the StartupDestination
+      // It routes us to the correct page
+      // But why delicate that to that provider? The idea is that the pages that-
+      // we can go to after login/signup have many options(homepage/onboarding/login again)-
+      // This provider selects the correct option based on our current state
       ref.invalidate(startupDestinationProvider);
     }
   }
