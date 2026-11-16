@@ -63,3 +63,17 @@ class _PlaceholderPage extends StatelessWidget {
     return Scaffold(body: Center(child: Text(title)));
   }
 }
+
+class AppRouterHost extends StatelessWidget {
+  const AppRouterHost({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Router(
+      routerDelegate: appRouter.routerDelegate,
+      routeInformationParser: appRouter.routeInformationParser,
+      routeInformationProvider: appRouter.routeInformationProvider,
+      backButtonDispatcher: appRouter.backButtonDispatcher,
+    );
+  }
+}
