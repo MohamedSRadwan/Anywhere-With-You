@@ -1,4 +1,4 @@
-# Architecture — Waslny
+# Architecture — Anywhere With You
 
 ## 1. Overview
 
@@ -64,7 +64,7 @@ contributor) or reject with reason.
 ## 4. Backend Package Structure
 
 ```
-com.waslny
+com.backend
 ├── config          (SecurityConfig, JwtConfig, OpenApiConfig, WebConfig)
 ├── auth            (controllers, dto, GoogleTokenVerifier, JwtService)
 ├── users           (User entity, UserService, AdminUserController)

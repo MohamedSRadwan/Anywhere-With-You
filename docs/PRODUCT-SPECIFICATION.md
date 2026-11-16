@@ -1,4 +1,4 @@
-# Product Specification — Waslny
+# Product Specification — Anywhere With You
 
 Detailed specifications for each feature. Story IDs reference USER-STORIES.md.
 
@@ -24,7 +24,7 @@ Detailed specifications for each feature. Story IDs reference USER-STORIES.md.
 - Token refresh transparent; logout invalidates refresh token.
 
 ### Admin login
-- Same login form; the hardcoded admin (`admin@waslny.local`) has role ADMIN.
+- Same login form; the hardcoded admin (`admin@awy.local`) has role ADMIN.
 - Admin lands on the moderation dashboard instead of the map.
 
 **Acceptance criteria:** All three auth paths work end-to-end; unauthorized

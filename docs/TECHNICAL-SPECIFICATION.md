@@ -1,4 +1,4 @@
-# Technical Specification — Waslny
+# Technical Specification — Anywhere With You
 
 ## 1. Stack
 
