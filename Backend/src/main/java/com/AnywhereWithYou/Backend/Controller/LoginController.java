@@ -29,25 +29,13 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.jackson2.JacksonFactory;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.beans.factory.annotation.Autowired;
-
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.http.HttpStatus;
-
-import java.util.Map;
 
 @CrossOrigin(
         originPatterns = {
                 "http://localhost:[*]",
                 "http://127.0.0.1:[*]"
         }
+
 ) // Allow requests from flutter on any port
 @RestController
 @RequestMapping("/auth")
@@ -80,8 +68,6 @@ public class LoginController {
         if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
-        String token = jwtService.generateToken(user);
-        System.out.println("token:" + token);
         return ResponseEntity.ok(toResponse(user));
     }
 
@@ -124,8 +110,8 @@ public class LoginController {
         GoogleIdToken verifiedToken = verifier.verify(request.getIdToken());
 
         if (verifiedToken == null) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(Map.of("error", "Invalid Google token"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Invalid Google token"));
         }
 
         GoogleIdToken.Payload payload = verifiedToken.getPayload();
@@ -144,15 +130,5 @@ public class LoginController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(toResponse(user));
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(toResponse(user));
-    }
-
-    private AuthResponseDTO toResponse(UserDetails user) {
-        return new AuthResponseDTO(
-                jwtService.generateToken(user),
-                user.getUsername(),
-                user.getEmail(),
-                user.getRole().name());
     }
 }
