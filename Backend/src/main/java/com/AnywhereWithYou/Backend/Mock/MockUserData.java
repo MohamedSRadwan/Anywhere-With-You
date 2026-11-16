@@ -18,12 +18,12 @@ public class MockUserData {
                 "$2a$10$5cUAcy.GBnyDFWpjjWjbKeJ5g5qP3I8TqW0v8oC18o.qOTav/tHrO",
                 RoleEnum.USER
         ));
-        addUser(new UserDetails(
-                "admin@awy.local",
-                "admin",
-                "$2a$10$5cUAcy.GBnyDFWpjjWjbKeJ5g5qP3I8TqW0v8oC18o.qOTav/tHrO",
-                RoleEnum.ADMIN
-        ));
+//        addUser(new UserDetails(
+//                "admin@awy.local",
+//                "admin",
+//                "$2a$10$5cUAcy.GBnyDFWpjjWjbKeJ5g5qP3I8TqW0v8oC18o.qOTav/tHrO",
+//                RoleEnum.ADMIN
+//        ));
     }
 
     public UserDetails findByEmail(String email) {

@@ -4,6 +4,8 @@ import com.AnywhereWithYou.Backend.Entity.RoleEnum;
 import com.AnywhereWithYou.Backend.Entity.UserDetails;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -17,7 +19,14 @@ class MockUserDataTest {
 
         assertTrue(userData.containsEmail("DEMO@AWY.LOCAL"));
         assertSame(user, userData.findByEmail("demo@awy.local"));
-        assertTrue(user.getUsername().equals("demo_user"));
+        assertEquals("demo_user", user.getUsername());
+    }
+
+    @Test
+    void adminIsNoLongerHardcodedInTheMockData() {
+        MockUserData userData = new MockUserData();
+
+        assertFalse(userData.containsEmail("admin@awy.local"));
     }
 
     @Test
