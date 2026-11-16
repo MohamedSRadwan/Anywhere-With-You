@@ -1,5 +1,6 @@
 package com.AnywhereWithYou.Backend.Controller;
 
+import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import java.security.GeneralSecurityException;
 import java.io.IOException;
 import java.util.List;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.AnywhereWithYou.Backend.DTO.GoogleAuthDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
+import com.AnywhereWithYou.Backend.Entity.RoleEnum;
 import com.AnywhereWithYou.Backend.Entity.UserDetails;
 import com.AnywhereWithYou.Backend.Service.JwtService;
 import com.AnywhereWithYou.Backend.Service.UserDetailsService;
@@ -27,11 +29,26 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.jackson2.JacksonFactory;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.beans.factory.annotation.Autowired;
 
-@CrossOrigin(originPatterns = {
-        "http://localhost:[*]",
-        "http://127.0.0.1:[*]"
-}) // Allow requests from flutter on any port
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.HttpStatus;
+
+import java.util.Map;
+
+@CrossOrigin(
+        originPatterns = {
+                "http://localhost:[*]",
+                "http://127.0.0.1:[*]"
+        }
+) // Allow requests from flutter on any port
 @RestController
 @RequestMapping("/auth")
 public class LoginController {
@@ -63,9 +80,7 @@ public class LoginController {
         if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
-        String token = jwtService.generateToken(user);
-        System.out.println("token:" + token);
-        return ResponseEntity.ok(Map.of("token", token));
+        return ResponseEntity.ok(toResponse(user));
     }
 
     @PostMapping("/signup")
@@ -77,9 +92,18 @@ public class LoginController {
         UserDetails user = userDetailsService.createUser(
                 loginDTO.getEmail(),
                 loginDTO.getUsername(),
-                passwordEncoder.encode(loginDTO.getPassword()));
+                passwordEncoder.encode(loginDTO.getPassword()),
+                RoleEnum.USER);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("token", jwtService.generateToken(user)));
+                .body(toResponse(user));
+    }
+
+    private AuthResponseDTO toResponse(UserDetails user) {
+        return new AuthResponseDTO(
+                jwtService.generateToken(user),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole().name());
     }
 
     @PostMapping("/google")
@@ -112,9 +136,11 @@ public class LoginController {
             user = userDetailsService.createUser(
                 email,
                 username != null ? username : email,
-                passwordEncoder.encode(UUID.randomUUID().toString()));
+                passwordEncoder.encode(UUID.randomUUID().toString()),
+                RoleEnum.USER);
         }
 
-        return ResponseEntity.ok(Map.of("token", jwtService.generateToken(user)));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(toResponse(user));
     }
 }

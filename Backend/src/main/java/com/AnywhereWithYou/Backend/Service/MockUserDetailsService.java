@@ -24,8 +24,8 @@ public class MockUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails createUser(String email, String username, String hashedPassword) {
-        UserDetails user = new UserDetails(email, username, hashedPassword, RoleEnum.USER);
+    public UserDetails createUser(String email, String username, String hashedPassword, RoleEnum role) {
+        UserDetails user = new UserDetails(email, username, hashedPassword, role);
         return mockUserData.addUser(user);
     }
 }
