@@ -114,4 +114,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signUpRequestReceived => 'Your account request was received.';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get contribute => 'Contribute';
+
+  @override
+  String get profile => 'Profile';
 }

@@ -6,6 +6,8 @@ import 'package:frontend/features/login/model/auth_state.dart';
 import 'package:frontend/features/login/presentation/login_view_model.dart';
 import 'package:frontend/features/login/view/signup_page.dart';
 import 'package:frontend/localization/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -28,15 +30,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final success = await ref.read(loginViewModelProvider.notifier).signIn(
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
+    final success = await ref
+        .read(loginViewModelProvider.notifier)
+        .signIn(
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
     if (success && mounted) {
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const HomePage()),
-        (_) => false,
-      );
+      // This simply returns the StartupDestination
+      // It routes us to the correct page
+      // But why delicate that to that provider? The idea is that the pages that-
+      // we can go to after login/signup have many options(homepage/onboarding/login again)-
+      // This provider selects the correct option based on our current state
+      ref.invalidate(startupDestinationProvider);
     }
   }
 
@@ -197,9 +203,7 @@ class _PasswordField extends StatelessWidget {
         labelText: l10n.password,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
-          tooltip: passwordObscured
-              ? l10n.showPassword
-              : l10n.hidePassword,
+          tooltip: passwordObscured ? l10n.showPassword : l10n.hidePassword,
           onPressed: onTogglePasswordVisibility,
           icon: Icon(
             passwordObscured
