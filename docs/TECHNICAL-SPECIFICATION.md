@@ -8,11 +8,11 @@
 | Backend framework | Spring Boot | 3.3.x | Web, Validation, Actuator |
 | ORM | Hibernate / Spring Data JPA | via Boot BOM | |
 | Security | Spring Security + JJWT | via Boot BOM | JWT access + refresh |
-| OAuth | Google Sign-In (`id_token` verification) | — | Server-side verification with Google's certs |
+| OAuth | Google Sign-In (`id_token` verification) | — | Android + Flutter Web; server-side verification with Google's certs. Local web origin: `http://localhost:45569` |
 | Database | PostgreSQL | 16 | |
 | Geo (optional M3) | PostGIS | 3.4 | Deferred; see DECISIONS.md #8 |
 | API style | REST + JSON | — | OpenAPI 3 documented |
-| Mobile | Flutter (Dart) | 3.24+ | Primary client |
+| Mobile / Web | Flutter (Dart) | 3.50+ | Android + Flutter Web from the same codebase |
 | Maps | flutter_map + OpenStreetMap tiles | — | No API key, no billing (ADR #2) |
 | Location | geolocator + geocoding | — | Android 9+ / iOS 15+ |
 | i18n | Flutter `l10n` (ARB files) | — | ar (default) + en, RTL support |
@@ -36,6 +36,11 @@
 ## 3. Endpoints
 
 ### Auth & users
+
+> Current implementation: auth endpoints are served under `/auth/*` (for
+> example `POST /auth/google`). The `/api/...` paths below are the target
+> contract and may be prefixed in a later refactor.
+
 | Method | Path | Description |
 |---|---|---|
 | POST | /api/auth/signup | Basic registration |

@@ -1,5 +1,9 @@
 # Checkpoint — as of 14 October 2026
 
+> **Update (17 November 2026):** Google sign-in (FR-A2) is implemented on Android
+> and Flutter Web. See `frontend/README.md` for local setup, including the
+> required web port `45569`.
+
 ## Status: PROPOSAL FINALIZATION (resubmission due Sat 17 Oct)
 
 ### Decided ✅
@@ -33,7 +37,7 @@
 | Surprise requirement lands late in M3 | High (certain) | M3 buffer week reserved; architecture keeps domains isolated (ADR-010) so a new entity = new package + migration |
 
 ### Course-requirement self-check
-- [ ] Gmail OAuth (FR-A2) — designed, not built
+- [x] Google OAuth (FR-A2) — implemented on Android + Web (local web port `45569`)
 - [ ] Basic auth + hardcoded admin + promote (FR-A1/A3/A4) — designed, not built
 - [x] ≥10 forms/listings identified — 13 items in TEN-UI-FORMS.md
 - [x] Relational persistence for site + user data — PostgreSQL schema (DATA-MODEL.md)
