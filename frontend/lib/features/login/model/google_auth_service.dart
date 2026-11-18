@@ -55,7 +55,7 @@ class GoogleAuthService {
       body: jsonEncode({'idToken': idToken}),
     );
 
-    if (response.statusCode != 200) {
+    if (response.statusCode < 200 || response.statusCode >= 300) {
       debugPrint(
         'Google auth backend error (${response.statusCode}): ${response.body}',
       );

@@ -128,7 +128,6 @@ public class LoginController {
                 RoleEnum.USER);
         }
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(toResponse(user));
+        return ResponseEntity.ok(toResponse(user));
     }
 }
