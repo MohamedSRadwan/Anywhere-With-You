@@ -5,28 +5,33 @@ import 'widgets/made_in_card.dart';
 import 'widgets/settings_header.dart';
 import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/themes/theme_provider.dart';
 
-class SettingsPage extends StatefulWidget {
+class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 
   @override
-  State<SettingsPage> createState() => _SettingsPageState();
+  ConsumerState<SettingsPage> createState() => _SettingsPageState();
 }
 
-class _SettingsPageState extends State<SettingsPage> {
+class _SettingsPageState extends ConsumerState<SettingsPage> {
   // TODO: load/save these from your settings storage or state management.
-  AppLanguage _language = AppLanguage.arabic;
-  bool _isDarkMode = false;
   bool _notificationsEnabled = true;
 
   void _onLanguageChanged(AppLanguage language) {
-    setState(() => _language = language);
-    // TODO: update app locale
+    final locale = switch (language) {
+      AppLanguage.arabic => const Locale('ar'),
+      AppLanguage.english => const Locale('en'),
+    };
+
+    ref.read(localeProvider.notifier).state = locale;
   }
 
   void _onDarkModeChanged(bool value) {
-    setState(() => _isDarkMode = value);
-    // TODO: switch ThemeMode
+    ref.read(themeModeProvider.notifier).state = value
+        ? ThemeMode.dark
+        : ThemeMode.light;
   }
 
   void _onNotificationsChanged(bool value) {
@@ -40,6 +45,9 @@ class _SettingsPageState extends State<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -55,12 +63,14 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
                 const SizedBox(height: 16),
                 LanguageCard(
-                  selected: _language,
+                  selected: locale.languageCode == 'ar'
+                      ? AppLanguage.arabic
+                      : AppLanguage.english,
                   onChanged: _onLanguageChanged,
                 ),
                 const SizedBox(height: 16),
                 SettingsOptionsCard(
-                  isDarkMode: _isDarkMode,
+                  isDarkMode: themeMode == ThemeMode.dark,
                   notificationsEnabled: _notificationsEnabled,
                   version: 'v1.0',
                   onDarkModeChanged: _onDarkModeChanged,
