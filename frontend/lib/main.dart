@@ -9,11 +9,10 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  await dotenv.load(fileName: '.env.dev');
   // Do not swallow failures here: if the env file is missing from the bundle,
   // later reads of dotenv.env would crash with a confusing
   // "DotEnv has not been initialized" error.
-  await dotenv.load(fileName: "env.dev");
+  await dotenv.load(fileName: 'env.dev');
 
   final webClientId = _requireEnv("GOOGLE_CLIENT_ID_WEB");
   final androidClientId = _requireEnv("GOOGLE_CLIENT_ID_ANDROID");
