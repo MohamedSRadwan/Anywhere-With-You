@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:frontend/core/routing/app_shell.dart';
 import 'package:frontend/core/startup/startup_gate.dart';
 import 'package:frontend/features/homepage/home_page.dart';
+import 'package:frontend/features/profilepage/profile_page.dart';
 import 'package:frontend/features/login/view/login_page.dart';
 import 'package:frontend/features/login/view/signup_page.dart';
 
@@ -47,8 +48,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/profile',
-              builder: (context, state) =>
-                  const _PlaceholderPage(title: 'Profile'),
+              builder: (context, state) => const ProfilePage(),
             ),
           ],
         ),
