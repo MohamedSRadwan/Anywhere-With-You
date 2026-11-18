@@ -7,6 +7,7 @@ import 'package:frontend/features/homepage/home_page.dart';
 import 'package:frontend/features/profilepage/profile_page.dart';
 import 'package:frontend/features/login/view/login_page.dart';
 import 'package:frontend/features/login/view/signup_page.dart';
+import 'package:frontend/features/settingspage/settings_page.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/startup',
@@ -14,6 +15,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: '/startup', builder: (context, state) => const StartupGate()),
     GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
     GoRoute(path: '/signup', builder: (context, state) => const SignupPage()),
+    GoRoute(
+      path: '/settings',
+      builder: (context, state) => const SettingsPage(),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);

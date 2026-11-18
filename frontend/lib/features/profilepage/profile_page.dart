@@ -4,7 +4,7 @@ import 'widgets/favorite_places_section.dart';
 import 'widgets/profile_header.dart';
 import 'widgets/profile_menu_card.dart';
 import 'widgets/user_info_card.dart';
-import '../settingspage/settings_page.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -40,9 +40,7 @@ class _ProfilePageState extends State<ProfilePage> {
   ];
 
   void _onSettingsTap() {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const SettingsPage()));
+    context.go('/settings');
   }
 
   void _onContributionsTap() {

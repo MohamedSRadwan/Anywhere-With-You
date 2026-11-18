@@ -3,6 +3,7 @@ import 'widgets/language_card.dart';
 import 'widgets/logout_button.dart';
 import 'widgets/made_in_card.dart';
 import 'widgets/settings_header.dart';
+import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -50,7 +51,7 @@ class _SettingsPageState extends State<SettingsPage> {
               children: [
                 SettingsHeader(
                   title: 'الإعدادات',
-                  onBack: () => Navigator.of(context).maybePop(),
+                  onBack: () => context.go('/profile'),
                 ),
                 const SizedBox(height: 16),
                 LanguageCard(
