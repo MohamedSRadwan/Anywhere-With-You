@@ -1,10 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:frontend/app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUpAll(() {
+    // main() is not executed in widget tests, so initialize the environment
+    // before any widget reads dotenv.env (e.g. GoogleAuthService).
+    dotenv.loadFromString(envString: 'BACKEND_API=http://localhost:8080');
+  });
+
   setUp(() {
     SharedPreferences.setMockInitialValues({'onboarding_completed': true});
   });
@@ -13,12 +20,15 @@ void main() {
     await tester.pumpWidget(
       const ProviderScope(child: MyApp(locale: Locale('en'))),
     );
+    await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Sign in'), findsOneWidget);
     expect(find.text('Email'), findsOneWidget);
 
-    await tester.tap(find.text('Create a new account'));
+    final createAccount = find.text('Create a new account');
+    await tester.ensureVisible(createAccount);
+    await tester.tap(createAccount);
     await tester.pumpAndSettle();
 
     expect(find.text('Create your account'), findsOneWidget);
@@ -31,6 +41,7 @@ void main() {
     await tester.pumpWidget(
       const ProviderScope(child: MyApp(locale: Locale('en'))),
     );
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();

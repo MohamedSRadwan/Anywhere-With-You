@@ -4,7 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.Entity.User;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -23,10 +23,10 @@ public class JwtService {
      * @param ud the user details
      * @return the generated JWT token
      */
-    public String generateToken(UserDetails ud) {
+    public String generateToken(User ud) {
         return Jwts.builder()
                 .setSubject(ud.getUsername())
-                .claim("role", ud.getRole())
+                .claim("role", ud.getRole()) // make sure this line don't cause errors 
                 .signWith(SECRET_KEY)
                 .compact();
     }
