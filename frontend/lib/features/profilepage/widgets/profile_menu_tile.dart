@@ -51,8 +51,8 @@ class ProfileMenuTile extends StatelessWidget {
                 ),
               ),
             ),
-            // In RTL the chevron points left (towards the "next" screen).
-            Icon(Icons.chevron_left, color: colors.secondaryText),
+            // chevron_right auto-mirrors in RTL, so it renders pointing left.
+            Icon(Icons.chevron_right, color: colors.secondaryText),
           ],
         ),
       ),
