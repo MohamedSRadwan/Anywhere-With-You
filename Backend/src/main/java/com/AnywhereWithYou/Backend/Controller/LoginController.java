@@ -2,8 +2,8 @@ package com.AnywhereWithYou.Backend.Controller;
 
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
-import com.AnywhereWithYou.Backend.Enum.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Service.JwtService;
 import com.AnywhereWithYou.Backend.Service.UserDetailsService;
 import org.springframework.web.bind.annotation.RestController;
@@ -50,7 +50,7 @@ public class LoginController {
     @PostMapping("/signin")
     public ResponseEntity<?> signIn(@RequestBody LoginDTO loginDTO) {
         System.out.println("Sign in request received: " + loginDTO);
-        UserDetails user = userDetailsService.getUserDetailsByEmail(loginDTO.getEmail());
+        User user = userDetailsService.getUserDetailsByEmail(loginDTO.getEmail());
         if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
@@ -65,16 +65,16 @@ public class LoginController {
         if (userDetailsService.doesUserExist(loginDTO.getEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "User already exists"));
         }
-        UserDetails user = userDetailsService.createUser(
+        User user = userDetailsService.createUser(
                 loginDTO.getEmail(),
                 loginDTO.getUsername(),
                 passwordEncoder.encode(loginDTO.getPassword()),
-                RoleEnum.USER);
+                Role.USER);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(toResponse(user));
     }
 
-    private AuthResponseDTO toResponse(UserDetails user) {
+    private AuthResponseDTO toResponse(User user) {
         return new AuthResponseDTO(
                 jwtService.generateToken(user),
                 user.getUsername(),

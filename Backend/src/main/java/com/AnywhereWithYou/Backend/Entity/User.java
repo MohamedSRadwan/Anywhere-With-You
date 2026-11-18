@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Entity;
 
-import com.AnywhereWithYou.Backend.Enum.RoleEnum;
-import com.AnywhereWithYou.Backend.Enum.StatusEnum;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.enums.Status;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -18,7 +18,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "users")
-public class UserDetails {
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -36,12 +36,12 @@ public class UserDetails {
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private RoleEnum role = RoleEnum.USER;
+    private Role role = RoleEnum.USER;
 
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private StatusEnum status = StatusEnum.ACTIVATED;
+    private Status status = StatusEnum.ACTIVATED;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
