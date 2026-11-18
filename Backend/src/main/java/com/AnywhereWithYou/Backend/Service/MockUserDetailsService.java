@@ -1,5 +1,7 @@
 package com.AnywhereWithYou.Backend.Service;
 
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Entity.User;
@@ -26,7 +28,7 @@ public class MockUserDetailsService implements UserDetailsService {
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role) {
-        User user = new User(null, email, username, hashedPassword, role, Status.ACTIVATED, null, null);
+        User user = new User(null, email, username, hashedPassword, AuthenticationProvider.LOCAL, Language.ENGLISH, role, Status.ACTIVATED, null, null);
         return mockUserData.addUser(user);
     }
 }
