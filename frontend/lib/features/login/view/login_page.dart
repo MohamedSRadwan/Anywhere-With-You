@@ -1,11 +1,21 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
-import 'package:frontend/features/homepage/home_page.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 import 'package:frontend/features/login/presentation/login_view_model.dart';
-import 'package:frontend/features/login/view/signup_page.dart';
+import 'package:frontend/features/login/model/google_auth_service.dart';
+import 'package:frontend/core/services/startup_storage.dart';
 import 'package:frontend/localization/app_localizations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:frontend/features/login/widgets/google_sign_in_button.dart'
+    if (dart.library.js_interop) 'package:frontend/features/login/widgets/google_sign_in_button_web.dart'
+    as google_sign_in_button;
+import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -18,25 +28,122 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _googleAuthService = GoogleAuthService();
+  StreamSubscription<GoogleSignInAuthenticationEvent>? _googleAuthSubscription;
+  bool _isGoogleSigningIn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final googleSignIn = GoogleSignIn.instance;
+    _googleAuthSubscription = googleSignIn.authenticationEvents.listen(
+      _handleGoogleAuthenticationEvent,
+      onError: _handleGoogleAuthenticationError,
+    );
+    if (!kIsWeb) {
+      unawaited(_attemptLightweightAuthentication());
+    }
+  }
+
+  /// Tries to restore a previous Google session silently.
+  ///
+  /// This is best-effort: some platforms (and widget tests) do not implement
+  /// lightweight authentication, and a failure here must not break the login
+  /// page.
+  Future<void> _attemptLightweightAuthentication() async {
+    try {
+      await GoogleSignIn.instance.attemptLightweightAuthentication();
+    } catch (error) {
+      debugPrint(
+        '[Frontend] Lightweight Google authentication unavailable: $error',
+      );
+    }
+  }
 
   @override
   void dispose() {
+    _googleAuthSubscription?.cancel();
+    _googleAuthService.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
+  Future<void> _handleGoogleAuthenticationEvent(
+    GoogleSignInAuthenticationEvent event,
+  ) async {
+    if (event is! GoogleSignInAuthenticationEventSignIn || !mounted) return;
+
+    final idToken = event.user.authentication.idToken;
+    if (idToken == null) {
+      _handleGoogleAuthenticationError('Google did not return an ID token.');
+      return;
+    }
+
+    final appToken = await _googleAuthService.exchangeIdToken(idToken);
+    if (appToken == null || !mounted) {
+      _handleGoogleAuthenticationError('Google authentication was rejected.');
+      return;
+    }
+
+    await ref
+        .read(startupStorageProvider)
+        .saveAuthData(
+          email: event.user.email,
+          username: event.user.displayName ?? event.user.email,
+          authToken: appToken,
+        );
+    if (!mounted) return;
+
+    context.go('/home');
+  }
+
+  void _handleGoogleAuthenticationError(Object error) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.authRequestFailed)),
+    );
+  }
+
+  Future<void> _signInWithGoogle() async {
+    if (_isGoogleSigningIn) return;
+    debugPrint('[Frontend] Google button clicked');
+
+    setState(() => _isGoogleSigningIn = true);
+    try {
+      if (!GoogleSignIn.instance.supportsAuthenticate()) {
+        debugPrint('[Frontend] Google authentication is unsupported');
+        return;
+      }
+
+      await GoogleSignIn.instance.authenticate();
+      debugPrint('[Frontend] Google authentication completed');
+    } on GoogleSignInException catch (error) {
+      debugPrint('[Frontend] Google authentication failed: $error');
+      _handleGoogleAuthenticationError(error);
+    } finally {
+      if (mounted) {
+        setState(() => _isGoogleSigningIn = false);
+      }
+    }
+  }
+
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final success = await ref.read(loginViewModelProvider.notifier).signIn(
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
+    final success = await ref
+        .read(loginViewModelProvider.notifier)
+        .signIn(
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
     if (success && mounted) {
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const HomePage()),
-        (_) => false,
-      );
+      context.go('/home');
+      // This simply returns the StartupDestination
+      // It routes us to the correct page
+      // But why delicate that to that provider? The idea is that the pages that-
+      // we can go to after login/signup have many options(homepage/onboarding/login again)-
+      // This provider selects the correct option based on our current state
+      ref.invalidate(startupDestinationProvider);
     }
   }
 
@@ -111,18 +218,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     const SizedBox(height: 24),
                     const _DividerLabel(),
                     const SizedBox(height: 20),
-                    OutlinedButton.icon(
-                      onPressed: () {}, // TODO: Implement Google Sign-In
-                      icon: const Icon(Icons.g_mobiledata, size: 28),
-                      label: Text(l10n.continueWithGoogle),
+                    google_sign_in_button.buildGoogleSignInButton(
+                      context: context,
+                      onPressed: _signInWithGoogle,
+                      label: l10n.continueWithGoogle,
+                      isLoading: _isGoogleSigningIn,
                     ),
                     const SizedBox(height: 20),
                     TextButton(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const SignupPage(),
-                        ),
-                      ),
+                      onPressed: () => context.go('/signup'),
                       child: Text(l10n.createNewAccount),
                     ),
                     const SizedBox(height: 8),
@@ -197,9 +301,7 @@ class _PasswordField extends StatelessWidget {
         labelText: l10n.password,
         prefixIcon: const Icon(Icons.lock_outline),
         suffixIcon: IconButton(
-          tooltip: passwordObscured
-              ? l10n.showPassword
-              : l10n.hidePassword,
+          tooltip: passwordObscured ? l10n.showPassword : l10n.hidePassword,
           onPressed: onTogglePasswordVisibility,
           icon: Icon(
             passwordObscured
