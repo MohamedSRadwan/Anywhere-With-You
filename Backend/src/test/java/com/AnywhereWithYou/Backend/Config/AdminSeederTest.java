@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Config;
 
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
 import com.AnywhereWithYou.Backend.Service.MockUserDetailsService;
 import com.AnywhereWithYou.Backend.Service.UserDetailsService;
@@ -48,7 +48,7 @@ class AdminSeederTest {
 
         seeder(PASSWORD).run(null);
 
-        verify(users).createUser(EMAIL, USERNAME, "hashed-password", RoleEnum.ADMIN);
+        verify(users).createUser(EMAIL, USERNAME, "hashed-password", Role.ADMIN);
     }
 
     @Test
@@ -70,8 +70,8 @@ class AdminSeederTest {
 
         realSeeder.run(null);
 
-        UserDetails admin = realUsers.getUserDetailsByEmail(EMAIL);
-        assertEquals(RoleEnum.ADMIN, admin.getRole());
+        User admin = realUsers.getUserDetailsByEmail(EMAIL);
+        assertEquals(Role.ADMIN, admin.getRole());
         assertEquals(USERNAME, admin.getUsername());
         assertNotEquals(PASSWORD, admin.getHashedPassword());
         assertTrue(bcrypt.matches(PASSWORD, admin.getHashedPassword()));
@@ -85,7 +85,7 @@ class AdminSeederTest {
                 new AdminSeeder(realUsers, new BCryptPasswordEncoder(), EMAIL, USERNAME, PASSWORD);
 
         realSeeder.run(null);
-        UserDetails first = realUsers.getUserDetailsByEmail(EMAIL);
+        User first = realUsers.getUserDetailsByEmail(EMAIL);
         realSeeder.run(null);
 
         assertSame(first, realUsers.getUserDetailsByEmail(EMAIL));

@@ -36,12 +36,12 @@ public class User {
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role = RoleEnum.USER;
+    private Role role = Role.USER;
 
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Status status = StatusEnum.ACTIVATED;
+    private Status status = Status.ACTIVATED;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
