@@ -1,37 +1,55 @@
 # Anywhere with you
 
-## setup
-- create the local environment file:
+## Build dependencies
+
+- Flutter SDK with Dart 3.12.2 or newer (the minimum is declared in
+  `pubspec.yaml`)
+- Android SDK and an emulator or device for Android builds
+- Xcode on macOS for iOS builds
+- A reachable backend and Google OAuth client IDs for the platforms being built
+
+## Setup
+
+Create the untracked runtime environment file:
+
 ```
 cp env.example env.dev
 ```
-- fill in `BACKEND_API` and the Google OAuth client IDs in `env.dev`.
 
-## running
-- install dependencies:
+Fill in `BACKEND_API` and the Google OAuth client IDs in `env.dev`. Do not
+commit this file. The values are runtime configuration, while Flutter, Dart,
+the platform SDKs, and the packages in `pubspec.yaml` are build dependencies.
+
+## Running
+
+Install the package dependencies:
+
 ```
 flutter pub get
 ```
-- generate localizations
+
+Generate localizations:
+
 ```
 flutter gen-l10n
 ```
-- run on Android:
+
+Run on Android:
+
 ```
 flutter run
 ```
-- run on chrome (must use port `45569`):
+
+Run on Chrome:
+
 ```
 flutter run -d chrome --web-port 45569
 ```
-> The web Google OAuth client is configured in Google Cloud Console with
-> `http://localhost:45569` as an authorized origin, so Google sign-in only works
-> on that port while running locally. If you use another port, add it to the
-> OAuth client's authorized origins first.
 
-> On the Android emulator, `localhost` points to the emulator itself. Use
-> `BACKEND_API=http://10.0.2.2:8080` in `env.dev` to reach the backend running
-> on your machine.
+For web Google sign-in, the selected development origin must be registered on
+the OAuth client. For an Android emulator, configure `BACKEND_API` with an
+address reachable from the emulator rather than assuming that `localhost`
+refers to the development machine.
 
 ## Architecture
 - riverpod + mvvm

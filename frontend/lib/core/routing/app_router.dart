@@ -1,13 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:frontend/core/routing/app_shell.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
 import 'package:frontend/features/homepage/home_page.dart';
+import 'package:frontend/features/login/view/login_page.dart';
+import 'package:frontend/features/login/view/signup_page.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '/home',
+  initialLocation: '/startup',
 
   routes: [
+    GoRoute(path: '/startup', builder: (context, state) => const StartupGate()),
+    GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+    GoRoute(path: '/signup', builder: (context, state) => const SignupPage()),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
@@ -61,19 +67,5 @@ class _PlaceholderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(body: Center(child: Text(title)));
-  }
-}
-
-class AppRouterHost extends StatelessWidget {
-  const AppRouterHost({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Router(
-      routerDelegate: appRouter.routerDelegate,
-      routeInformationParser: appRouter.routeInformationParser,
-      routeInformationProvider: appRouter.routeInformationProvider,
-      backButtonDispatcher: appRouter.backButtonDispatcher,
-    );
   }
 }

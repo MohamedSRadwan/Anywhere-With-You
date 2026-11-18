@@ -8,11 +8,11 @@
 | Backend framework | Spring Boot | 3.3.x | Web, Validation, Actuator |
 | ORM | Hibernate / Spring Data JPA | via Boot BOM | |
 | Security | Spring Security + JJWT | via Boot BOM | JWT access + refresh |
-| OAuth | Google Sign-In (`id_token` verification) | — | Android + Flutter Web; server-side verification with Google's certs. Local web origin: `http://localhost:45569` |
+| OAuth | Google Sign-In (`id_token` verification) | — | Android + Flutter Web; server-side verification with Google's certs. Web development origins must be registered on the OAuth client. |
 | Database | PostgreSQL | 16 | |
 | Geo (optional M3) | PostGIS | 3.4 | Deferred; see DECISIONS.md #8 |
 | API style | REST + JSON | — | OpenAPI 3 documented |
-| Mobile / Web | Flutter (Dart) | 3.50+ | Android + Flutter Web from the same codebase |
+| Mobile / Web | Flutter (Dart) | Dart 3.12.2+ | Android + Flutter Web from the same codebase; see `frontend/pubspec.yaml` |
 | Maps | flutter_map + OpenStreetMap tiles | — | No API key, no billing (ADR #2) |
 | Location | geolocator + geocoding | — | Android 9+ / iOS 15+ |
 | i18n | Flutter `l10n` (ARB files) | — | ar (default) + en, RTL support |
@@ -20,6 +20,12 @@
 | Build | Gradle (backend), Flutter CLI | | |
 | Tests | JUnit 5, Mockito, AssertJ, SpringBootTest | | Coverage target ≥ 70% (course min 60%) |
 | VCS/PM | GitHub + Jira + Confluence | | Branching per course model |
+
+The Flutter build requires the Flutter SDK, the Dart version declared in
+`frontend/pubspec.yaml`, the target platform SDK (Android SDK or Xcode for
+iOS), and the packages resolved by `flutter pub get`. Runtime API and OAuth
+values come from the untracked `frontend/env.dev` file; machine-specific IDE
+paths are not project dependencies.
 
 
 ## 2. API Conventions

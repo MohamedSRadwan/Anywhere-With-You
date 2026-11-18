@@ -1,11 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/routing/app_router.dart';
 import 'package:frontend/core/services/startup_storage.dart';
 import 'package:frontend/core/splash-screen/on_boarding_screen.dart';
-import 'package:frontend/features/homepage/home_page.dart';
-import 'package:frontend/features/login/view/login_page.dart';
 import 'package:frontend/localization/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 enum StartupDestination { onboarding, login, home }
 
@@ -37,13 +35,17 @@ class StartupGate extends ConsumerWidget {
       data: (destination) {
         switch (destination) {
           case StartupDestination.onboarding:
-            return OnBoardingScreen(
-              onCompleted: () => ref.invalidate(startupDestinationProvider),
-            );
+            return OnBoardingScreen(onCompleted: () => context.go('/login'));
           case StartupDestination.login:
-            return const LoginPage();
+            WidgetsBinding.instance.addPostFrameCallback(
+              (_) => context.go('/login'),
+            );
+            return const _StartupLoading();
           case StartupDestination.home:
-            return const AppRouterHost();
+            WidgetsBinding.instance.addPostFrameCallback(
+              (_) => context.go('/home'),
+            );
+            return const _StartupLoading();
         }
       },
     );

@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/features/homepage/home_page.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 import 'package:frontend/features/login/presentation/signup_view_model.dart';
 import 'package:frontend/localization/app_localizations.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:go_router/go_router.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
   const SignupPage({super.key});
@@ -37,12 +36,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
           password: _passwordController.text,
         );
     if (success && mounted) {
-      // This simply returns the StartupDestination
-      // It routes us to the correct page
-      // But why delicate that to that provider? The idea is that the pages that-
-      // we can go to after login/signup have many options(homepage/onboarding/login again)-
-      // This provider selects the correct option based on our current state
-      ref.invalidate(startupDestinationProvider);
+      context.go('/home');
     }
   }
 
@@ -56,7 +50,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => context.go('/login'),
           icon: const Icon(Icons.arrow_back),
         ),
       ),
@@ -128,7 +122,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                     ),
                     const SizedBox(height: 16),
                     TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
+                      onPressed: () => context.go('/login'),
                       child: Text(l10n.alreadyHaveAccount),
                     ),
                     const SizedBox(height: 8),

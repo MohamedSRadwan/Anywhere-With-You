@@ -99,8 +99,8 @@ com.backend
   foreground service (Android) — evaluated in M3.
 - Google sign-in uses platform-specific widgets via conditional imports:
   a native themed button on Android, and Google Identity Services' rendered
-  button on Web. The local web client must run on `http://localhost:45569`
-  because that origin is registered on the OAuth client.
+  button on Web. The web development origin must be registered on the OAuth
+  client before web sign-in can be used.
 - Runtime configuration (API URL and Google client IDs) comes from `env.dev`,
   loaded with `flutter_dotenv` at startup. `env.dev` is git-ignored; use
   `env.example` as the template.

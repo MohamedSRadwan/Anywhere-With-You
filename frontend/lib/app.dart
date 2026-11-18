@@ -2,7 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     as flutter_localizations;
-import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:frontend/core/routing/app_router.dart';
 import 'package:frontend/core/themes/dark_theme.dart';
 import 'package:frontend/core/themes/light_theme.dart';
 import 'package:frontend/localization/app_localizations.dart';
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       locale: locale,
@@ -37,7 +37,7 @@ class MyApp extends StatelessWidget {
       theme: LightTheme.theme,
       darkTheme: DarkTheme.theme,
       themeMode: ThemeMode.system,
-      home: const StartupGate(),
+      routerConfig: appRouter,
     );
   }
 }
