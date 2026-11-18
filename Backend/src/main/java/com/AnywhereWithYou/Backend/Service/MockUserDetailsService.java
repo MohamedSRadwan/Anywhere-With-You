@@ -1,7 +1,8 @@
 package com.AnywhereWithYou.Backend.Service;
 
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.enums.Status;
+import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +15,7 @@ public class MockUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails getUserDetailsByEmail(String email) {
+    public User getUserDetailsByEmail(String email) {
         return mockUserData.findByEmail(email);
     }
 
@@ -24,8 +25,8 @@ public class MockUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails createUser(String email, String username, String hashedPassword, RoleEnum role) {
-        UserDetails user = new UserDetails(email, username, hashedPassword, role);
+    public User createUser(String email, String username, String hashedPassword, Role role) {
+        User user = new User(null, email, username, hashedPassword, role, Status.ACTIVATED, null, null);
         return mockUserData.addUser(user);
     }
 }
