@@ -56,10 +56,6 @@ public class LoginController {
             PasswordEncoder passwordEncoder,
             UserDetailsService userDetailsService,
             JwtService jwtService) {
-            AuthenticationManager authManager,
-            PasswordEncoder passwordEncoder,
-            UserDetailsService userDetailsService,
-            JwtService jwtService) {
         this.authManager = authManager;
         this.passwordEncoder = passwordEncoder;
         this.userDetailsService = userDetailsService;
@@ -68,7 +64,6 @@ public class LoginController {
 
     @PostMapping("/signin")
     public ResponseEntity<?> signIn(@RequestBody LoginDTO loginDTO) {
-        System.out.println("Sign in request received: " + loginDTO);
         UserDetails user = userDetailsService.getUserDetailsByEmail(loginDTO.getEmail());
         if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
@@ -78,7 +73,6 @@ public class LoginController {
 
     @PostMapping("/signup")
     public ResponseEntity<?> signUp(@RequestBody LoginDTO loginDTO) {
-        System.out.println("Sign up request received: " + loginDTO);
         if (userDetailsService.doesUserExist(loginDTO.getEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "User already exists"));
         }
