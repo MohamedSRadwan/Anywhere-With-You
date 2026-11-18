@@ -39,7 +39,7 @@ A crowdsourced platform where:
 | Backend | Java 21, Spring Boot 3, Spring Security, Hibernate/JPA |
 | Database | PostgreSQL 16 (+ PostGIS evaluation in Milestone 3) |
 | Mobile client | Flutter (primary), flutter_map + OpenStreetMap |
-| Web client | Optional later phase (React), reuses the same REST API |
+| Web client | Flutter Web (same codebase), Google sign-in via Google Identity Services |
 | Auth | Google OAuth + username/password + hardcoded admin |
 | Languages | Arabic (default) / English — full RTL support |
 
