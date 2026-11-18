@@ -1,7 +1,8 @@
 package com.AnywhereWithYou.Backend.Mock;
 
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.enums.Status;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,7 +16,7 @@ class MockUserDataTest {
     void seededUsersCanBeFoundCaseInsensitively() {
         MockUserData userData = new MockUserData();
 
-        UserDetails user = userData.findByEmail("  DEMO@AWY.LOCAL ");
+        User user = userData.findByEmail("  DEMO@AWY.LOCAL ");
 
         assertTrue(userData.containsEmail("DEMO@AWY.LOCAL"));
         assertSame(user, userData.findByEmail("demo@awy.local"));
@@ -32,13 +33,17 @@ class MockUserDataTest {
     @Test
     void addUserNormalizesEmailForLookupAndReplacesExistingUser() {
         MockUserData userData = new MockUserData();
-        UserDetails user = new UserDetails(
-                " New.User@Example.COM ",
+        User user = new User(
+                null,
+                "New.User@Example.COM",
                 "new_user",
                 "hashed-password",
-                RoleEnum.USER);
+                Role.USER,
+                Status.ACTIVATED,
+                null,
+                null);
 
-        UserDetails result = userData.addUser(user);
+        User result = userData.addUser(user);
 
         assertSame(user, result);
         assertSame(user, userData.findByEmail("new.user@example.com"));

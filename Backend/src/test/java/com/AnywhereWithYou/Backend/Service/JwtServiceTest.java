@@ -1,7 +1,8 @@
 package com.AnywhereWithYou.Backend.Service;
 
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.enums.Status;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import org.junit.jupiter.api.Test;
@@ -13,29 +14,26 @@ class JwtServiceTest {
 
     private final JwtService jwtService = new JwtService();
 
+    private static User user() {
+        return new User(null, "user@example.com", "test_user", "hashed-password",
+                Role.USER, Status.ACTIVATED, null, null);
+    }
+
     @Test
     void generateTokenAndValidateTokenPreserveUserClaims() {
-        UserDetails user = new UserDetails(
-                "user@example.com",
-                "test_user",
-                "hashed-password",
-                RoleEnum.USER);
+        User user = user();
 
         String token = jwtService.generateToken(user);
 
         Claims claims = jwtService.validateToken(token);
 
         assertEquals(user.getUsername(), claims.getSubject());
-        assertEquals(RoleEnum.USER.toString(), claims.get("role", String.class));
+        assertEquals(Role.USER.toString(), claims.get("role", String.class));
     }
 
     @Test
     void validateTokenRejectsTamperedToken() {
-        UserDetails user = new UserDetails(
-                "user@example.com",
-                "test_user",
-                "hashed-password",
-                RoleEnum.USER);
+        User user = user();
         String token = jwtService.generateToken(user);
         String tamperedToken = token.substring(0, token.length() - 1) + "x";
 

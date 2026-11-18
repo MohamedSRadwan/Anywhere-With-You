@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Config;
 
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
 import com.AnywhereWithYou.Backend.Service.UserDetailsService;
+import com.AnywhereWithYou.Backend.enums.Role;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -30,6 +30,6 @@ public class AdminSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         if (userDetailsService.doesUserExist(email)) return;
-        userDetailsService.createUser(email, username, passwordEncoder.encode(password), RoleEnum.ADMIN) ;
+        userDetailsService.createUser(email, username, passwordEncoder.encode(password), Role.ADMIN) ;
     }
 }

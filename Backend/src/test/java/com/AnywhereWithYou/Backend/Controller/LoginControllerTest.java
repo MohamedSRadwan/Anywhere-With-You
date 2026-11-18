@@ -2,8 +2,9 @@ package com.AnywhereWithYou.Backend.Controller;
 
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
+import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Service.JwtService;
 import com.AnywhereWithYou.Backend.Service.UserDetailsService;
 import org.junit.jupiter.api.Test;
@@ -59,8 +60,7 @@ class LoginControllerTest {
     @Test
     void signInReturnsUnauthorizedForIncorrectPassword() {
         LoginDTO login = new LoginDTO("user@example.com", "user", "wrong");
-        UserDetails user = new UserDetails(
-                login.getEmail(), "user", "hashed-password", RoleEnum.USER);
+        User user = user(login.getEmail(), "user", "hashed-password", Role.USER);
         when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(user);
         when(passwordEncoder.matches(login.getPassword(), user.getHashedPassword())).thenReturn(false);
 
@@ -73,8 +73,7 @@ class LoginControllerTest {
     @Test
     void signInReturnsTokenAndUserRoleForValidCredentials() {
         LoginDTO login = new LoginDTO("user@example.com", "user", "password");
-        UserDetails user = new UserDetails(
-                login.getEmail(), "user", "hashed-password", RoleEnum.USER);
+        User user = user(login.getEmail(), "user", "hashed-password", Role.USER);
         when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(user);
         when(passwordEncoder.matches(login.getPassword(), user.getHashedPassword())).thenReturn(true);
         when(jwtService.generateToken(user)).thenReturn("jwt-token");
@@ -90,8 +89,7 @@ class LoginControllerTest {
     @Test
     void signInReturnsAdminRoleForAdminAccount() {
         LoginDTO login = new LoginDTO("admin@awy.local", null, "password");
-        UserDetails admin = new UserDetails(
-                login.getEmail(), "admin", "hashed-password", RoleEnum.ADMIN);
+        User admin = user(login.getEmail(), "admin", "hashed-password", Role.ADMIN);
         when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(admin);
         when(passwordEncoder.matches(login.getPassword(), admin.getHashedPassword())).thenReturn(true);
         when(jwtService.generateToken(admin)).thenReturn("admin-token");
@@ -118,12 +116,11 @@ class LoginControllerTest {
     @Test
     void signUpEncodesPasswordCreatesUserWithUserRoleAndReturnsResponse() {
         LoginDTO login = new LoginDTO("new@example.com", "new_user", "password");
-        UserDetails user = new UserDetails(
-                login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER);
+        User user = user(login.getEmail(), login.getUsername(), "hashed-password", Role.USER);
         when(userDetailsService.doesUserExist(login.getEmail())).thenReturn(false);
         when(passwordEncoder.encode(login.getPassword())).thenReturn("hashed-password");
         when(userDetailsService.createUser(
-                login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER)).thenReturn(user);
+                login.getEmail(), login.getUsername(), "hashed-password", Role.USER)).thenReturn(user);
         when(jwtService.generateToken(user)).thenReturn("jwt-token");
 
         ResponseEntity<?> response = controller().signUp(login);
@@ -135,6 +132,10 @@ class LoginControllerTest {
         verify(passwordEncoder).encode(login.getPassword());
         // The role is decided by the server, never by the request body.
         verify(userDetailsService).createUser(
-                eq(login.getEmail()), eq(login.getUsername()), eq("hashed-password"), eq(RoleEnum.USER));
+                eq(login.getEmail()), eq(login.getUsername()), eq("hashed-password"), eq(Role.USER));
+    }
+
+    private static User user(String email, String username, String password, Role role) {
+        return new User(null, email, username, password, role, Status.ACTIVATED, null, null);
     }
 }

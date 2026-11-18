@@ -118,14 +118,14 @@ public class LoginController {
         String email = payload.getEmail();
         String username = (String) payload.get("name");
 
-        UserDetails user = userDetailsService.getUserDetailsByEmail(email);
+        User user = userDetailsService.getUserDetailsByEmail(email);
 
         if (user == null) {
             user = userDetailsService.createUser(
                 email,
                 username != null ? username : email,
                 passwordEncoder.encode(UUID.randomUUID().toString()),
-                RoleEnum.USER);
+                Role.USER);
         }
 
         return ResponseEntity.ok(toResponse(user));
