@@ -14,6 +14,8 @@ import 'package:frontend/features/login/widgets/google_sign_in_button.dart'
     if (dart.library.js_interop) 'package:frontend/features/login/widgets/google_sign_in_button_web.dart'
     as google_sign_in_button;
 import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -136,6 +138,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         );
     if (success && mounted) {
       context.go('/home');
+      // This simply returns the StartupDestination
+      // It routes us to the correct page
+      // But why delicate that to that provider? The idea is that the pages that-
+      // we can go to after login/signup have many options(homepage/onboarding/login again)-
+      // This provider selects the correct option based on our current state
+      ref.invalidate(startupDestinationProvider);
     }
   }
 

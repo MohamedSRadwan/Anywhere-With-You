@@ -80,6 +80,8 @@ public class LoginController {
         if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
+        String token = jwtService.generateToken(user);
+        System.out.println("token:" + token);
         return ResponseEntity.ok(toResponse(user));
     }
 
@@ -142,5 +144,15 @@ public class LoginController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(toResponse(user));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(toResponse(user));
+    }
+
+    private AuthResponseDTO toResponse(UserDetails user) {
+        return new AuthResponseDTO(
+                jwtService.generateToken(user),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole().name());
     }
 }

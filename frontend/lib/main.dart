@@ -23,6 +23,7 @@ Future<void> main() async {
     // verified by the backend.
     serverClientId: kIsWeb ? null : webClientId,
   );
+  await dotenv.load(fileName: '.env.dev');
   runApp(const ProviderScope(child: MyApp()));
 }
 
