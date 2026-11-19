@@ -1,28 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
 import 'package:frontend/localization/app_localizations.dart';
-import '../models/favorite_place.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../presentation/profile_view_model.dart';
 import 'favorite_place_tile.dart';
 
-class FavoritePlacesSection extends StatelessWidget {
-  const FavoritePlacesSection({
-    super.key,
-    required this.places,
-    required this.onAdd,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final List<FavoritePlace> places;
-  final VoidCallback onAdd;
-  final ValueChanged<FavoritePlace> onEdit;
-  final ValueChanged<FavoritePlace> onDelete;
+class FavoritePlacesSection extends ConsumerWidget {
+  const FavoritePlacesSection({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
+    final state = ref.watch(profileViewModelProvider);
+    final viewModel = ref.read(profileViewModelProvider.notifier);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,18 +28,18 @@ class FavoritePlacesSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        for (final place in places) ...[
+        for (final place in state.favoritePlaces) ...[
           FavoritePlaceTile(
             place: place,
-            onEdit: () => onEdit(place),
-            onDelete: () => onDelete(place),
+            onEdit: () => viewModel.openEditPlace(place),
+            onDelete: () => viewModel.deletePlace(place),
           ),
           const SizedBox(height: 12),
         ],
         SizedBox(
           width: double.infinity,
           child: OutlinedButton.icon(
-            onPressed: onAdd,
+            onPressed: viewModel.openAddPlace,
             icon: const Icon(Icons.add, size: 20),
             label: Text(
               l10n.addPlace,
