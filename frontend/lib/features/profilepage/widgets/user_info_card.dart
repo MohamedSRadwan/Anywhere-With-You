@@ -37,7 +37,7 @@ class UserInfoCard extends StatelessWidget {
               children: [
                 Text(
                   name,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: colors.primaryText,
                     fontWeight: FontWeight.w700,
@@ -49,7 +49,7 @@ class UserInfoCard extends StatelessWidget {
                   textDirection: TextDirection.ltr,
                   child: Text(
                     email,
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: colors.secondaryText,
                     ),

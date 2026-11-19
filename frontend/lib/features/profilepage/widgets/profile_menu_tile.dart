@@ -45,7 +45,7 @@ class ProfileMenuTile extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: textColor,
                   fontWeight: FontWeight.w600,

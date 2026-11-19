@@ -44,7 +44,7 @@ class FavoritePlaceTile extends StatelessWidget {
               children: [
                 Text(
                   place.title,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: theme.textTheme.titleSmall?.copyWith(
                     color: colors.primaryText,
                     fontWeight: FontWeight.w700,
@@ -53,7 +53,7 @@ class FavoritePlaceTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   place.subtitle,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colors.secondaryText,
                   ),

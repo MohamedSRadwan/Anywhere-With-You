@@ -29,7 +29,7 @@ class FavoritePlacesSection extends StatelessWidget {
       children: [
         Text(
           l10n.favoritePlaces,
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
           style: theme.textTheme.titleLarge?.copyWith(
             color: colors.primaryText,
             fontWeight: FontWeight.w700,

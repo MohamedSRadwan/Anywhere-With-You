@@ -31,7 +31,7 @@ class LanguageCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 l10n.language,
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: colors.primaryText,
                   fontWeight: FontWeight.w700,
@@ -40,7 +40,7 @@ class LanguageCard extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 'Language',
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.secondaryText,
                   fontSize: 11,
