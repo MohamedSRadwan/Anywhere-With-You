@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/theme_provider.dart';
+import 'package:frontend/localization/app_localizations.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -45,11 +46,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: locale.languageCode == 'ar'
+          ? TextDirection.rtl
+          : TextDirection.ltr,
       child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
@@ -58,7 +62,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SettingsHeader(
-                  title: 'الإعدادات',
+                  title: l10n.settings,
                   onBack: () => context.go('/profile'),
                 ),
                 const SizedBox(height: 16),
@@ -77,9 +81,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   onNotificationsChanged: _onNotificationsChanged,
                 ),
                 const SizedBox(height: 16),
-                const MadeInCard(
-                  caption: 'صُنع في الإسكندرية بواسطة',
-                  credit: 'فريق من CSED 28 · كلية الهندسة',
+                MadeInCard(
+                  caption: l10n.madeInAlexandria,
+                  credit: l10n.csedCredit,
                 ),
                 const SizedBox(height: 16),
                 LogoutButton(onPressed: _onLogout),

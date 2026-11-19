@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:frontend/localization/app_localizations.dart';
 import '../../profilepage/widgets/profile_card.dart';
 
 enum AppLanguage { arabic, english }
@@ -16,6 +17,7 @@ class LanguageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
 
@@ -28,7 +30,8 @@ class LanguageCard extends StatelessWidget {
               Icon(Icons.language, size: 20, color: colors.primaryText),
               const SizedBox(width: 8),
               Text(
-                'اللغة',
+                l10n.language,
+                textAlign: TextAlign.right,
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: colors.primaryText,
                   fontWeight: FontWeight.w700,
@@ -37,6 +40,7 @@ class LanguageCard extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 'Language',
+                textAlign: TextAlign.right,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.secondaryText,
                   fontSize: 11,

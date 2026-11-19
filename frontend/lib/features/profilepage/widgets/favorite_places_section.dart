@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:frontend/localization/app_localizations.dart';
 import '../models/favorite_place.dart';
 import 'favorite_place_tile.dart';
 
@@ -19,6 +20,7 @@ class FavoritePlacesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
 
@@ -26,7 +28,8 @@ class FavoritePlacesSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'الأماكن المفضلة',
+          l10n.favoritePlaces,
+          textAlign: TextAlign.right,
           style: theme.textTheme.titleLarge?.copyWith(
             color: colors.primaryText,
             fontWeight: FontWeight.w700,
@@ -46,8 +49,8 @@ class FavoritePlacesSection extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: onAdd,
             icon: const Icon(Icons.add, size: 20),
-            label: const Text(
-              'إضافة مكان',
+            label: Text(
+              l10n.addPlace,
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             style: OutlinedButton.styleFrom(

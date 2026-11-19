@@ -5,6 +5,7 @@ import 'widgets/profile_header.dart';
 import 'widgets/profile_menu_card.dart';
 import 'widgets/user_info_card.dart';
 import 'package:go_router/go_router.dart';
+import 'package:frontend/localization/app_localizations.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -65,8 +66,13 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textDirection = Localizations.localeOf(context).languageCode == 'ar'
+        ? TextDirection.rtl
+        : TextDirection.ltr;
+
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: textDirection,
       child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
@@ -74,7 +80,10 @@ class _ProfilePageState extends State<ProfilePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ProfileHeader(title: 'حسابي', onSettingsTap: _onSettingsTap),
+                ProfileHeader(
+                  title: l10n.profileTitle,
+                  onSettingsTap: _onSettingsTap,
+                ),
                 const SizedBox(height: 16),
                 UserInfoCard(name: _name, email: _email),
                 const SizedBox(height: 24),

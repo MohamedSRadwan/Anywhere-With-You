@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:frontend/localization/app_localizations.dart';
 import '../../profilepage/widgets/profile_card.dart';
 import 'settings_tile.dart';
 
@@ -23,6 +24,7 @@ class SettingsOptionsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
     final divider = Divider(height: 1, color: colors.inputBorder);
@@ -35,13 +37,13 @@ class SettingsOptionsCard extends StatelessWidget {
           children: [
             SettingsTile(
               icon: Icons.dark_mode_outlined,
-              label: 'الوضع الداكن',
+              label: l10n.darkMode,
               trailing: Switch(value: isDarkMode, onChanged: onDarkModeChanged),
             ),
             divider,
             SettingsTile(
               icon: Icons.notifications_none,
-              label: 'الإشعارات',
+              label: l10n.notifications,
               trailing: Switch(
                 value: notificationsEnabled,
                 onChanged: onNotificationsChanged,
@@ -50,7 +52,7 @@ class SettingsOptionsCard extends StatelessWidget {
             divider,
             SettingsTile(
               icon: Icons.info_outline,
-              label: 'عن التطبيق',
+              label: l10n.aboutApp,
               onTap: onAboutTap,
               trailing: Directionality(
                 textDirection: TextDirection.ltr,

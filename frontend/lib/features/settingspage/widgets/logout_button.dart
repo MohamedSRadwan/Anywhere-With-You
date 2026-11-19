@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:frontend/localization/app_localizations.dart';
 
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key, required this.onPressed});
@@ -7,6 +8,7 @@ class LogoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final error = Theme.of(context).colorScheme.error;
 
     return Material(
@@ -21,7 +23,7 @@ class LogoutButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'تسجيل الخروج',
+                l10n.logout,
                 style: TextStyle(
                   color: error,
                   fontWeight: FontWeight.w700,

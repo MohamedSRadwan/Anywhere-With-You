@@ -41,6 +41,7 @@ class SettingsTile extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
+                textAlign: TextAlign.right,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: colors.primaryText,
                   fontWeight: FontWeight.w600,

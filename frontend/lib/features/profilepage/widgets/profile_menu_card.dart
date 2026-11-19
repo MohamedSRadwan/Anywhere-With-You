@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:frontend/localization/app_localizations.dart';
 import 'profile_card.dart';
 import 'profile_menu_tile.dart';
 
@@ -17,6 +18,7 @@ class ProfileMenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).extension<AppThemeColors>()!;
     final divider = Divider(height: 1, color: colors.inputBorder);
 
@@ -28,19 +30,19 @@ class ProfileMenuCard extends StatelessWidget {
           children: [
             ProfileMenuTile(
               icon: Icons.checklist_rtl,
-              label: 'مساهماتي',
+              label: l10n.contributions,
               onTap: onContributionsTap,
             ),
             divider,
             ProfileMenuTile(
               icon: Icons.settings_outlined,
-              label: 'الإعدادات',
+              label: l10n.settings,
               onTap: onSettingsTap,
             ),
             divider,
             ProfileMenuTile(
               icon: Icons.logout,
-              label: 'تسجيل الخروج',
+              label: l10n.logout,
               onTap: onLogoutTap,
               isDestructive: true,
             ),
