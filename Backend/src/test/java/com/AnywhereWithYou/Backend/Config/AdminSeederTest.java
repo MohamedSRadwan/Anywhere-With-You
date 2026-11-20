@@ -4,7 +4,7 @@ import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
 import com.AnywhereWithYou.Backend.Service.MockUserDetailsService;
-import com.AnywhereWithYou.Backend.Service.UserDetailsService;
+import com.AnywhereWithYou.Backend.Service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,7 +32,7 @@ class AdminSeederTest {
     private static final String PASSWORD = "s3cret-pass";
 
     @Mock
-    private UserDetailsService users;
+    private UserService users;
 
     @Mock
     private PasswordEncoder encoder;
@@ -43,7 +43,7 @@ class AdminSeederTest {
 
     @Test
     void createsAdminWithHashedPasswordWhenMissing() throws Exception {
-        when(users.doesUserExist(EMAIL)).thenReturn(false);
+        when(users.existsByEmail(EMAIL)).thenReturn(false);
         when(encoder.encode(PASSWORD)).thenReturn("hashed-password");
 
         seeder(PASSWORD).run(null);
@@ -53,7 +53,7 @@ class AdminSeederTest {
 
     @Test
     void doesNothingWhenAdminAlreadyExists() throws Exception {
-        when(users.doesUserExist(EMAIL)).thenReturn(true);
+        when(users.existsByEmail(EMAIL)).thenReturn(true);
 
         seeder(PASSWORD).run(null);
 
@@ -64,13 +64,13 @@ class AdminSeederTest {
     @Test
     void seededAdminHasAdminRoleAndRealBcryptHash() throws Exception {
         MockUserData data = new MockUserData();
-        UserDetailsService realUsers = new MockUserDetailsService(data);
+        UserService realUsers = new MockUserDetailsService(data);
         PasswordEncoder bcrypt = new BCryptPasswordEncoder();
         AdminSeeder realSeeder = new AdminSeeder(realUsers, bcrypt, EMAIL, USERNAME, PASSWORD);
 
         realSeeder.run(null);
 
-        User admin = realUsers.getUserDetailsByEmail(EMAIL);
+        User admin = realUsers.findByEmail(EMAIL);
         assertEquals(Role.ADMIN, admin.getRole());
         assertEquals(USERNAME, admin.getUsername());
         assertNotEquals(PASSWORD, admin.getHashedPassword());
@@ -80,14 +80,13 @@ class AdminSeederTest {
     @Test
     void runningTwiceDoesNotReplaceTheAdmin() throws Exception {
         MockUserData data = new MockUserData();
-        UserDetailsService realUsers = new MockUserDetailsService(data);
-        AdminSeeder realSeeder =
-                new AdminSeeder(realUsers, new BCryptPasswordEncoder(), EMAIL, USERNAME, PASSWORD);
+        UserService realUsers = new MockUserDetailsService(data);
+        AdminSeeder realSeeder = new AdminSeeder(realUsers, new BCryptPasswordEncoder(), EMAIL, USERNAME, PASSWORD);
 
         realSeeder.run(null);
-        User first = realUsers.getUserDetailsByEmail(EMAIL);
+        User first = realUsers.findByEmail(EMAIL);
         realSeeder.run(null);
 
-        assertSame(first, realUsers.getUserDetailsByEmail(EMAIL));
+        assertSame(first, realUsers.findByEmail(EMAIL));
     }
 }

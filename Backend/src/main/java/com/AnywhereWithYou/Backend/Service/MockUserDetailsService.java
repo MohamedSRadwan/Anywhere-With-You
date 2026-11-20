@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 
 @Service
-public class MockUserDetailsService implements UserDetailsService {
+public class MockUserDetailsService implements UserService {
     private final MockUserData mockUserData;
 
     public MockUserDetailsService(MockUserData mockUserData) {
@@ -18,12 +18,12 @@ public class MockUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public User getUserDetailsByEmail(String email) {
+    public User findByEmail(String email) {
         return mockUserData.findByEmail(email);
     }
 
     @Override
-    public boolean doesUserExist(String email) {
+    public boolean existsByEmail(String email) {
         return mockUserData.containsEmail(email);
     }
 

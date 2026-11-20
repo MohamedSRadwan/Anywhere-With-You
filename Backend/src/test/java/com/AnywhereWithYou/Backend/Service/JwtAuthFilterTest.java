@@ -14,7 +14,7 @@ import static org.mockito.Mockito.verify;
 class JwtAuthFilterTest {
 
     @Mock
-    private JwtService jwtService;
+    private AccessTokenService jwtService;
 
     @Mock
     private HttpServletRequest request;

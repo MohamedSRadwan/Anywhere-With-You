@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.repository;
+package com.AnywhereWithYou.Backend.Repository;
 
 import com.AnywhereWithYou.Backend.DTO.UserDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
@@ -20,6 +20,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
     // force it to return user dto
     Page<UserDTO> findAllBy(Pageable pageable);
 
-    Page<UserDTO> findByNameContainingIgnoreCase(String name,Pageable pageable);
+    Page<UserDTO> findByUsernameContainingIgnoreCase(String username, Pageable pageable);
 
 }

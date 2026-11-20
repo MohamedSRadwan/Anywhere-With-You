@@ -4,10 +4,10 @@ import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.Entity.User;
 
-public interface UserDetailsService {
-    User getUserDetailsByEmail(String email);
+public interface UserService {
+    User findByEmail(String email);
 
-    boolean doesUserExist(String email);
+    boolean existsByEmail(String email);
 
     User createUser(String email, String username, String hashedPassword, Role role);
 
