@@ -28,43 +28,42 @@ class MockUserDetailsServiceTest {
     }
 
     @Test
-    void getUserDetailsByEmailDelegatesToDataStore() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+    void findByEmailDelegatesToDataStore() {
+        UserService service = new MockUserDetailsService(mockUserData);
         User user = user("user@example.com", "test_user", "hashed-password", Role.USER);
         when(mockUserData.findByEmail("USER@example.com")).thenReturn(user);
 
-        assertSame(user, service.getUserDetailsByEmail("USER@example.com"));
+        assertSame(user, service.findByEmail("USER@example.com"));
         verify(mockUserData).findByEmail("USER@example.com");
     }
 
     @Test
-    void doesUserExistDelegatesToDataStore() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+    void existsByEmailDelegatesToDataStore() {
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.containsEmail("user@example.com")).thenReturn(true);
 
-        assertTrue(service.doesUserExist("user@example.com"));
+        assertTrue(service.existsByEmail("user@example.com"));
         verify(mockUserData).containsEmail("user@example.com");
     }
 
     @Test
     void createUserStoresAUserWithTheRequestedRole() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         User storedUser = user("user@example.com", "test_user", "hashed-password", Role.USER);
         when(mockUserData.addUser(any(User.class))).thenReturn(storedUser);
 
         User result = service.createUser("user@example.com", "test_user", "hashed-password", Role.USER);
 
         assertSame(storedUser, result);
-        verify(mockUserData).addUser(argThat(user ->
-                user.getEmail().equals("user@example.com")
-                        && user.getUsername().equals("test_user")
-                        && user.getHashedPassword().equals("hashed-password")
-                        && user.getRole() == Role.USER));
+        verify(mockUserData).addUser(argThat(user -> user.getEmail().equals("user@example.com")
+                && user.getUsername().equals("test_user")
+                && user.getHashedPassword().equals("hashed-password")
+                && user.getRole() == Role.USER));
     }
 
     @Test
     void createUserHonoursAdminRole() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.addUser(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
 
         User result = service.createUser("admin@awy.local", "admin", "hashed-password", Role.ADMIN);
@@ -74,10 +73,10 @@ class MockUserDetailsServiceTest {
     }
 
     @Test
-    void doesUserExistReturnsFalseWhenDataStoreDoesNotContainEmail() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+    void existsByEmailReturnsFalseWhenDataStoreDoesNotContainEmail() {
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.containsEmail("missing@example.com")).thenReturn(false);
 
-        assertFalse(service.doesUserExist("missing@example.com"));
+        assertFalse(service.existsByEmail("missing@example.com"));
     }
 }

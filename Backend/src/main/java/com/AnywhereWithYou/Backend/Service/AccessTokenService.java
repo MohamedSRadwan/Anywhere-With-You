@@ -8,25 +8,33 @@ import com.AnywhereWithYou.Backend.Entity.User;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Service
-public class JwtService {
+public class AccessTokenService {
+
+    // TODO: This must come from environment configuration in production
     private static final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(
             "development-only-secret-key-at-least-32-bytes".getBytes(StandardCharsets.UTF_8));
 
-    public JwtService() {
+    private static final long JWT_MINUTES = 15;
+
+    public AccessTokenService() {
 
     }
 
     /**
      * Generates a JWT token for the given user details.
-     * @param ud the user details
+     * @param user the user details
      * @return the generated JWT token
      */
-    public String generateToken(User ud) {
+    public String generateToken(User user) {
         return Jwts.builder()
-                .setSubject(ud.getUsername())
-                .claim("role", ud.getRole()) // make sure this line don't cause errors 
+                .setSubject(user.getEmail())
+                .claim("role", user.getRole().name())
+                .setIssuedAt(java.util.Date.from(Instant.now()))
+                .setExpiration(java.util.Date.from(Instant.now().plus(JWT_MINUTES, ChronoUnit.MINUTES)))
                 .signWith(SECRET_KEY)
                 .compact();
     }

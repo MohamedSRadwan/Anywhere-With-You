@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class JwtServiceTest {
 
-    private final JwtService jwtService = new JwtService();
+    private final AccessTokenService jwtService = new AccessTokenService();
 
     private static User user() {
         return new User(null, "user@example.com", "test_user", "hashed-password",
@@ -27,7 +27,7 @@ class JwtServiceTest {
 
         Claims claims = jwtService.validateToken(token);
 
-        assertEquals(user.getUsername(), claims.getSubject());
+        assertEquals(user.getEmail(), claims.getSubject());
         assertEquals(Role.USER.toString(), claims.get("role", String.class));
     }
 

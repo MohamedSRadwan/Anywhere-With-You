@@ -1,6 +1,5 @@
 package com.AnywhereWithYou.Backend.Controller;
 
-import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import java.security.GeneralSecurityException;
 import java.io.IOException;
 import java.util.List;
@@ -20,61 +19,57 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.AnywhereWithYou.Backend.DTO.GoogleAuthDTO;
-import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
+import com.AnywhereWithYou.Backend.DTO.RefreshTokenDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.Service.JwtService;
-import com.AnywhereWithYou.Backend.Service.UserDetailsService;
+import com.AnywhereWithYou.Backend.Service.AuthService;
+import com.AnywhereWithYou.Backend.Service.UserService;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.jackson2.JacksonFactory;
 
-@CrossOrigin(
-        originPatterns = {
-                "http://localhost:[*]",
-                "http://127.0.0.1:[*]"
-        }
+@CrossOrigin(originPatterns = {
+        "http://localhost:[*]",
+        "http://127.0.0.1:[*]"
+}
 
 ) // Allow requests from flutter on any port
 @RestController
 @RequestMapping("/auth")
 public class LoginController {
 
-    private final AuthenticationManager authManager;
     private final PasswordEncoder passwordEncoder;
-    private final UserDetailsService userDetailsService;
-    private final JwtService jwtService;
-    
+    private final UserService userDetailsService;
+    private final AuthService authService;
+
     @Value("${google.client-id}")
     private String googleClientId;
 
     @Autowired
     public LoginController(
-            AuthenticationManager authManager,
             PasswordEncoder passwordEncoder,
-            UserDetailsService userDetailsService,
-            JwtService jwtService) {
-        this.authManager = authManager;
+            UserService userDetailsService,
+            AuthService authService) {
         this.passwordEncoder = passwordEncoder;
         this.userDetailsService = userDetailsService;
-        this.jwtService = jwtService;
+        this.authService = authService;
     }
 
     @PostMapping("/signin")
     public ResponseEntity<?> signIn(@RequestBody LoginDTO loginDTO) {
-        System.out.println("Sign in request received: " + loginDTO);
-        User user = userDetailsService.getUserDetailsByEmail(loginDTO.getEmail());
-        if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
+        User user = userDetailsService.findByEmail(loginDTO.getEmail());
+        if (user == null 
+            || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
-        return ResponseEntity.ok(toResponse(user));
+        return ResponseEntity.ok(authService.issueTokens(user));
     }
 
     @PostMapping("/signup")
     public ResponseEntity<?> signUp(@RequestBody LoginDTO loginDTO) {
-        if (userDetailsService.doesUserExist(loginDTO.getEmail())) {
+        if (userDetailsService.existsByEmail(loginDTO.getEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "User already exists"));
         }
         User user = userDetailsService.createUser(
@@ -83,51 +78,82 @@ public class LoginController {
                 passwordEncoder.encode(loginDTO.getPassword()),
                 Role.USER);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(toResponse(user));
-    }
-
-    private AuthResponseDTO toResponse(User user) {
-        return new AuthResponseDTO(
-                jwtService.generateToken(user),
-                user.getUsername(),
-                user.getEmail(),
-                user.getRole().name());
+                .body(authService.issueTokens(user));
     }
 
     @PostMapping("/google")
     public ResponseEntity<?> googleSignIn(@RequestBody GoogleAuthDTO request)
-        throws GeneralSecurityException, IOException {
-        if (request == null || request.getIdToken() == null || request.getIdToken().isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Google ID token is required"));
+            throws GeneralSecurityException, IOException {
+        ResponseEntity<?> validationError = validateGoogleRequest(request);
+        if (validationError != null) {
+            return validationError;
         }
 
-        GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
-            new NetHttpTransport(),
-            JacksonFactory.getDefaultInstance())
-            .setAudience(List.of(googleClientId))
-            .build();
-
-        GoogleIdToken verifiedToken = verifier.verify(request.getIdToken());
-
+        GoogleIdToken verifiedToken = verifyGoogleToken(request.getIdToken());
         if (verifiedToken == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Invalid Google token"));
         }
 
-        GoogleIdToken.Payload payload = verifiedToken.getPayload();
+        User user = findOrCreateGoogleUser(verifiedToken.getPayload());
+        return ResponseEntity.ok(authService.issueTokens(user));
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refresh(@RequestBody RefreshTokenDTO request) {
+        if (request == null 
+            || request.getRefreshToken() == null
+            || request.getRefreshToken().isBlank()
+        ) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Invalid refresh token"));
+        }
+        return ResponseEntity.ok(authService.refresh(request.getRefreshToken()));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(@RequestBody RefreshTokenDTO request) {
+        if (request == null
+                || request.getRefreshToken() == null
+                || request.getRefreshToken().isBlank()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Invalid refresh token"));
+        }
+
+        authService.logout(request.getRefreshToken());
+        return ResponseEntity.noContent().build();
+    }
+
+
+    private ResponseEntity<?> validateGoogleRequest(GoogleAuthDTO request) {
+        if (request == null || request.getIdToken() == null || request.getIdToken().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Google ID token is required"));
+        }
+        return null;
+    }
+
+    private GoogleIdToken verifyGoogleToken(String idToken)
+            throws GeneralSecurityException, IOException {
+        GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
+                new NetHttpTransport(),
+                JacksonFactory.getDefaultInstance())
+                .setAudience(List.of(googleClientId))
+                .build();
+        return verifier.verify(idToken);
+    }
+
+    private User findOrCreateGoogleUser(GoogleIdToken.Payload payload) {
         String email = payload.getEmail();
+        User user = userDetailsService.findByEmail(email);
+        if (user != null) {
+            return user;
+        }
+
         String username = (String) payload.get("name");
-
-        User user = userDetailsService.getUserDetailsByEmail(email);
-
-        if (user == null) {
-            user = userDetailsService.createUser(
+        return userDetailsService.createUser(
                 email,
                 username != null ? username : email,
                 passwordEncoder.encode(UUID.randomUUID().toString()),
                 Role.USER);
-        }
-
-        return ResponseEntity.ok(toResponse(user));
     }
 }
