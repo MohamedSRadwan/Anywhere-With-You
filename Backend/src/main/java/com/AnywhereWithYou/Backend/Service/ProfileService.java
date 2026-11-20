@@ -3,12 +3,11 @@ package com.AnywhereWithYou.Backend.Service;
 import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
 import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.Repository.UserRepository;
 import com.AnywhereWithYou.Backend.exceptions.UserNotFoundException;
-import com.AnywhereWithYou.Backend.repos.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.util.UUID;
 
 @Service
