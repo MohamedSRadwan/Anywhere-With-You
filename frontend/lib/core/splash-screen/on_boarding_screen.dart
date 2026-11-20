@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/services/startup_storage.dart';
+import 'package:frontend/core/services/onboarding_storage.dart';
 import 'package:frontend/localization/app_localizations.dart';
 
 class OnBoardingScreen extends ConsumerStatefulWidget {
@@ -25,7 +25,7 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
   }
 
   Future<void> _complete() async {
-    await ref.read(startupStorageProvider).completeOnboarding();
+    await ref.read(onboardingStorageProvider).completeOnboarding();
     if (mounted) widget.onCompleted();
   }
 

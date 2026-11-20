@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import 'dart:developer' as developer;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:frontend/core/services/startup_storage.dart';
+import 'package:frontend/core/services/auth_storage.dart';
 
 typedef RefreshAccessToken = Future<bool> Function();
 
 class ApiClient {
   final Dio _dio;
   final String baseUrl;
-  final StartupStorage storage;
+  final AuthStorage storage;
   Future<bool>? _refreshFuture;
   RefreshAccessToken? onRefreshAccessToken;
 
@@ -48,11 +48,6 @@ class ApiClient {
     final accessToken = requiresAuthentication
         ? await storage.getAccessToken()
         : null;
-    debugPrint(
-      '[Auth][HTTP] ${method.toUpperCase()} $url '
-      'authenticated=$requiresAuthentication retry=$isRetry',
-    );
-
     final headers = <String, dynamic>{};
     if (accessToken != null && accessToken.isNotEmpty) {
       headers['Authorization'] = 'Bearer $accessToken';
@@ -65,16 +60,14 @@ class ApiClient {
         queryParameters: queryParameters,
         options: Options(method: method, headers: headers),
       );
-      debugPrint(
-        '[Auth][HTTP] ${method.toUpperCase()} $url succeeded '
-        'status=${response.statusCode}',
-      );
       return response;
     } on DioException catch (error) {
-      debugPrint(
-        '[Auth][HTTP] ${method.toUpperCase()} $url failed '
+      developer.log(
+        '${method.toUpperCase()} $url failed: '
         'status=${error.response?.statusCode ?? 'network'} '
         'type=${error.type}',
+        name: 'http',
+        error: error,
       );
       final isUnauthorized = error.response?.statusCode == 401;
       if (!requiresAuthentication ||
@@ -84,7 +77,6 @@ class ApiClient {
         rethrow;
       }
 
-      debugPrint('[Auth][HTTP] Refreshing access token before retrying $url');
       final refreshFuture = _refreshFuture ??= onRefreshAccessToken!();
       late final bool refreshed;
       try {
@@ -95,13 +87,9 @@ class ApiClient {
         }
       }
       if (!refreshed) {
-        debugPrint(
-          '[Auth][HTTP] Access-token refresh failed; not retrying $url',
-        );
         rethrow;
       }
 
-      debugPrint('[Auth][HTTP] Access-token refresh succeeded; retrying $url');
       return _request(
         url,
         method: method,

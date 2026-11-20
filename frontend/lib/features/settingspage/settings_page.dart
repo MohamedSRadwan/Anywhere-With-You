@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'dart:developer' as developer;
 import 'widgets/language_card.dart';
 import 'widgets/logout_button.dart';
 import 'widgets/made_in_card.dart';
@@ -52,9 +53,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       await ref.read(authRepositoryProvider).logout();
       try {
         await GoogleSignIn.instance.signOut();
-        debugPrint('[Auth][Logout] Google account signed out');
       } on GoogleSignInException catch (error) {
-        debugPrint('[Auth][Logout] Google sign-out failed: $error');
+        developer.log('Google sign-out failed', name: 'auth', error: error);
       }
     } finally {
       ref.invalidate(startupDestinationProvider);
