@@ -3,6 +3,8 @@ package com.AnywhereWithYou.Backend.road.model;
 import org.locationtech.jts.geom.LineString;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,4 +30,8 @@ public class Road {
 
 	@Column(columnDefinition = "geometry(LineString, 4326)", nullable = false)
 	private LineString geom;
+
+	@Column(nullable = false)
+	@Enumerated(EnumType.STRING)
+	private RoadType type;
 }

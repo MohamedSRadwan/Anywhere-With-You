@@ -14,6 +14,64 @@ from dotenv import load_dotenv
 
 GEOJSON_PATH = "roads.geojson"
 
+ROAD_TYPE_MAPPING = {
+    "motorway": "MOTORWAY",
+    "motorway_link": "MOTORWAY",
+    "trunk": "TRUNK",
+    "trunk_link": "TRUNK",
+    "primary": "PRIMARY",
+    "primary_link": "PRIMARY",
+    "secondary": "SECONDARY",
+    "secondary_link": "SECONDARY",
+    "tertiary": "TERTIARY",
+    "tertiary_link": "TERTIARY",
+    "unclassified": "UNCLASSIFIED",
+    "road": "UNCLASSIFIED",
+    "residential": "RESIDENTIAL",
+    "living_street": "RESIDENTIAL",
+    "passing_place": "UNCLASSIFIED",
+    "service": "SERVICE",
+    "parking_aisle": "SERVICE",
+    "driveway": "SERVICE",
+    "bus_guideway": "SERVICE",
+    "busway": "SERVICE",
+    "escape": "SERVICE",
+    "emergency_bay": "SERVICE",
+    "emergency_access": "SERVICE",
+    "pedestrian": "PEDESTRIAN",
+    "footway": "PEDESTRIAN",
+    "sidewalk": "PEDESTRIAN",
+    "crossing": "PEDESTRIAN",
+    "steps": "PEDESTRIAN",
+    "cycleway": "PEDESTRIAN",
+    "bridleway": "PEDESTRIAN",
+    "path": "PEDESTRIAN",
+    "corridor": "PEDESTRIAN",
+    "platform": "PEDESTRIAN",
+    "elevator": "PEDESTRIAN",
+    "track": "OTHER",
+    "raceway": "OTHER",
+    "rest_area": "OTHER",
+    "services": "OTHER",
+    "disused": "OTHER",
+    "dismantled": "OTHER",
+    "razed": "OTHER",
+    "planned": "OTHER",
+    "proposed": "OTHER",
+    "construction": "OTHER",
+}
+
+
+def normalize_road_type(highway):
+    if not isinstance(highway, str):
+        return "UNCLASSIFIED"
+
+    value = highway.strip().lower()
+    if value in ROAD_TYPE_MAPPING:
+        return ROAD_TYPE_MAPPING[value]
+
+    return "OTHER"
+
 
 def main():
     load_dotenv(dotenv_path="../../.env")
@@ -58,13 +116,16 @@ def main():
             name.strip() if isinstance(name, str) and name.strip() else "Unnamed Road"
         )
 
+        highway = properties.get("highway")
+        road_type = normalize_road_type(highway)
+
         geom = f"LINESTRING({', '.join(f'{coordinate[0]} {coordinate[1]}' for coordinate in coordinates)})"
 
-        rows.append((name, geom))
+        rows.append((name, geom, road_type))
 
     sql = """
-        INSERT INTO roads (name, geom)
-        VALUES (%s, ST_GeomFromText(%s, 4326))
+        INSERT INTO roads (name, geom, type)
+        VALUES (%s, ST_GeomFromText(%s, 4326), %s)
     """
 
     with psycopg.connect(

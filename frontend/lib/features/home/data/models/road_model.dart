@@ -11,6 +11,7 @@ class const RoadModel({
   required final int id,
   required final String? name,
   required final List<GeoPoint> points,
+  required final RoadType type,
 }) with _$RoadModel {
   static List<RoadModel> listFromGeoJson(String json) {
     final decoded = jsonDecode(json);
@@ -72,10 +73,27 @@ class const RoadModel({
       throw const FormatException('Name must be a string');
     }
 
+    final type = properties['type'];
+    if (type is! String?) {
+      throw const FormatException('Type must be a string');
+    }
+
     return RoadModel(
       id: id.toInt(),
       name: name,
+      type: _toRoadType(type),
       points: [for (final coordinate in coordinates) _toGeoPoint(coordinate)],
+    );
+  }
+
+  static RoadType _toRoadType(String? type) {
+    if (type == null) {
+      return RoadType.unclassified;
+    }
+
+    return RoadType.values.firstWhere(
+      (type_) => type_.name == type.toLowerCase(),
+      orElse: () => RoadType.other,
     );
   }
 
@@ -96,5 +114,5 @@ class const RoadModel({
     );
   }
 
-  Road toEntity() => Road(id: id, name: name, points: points);
+  Road toEntity() => Road(id: id, name: name, type: type, points: points);
 }

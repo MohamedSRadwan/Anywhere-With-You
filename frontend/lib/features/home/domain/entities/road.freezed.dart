@@ -27,20 +27,20 @@ $RoadCopyWith<Road> get copyWith => _$RoadCopyWithImpl<Road>(this as Road, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Road;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Road&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.points, _this.points));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Road&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.points, _this.points)&&(identical(other.type, _this.type) || other.type == _this.type));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Road;
-  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.points));
+  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.points),_this.type);
 }
 
 @override
 String toString() {
   final _this = this as Road;
-  return 'Road(id: ${_this.id}, name: ${_this.name}, points: ${_this.points})';
+  return 'Road(id: ${_this.id}, name: ${_this.name}, points: ${_this.points}, type: ${_this.type})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $RoadCopyWith<$Res>  {
   factory $RoadCopyWith(Road value, $Res Function(Road) _then) = _$RoadCopyWithImpl;
 @useResult
 $Res call({
- int id, String? name, List<GeoPoint> points
+ int id, String? name, List<GeoPoint> points, RoadType type
 });
 
 
@@ -68,12 +68,13 @@ class _$RoadCopyWithImpl<$Res>
 
 /// Create a copy of Road
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = freezed,Object? points = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = freezed,Object? points = null,Object? type = null,}) {
   return _then(Road(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
-as List<GeoPoint>,
+as List<GeoPoint>,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as RoadType,
   ));
 }
 

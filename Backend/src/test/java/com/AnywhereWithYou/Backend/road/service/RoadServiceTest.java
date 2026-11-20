@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.assertj.core.api.Assertions.within;
 import static org.mockito.ArgumentMatchers.anyDouble;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
@@ -30,6 +31,9 @@ class RoadServiceTest {
 	@Captor
 	private ArgumentCaptor<Double> tolerance;
 
+	@Captor
+	private ArgumentCaptor<java.util.List<String>> types;
+
 	private RoadService service;
 
 	@BeforeEach
@@ -42,7 +46,7 @@ class RoadServiceTest {
 	void returnsRepositoryResult() {
 		var geoJson = "{\"type\":\"FeatureCollection\",\"features\":[]}";
 		given(repository.findTileFeatureCollection(anyInt(), anyInt(), anyInt(),
-				anyDouble())).willReturn(geoJson);
+				anyDouble(), anyList())).willReturn(geoJson);
 
 		assertThat(service.getTile(new TileCoordinate(4, 3, 2))).isEqualTo(geoJson);
 	}
@@ -53,7 +57,7 @@ class RoadServiceTest {
 		service.getTile(new TileCoordinate(6, 7, 8));
 
 		then(repository).should().findTileFeatureCollection(eq(6), eq(7), eq(8),
-				anyDouble());
+				anyDouble(), anyList());
 		then(repository).shouldHaveNoMoreInteractions();
 	}
 
@@ -65,7 +69,7 @@ class RoadServiceTest {
 		service.getTile(new TileCoordinate(z, 0, 0));
 
 		then(repository).should().findTileFeatureCollection(anyInt(), anyInt(),
-				anyInt(), tolerance.capture());
+				anyInt(), tolerance.capture(), anyList());
 		assertThat(tolerance.getValue()).isCloseTo(expected, within(1e-12));
 	}
 
@@ -75,7 +79,7 @@ class RoadServiceTest {
 		service.getTile(new TileCoordinate(22, 0, 0));
 
 		then(repository).should().findTileFeatureCollection(anyInt(), anyInt(),
-				anyInt(), tolerance.capture());
+				anyInt(), tolerance.capture(), anyList());
 		assertThat(tolerance.getValue()).isPositive()
 				.isCloseTo(360.0 / (1L << 22) / 512.0, within(1e-15));
 	}
@@ -84,10 +88,24 @@ class RoadServiceTest {
 	@DisplayName("propagates repository exceptions")
 	void propagatesRepositoryException() {
 		given(repository.findTileFeatureCollection(anyInt(), anyInt(), anyInt(),
-				anyDouble())).willThrow(new IllegalStateException("db down"));
+				anyDouble(), anyList()))
+						.willThrow(new IllegalStateException("db down"));
 
 		assertThatExceptionOfType(IllegalStateException.class)
 				.isThrownBy(() -> service.getTile(new TileCoordinate(1, 0, 0)))
 				.withMessage("db down");
+	}
+
+	@ParameterizedTest(name = "zoom {0} includes {1}")
+	@CsvSource({"9, MOTORWAY", "10, PRIMARY", "12, SECONDARY", "14, TERTIARY",
+			"15, RESIDENTIAL", "16, PEDESTRIAN"})
+	@DisplayName("passes a zoom-appropriate road type list to the repository")
+	void filtersRoadTypesByZoom(int zoom, String expectedType) {
+		service.getTile(new TileCoordinate(zoom, 0, 0));
+
+		then(repository).should().findTileFeatureCollection(anyInt(), anyInt(),
+				anyInt(), anyDouble(), types.capture());
+
+		assertThat(types.getValue()).contains(expectedType);
 	}
 }
