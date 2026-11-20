@@ -24,7 +24,7 @@ public class DatabaseUserDetailsService implements UserDetailsService{
 
     @Override
     public User getUserDetailsByEmail(String email) {
-        return userRepository.findByEmail(normalizeEmail(email)).orElseThrow();
+        return userRepository.findByEmail(normalizeEmail(email)).orElse(null);
     }
 
     @Override
