@@ -20,7 +20,7 @@ class MockUserDataTest {
 
         assertTrue(userData.containsEmail("DEMO@AWY.LOCAL"));
         assertSame(user, userData.findByEmail("demo@awy.local"));
-        assertEquals("demo_user", user.getUsername());
+        assertEquals("demo_user", user.getName());
     }
 
     @Test

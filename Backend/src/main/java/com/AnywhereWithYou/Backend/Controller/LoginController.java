@@ -89,7 +89,7 @@ public class LoginController {
     private AuthResponseDTO toResponse(User user) {
         return new AuthResponseDTO(
                 jwtService.generateToken(user),
-                user.getUsername(),
+                user.getName(),
                 user.getEmail(),
                 user.getRole().name());
     }

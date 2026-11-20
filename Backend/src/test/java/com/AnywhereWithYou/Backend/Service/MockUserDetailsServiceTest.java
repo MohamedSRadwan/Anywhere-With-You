@@ -57,7 +57,7 @@ class MockUserDetailsServiceTest {
         assertSame(storedUser, result);
         verify(mockUserData).addUser(argThat(user ->
                 user.getEmail().equals("user@example.com")
-                        && user.getUsername().equals("test_user")
+                        && user.getName().equals("test_user")
                         && user.getHashedPassword().equals("hashed-password")
                         && user.getRole() == Role.USER));
     }

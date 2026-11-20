@@ -28,7 +28,7 @@ public class User {
     private String email;
 
     @Column(nullable = false, length = 100)
-    private String username;
+    private String name;
 
     @Column(nullable = false, name = "password_hash")
     private String hashedPassword;
