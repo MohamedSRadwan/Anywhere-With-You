@@ -1,12 +1,14 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
 
+import java.time.Instant;
+
+@Service
 public class MockUserDetailsService implements UserService {
     private final MockUserData mockUserData;
 
@@ -26,7 +28,26 @@ public class MockUserDetailsService implements UserService {
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role) {
-        User user = new User(null, email, username, hashedPassword, AuthenticationProvider.LOCAL, Language.ENGLISH, role, Status.ACTIVATED, null, null);
+        return createUser(email, username, hashedPassword, role, AuthenticationProvider.LOCAL);
+    }
+
+    @Override
+    public User createUser(String email, String username, String hashedPassword, Role role,
+                           AuthenticationProvider authenticationProvider) {
+        Instant moment = Instant.now();
+        User user = new User(null,
+                normalizeEmail(email),
+                username,
+                hashedPassword,
+                authenticationProvider,
+                role,
+                Status.ACTIVATED,
+                moment,
+                moment);
         return mockUserData.addUser(user);
+    }
+
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase();
     }
 }

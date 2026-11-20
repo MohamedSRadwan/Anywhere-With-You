@@ -1,5 +1,6 @@
 package com.AnywhereWithYou.Backend.Mock;
 
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
@@ -21,7 +22,6 @@ public class MockUserData {
                 "demo_user",
                 "$2a$10$5cUAcy.GBnyDFWpjjWjbKeJ5g5qP3I8TqW0v8oC18o.qOTav/tHrO",
                 AuthenticationProvider.LOCAL,
-                Language.ENGLISH,
                 Role.USER,
                 Status.ACTIVATED,
                 null,
