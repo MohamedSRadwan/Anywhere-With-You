@@ -81,7 +81,7 @@ class MockUserDetailsServiceTest {
         UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.containsEmail("missing@example.com")).thenReturn(false);
 
-        assertFalse(service.doesUserExist("missing@example.com"));
+        assertFalse(service.existsByEmail("missing@example.com"));
     }
 
     @Test
