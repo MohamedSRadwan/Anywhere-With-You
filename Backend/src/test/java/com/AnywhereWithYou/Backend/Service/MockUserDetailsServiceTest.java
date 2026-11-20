@@ -11,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -83,5 +84,24 @@ class MockUserDetailsServiceTest {
         when(mockUserData.containsEmail("missing@example.com")).thenReturn(false);
 
         assertFalse(service.doesUserExist("missing@example.com"));
+    }
+
+    @Test
+    void createUserHonoursAuthenticationProviderAndPreferredLanguage() {
+        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        when(mockUserData.addUser(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        User result = service.createUser(
+                " GOOGLE@Example.com ",
+                "google_user",
+                "hashed-password",
+                Role.USER,
+                AuthenticationProvider.GOOGLE,
+                Language.ARABIC);
+
+        assertEquals("google@example.com", result.getEmail());
+        assertEquals(AuthenticationProvider.GOOGLE, result.getAuthenticationProvider());
+        assertEquals(Language.ARABIC, result.getPreferredLanguage());
+        assertEquals(Status.ACTIVATED, result.getStatus());
     }
 }
