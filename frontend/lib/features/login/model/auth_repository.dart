@@ -7,7 +7,7 @@ import 'auth_response.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final storage = ref.read(authStorageProvider);
-  final apiClient = ApiClient(Dio(), storage: storage);
+  final apiClient = ApiClient(ref.read(dioProvider), storage: storage);
   final repository = AuthRepository(apiClient: apiClient, storage: storage);
   apiClient.onRefreshAccessToken = repository.refresh;
   return repository;

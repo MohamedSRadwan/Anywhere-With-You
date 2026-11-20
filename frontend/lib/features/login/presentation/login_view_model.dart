@@ -3,10 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 
-final loginViewModelProvider =
-    NotifierProvider.autoDispose<LoginViewModel, AuthState>(LoginViewModel.new);
+final loginViewModelProvider = NotifierProvider<LoginViewModel, AuthState>(
+  LoginViewModel.new,
+);
 
-class LoginViewModel extends AutoDisposeNotifier<AuthState> {
+class LoginViewModel extends Notifier<AuthState> {
   @override
   AuthState build() => const AuthState();
 

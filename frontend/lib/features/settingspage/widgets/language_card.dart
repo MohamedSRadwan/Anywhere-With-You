@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
 import 'package:frontend/localization/app_localizations.dart';
@@ -13,7 +15,7 @@ class LanguageCard extends StatelessWidget {
   });
 
   final AppLanguage selected;
-  final ValueChanged<AppLanguage> onChanged;
+  final FutureOr<void> Function(AppLanguage) onChanged;
 
   @override
   Widget build(BuildContext context) {
