@@ -1,6 +1,8 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
@@ -24,7 +26,8 @@ class MockUserDetailsServiceTest {
     private MockUserData mockUserData;
 
     private static User user(String email, String username, String password, Role role) {
-        return new User(null, email, username, password, role, Status.ACTIVATED, null, null);
+        return new User(null, email, username, password, AuthenticationProvider.LOCAL,
+                Language.ENGLISH, role, Status.ACTIVATED, null, null);
     }
 
     @Test

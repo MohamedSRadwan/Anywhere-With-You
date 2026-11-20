@@ -4,6 +4,8 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.AnywhereWithYou.Backend.Entity.User;
 
 import javax.crypto.SecretKey;
@@ -13,6 +15,7 @@ import java.time.temporal.ChronoUnit;
 
 @Service
 public class AccessTokenService {
+    private static final Logger logger = LoggerFactory.getLogger(AccessTokenService.class);
 
     // TODO: This must come from environment configuration in production
     private static final SecretKey SECRET_KEY = Keys.hmacShaKeyFor(
@@ -30,6 +33,7 @@ public class AccessTokenService {
      * @return the generated JWT token
      */
     public String generateToken(User user) {
+        logger.debug("Generating access token for authenticated user");
         return Jwts.builder()
                 .setSubject(user.getEmail())
                 .claim("role", user.getRole().name())
@@ -46,11 +50,20 @@ public class AccessTokenService {
      * @throws io.jsonwebtoken.JwtException if the token is invalid or expired
      */
     public Claims validateToken(String token) {
-        return Jwts.parser()
-                .verifyWith(SECRET_KEY)
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
+        try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(SECRET_KEY)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+            logger.debug("Access token validation succeeded");
+            return claims;
+        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException exception) {
+            logger.warn(
+                    "Access token validation failed: {}",
+                    exception.getClass().getSimpleName());
+            throw exception;
+        }
     }
 
     public String extractEmail(String token){

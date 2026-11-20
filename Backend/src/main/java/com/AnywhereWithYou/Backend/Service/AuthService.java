@@ -1,6 +1,8 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import org.springframework.http.HttpStatus;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -9,6 +11,7 @@ import com.AnywhereWithYou.Backend.Entity.User;
 
 @Service
 public class AuthService {
+    private static final Logger logger = LoggerFactory.getLogger(AuthService.class);
 
     private final UserService userDetailsService;
     private final AccessTokenService accessTokenService;
@@ -24,6 +27,7 @@ public class AuthService {
     }
 
     public AuthResponseDTO issueTokens(User user) {
+        logger.debug("Issuing access and refresh tokens");
         return new AuthResponseDTO(
                 accessTokenService.generateToken(user),
                 refreshTokenService.create(user.getEmail()),
@@ -33,15 +37,19 @@ public class AuthService {
     }
 
     public AuthResponseDTO refresh(String raw) {
+        logger.debug("Validating refresh token");
         String email = refreshTokenService.validate(raw);
         User user = userDetailsService.findByEmail(email);
         if (user == null) {
+            logger.warn("Refresh rejected: token owner no longer exists");
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
+        logger.info("Refresh-token validation succeeded");
         return issueTokens(user);
     }
 
     public void logout(String raw) {
+        logger.info("Revoking refresh token");
         refreshTokenService.revoke(raw);
     }
 
