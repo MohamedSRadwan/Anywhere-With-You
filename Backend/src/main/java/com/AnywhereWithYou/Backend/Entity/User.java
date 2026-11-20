@@ -39,7 +39,6 @@ public class User {
     @Column(nullable = false)
     private AuthenticationProvider authenticationProvider = AuthenticationProvider.LOCAL ;
 
-
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

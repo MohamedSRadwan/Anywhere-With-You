@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.RefreshToken;
-import com.AnywhereWithYou.Backend.Repository.RefreshTokenRepository;
+import com.AnywhereWithYou.Backend.repository.RefreshTokenRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;

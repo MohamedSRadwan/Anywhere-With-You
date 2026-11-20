@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.Repository.UserRepository;
+import com.AnywhereWithYou.Backend.repository.UserRepository;
 import com.AnywhereWithYou.Backend.enums.Role;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -55,7 +55,7 @@ class UserRepositoryServiceTest {
         verify(userRepository).save(captor.capture());
         assertSame(result, captor.getValue());
         assertEquals("user@example.com", result.getEmail());
-        assertEquals("test_user", result.getUsername());
+        assertEquals("test_user", result.getName());
         assertEquals("hashed-password", result.getHashedPassword());
         assertEquals(Role.USER, result.getRole());
     }

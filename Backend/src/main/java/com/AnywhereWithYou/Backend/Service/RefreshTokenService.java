@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.AnywhereWithYou.Backend.Entity.RefreshToken;
-import com.AnywhereWithYou.Backend.Repository.RefreshTokenRepository;
+import com.AnywhereWithYou.Backend.repository.RefreshTokenRepository;
 
 @Service 
 public class RefreshTokenService {

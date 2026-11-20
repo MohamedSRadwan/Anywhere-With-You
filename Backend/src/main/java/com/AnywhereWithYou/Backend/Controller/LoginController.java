@@ -25,7 +25,7 @@ import com.AnywhereWithYou.Backend.DTO.LoginDTO;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Service.JwtService;
-import com.AnywhereWithYou.Backend.Service.UserDetailsService;
+import com.AnywhereWithYou.Backend.Service.UserService;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.http.javanet.NetHttpTransport;
@@ -44,7 +44,7 @@ public class LoginController {
 
     private final AuthenticationManager authManager;
     private final PasswordEncoder passwordEncoder;
-    private final UserDetailsService userDetailsService;
+    private final UserService userService;
     private final JwtService jwtService;
     
     @Value("${google.client-id}")
@@ -54,18 +54,18 @@ public class LoginController {
     public LoginController(
             AuthenticationManager authManager,
             PasswordEncoder passwordEncoder,
-            UserDetailsService userDetailsService,
+            UserService userDetailsService,
             JwtService jwtService) {
         this.authManager = authManager;
         this.passwordEncoder = passwordEncoder;
-        this.userDetailsService = userDetailsService;
+        this.userService = userDetailsService;
         this.jwtService = jwtService;
     }
 
     @PostMapping("/signin")
     public ResponseEntity<?> signIn(@RequestBody LoginDTO loginDTO) {
         System.out.println("Sign in request received: " + loginDTO);
-        User user = userDetailsService.getUserDetailsByEmail(loginDTO.getEmail());
+        User user = userService.getUserByEmail(loginDTO.getEmail());
         if (user == null || !passwordEncoder.matches(loginDTO.getPassword(), user.getHashedPassword())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid credentials"));
         }
@@ -74,10 +74,10 @@ public class LoginController {
 
     @PostMapping("/signup")
     public ResponseEntity<?> signUp(@RequestBody LoginDTO loginDTO) {
-        if (userDetailsService.doesUserExist(loginDTO.getEmail())) {
+        if (userService.doesUserExist(loginDTO.getEmail())) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "User already exists"));
         }
-        User user = userDetailsService.createUser(
+        User user = userService.createUser(
                 loginDTO.getEmail(),
                 loginDTO.getUsername(),
                 passwordEncoder.encode(loginDTO.getPassword()),
@@ -89,7 +89,7 @@ public class LoginController {
     private AuthResponseDTO toResponse(User user) {
         return new AuthResponseDTO(
                 jwtService.generateToken(user),
-                user.getUsername(),
+                user.getName(),
                 user.getEmail(),
                 user.getRole().name());
     }
@@ -118,10 +118,10 @@ public class LoginController {
         String email = payload.getEmail();
         String username = (String) payload.get("name");
 
-        User user = userDetailsService.getUserDetailsByEmail(email);
+        User user = userService.getUserByEmail(email);
 
         if (user == null) {
-            user = userDetailsService.createUser(
+            user = userService.createUser(
                 email,
                 username != null ? username : email,
                 passwordEncoder.encode(UUID.randomUUID().toString()),
