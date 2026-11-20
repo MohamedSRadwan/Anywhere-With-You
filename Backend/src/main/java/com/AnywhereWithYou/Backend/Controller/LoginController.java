@@ -129,7 +129,6 @@ public class LoginController {
                 AuthenticationProvider.GOOGLE);
         }
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(toResponse(user));
+        return ResponseEntity.ok(toResponse(user));
     }
 }

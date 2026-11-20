@@ -14,7 +14,6 @@ import 'package:frontend/features/login/widgets/google_sign_in_button.dart'
     if (dart.library.js_interop) 'package:frontend/features/login/widgets/google_sign_in_button_web.dart'
     as google_sign_in_button;
 import 'package:go_router/go_router.dart';
-import 'package:go_router/go_router.dart';
 import 'package:frontend/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -80,7 +79,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       return;
     }
 
-    final appToken = await _googleAuthService.exchangeIdToken(idToken);
+    String? appToken;
+    try {
+      appToken = await _googleAuthService.exchangeIdToken(idToken);
+    } catch (error, stackTrace) {
+      debugPrint(
+        '[Frontend] Google token exchange failed: $error\n$stackTrace',
+      );
+      _handleGoogleAuthenticationError(error);
+      return;
+    }
     if (appToken == null || !mounted) {
       _handleGoogleAuthenticationError('Google authentication was rejected.');
       return;

@@ -319,6 +319,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get profile;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get aboutApp;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logout;
+
+  /// No description provided for @contributions.
+  ///
+  /// In en, this message translates to:
+  /// **'My contributions'**
+  String get contributions;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileTitle;
+
+  /// No description provided for @favoritePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite places'**
+  String get favoritePlaces;
+
+  /// No description provided for @addPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add place'**
+  String get addPlace;
+
+  /// No description provided for @madeInAlexandria.
+  ///
+  /// In en, this message translates to:
+  /// **'Made in Alexandria by'**
+  String get madeInAlexandria;
+
+  /// No description provided for @csedCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'CSED 28 team · Faculty of Engineering'**
+  String get csedCredit;
 }
 
 class _AppLocalizationsDelegate
