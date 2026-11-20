@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
-@Transactional(readOnly = true)
 @RequiredArgsConstructor
 @Service
 public class AdminService {
@@ -22,10 +21,12 @@ public class AdminService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
+    @Transactional(readOnly = true)
     public Page<UserDTO> findAll(Pageable pageable) {
         return userRepository.findAllBy(pageable);
     }
 
+    @Transactional(readOnly = true)
     public UserDTO findByEmail(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(()-> new ResourceNotFoundException("User not found: "+ email));
@@ -33,15 +34,17 @@ public class AdminService {
         return userMapper.toResponse(user);
     }
 
+    @Transactional(readOnly = true)
     public Page<UserDTO> findByName(String name, Pageable page){
         return userRepository.findByNameContainingIgnoreCase(name, page);
     }
 
+    @Transactional
     public boolean changeRole(UUID id, Role role){
         User user = userRepository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("User not found: "+ id));
         if(user.getRole().equals(role)){
-            throw new ResourceNotFoundException("Role already exists: "+ role);
+            return false;
         }
         user.setRole(role);
         return true;
