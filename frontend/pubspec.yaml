@@ -85,7 +85,6 @@ flutter:
   assets:
     - assets/images/anywhere_with_you.jpeg
     - assets/images/google_g_logo.png
-    - env.dev
 
   # To add assets to your application, add an assets section, like this:
   # assets:

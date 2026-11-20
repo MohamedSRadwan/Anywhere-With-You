@@ -1,4 +1,4 @@
-import 'package:frontend/core/network/dio_provider.dart';
+import 'package:frontend/core/API/api_client.dart';
 import 'package:frontend/features/home/data/datasources/road_remote_data_source.dart';
 import 'package:frontend/features/home/data/repositories/road_repository_impl.dart';
 import 'package:frontend/features/home/domain/entities/road.dart';
@@ -15,7 +15,7 @@ part 'roads_providers.g.dart';
 
 @riverpod
 RoadRemoteDataSource roadRemoteDataSource(Ref ref) =>
-    RoadRemoteDataSourceImpl(ref.watch(dioProvider));
+    RoadRemoteDataSourceImpl(ref.watch(apiClientProvider));
 
 @riverpod
 RoadRepository roadRepository(Ref ref) =>

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:frontend/features/home/domain/entities/geo_point.dart';
 import 'package:frontend/features/home/domain/entities/road.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -13,17 +11,12 @@ class const RoadModel({
   required final List<GeoPoint> points,
   required final RoadType type,
 }) with _$RoadModel {
-  static List<RoadModel> listFromGeoJson(String json) {
-    final decoded = jsonDecode(json);
-    if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Expected a GeoJSON object');
-    }
-
-    if (decoded['type'] != 'FeatureCollection') {
+  static List<RoadModel> listFromGeoJson(Map<String, dynamic> geoJson) {
+    if (geoJson['type'] != 'FeatureCollection') {
       throw const FormatException('Object must be a FeatureCollection');
     }
 
-    final features = decoded['features'];
+    final features = geoJson['features'];
     if (features is! List) {
       throw const FormatException('Missing "features" array property');
     }

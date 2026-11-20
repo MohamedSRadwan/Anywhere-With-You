@@ -1,13 +1,16 @@
 import 'package:dio/dio.dart';
+
 import 'dart:developer' as developer;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/API/api_client.dart';
 import 'package:frontend/core/services/auth_storage.dart';
+
 import 'auth_response.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final storage = ref.read(authStorageProvider);
-  final apiClient = ApiClient(ref.read(dioProvider), storage: storage);
+  final apiClient = ref.watch(apiClientProvider);
   final repository = AuthRepository(apiClient: apiClient, storage: storage);
   apiClient.onRefreshAccessToken = repository.refresh;
   return repository;

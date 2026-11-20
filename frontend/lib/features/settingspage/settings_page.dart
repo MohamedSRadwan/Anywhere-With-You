@@ -34,13 +34,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
     await ref.read(appPreferencesProvider).setLocale(locale);
     if (!mounted) return;
-    ref.read(localeProvider.notifier).state = locale;
+    ref.read(localeProvider.notifier).setLocale(locale);
   }
 
   void _onDarkModeChanged(bool value) {
-    ref.read(themeModeProvider.notifier).state = value
+    ref.read(themeModeProvider.notifier).setThemeMode(value
         ? ThemeMode.dark
-        : ThemeMode.light;
+        : ThemeMode.light);
   }
 
   void _onNotificationsChanged(bool value) {

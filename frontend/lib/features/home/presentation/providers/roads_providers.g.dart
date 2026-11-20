@@ -55,7 +55,7 @@ final class RoadRemoteDataSourceProvider
 }
 
 String _$roadRemoteDataSourceHash() =>
-    r'bc5fd4c016b3c4d999269993e37ddf97499425c5';
+    r'409eead7e7ab90923c6e3b520100c2d043495dcb';
 
 @ProviderFor(roadRepository)
 final roadRepositoryProvider = RoadRepositoryProvider._();
