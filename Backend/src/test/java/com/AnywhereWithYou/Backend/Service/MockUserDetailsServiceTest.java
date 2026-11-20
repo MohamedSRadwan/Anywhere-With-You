@@ -86,7 +86,7 @@ class MockUserDetailsServiceTest {
 
     @Test
     void createUserHonoursAuthenticationProvider() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.addUser(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         User result = service.createUser(

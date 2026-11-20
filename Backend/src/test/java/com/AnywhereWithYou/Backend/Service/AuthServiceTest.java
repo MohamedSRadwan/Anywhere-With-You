@@ -3,7 +3,6 @@ package com.AnywhereWithYou.Backend.Service;
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import org.junit.jupiter.api.Test;
@@ -65,6 +64,6 @@ class AuthServiceTest {
 
     private static User user(String email, String username, Role role) {
         return new User(null, email, username, "hashed-password",
-                AuthenticationProvider.LOCAL, Language.ENGLISH, role, Status.ACTIVATED, null, null);
+                AuthenticationProvider.LOCAL, role, Status.ACTIVATED, null, null);
     }
 }
