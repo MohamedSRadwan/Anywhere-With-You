@@ -30,7 +30,6 @@ public class ProfileService {
     public ProfileDTO  updateProfile(UUID userId,UpdateProfileDTO updateDTO){
         User user = userRepository.findById(userId).orElseThrow(()-> new UserNotFoundException(userId)) ;
         if(updateDTO.username() != null) user.setUsername(updateDTO.username().trim());
-        if(updateDTO.preferredLanguage()!=null) user.setPreferredLanguage(updateDTO.preferredLanguage());
         return ProfileDTO.from(user) ;
     }
 
@@ -43,7 +42,6 @@ public class ProfileService {
     public ProfileDTO updateProfile(String email, UpdateProfileDTO dto) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException(email));
         if (dto.username() != null) user.setUsername(dto.username().trim());
-        if (dto.preferredLanguage() != null) user.setPreferredLanguage(dto.preferredLanguage());
         return ProfileDTO.from(user);
     }
 }

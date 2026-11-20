@@ -1,6 +1,7 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -24,7 +26,9 @@ class MockUserDetailsServiceTest {
     private MockUserData mockUserData;
 
     private static User user(String email, String username, String password, Role role) {
-        return new User(null, email, username, password, role, Status.ACTIVATED, null, null);
+        return new User(null, email, username, password,
+                AuthenticationProvider.LOCAL,
+                role, Status.ACTIVATED, null, null);
     }
 
     @Test
@@ -79,5 +83,22 @@ class MockUserDetailsServiceTest {
         when(mockUserData.containsEmail("missing@example.com")).thenReturn(false);
 
         assertFalse(service.doesUserExist("missing@example.com"));
+    }
+
+    @Test
+    void createUserHonoursAuthenticationProvider() {
+        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        when(mockUserData.addUser(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        User result = service.createUser(
+                " GOOGLE@Example.com ",
+                "google_user",
+                "hashed-password",
+                Role.USER,
+                AuthenticationProvider.GOOGLE);
+
+        assertEquals("google@example.com", result.getEmail());
+        assertEquals(AuthenticationProvider.GOOGLE, result.getAuthenticationProvider());
+        assertEquals(Status.ACTIVATED, result.getStatus());
     }
 }

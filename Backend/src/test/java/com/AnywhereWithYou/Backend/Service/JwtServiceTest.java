@@ -1,6 +1,7 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import io.jsonwebtoken.Claims;
@@ -16,6 +17,7 @@ class JwtServiceTest {
 
     private static User user() {
         return new User(null, "user@example.com", "test_user", "hashed-password",
+                AuthenticationProvider.LOCAL,
                 Role.USER, Status.ACTIVATED, null, null);
     }
 

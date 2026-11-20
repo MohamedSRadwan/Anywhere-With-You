@@ -1,7 +1,6 @@
 package com.AnywhereWithYou.Backend.Entity;
 
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import jakarta.persistence.*;
@@ -40,10 +39,6 @@ public class User {
     @Column(nullable = false)
     private AuthenticationProvider authenticationProvider = AuthenticationProvider.LOCAL ;
 
-    @Builder.Default
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Language preferredLanguage = Language.ENGLISH ;
 
     @Builder.Default
     @Enumerated(EnumType.STRING)

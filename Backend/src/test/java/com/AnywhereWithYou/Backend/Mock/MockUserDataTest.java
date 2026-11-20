@@ -1,6 +1,7 @@
 package com.AnywhereWithYou.Backend.Mock;
 
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import org.junit.jupiter.api.Test;
@@ -38,6 +39,7 @@ class MockUserDataTest {
                 "New.User@Example.COM",
                 "new_user",
                 "hashed-password",
+                AuthenticationProvider.LOCAL,
                 Role.USER,
                 Status.ACTIVATED,
                 null,

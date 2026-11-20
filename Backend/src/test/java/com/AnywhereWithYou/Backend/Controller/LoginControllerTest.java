@@ -3,6 +3,7 @@ package com.AnywhereWithYou.Backend.Controller;
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Service.JwtService;
@@ -136,6 +137,8 @@ class LoginControllerTest {
     }
 
     private static User user(String email, String username, String password, Role role) {
-        return new User(null, email, username, password, role, Status.ACTIVATED, null, null);
+        return new User(null, email, username, password,
+                AuthenticationProvider.LOCAL,
+                role, Status.ACTIVATED, null, null);
     }
 }
