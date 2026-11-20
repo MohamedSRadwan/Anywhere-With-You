@@ -27,7 +27,7 @@ class JwtServiceTest {
 
         Claims claims = jwtService.validateToken(token);
 
-        assertEquals(user.getName(), claims.getSubject());
+        assertEquals(user.getUsername(), claims.getSubject());
         assertEquals(Role.USER.toString(), claims.get("role", String.class));
     }
 

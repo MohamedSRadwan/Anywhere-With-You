@@ -1,20 +1,17 @@
+import 'dart:developer' as developer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 
-final loginViewModelProvider =
-    NotifierProvider.autoDispose<LoginViewModel, AuthState>(
-      LoginViewModel.new,
-    );
+final loginViewModelProvider = NotifierProvider<LoginViewModel, AuthState>(
+  LoginViewModel.new,
+);
 
-class LoginViewModel extends AutoDisposeNotifier<AuthState> {
+class LoginViewModel extends Notifier<AuthState> {
   @override
   AuthState build() => const AuthState();
 
-  Future<bool> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> signIn({required String email, required String password}) async {
     final normalizedEmail = email.trim();
     if (normalizedEmail.isEmpty) {
       _fail(AuthError.invalidEmail);
@@ -27,10 +24,9 @@ class LoginViewModel extends AutoDisposeNotifier<AuthState> {
 
     state = const AuthState(status: AuthStatus.loading);
     try {
-      await ref.read(authRepositoryProvider).signIn(
-        email: normalizedEmail,
-        password: password,
-      );
+      await ref
+          .read(authRepositoryProvider)
+          .signIn(email: normalizedEmail, password: password);
       state = const AuthState(status: AuthStatus.success);
       return true;
     } on AuthFailure {
@@ -44,6 +40,7 @@ class LoginViewModel extends AutoDisposeNotifier<AuthState> {
   }
 
   void _fail(AuthError error) {
+    developer.log('Sign-in failed', name: 'auth', error: error);
     state = AuthState(status: AuthStatus.failure, error: error);
   }
 }

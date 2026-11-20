@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/routing/app_router.dart';
-import 'package:frontend/core/services/startup_storage.dart';
+import 'package:frontend/core/services/auth_storage.dart';
+import 'package:frontend/core/services/onboarding_storage.dart';
 import 'package:frontend/core/splash-screen/on_boarding_screen.dart';
 import 'package:frontend/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -11,11 +11,11 @@ enum StartupDestination { onboarding, login, home }
 final startupDestinationProvider = FutureProvider<StartupDestination>((
   ref,
 ) async {
-  final storage = ref.read(startupStorageProvider);
-  if (!await storage.hasCompletedOnboarding()) {
+  final onboardingStorage = ref.read(onboardingStorageProvider);
+  if (!await onboardingStorage.hasCompletedOnboarding()) {
     return StartupDestination.onboarding;
   }
-  if (await storage.hasAuthData()) {
+  if (await ref.read(authStorageProvider).hasAuthData()) {
     return StartupDestination.home;
   }
   return StartupDestination.login;
@@ -47,7 +47,6 @@ class StartupGate extends ConsumerWidget {
               (_) => context.go('/home'),
             );
             return const _StartupLoading();
-            return const AppRouterHost();
         }
       },
     );
