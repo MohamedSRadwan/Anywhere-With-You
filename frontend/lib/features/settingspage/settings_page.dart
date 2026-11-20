@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/theme_provider.dart';
+import 'package:frontend/core/services/app_preferences.dart';
 import 'package:frontend/core/startup/startup_gate.dart';
 import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:frontend/localization/app_localizations.dart';
@@ -25,12 +26,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   bool _notificationsEnabled = true;
   bool _isLoggingOut = false;
 
-  void _onLanguageChanged(AppLanguage language) {
+  Future<void> _onLanguageChanged(AppLanguage language) async {
     final locale = switch (language) {
       AppLanguage.arabic => const Locale('ar'),
       AppLanguage.english => const Locale('en'),
     };
 
+    await ref.read(appPreferencesProvider).setLocale(locale);
+    if (!mounted) return;
     ref.read(localeProvider.notifier).state = locale;
   }
 
