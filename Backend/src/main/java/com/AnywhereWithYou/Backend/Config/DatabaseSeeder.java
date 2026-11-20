@@ -3,7 +3,6 @@ package com.AnywhereWithYou.Backend.Config;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.repos.UserRepository;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import org.slf4j.Logger;
@@ -35,9 +34,9 @@ public class DatabaseSeeder implements CommandLineRunner {
         String hash = passwordEncoder.encode(DEV_PASSWORD);
 
         List<User> seeds = List.of(
-                newUser("demo@awy.local", "demo_user", hash, Role.USER, Language.ENGLISH),
-                newUser("sara@awy.local", "sara", hash, Role.USER, Language.ENGLISH),
-                newUser("omar@awy.local", "omar", hash, Role.USER, Language.ENGLISH)
+                newUser("demo@awy.local", "demo_user", hash, Role.USER),
+                newUser("sara@awy.local", "sara", hash, Role.USER),
+                newUser("omar@awy.local", "omar", hash, Role.USER)
         );
 
         List<User> toInsert = seeds.stream()
@@ -48,8 +47,8 @@ public class DatabaseSeeder implements CommandLineRunner {
         log.info("Seeded {} mock users (dev password: {})", toInsert.size(), DEV_PASSWORD);
     }
 
-    private User newUser(String email, String username, String hash, Role role, Language lang) {
+    private User newUser(String email, String username, String hash, Role role) {
         return new User(null, email, username, hash,
-                AuthenticationProvider.LOCAL, lang, role, Status.ACTIVATED, null, null);
+                AuthenticationProvider.LOCAL, role, Status.ACTIVATED, null, null);
     }
 }

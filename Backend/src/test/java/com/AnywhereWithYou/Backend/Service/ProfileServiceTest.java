@@ -3,7 +3,6 @@ package com.AnywhereWithYou.Backend.Service;
 import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
 import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.exceptions.UserNotFoundException;
 import com.AnywhereWithYou.Backend.repos.UserRepository;
 import org.junit.jupiter.api.Nested;
@@ -27,8 +26,6 @@ import static org.mockito.Mockito.when;
 class ProfileServiceTest {
 
     private static final String EMAIL = "user@example.com";
-    private static final Language LANG_A = Language.values()[0];
-    private static final Language LANG_B = Language.values()[Language.values().length - 1];
 
     @Mock
     private UserRepository userRepository;
@@ -42,7 +39,6 @@ class ProfileServiceTest {
     private void stubUserGetters() {
         when(user.getEmail()).thenReturn(EMAIL);
         when(user.getUsername()).thenReturn("user");
-        when(user.getPreferredLanguage()).thenReturn(LANG_A);
     }
 
     @Nested
@@ -57,7 +53,6 @@ class ProfileServiceTest {
 
             assertEquals("user", dto.username());
             assertEquals(EMAIL, dto.email());
-            assertEquals(LANG_A, dto.preferredLanguage());
         }
 
         @Test
@@ -96,14 +91,13 @@ class ProfileServiceTest {
     class UpdateProfileByEmail {
 
         @Test
-        void updatesBothFieldsAndTrimsUsername() {
+        void updatesUsernameAndTrimsWhitespace() {
             stubUserGetters();
             when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(EMAIL, new UpdateProfileDTO("  newName  ", LANG_B));
+            profileService.updateProfile(EMAIL, new UpdateProfileDTO("  newName  "));
 
             verify(user).setUsername("newName");
-            verify(user).setPreferredLanguage(LANG_B);
         }
 
         @Test
@@ -111,21 +105,19 @@ class ProfileServiceTest {
             stubUserGetters();
             when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(EMAIL, new UpdateProfileDTO(null, LANG_B));
+            profileService.updateProfile(EMAIL, new UpdateProfileDTO(null));
 
             verify(user, never()).setUsername(any());
-            verify(user).setPreferredLanguage(LANG_B);
         }
 
         @Test
-        void nullLanguageLeavesLanguageUntouched() {
+        void nonNullUsernameUpdatesUsername() {
             stubUserGetters();
             when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(EMAIL, new UpdateProfileDTO("newName", null));
+            profileService.updateProfile(EMAIL, new UpdateProfileDTO("newName"));
 
             verify(user).setUsername("newName");
-            verify(user, never()).setPreferredLanguage(any());
         }
 
         @Test
@@ -133,10 +125,9 @@ class ProfileServiceTest {
             stubUserGetters();
             when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(EMAIL, new UpdateProfileDTO(null, null));
+            profileService.updateProfile(EMAIL, new UpdateProfileDTO(null));
 
             verify(user, never()).setUsername(any());
-            verify(user, never()).setPreferredLanguage(any());
         }
 
         @Test
@@ -144,7 +135,7 @@ class ProfileServiceTest {
             when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.empty());
 
             assertThrows(UserNotFoundException.class,
-                    () -> profileService.updateProfile(EMAIL, new UpdateProfileDTO("x", LANG_A)));
+                    () -> profileService.updateProfile(EMAIL, new UpdateProfileDTO("x")));
         }
 
         @Test
@@ -152,7 +143,7 @@ class ProfileServiceTest {
             stubUserGetters();
             when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(EMAIL, new UpdateProfileDTO("x", LANG_A));
+            profileService.updateProfile(EMAIL, new UpdateProfileDTO("x"));
 
             verify(userRepository, never()).save(any());
         }
@@ -162,15 +153,14 @@ class ProfileServiceTest {
     class UpdateProfileById {
 
         @Test
-        void updatesBothFieldsAndTrimsUsername() {
+        void updatesUsernameAndTrimsWhitespace() {
             UUID id = UUID.randomUUID();
             stubUserGetters();
             when(userRepository.findById(id)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(id, new UpdateProfileDTO("  padded ", LANG_B));
+            profileService.updateProfile(id, new UpdateProfileDTO("  padded "));
 
             verify(user).setUsername("padded");
-            verify(user).setPreferredLanguage(LANG_B);
         }
 
         @Test
@@ -179,10 +169,9 @@ class ProfileServiceTest {
             stubUserGetters();
             when(userRepository.findById(id)).thenReturn(Optional.of(user));
 
-            profileService.updateProfile(id, new UpdateProfileDTO(null, null));
+            profileService.updateProfile(id, new UpdateProfileDTO(null));
 
             verify(user, never()).setUsername(any());
-            verify(user, never()).setPreferredLanguage(any());
         }
 
         @Test
@@ -191,7 +180,7 @@ class ProfileServiceTest {
             when(userRepository.findById(id)).thenReturn(Optional.empty());
 
             assertThrows(UserNotFoundException.class,
-                    () -> profileService.updateProfile(id, new UpdateProfileDTO("x", LANG_A)));
+                    () -> profileService.updateProfile(id, new UpdateProfileDTO("x")));
         }
     }
 }

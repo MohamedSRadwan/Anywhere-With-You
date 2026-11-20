@@ -20,10 +20,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.AnywhereWithYou.Backend.DTO.GoogleAuthDTO;
-import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Service.JwtService;
@@ -128,8 +126,7 @@ public class LoginController {
                 username != null ? username : email,
                 passwordEncoder.encode(UUID.randomUUID().toString()),
                 Role.USER,
-                AuthenticationProvider.GOOGLE,
-                Language.ENGLISH);
+                AuthenticationProvider.GOOGLE);
         }
 
         return ResponseEntity.status(HttpStatus.CREATED)

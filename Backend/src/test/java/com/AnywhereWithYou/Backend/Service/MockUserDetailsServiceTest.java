@@ -2,7 +2,6 @@ package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
@@ -28,7 +27,7 @@ class MockUserDetailsServiceTest {
 
     private static User user(String email, String username, String password, Role role) {
         return new User(null, email, username, password,
-                AuthenticationProvider.LOCAL, Language.ENGLISH,
+                AuthenticationProvider.LOCAL,
                 role, Status.ACTIVATED, null, null);
     }
 
@@ -87,7 +86,7 @@ class MockUserDetailsServiceTest {
     }
 
     @Test
-    void createUserHonoursAuthenticationProviderAndPreferredLanguage() {
+    void createUserHonoursAuthenticationProvider() {
         UserDetailsService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.addUser(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -96,12 +95,10 @@ class MockUserDetailsServiceTest {
                 "google_user",
                 "hashed-password",
                 Role.USER,
-                AuthenticationProvider.GOOGLE,
-                Language.ARABIC);
+                AuthenticationProvider.GOOGLE);
 
         assertEquals("google@example.com", result.getEmail());
         assertEquals(AuthenticationProvider.GOOGLE, result.getAuthenticationProvider());
-        assertEquals(Language.ARABIC, result.getPreferredLanguage());
         assertEquals(Status.ACTIVATED, result.getStatus());
     }
 }

@@ -1,7 +1,6 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Language;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Entity.User;
@@ -30,21 +29,18 @@ public class MockUserDetailsService implements UserDetailsService {
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role) {
-        return createUser(email, username, hashedPassword, role,
-                AuthenticationProvider.LOCAL, Language.ENGLISH);
+        return createUser(email, username, hashedPassword, role, AuthenticationProvider.LOCAL);
     }
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role,
-                           AuthenticationProvider authenticationProvider,
-                           Language preferredLanguage) {
+                           AuthenticationProvider authenticationProvider) {
         Instant moment = Instant.now();
         User user = new User(null,
                 normalizeEmail(email),
                 username,
                 hashedPassword,
                 authenticationProvider,
-                preferredLanguage,
                 role,
                 Status.ACTIVATED,
                 moment,
