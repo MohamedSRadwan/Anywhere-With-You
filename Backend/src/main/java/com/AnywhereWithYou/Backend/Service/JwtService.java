@@ -8,6 +8,7 @@ import com.AnywhereWithYou.Backend.Entity.User;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.util.Date;
 
 @Service
 public class JwtService {
@@ -24,9 +25,12 @@ public class JwtService {
      * @return the generated JWT token
      */
     public String generateToken(User ud) {
+        var now = new Date() ;
         return Jwts.builder()
-                .setSubject(ud.getUsername())
-                .claim("role", ud.getRole()) // make sure this line don't cause errors 
+                .setSubject(ud.getEmail())
+                .issuedAt(now)
+                .claim("role", ud.getRole()) // make sure this line don't cause errors
+                .expiration(new Date(now.getTime() + 24*60*60*100))
                 .signWith(SECRET_KEY)
                 .compact();
     }
@@ -43,5 +47,9 @@ public class JwtService {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+    }
+
+    public String extractEmail(String token){
+        return validateToken(token).getSubject() ;
     }
 }

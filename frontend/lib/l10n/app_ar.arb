@@ -36,5 +36,17 @@
   "signUpRequestReceived": "تم استلام طلب إنشاء حسابك.",
   "home": "الرئيسية",
   "contribute": "مساهمة",
-  "profile": "الملف الشخصي"
+  "profile": "الملف الشخصي",
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "darkMode": "الوضع الداكن",
+  "notifications": "الإشعارات",
+  "aboutApp": "عن التطبيق",
+  "logout": "تسجيل الخروج",
+  "contributions": "مساهماتي",
+  "profileTitle": "حسابي",
+  "favoritePlaces": "الأماكن المفضلة",
+  "addPlace": "إضافة مكان",
+  "madeInAlexandria": "صُنع في الإسكندرية بواسطة",
+  "csedCredit": "فريق من CSED 28 · كلية الهندسة"
 }
