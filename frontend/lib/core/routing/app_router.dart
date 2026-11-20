@@ -1,13 +1,23 @@
-import 'package:flutter/material.dart';
 import 'package:frontend/features/home/presentation/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:frontend/core/routing/app_shell.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:frontend/features/profilepage/profile_page.dart';
+import 'package:frontend/features/login/view/login_page.dart';
+import 'package:frontend/features/login/view/signup_page.dart';
+import 'package:frontend/features/settingspage/settings_page.dart';
 
 final GoRouter appRouter = GoRouter(
-  initialLocation: '/home',
-
+  initialLocation: '/startup',
   routes: [
+    GoRoute(path: '/startup', builder: (context, state) => const StartupGate()),
+    GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+    GoRoute(path: '/signup', builder: (context, state) => const SignupPage()),
+    GoRoute(
+      path: '/settings',
+      builder: (context, state) => const SettingsPage(),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
@@ -42,8 +52,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/profile',
-              builder: (context, state) =>
-                  const _PlaceholderPage(title: 'Profile'),
+              builder: (context, state) => const ProfilePage(),
             ),
           ],
         ),

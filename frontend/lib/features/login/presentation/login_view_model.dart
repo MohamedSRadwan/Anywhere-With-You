@@ -1,9 +1,11 @@
+import 'dart:developer' as developer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 
-final loginViewModelProvider =
-    NotifierProvider.autoDispose<LoginViewModel, AuthState>(LoginViewModel.new);
+final loginViewModelProvider = NotifierProvider<LoginViewModel, AuthState>(
+  LoginViewModel.new,
+);
 
 class LoginViewModel extends Notifier<AuthState> {
   @override
@@ -38,6 +40,7 @@ class LoginViewModel extends Notifier<AuthState> {
   }
 
   void _fail(AuthError error) {
+    developer.log('Sign-in failed', name: 'auth', error: error);
     state = AuthState(status: AuthStatus.failure, error: error);
   }
 }

@@ -123,4 +123,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profile => 'Profile';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get darkMode => 'Dark mode';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get aboutApp => 'About the app';
+
+  @override
+  String get logout => 'Log out';
+
+  @override
+  String get contributions => 'My contributions';
+
+  @override
+  String get profileTitle => 'My profile';
+
+  @override
+  String get favoritePlaces => 'Favorite places';
+
+  @override
+  String get addPlace => 'Add place';
+
+  @override
+  String get madeInAlexandria => 'Made in Alexandria by';
+
+  @override
+  String get csedCredit => 'CSED 28 team · Faculty of Engineering';
 }

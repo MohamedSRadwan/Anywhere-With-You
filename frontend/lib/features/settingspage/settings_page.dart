@@ -1,0 +1,120 @@
+import 'package:material_ui/material_ui.dart';
+import 'dart:developer' as developer;
+import 'widgets/language_card.dart';
+import 'widgets/logout_button.dart';
+import 'widgets/made_in_card.dart';
+import 'widgets/settings_header.dart';
+import 'package:go_router/go_router.dart';
+import 'widgets/settings_options_card.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/themes/theme_provider.dart';
+import 'package:frontend/core/services/app_preferences.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:frontend/features/login/model/auth_repository.dart';
+import 'package:frontend/localization/app_localizations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+class SettingsPage extends ConsumerStatefulWidget {
+  const SettingsPage({super.key});
+
+  @override
+  ConsumerState<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends ConsumerState<SettingsPage> {
+  // TODO: load/save these from your settings storage or state management.
+  bool _notificationsEnabled = true;
+  bool _isLoggingOut = false;
+
+  Future<void> _onLanguageChanged(AppLanguage language) async {
+    final locale = switch (language) {
+      AppLanguage.arabic => const Locale('ar'),
+      AppLanguage.english => const Locale('en'),
+    };
+
+    await ref.read(appPreferencesProvider).setLocale(locale);
+    if (!mounted) return;
+    ref.read(localeProvider.notifier).state = locale;
+  }
+
+  void _onDarkModeChanged(bool value) {
+    ref.read(themeModeProvider.notifier).state = value
+        ? ThemeMode.dark
+        : ThemeMode.light;
+  }
+
+  void _onNotificationsChanged(bool value) {
+    setState(() => _notificationsEnabled = value);
+    // TODO: update notification preference
+  }
+
+  Future<void> _onLogout() async {
+    if (_isLoggingOut) return;
+    setState(() => _isLoggingOut = true);
+
+    try {
+      await ref.read(authRepositoryProvider).logout();
+      try {
+        await GoogleSignIn.instance.signOut();
+      } on GoogleSignInException catch (error) {
+        developer.log('Google sign-out failed', name: 'auth', error: error);
+      }
+    } finally {
+      ref.invalidate(startupDestinationProvider);
+      if (mounted) {
+        context.go('/login');
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+
+    return Directionality(
+      textDirection: locale.languageCode == 'ar'
+          ? TextDirection.rtl
+          : TextDirection.ltr,
+      child: Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SettingsHeader(
+                  title: l10n.settings,
+                  onBack: () => context.go('/profile'),
+                ),
+                const SizedBox(height: 16),
+                LanguageCard(
+                  selected: locale.languageCode == 'ar'
+                      ? AppLanguage.arabic
+                      : AppLanguage.english,
+                  onChanged: _onLanguageChanged,
+                ),
+                const SizedBox(height: 16),
+                SettingsOptionsCard(
+                  isDarkMode: themeMode == ThemeMode.dark,
+                  notificationsEnabled: _notificationsEnabled,
+                  version: 'v1.0',
+                  onDarkModeChanged: _onDarkModeChanged,
+                  onNotificationsChanged: _onNotificationsChanged,
+                ),
+                const SizedBox(height: 16),
+                MadeInCard(
+                  caption: l10n.madeInAlexandria,
+                  credit: l10n.csedCredit,
+                ),
+                const SizedBox(height: 16),
+                LogoutButton(onPressed: () => _onLogout()),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

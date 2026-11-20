@@ -2,17 +2,19 @@ package com.AnywhereWithYou.Backend.Controller;
 
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
-import com.AnywhereWithYou.Backend.Entity.RoleEnum;
-import com.AnywhereWithYou.Backend.Entity.UserDetails;
-import com.AnywhereWithYou.Backend.Service.JwtService;
-import com.AnywhereWithYou.Backend.Service.UserDetailsService;
+import com.AnywhereWithYou.Backend.DTO.RefreshTokenDTO;
+import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.enums.Status;
+import com.AnywhereWithYou.Backend.Service.AuthService;
+import com.AnywhereWithYou.Backend.Service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Map;
@@ -26,29 +28,25 @@ import static org.mockito.Mockito.when;
 class LoginControllerTest {
 
     @Mock
-    private AuthenticationManager authenticationManager;
-
-    @Mock
     private PasswordEncoder passwordEncoder;
 
     @Mock
-    private UserDetailsService userDetailsService;
+    private UserService userDetailsService;
 
     @Mock
-    private JwtService jwtService;
+    private AuthService authService;
 
     private LoginController controller() {
         return new LoginController(
-                authenticationManager,
                 passwordEncoder,
                 userDetailsService,
-                jwtService);
+                authService);
     }
 
     @Test
     void signInReturnsUnauthorizedForUnknownUser() {
         LoginDTO login = new LoginDTO("missing@example.com", "missing", "password");
-        when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(null);
+        when(userDetailsService.findByEmail(login.getEmail())).thenReturn(null);
 
         ResponseEntity<?> response = controller().signIn(login);
 
@@ -59,9 +57,8 @@ class LoginControllerTest {
     @Test
     void signInReturnsUnauthorizedForIncorrectPassword() {
         LoginDTO login = new LoginDTO("user@example.com", "user", "wrong");
-        UserDetails user = new UserDetails(
-                login.getEmail(), "user", "hashed-password", RoleEnum.USER);
-        when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(user);
+        User user = user(login.getEmail(), "user", "hashed-password", Role.USER);
+        when(userDetailsService.findByEmail(login.getEmail())).thenReturn(user);
         when(passwordEncoder.matches(login.getPassword(), user.getHashedPassword())).thenReturn(false);
 
         ResponseEntity<?> response = controller().signIn(login);
@@ -73,41 +70,41 @@ class LoginControllerTest {
     @Test
     void signInReturnsTokenAndUserRoleForValidCredentials() {
         LoginDTO login = new LoginDTO("user@example.com", "user", "password");
-        UserDetails user = new UserDetails(
-                login.getEmail(), "user", "hashed-password", RoleEnum.USER);
-        when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(user);
+        User user = user(login.getEmail(), "user", "hashed-password", Role.USER);
+        when(userDetailsService.findByEmail(login.getEmail())).thenReturn(user);
         when(passwordEncoder.matches(login.getPassword(), user.getHashedPassword())).thenReturn(true);
-        when(jwtService.generateToken(user)).thenReturn("jwt-token");
+        when(authService.issueTokens(user)).thenReturn(
+                new AuthResponseDTO("jwt-token", "refresh-token", "user", "user@example.com", "USER"));
 
         ResponseEntity<?> response = controller().signIn(login);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(
-                new AuthResponseDTO("jwt-token", "user", "user@example.com", "USER"),
+                new AuthResponseDTO("jwt-token", "refresh-token", "user", "user@example.com", "USER"),
                 response.getBody());
     }
 
     @Test
     void signInReturnsAdminRoleForAdminAccount() {
         LoginDTO login = new LoginDTO("admin@awy.local", null, "password");
-        UserDetails admin = new UserDetails(
-                login.getEmail(), "admin", "hashed-password", RoleEnum.ADMIN);
-        when(userDetailsService.getUserDetailsByEmail(login.getEmail())).thenReturn(admin);
+        User admin = user(login.getEmail(), "admin", "hashed-password", Role.ADMIN);
+        when(userDetailsService.findByEmail(login.getEmail())).thenReturn(admin);
         when(passwordEncoder.matches(login.getPassword(), admin.getHashedPassword())).thenReturn(true);
-        when(jwtService.generateToken(admin)).thenReturn("admin-token");
+        when(authService.issueTokens(admin)).thenReturn(
+                new AuthResponseDTO("admin-token", "refresh-token", "admin", "admin@awy.local", "ADMIN"));
 
         ResponseEntity<?> response = controller().signIn(login);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(
-                new AuthResponseDTO("admin-token", "admin", "admin@awy.local", "ADMIN"),
+                new AuthResponseDTO("admin-token", "refresh-token", "admin", "admin@awy.local", "ADMIN"),
                 response.getBody());
     }
 
     @Test
     void signUpReturnsConflictWhenEmailAlreadyExists() {
         LoginDTO login = new LoginDTO("existing@example.com", "existing", "password");
-        when(userDetailsService.doesUserExist(login.getEmail())).thenReturn(true);
+        when(userDetailsService.existsByEmail(login.getEmail())).thenReturn(true);
 
         ResponseEntity<?> response = controller().signUp(login);
 
@@ -118,23 +115,47 @@ class LoginControllerTest {
     @Test
     void signUpEncodesPasswordCreatesUserWithUserRoleAndReturnsResponse() {
         LoginDTO login = new LoginDTO("new@example.com", "new_user", "password");
-        UserDetails user = new UserDetails(
-                login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER);
-        when(userDetailsService.doesUserExist(login.getEmail())).thenReturn(false);
+        User user = user(login.getEmail(), login.getUsername(), "hashed-password", Role.USER);
+        when(userDetailsService.existsByEmail(login.getEmail())).thenReturn(false);
         when(passwordEncoder.encode(login.getPassword())).thenReturn("hashed-password");
         when(userDetailsService.createUser(
-                login.getEmail(), login.getUsername(), "hashed-password", RoleEnum.USER)).thenReturn(user);
-        when(jwtService.generateToken(user)).thenReturn("jwt-token");
+                login.getEmail(), login.getUsername(), "hashed-password", Role.USER)).thenReturn(user);
+        when(authService.issueTokens(user)).thenReturn(
+                new AuthResponseDTO("jwt-token", "refresh-token", "new_user", "new@example.com", "USER"));
 
         ResponseEntity<?> response = controller().signUp(login);
 
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
         assertEquals(
-                new AuthResponseDTO("jwt-token", "new_user", "new@example.com", "USER"),
+                new AuthResponseDTO("jwt-token", "refresh-token", "new_user", "new@example.com", "USER"),
                 response.getBody());
         verify(passwordEncoder).encode(login.getPassword());
         // The role is decided by the server, never by the request body.
         verify(userDetailsService).createUser(
-                eq(login.getEmail()), eq(login.getUsername()), eq("hashed-password"), eq(RoleEnum.USER));
+                eq(login.getEmail()), eq(login.getUsername()), eq("hashed-password"), eq(Role.USER));
+    }
+
+    @Test
+    void logoutRevokesRefreshToken() {
+        RefreshTokenDTO request = new RefreshTokenDTO("refresh-token");
+
+        ResponseEntity<?> response = controller().logout(request);
+
+        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
+        verify(authService).logout("refresh-token");
+    }
+
+    @Test
+    void logoutRejectsMissingRefreshToken() {
+        ResponseEntity<?> response = controller().logout(new RefreshTokenDTO(" "));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(Map.of("error", "Invalid refresh token"), response.getBody());
+    }
+
+    private static User user(String email, String username, String password, Role role) {
+        return new User(null, email, username, password,
+                AuthenticationProvider.LOCAL,
+                role, Status.ACTIVATED, null, null);
     }
 }

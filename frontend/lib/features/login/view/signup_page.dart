@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 import 'package:frontend/features/login/presentation/signup_view_model.dart';
 import 'package:frontend/localization/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:frontend/core/startup/startup_gate.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
@@ -36,6 +37,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
           password: _passwordController.text,
         );
     if (success && mounted) {
+      context.go('/home');
       // This simply returns the StartupDestination
       // It routes us to the correct page
       // But why delicate that to that provider? The idea is that the pages that-
@@ -55,7 +57,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => context.go('/login'),
           icon: const Icon(Icons.arrow_back),
         ),
       ),
@@ -127,7 +129,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                     ),
                     const SizedBox(height: 16),
                     TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
+                      onPressed: () => context.go('/login'),
                       child: Text(l10n.alreadyHaveAccount),
                     ),
                     const SizedBox(height: 8),
