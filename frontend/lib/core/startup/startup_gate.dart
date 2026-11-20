@@ -12,12 +12,16 @@ final startupDestinationProvider = FutureProvider<StartupDestination>((
   ref,
 ) async {
   final storage = ref.read(startupStorageProvider);
+  debugPrint('[Auth][Startup] Checking onboarding and stored authentication');
   if (!await storage.hasCompletedOnboarding()) {
+    debugPrint('[Auth][Startup] Routing to onboarding');
     return StartupDestination.onboarding;
   }
   if (await storage.hasAuthData()) {
+    debugPrint('[Auth][Startup] Stored authentication found; routing to home');
     return StartupDestination.home;
   }
+  debugPrint('[Auth][Startup] No stored authentication; routing to login');
   return StartupDestination.login;
 });
 

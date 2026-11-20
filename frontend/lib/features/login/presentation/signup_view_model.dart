@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
@@ -19,14 +20,17 @@ class SignupViewModel extends AutoDisposeNotifier<AuthState> {
     final normalizedUsername = username.trim();
     final normalizedEmail = email.trim();
     if (normalizedUsername.isEmpty) {
+      debugPrint('[Auth][SignUp] Validation failed: username is empty');
       _fail(AuthError.invalidUsername);
       return false;
     }
     if (normalizedEmail.isEmpty) {
+      debugPrint('[Auth][SignUp] Validation failed: email is empty');
       _fail(AuthError.invalidEmail);
       return false;
     }
     if (password.length < 6) {
+      debugPrint('[Auth][SignUp] Validation failed: password is too short');
       _fail(AuthError.passwordTooShort);
       return false;
     }
@@ -41,8 +45,10 @@ class SignupViewModel extends AutoDisposeNotifier<AuthState> {
             password: password,
           );
       state = const AuthState(status: AuthStatus.success);
+      debugPrint('[Auth][SignUp] View-model state changed to success');
       return true;
     } on AuthFailure {
+      debugPrint('[Auth][SignUp] View-model state changed to failure');
       _fail(AuthError.requestFailed);
       return false;
     }
@@ -53,6 +59,7 @@ class SignupViewModel extends AutoDisposeNotifier<AuthState> {
   }
 
   void _fail(AuthError error) {
+    debugPrint('[Auth][SignUp] Failure reason: $error');
     state = AuthState(status: AuthStatus.failure, error: error);
   }
 }

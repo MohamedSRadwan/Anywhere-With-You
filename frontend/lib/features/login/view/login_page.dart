@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
+import 'package:frontend/features/login/model/auth_response.dart';
 import 'package:frontend/features/login/presentation/login_view_model.dart';
 import 'package:frontend/features/login/model/google_auth_service.dart';
 import 'package:frontend/core/services/startup_storage.dart';
@@ -72,16 +73,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     GoogleSignInAuthenticationEvent event,
   ) async {
     if (event is! GoogleSignInAuthenticationEventSignIn || !mounted) return;
+    debugPrint('[Auth][Google] Google authentication event received');
 
     final idToken = event.user.authentication.idToken;
     if (idToken == null) {
+      debugPrint('[Auth][Google] Google did not provide an ID token');
       _handleGoogleAuthenticationError('Google did not return an ID token.');
       return;
     }
 
-    String? appToken;
+    AuthResponse? appAuth;
     try {
-      appToken = await _googleAuthService.exchangeIdToken(idToken);
+      appAuth = await _googleAuthService.exchangeIdToken(idToken);
     } catch (error, stackTrace) {
       debugPrint(
         '[Frontend] Google token exchange failed: $error\n$stackTrace',
@@ -89,18 +92,21 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _handleGoogleAuthenticationError(error);
       return;
     }
-    if (appToken == null || !mounted) {
+    if (appAuth == null || !mounted) {
+      debugPrint('[Auth][Google] Backend token exchange was rejected');
       _handleGoogleAuthenticationError('Google authentication was rejected.');
       return;
     }
-
-    await ref
-        .read(startupStorageProvider)
-        .saveAuthData(
-          email: event.user.email,
-          username: event.user.displayName ?? event.user.email,
-          authToken: appToken,
-        );
+    try {
+      await ref.read(startupStorageProvider).saveAuthData(appAuth);
+      debugPrint('[Auth][Google] Authentication data saved');
+    } catch (error, stackTrace) {
+      debugPrint(
+        '[Frontend] Google auth persistence failed: $error\n$stackTrace',
+      );
+      _handleGoogleAuthenticationError(error);
+      return;
+    }
     if (!mounted) return;
 
     context.go('/home');
@@ -115,19 +121,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   Future<void> _signInWithGoogle() async {
     if (_isGoogleSigningIn) return;
-    debugPrint('[Frontend] Google button clicked');
+    debugPrint('[Auth][Google] Sign-in button clicked');
 
     setState(() => _isGoogleSigningIn = true);
     try {
       if (!GoogleSignIn.instance.supportsAuthenticate()) {
-        debugPrint('[Frontend] Google authentication is unsupported');
+        debugPrint('[Auth][Google] Google authentication is unsupported');
         return;
       }
 
       await GoogleSignIn.instance.authenticate();
-      debugPrint('[Frontend] Google authentication completed');
+      debugPrint('[Auth][Google] Google authentication completed');
     } on GoogleSignInException catch (error) {
-      debugPrint('[Frontend] Google authentication failed: $error');
+      debugPrint('[Auth][Google] Google authentication failed: $error');
       _handleGoogleAuthenticationError(error);
     } finally {
       if (mounted) {
