@@ -25,9 +25,12 @@ class JwtAuthFilterTest {
     @Mock
     private FilterChain filterChain;
 
+    @Mock
+    private UserDetailsService userDetailsService ;
+
     @Test
     void filterAlwaysContinuesTheRequest() throws Exception {
-        JwtAuthFilter filter = new JwtAuthFilter(jwtService);
+        JwtAuthFilter filter = new JwtAuthFilter(jwtService,userDetailsService);
 
         filter.doFilter(request, response, filterChain);
 
