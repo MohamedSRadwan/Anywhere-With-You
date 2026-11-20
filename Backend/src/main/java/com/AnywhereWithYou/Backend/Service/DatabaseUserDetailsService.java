@@ -4,7 +4,7 @@ import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
-import com.AnywhereWithYou.Backend.repos.UserRepository;
+import com.AnywhereWithYou.Backend.Repository.UserRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
@@ -14,7 +14,7 @@ import java.time.Instant;
 @Service
 @Primary
 @Transactional(readOnly = true)
-public class DatabaseUserDetailsService implements UserDetailsService{
+public class DatabaseUserDetailsService implements UserService{
     UserRepository userRepository ;
 
     public DatabaseUserDetailsService(UserRepository userRepository) {
@@ -22,12 +22,12 @@ public class DatabaseUserDetailsService implements UserDetailsService{
     }
 
     @Override
-    public User getUserDetailsByEmail(String email) {
+    public User findByEmail(String email) {
         return userRepository.findByEmail(normalizeEmail(email)).orElse(null);
     }
 
     @Override
-    public boolean doesUserExist(String email) {
+    public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(normalizeEmail(email));
     }
 

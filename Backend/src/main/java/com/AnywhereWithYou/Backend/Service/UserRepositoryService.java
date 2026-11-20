@@ -2,6 +2,7 @@ package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Repository.UserRepository;
+import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 
 import org.springframework.stereotype.Service;
@@ -30,10 +31,17 @@ public class UserRepositoryService implements UserService {
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role) {
+        return createUser(email, username, hashedPassword, role, AuthenticationProvider.LOCAL);
+    }
+
+    @Override
+    public User createUser(String email, String username, String hashedPassword, Role role,
+                           AuthenticationProvider authenticationProvider) {
         return userRepository.save(User.builder()
                 .email(normalizeEmail(email))
                 .username(username)
                 .hashedPassword(hashedPassword)
+                .authenticationProvider(authenticationProvider)
                 .role(role)
                 .build());
     }

@@ -37,7 +37,11 @@ class JwtServiceTest {
     void validateTokenRejectsTamperedToken() {
         User user = user();
         String token = jwtService.generateToken(user);
-        String tamperedToken = token.substring(0, token.length() - 1) + "x";
+        int tamperIndex = token.length() - 2;
+        char replacement = token.charAt(tamperIndex) == 'a' ? 'b' : 'a';
+        String tamperedToken = token.substring(0, tamperIndex)
+                + replacement
+                + token.substring(tamperIndex + 1);
 
         assertThrows(JwtException.class, () -> jwtService.validateToken(tamperedToken));
     }

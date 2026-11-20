@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Config;
 
 import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.repos.UserRepository;
+import com.AnywhereWithYou.Backend.Repository.UserRepository;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;

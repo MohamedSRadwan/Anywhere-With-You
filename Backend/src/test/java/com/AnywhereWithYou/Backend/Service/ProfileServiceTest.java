@@ -4,7 +4,7 @@ import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
 import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.exceptions.UserNotFoundException;
-import com.AnywhereWithYou.Backend.repos.UserRepository;
+import com.AnywhereWithYou.Backend.Repository.UserRepository;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
