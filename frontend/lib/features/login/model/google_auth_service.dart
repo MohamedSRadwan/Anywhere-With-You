@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:frontend/features/login/model/auth_response.dart';
 import 'package:http/http.dart' as http;
 
 /// Handles Google Sign-In and sends ID token to backend
@@ -26,7 +27,10 @@ class GoogleAuthService {
 
     try {
       // GoogleSignIn.instance must already be initialized by the application.
-      if (!_googleSignIn.supportsAuthenticate()) return false;
+      if (!_googleSignIn.supportsAuthenticate()) {
+        debugPrint('[Auth][Google] Platform does not support authentication');
+        return false;
+      }
 
       // authenticate() opens the platform's interactive Google account flow.
       final GoogleSignInAccount account = await _googleSignIn.authenticate();
@@ -35,20 +39,26 @@ class GoogleAuthService {
       final String? idToken = auth.idToken;
 
       // The backend needs the ID token to verify the Google identity.
-      if (idToken == null) return false;
+      if (idToken == null) {
+        debugPrint('[Auth][Google] Google authentication returned no ID token');
+        return false;
+      }
 
       return await exchangeIdToken(idToken) != null;
     } on GoogleSignInException catch (error) {
-      debugPrint('Google sign-in error: $error');
+      debugPrint('[Auth][Google] Google SDK authentication failed: $error');
       return false;
     }
   }
 
-  Future<String?> exchangeIdToken(String idToken) async {
+  Future<AuthResponse?> exchangeIdToken(String idToken) async {
     if (_baseUrl.isEmpty) {
       throw StateError('BACKEND_API must be configured before Google sign-in.');
     }
 
+    debugPrint(
+      '[Auth][Google] Sending ID-token exchange request to /auth/google',
+    );
     final response = await _client.post(
       Uri.parse('$_baseUrl/auth/google'),
       headers: {'Content-Type': 'application/json'},
@@ -57,19 +67,28 @@ class GoogleAuthService {
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       debugPrint(
-        'Google auth backend error (${response.statusCode}): ${response.body}',
+        '[Auth][Google] Backend rejected authentication '
+        'status=${response.statusCode}',
       );
       return null;
     }
 
+    debugPrint(
+      '[Auth][Google] ID-token exchange endpoint succeeded '
+      'status=${response.statusCode}',
+    );
     final decoded = jsonDecode(response.body);
-    if (decoded is Map<String, dynamic> &&
-        decoded['token'] is String &&
-        (decoded['token'] as String).isNotEmpty) {
-      return decoded['token'] as String;
+    if (decoded is Map<String, dynamic>) {
+      try {
+        return AuthResponse.fromJson(decoded);
+      } on TypeError {
+        debugPrint(
+          '[Auth][Google] Backend response did not match the auth contract',
+        );
+      }
     }
 
-    debugPrint('Google auth backend returned no application token.');
+    debugPrint('[Auth][Google] Backend returned no application token');
     return null;
   }
 
