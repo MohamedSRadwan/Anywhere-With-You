@@ -7,7 +7,7 @@ final signupViewModelProvider =
       SignupViewModel.new,
     );
 
-class SignupViewModel extends AutoDisposeNotifier<AuthState> {
+class SignupViewModel extends Notifier<AuthState> {
   @override
   AuthState build() => const AuthState();
 

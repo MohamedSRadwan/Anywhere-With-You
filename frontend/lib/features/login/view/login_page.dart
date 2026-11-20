@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/app_theme_colors.dart';
-import 'package:frontend/features/homepage/home_page.dart';
 import 'package:frontend/features/login/model/auth_state.dart';
 import 'package:frontend/features/login/presentation/login_view_model.dart';
 import 'package:frontend/features/login/view/signup_page.dart';
 import 'package:frontend/localization/app_localizations.dart';
-import 'package:go_router/go_router.dart';
 import 'package:frontend/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
