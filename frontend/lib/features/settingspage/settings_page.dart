@@ -7,7 +7,10 @@ import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/themes/theme_provider.dart';
+import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:frontend/localization/app_localizations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -19,6 +22,7 @@ class SettingsPage extends ConsumerStatefulWidget {
 class _SettingsPageState extends ConsumerState<SettingsPage> {
   // TODO: load/save these from your settings storage or state management.
   bool _notificationsEnabled = true;
+  bool _isLoggingOut = false;
 
   void _onLanguageChanged(AppLanguage language) {
     final locale = switch (language) {
@@ -40,8 +44,24 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     // TODO: update notification preference
   }
 
-  void _onLogout() {
-    // TODO: sign out
+  Future<void> _onLogout() async {
+    if (_isLoggingOut) return;
+    setState(() => _isLoggingOut = true);
+
+    try {
+      await ref.read(authRepositoryProvider).logout();
+      try {
+        await GoogleSignIn.instance.signOut();
+        debugPrint('[Auth][Logout] Google account signed out');
+      } on GoogleSignInException catch (error) {
+        debugPrint('[Auth][Logout] Google sign-out failed: $error');
+      }
+    } finally {
+      ref.invalidate(startupDestinationProvider);
+      if (mounted) {
+        context.go('/login');
+      }
+    }
   }
 
   @override
@@ -86,7 +106,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   credit: l10n.csedCredit,
                 ),
                 const SizedBox(height: 16),
-                LogoutButton(onPressed: _onLogout),
+                LogoutButton(onPressed: () => _onLogout()),
               ],
             ),
           ),

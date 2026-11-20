@@ -6,6 +6,10 @@ final startupStorageProvider = Provider<StartupStorage>(
   (ref) => StartupStorage(),
 );
 
+final storedAuthDataProvider = FutureProvider<StoredAuthData?>((ref) {
+  return ref.read(startupStorageProvider).getStoredAuthData();
+});
+
 /*
   TODO: store the refresh token using secure platform storage
   such as flutter_secure_storage,
@@ -33,6 +37,17 @@ class StartupStorage {
   Future<bool> hasAuthData() async {
     final preferences = await SharedPreferences.getInstance();
     return preferences.getString(_authDataKey)?.isNotEmpty ?? false;
+  }
+
+  Future<StoredAuthData?> getStoredAuthData() async {
+    final preferences = await SharedPreferences.getInstance();
+    final rawAuthData = preferences.getString(_authDataKey);
+    if (rawAuthData == null || rawAuthData.isEmpty) return null;
+
+    final parts = rawAuthData.split('|');
+    if (parts.length != 3 || parts.any((part) => part.isEmpty)) return null;
+
+    return StoredAuthData(username: parts[0], email: parts[1], role: parts[2]);
   }
 
   Future<String?> getAuthToken() async {
@@ -67,4 +82,16 @@ class StartupStorage {
     await preferences.remove(_accessTokenKey);
     await preferences.remove(_refreshTokenKey);
   }
+}
+
+class StoredAuthData {
+  const StoredAuthData({
+    required this.username,
+    required this.email,
+    required this.role,
+  });
+
+  final String username;
+  final String email;
+  final String role;
 }

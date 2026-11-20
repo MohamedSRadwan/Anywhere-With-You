@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/routing/app_router.dart';
 import 'package:frontend/core/services/startup_storage.dart';
 import 'package:frontend/core/splash-screen/on_boarding_screen.dart';
 import 'package:frontend/localization/app_localizations.dart';
@@ -51,7 +50,6 @@ class StartupGate extends ConsumerWidget {
               (_) => context.go('/home'),
             );
             return const _StartupLoading();
-            return const AppRouterHost();
         }
       },
     );

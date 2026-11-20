@@ -79,6 +79,33 @@ class AuthRepository {
     }
   }
 
+  Future<void> logout() async {
+    debugPrint('[Auth][Logout] Starting logout');
+    final refreshToken = await storage.getRefreshToken();
+
+    if (refreshToken == null || refreshToken.isEmpty) {
+      debugPrint(
+        '[Auth][Logout] No refresh token available for backend logout',
+      );
+    } else {
+      try {
+        await apiClient.post(
+          '/auth/logout',
+          data: {'refreshToken': refreshToken},
+        );
+        debugPrint('[Auth][Logout] Backend logout succeeded');
+      } on DioException catch (error) {
+        _logRequestFailure('Logout', error);
+        debugPrint(
+          '[Auth][Logout] Backend logout failed; continuing with local logout',
+        );
+      }
+    }
+
+    await storage.clearAuthData();
+    debugPrint('[Auth][Logout] Local authentication data cleared');
+  }
+
   Future<void> _saveAuthResponse(Response response) async {
     try {
       final authResponse = AuthResponse.fromJson(
