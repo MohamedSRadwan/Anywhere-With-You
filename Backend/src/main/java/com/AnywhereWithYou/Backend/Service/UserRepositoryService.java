@@ -9,11 +9,11 @@ import org.springframework.stereotype.Service;
 import java.util.Locale;
 
 @Service
-public class UserDetailsServiceImpl implements UserService {
+public class UserRepositoryService implements UserService {
 
     private final UserRepository userRepository;
 
-    public UserDetailsServiceImpl(UserRepository userRepository) {
+    public UserRepositoryService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 

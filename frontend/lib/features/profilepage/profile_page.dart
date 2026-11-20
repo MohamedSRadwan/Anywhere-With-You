@@ -6,10 +6,11 @@ import 'widgets/profile_menu_card.dart';
 import 'widgets/user_info_card.dart';
 import 'package:go_router/go_router.dart';
 import 'package:frontend/localization/app_localizations.dart';
-import 'package:frontend/core/services/startup_storage.dart';
+import 'package:frontend/core/services/auth_storage.dart';
 import 'package:frontend/core/startup/startup_gate.dart';
 import 'package:frontend/features/login/model/auth_repository.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'dart:developer' as developer;
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -37,9 +38,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       await ref.read(authRepositoryProvider).logout();
       try {
         await GoogleSignIn.instance.signOut();
-        debugPrint('[Auth][Logout] Google account signed out');
       } on GoogleSignInException catch (error) {
-        debugPrint('[Auth][Logout] Google sign-out failed: $error');
+        developer.log('Google sign-out failed', name: 'auth', error: error);
       }
     } finally {
       ref.invalidate(startupDestinationProvider);
