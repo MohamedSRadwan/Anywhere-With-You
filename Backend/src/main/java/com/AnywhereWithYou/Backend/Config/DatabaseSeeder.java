@@ -20,7 +20,7 @@ import java.util.List;
 public class DatabaseSeeder implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DatabaseSeeder.class);
-    private static final String DEV_PASSWORD = "Password123!";
+    private final String DEV_PASSWORD = "Password123";
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
