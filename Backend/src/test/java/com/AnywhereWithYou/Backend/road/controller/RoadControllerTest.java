@@ -4,20 +4,27 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import com.AnywhereWithYou.Backend.Config.SecurityConfig;
+import com.AnywhereWithYou.Backend.Service.JwtAuthFilter;
 import com.AnywhereWithYou.Backend.road.exception.InvalidTileCoordinateException;
 import com.AnywhereWithYou.Backend.road.model.TileCoordinate;
 import com.AnywhereWithYou.Backend.road.service.RoadService;
 
-@WebMvcTest(RoadController.class)
+@WebMvcTest(controllers = RoadController.class,
+		excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
+				classes = {JwtAuthFilter.class, SecurityConfig.class}))
+@AutoConfigureMockMvc(addFilters = false)
 class RoadControllerTest {
 	private static final String TILE_URI = "/roads/tiles/{z}/{x}/{y}";
 	private static final String EMPTY_COLLECTION =
