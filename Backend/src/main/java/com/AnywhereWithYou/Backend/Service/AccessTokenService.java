@@ -52,4 +52,8 @@ public class AccessTokenService {
                 .parseSignedClaims(token)
                 .getPayload();
     }
+
+    public String extractEmail(String token){
+        return validateToken(token).getSubject() ;
+    }
 }

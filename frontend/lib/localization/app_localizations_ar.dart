@@ -121,4 +121,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profile => 'الملف الشخصي';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get darkMode => 'الوضع الداكن';
+
+  @override
+  String get notifications => 'الإشعارات';
+
+  @override
+  String get aboutApp => 'عن التطبيق';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get contributions => 'مساهماتي';
+
+  @override
+  String get profileTitle => 'حسابي';
+
+  @override
+  String get favoritePlaces => 'الأماكن المفضلة';
+
+  @override
+  String get addPlace => 'إضافة مكان';
+
+  @override
+  String get madeInAlexandria => 'صُنع في الإسكندرية بواسطة';
+
+  @override
+  String get csedCredit => 'فريق من CSED 28 · كلية الهندسة';
 }

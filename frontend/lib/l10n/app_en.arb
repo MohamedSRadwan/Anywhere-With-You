@@ -36,5 +36,17 @@
   "signUpRequestReceived": "Your account request was received.",
   "home": "Home",
   "contribute": "Contribute",
-  "profile": "Profile"
+  "profile": "Profile",
+  "settings": "Settings",
+  "language": "Language",
+  "darkMode": "Dark mode",
+  "notifications": "Notifications",
+  "aboutApp": "About the app",
+  "logout": "Log out",
+  "contributions": "My contributions",
+  "profileTitle": "My profile",
+  "favoritePlaces": "Favorite places",
+  "addPlace": "Add place",
+  "madeInAlexandria": "Made in Alexandria by",
+  "csedCredit": "CSED 28 team · Faculty of Engineering"
 }

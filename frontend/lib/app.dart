@@ -6,14 +6,23 @@ import 'package:frontend/core/routing/app_router.dart';
 import 'package:frontend/core/themes/dark_theme.dart';
 import 'package:frontend/core/themes/light_theme.dart';
 import 'package:frontend/localization/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/themes/theme_provider.dart';
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key, this.locale});
 
   final Locale? locale;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // This listens and maintains the theme mode
+    // Used for switching between dark and light mode
+    final themeMode = ref.watch(themeModeProvider);
+
+    // Listens for the language option
+    final locale = ref.watch(localeProvider);
+
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
@@ -36,7 +45,7 @@ class MyApp extends StatelessWidget {
       ],
       theme: LightTheme.theme,
       darkTheme: DarkTheme.theme,
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
       routerConfig: appRouter,
     );
   }
