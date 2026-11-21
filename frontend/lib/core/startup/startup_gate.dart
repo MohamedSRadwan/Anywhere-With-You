@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend/core/services/auth_storage.dart';
 import 'package:frontend/core/services/onboarding_storage.dart';
 import 'package:frontend/core/splash-screen/on_boarding_screen.dart';
+import 'package:frontend/features/login/view/login_page.dart';
 import 'package:frontend/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 

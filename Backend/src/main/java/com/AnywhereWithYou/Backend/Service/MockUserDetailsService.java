@@ -34,7 +34,7 @@ public class MockUserDetailsService implements UserService {
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role,
-                           AuthenticationProvider authenticationProvider) {
+            AuthenticationProvider authenticationProvider) {
         Instant moment = Instant.now();
         User user = new User(null,
                 normalizeEmail(email),

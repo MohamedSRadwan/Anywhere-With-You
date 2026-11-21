@@ -1,8 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// This reads the theme and maintains its state across the app
-// Used by the dark/light mode switching button
-final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.system);
+part 'theme_provider.g.dart';
 
-final localeProvider = StateProvider<Locale>((ref) => const Locale('ar'));
+@riverpod
+class ThemeModeNotifier extends _$ThemeModeNotifier {
+  @override
+  ThemeMode build() => ThemeMode.system;
+
+  void setThemeMode(ThemeMode mode) {
+    state = mode;
+  }
+}
+
+@riverpod
+class LocaleNotifier extends _$LocaleNotifier {
+  @override
+  Locale build() => const Locale('ar');
+
+  void setLocale(Locale locale) {
+    state = locale;
+  }
+}
