@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+
 import 'dart:developer' as developer;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:frontend/core/services/auth_storage.dart';
@@ -8,6 +10,13 @@ final dioProvider = Provider<Dio>((ref) {
   final dio = Dio();
   ref.onDispose(dio.close);
   return dio;
+});
+
+final apiClientProvider = Provider<ApiClient>((ref) {
+  return ApiClient(
+    ref.watch(dioProvider),
+    storage: ref.watch(authStorageProvider),
+  );
 });
 
 typedef RefreshAccessToken = Future<bool> Function();

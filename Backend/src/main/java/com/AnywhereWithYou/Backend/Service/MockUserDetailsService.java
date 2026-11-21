@@ -5,6 +5,7 @@ import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
+import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 
@@ -33,7 +34,7 @@ public class MockUserDetailsService implements UserService {
 
     @Override
     public User createUser(String email, String username, String hashedPassword, Role role,
-                           AuthenticationProvider authenticationProvider) {
+            AuthenticationProvider authenticationProvider) {
         Instant moment = Instant.now();
         User user = new User(null,
                 normalizeEmail(email),
