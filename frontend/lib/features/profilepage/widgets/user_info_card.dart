@@ -3,16 +3,30 @@ import 'package:frontend/core/themes/app_theme_colors.dart';
 import 'profile_card.dart';
 
 class UserInfoCard extends StatelessWidget {
-  const UserInfoCard({super.key, required this.name, required this.email});
+  const UserInfoCard({
+    super.key,
+    required this.name,
+    required this.email,
+    this.onEdit,
+    this.editTooltip,
+  });
 
   final String name;
   final String email;
+
+  /// When null, no edit button is shown (e.g. while loading or on error).
+  final VoidCallback? onEdit;
+  final String? editTooltip;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
-    final initial = name.isNotEmpty ? name.substring(0, 1) : '?';
+    // Use the first code point, not substring(0, 1): usernames are editable
+    // now and substring would split an emoji's surrogate pair.
+    final initial = name.isNotEmpty
+        ? String.fromCharCode(name.runes.first)
+        : '?';
 
     return ProfileCard(
       padding: const EdgeInsets.all(20),
@@ -58,6 +72,12 @@ class UserInfoCard extends StatelessWidget {
               ],
             ),
           ),
+          if (onEdit != null)
+            IconButton(
+              onPressed: onEdit,
+              tooltip: editTooltip,
+              icon: Icon(Icons.edit_outlined, color: colors.secondaryText),
+            ),
         ],
       ),
     );

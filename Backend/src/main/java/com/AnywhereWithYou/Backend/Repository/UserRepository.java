@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.repository;
+package com.AnywhereWithYou.Backend.Repository;
 
 import com.AnywhereWithYou.Backend.DTO.UserDTO;
 import com.AnywhereWithYou.Backend.Entity.User;

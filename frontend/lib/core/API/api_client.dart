@@ -44,6 +44,10 @@ class ApiClient {
     return _request(url, method: 'POST', data: data);
   }
 
+  Future<Response> patch(String url, {dynamic data}) async {
+    return _request(url, method: 'PATCH', data: data);
+  }
+
   Future<Response> _request(
     String url, {
     required String method,
