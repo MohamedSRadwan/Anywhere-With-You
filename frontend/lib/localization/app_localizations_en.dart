@@ -159,4 +159,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csedCredit => 'CSED 28 team · Faculty of Engineering';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get profileLoadFailed => 'Couldn\'t load your profile.';
+
+  @override
+  String get profileUpdateFailed =>
+      'Couldn\'t update your profile. Please try again.';
 }

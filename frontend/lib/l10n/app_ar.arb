@@ -48,5 +48,10 @@
   "favoritePlaces": "الأماكن المفضلة",
   "addPlace": "إضافة مكان",
   "madeInAlexandria": "صُنع في الإسكندرية بواسطة",
-  "csedCredit": "فريق من CSED 28 · كلية الهندسة"
+  "csedCredit": "فريق من CSED 28 · كلية الهندسة",
+  "editProfile": "تعديل الحساب",
+  "save": "حفظ",
+  "cancel": "إلغاء",
+  "profileLoadFailed": "تعذّر تحميل بياناتك.",
+  "profileUpdateFailed": "تعذّر تحديث بياناتك. حاول مرة أخرى."
 }

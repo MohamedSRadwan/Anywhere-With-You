@@ -157,4 +157,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csedCredit => 'فريق من CSED 28 · كلية الهندسة';
+
+  @override
+  String get editProfile => 'تعديل الحساب';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get profileLoadFailed => 'تعذّر تحميل بياناتك.';
+
+  @override
+  String get profileUpdateFailed => 'تعذّر تحديث بياناتك. حاول مرة أخرى.';
 }
