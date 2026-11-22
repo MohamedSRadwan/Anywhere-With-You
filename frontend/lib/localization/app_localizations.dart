@@ -391,6 +391,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'CSED 28 team · Faculty of Engineering'**
   String get csedCredit;
+
+  /// No description provided for @noConnectionFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection available.'**
+  String get noConnectionFailure;
+
+  /// No description provided for @timeoutFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The request timed out. Please try again.'**
+  String get timeoutFailure;
+
+  /// No description provided for @requestCancelledFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get requestCancelledFailure;
+
+  /// No description provided for @connectionSecurityFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to establish a secure connection.'**
+  String get connectionSecurityFailure;
+
+  /// No description provided for @unauthorizedFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get unauthorizedFailure;
+
+  /// No description provided for @forbiddenFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get forbiddenFailure;
+
+  /// No description provided for @notFoundFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find what you were looking for.'**
+  String get notFoundFailure;
+
+  /// No description provided for @validationFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your input and try again.'**
+  String get validationFailure;
+
+  /// No description provided for @rateLimitFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please wait a moment and try again.'**
+  String get rateLimitFailure;
+
+  /// No description provided for @serverFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Please try again later.'**
+  String get serverFailure;
+
+  /// No description provided for @serializationFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to process the response from the server.'**
+  String get serializationFailure;
+
+  /// No description provided for @unexpectedFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get unexpectedFailure;
+
+  /// No description provided for @locateMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Locate me'**
+  String get locateMe;
+
+  /// No description provided for @locationServicesDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are turned off. Turn them on to see where you are.'**
+  String get locationServicesDisabled;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is needed to show where you are.'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @locationPermissionDeniedForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is blocked. Enable it in your settings to see where you are.'**
+  String get locationPermissionDeniedForever;
+
+  /// No description provided for @locationTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location took too long. Please try again.'**
+  String get locationTimeout;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location could not be found. Please try again.'**
+  String get locationUnavailable;
+
+  /// No description provided for @locationOutsideArea.
+  ///
+  /// In en, this message translates to:
+  /// **'You are outside the area covered by the map.'**
+  String get locationOutsideArea;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get openSettings;
 }
 
 class _AppLocalizationsDelegate

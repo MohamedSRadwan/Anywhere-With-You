@@ -1,12 +1,23 @@
 import 'dart:async';
+import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:frontend/core/errors/failure.dart';
+import 'package:frontend/core/errors/failure_messages.dart';
 import 'package:frontend/features/home/domain/entities/geo_bounds.dart';
+import 'package:frontend/features/home/domain/errors/location_failure.dart';
+import 'package:frontend/features/home/presentation/location_failure_messages.dart';
+import 'package:frontend/features/home/presentation/providers/location_providers.dart';
 import 'package:frontend/features/home/presentation/providers/roads_providers.dart';
 import 'package:frontend/features/home/presentation/states/map_viewport.dart';
+import 'package:frontend/features/home/presentation/widgets/current_location_layer.dart';
+import 'package:frontend/features/home/presentation/widgets/locate_me_button.dart';
 import 'package:frontend/features/home/presentation/widgets/roads_layer.dart';
+import 'package:frontend/localization/app_localizations.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -21,6 +32,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const _debounce = Duration(milliseconds: 300);
   static const _initialCenter = LatLng(31.206494942391885, 29.925076386251106);
   static const _initialZoom = 14.0;
+  static const _locateZoom = 16.0;
 
   static const _alexandriaBoundary = [
     LatLng(31.3144959, 30.0873103),
@@ -90,46 +102,121 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         );
   }
 
+  Future<void> _locateMe() async {
+    final notifier = ref.read(currentLocationProvider.notifier);
+    final messenger = ScaffoldMessenger.of(context);
+
+    final l10n = AppLocalizations.of(context)!;
+
+    try {
+      final point = await notifier.locate();
+      if (!mounted) {
+        return;
+      }
+
+      final target = LatLng(point.latitude, point.longitude);
+      if (!_alexandriaBounds.contains(target)) {
+        notifier.clear();
+
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.locationOutsideArea)));
+
+        return;
+      }
+
+      _controller.move(target, max(_controller.camera.zoom, _locateZoom));
+    } on Failure catch (failure) {
+      if (!mounted) {
+        return;
+      }
+
+      _showLocationFailure(failure, l10n);
+    }
+  }
+
+  void _showLocationFailure(Failure failure, AppLocalizations l10n) {
+    final message = switch (failure) {
+      final LocationFailure location => locationFailureMessage(location, l10n),
+      _ => failureMessage(failure, l10n),
+    };
+
+    final VoidCallback? openSettings = kIsWeb
+        ? null
+        : switch (failure) {
+            LocationServicesDisabled() => Geolocator.openLocationSettings,
+            LocationPermissionDeniedForever() => Geolocator.openAppSettings,
+            _ => null,
+          };
+
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: openSettings == null
+              ? null
+              : SnackBarAction(
+                  label: l10n.openSettings,
+                  onPressed: openSettings,
+                ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final padding = MediaQuery.paddingOf(context);
+
     return Scaffold(
-      body: FlutterMap(
-        mapController: _controller,
-        options: MapOptions(
-          initialCenter: _initialCenter,
-          initialZoom: _initialZoom,
-          cameraConstraint: CameraConstraint.containCenter(
-            bounds: _alexandriaBounds,
-          ),
-          minZoom: 9,
-          onMapReady: () => _updateViewport(_controller.camera),
-          onPositionChanged: (camera, hasGesture) =>
-              _scheduleViewportUpdate(camera),
-        ),
+      body: Stack(
         children: [
-          TileLayer(
-            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
-          ),
-          const RoadsLayer(),
-          RichAttributionWidget(
-            attributions: [
-              TextSourceAttribution(
-                'OpenStreetMap contributors',
-                onTap: () =>
-                    launchUrl(Uri.parse('https://openstreetmap.org/copyright')),
+          FlutterMap(
+            mapController: _controller,
+            options: MapOptions(
+              initialCenter: _initialCenter,
+              initialZoom: _initialZoom,
+              cameraConstraint: CameraConstraint.containCenter(
+                bounds: _alexandriaBounds,
+              ),
+              minZoom: 9,
+              onMapReady: () => _updateViewport(_controller.camera),
+              onPositionChanged: (camera, hasGesture) =>
+                  _scheduleViewportUpdate(camera),
+            ),
+            children: [
+              TileLayer(
+                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
+              ),
+              const RoadsLayer(),
+              const CurrentLocationLayer(),
+              RichAttributionWidget(
+                attributions: [
+                  TextSourceAttribution(
+                    'OpenStreetMap contributors',
+                    onTap: () => launchUrl(
+                      Uri.parse('https://openstreetmap.org/copyright'),
+                    ),
+                  ),
+                ],
+              ),
+              PolygonLayer(
+                invertedFill: Colors.black.withValues(alpha: 0.5),
+                polygons: [
+                  Polygon(
+                    points: _alexandriaBoundary,
+                    color: Colors.transparent,
+                    borderStrokeWidth: 0,
+                  ),
+                ],
               ),
             ],
           ),
-          PolygonLayer(
-            invertedFill: Colors.black.withValues(alpha: 0.5),
-            polygons: [
-              Polygon(
-                points: _alexandriaBoundary,
-                color: Colors.transparent,
-                borderStrokeWidth: 0,
-              ),
-            ],
+          PositionedDirectional(
+            end: 16,
+            bottom: padding.bottom + 16,
+            child: LocateMeButton(onPressed: _locateMe),
           ),
         ],
       ),

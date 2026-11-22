@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -157,4 +158,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csedCredit => 'فريق من CSED 28 · كلية الهندسة';
+
+  @override
+  String get noConnectionFailure => 'لا يتوفر اتصال بالإنترنت.';
+
+  @override
+  String get timeoutFailure => 'انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get requestCancelledFailure => 'تم إلغاء الطلب.';
+
+  @override
+  String get connectionSecurityFailure => 'تعذّر إنشاء اتصال آمن.';
+
+  @override
+  String get unauthorizedFailure =>
+      'انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get forbiddenFailure => 'ليس لديك إذن لتنفيذ هذا الإجراء.';
+
+  @override
+  String get notFoundFailure => 'تعذّر العثور على ما تبحث عنه.';
+
+  @override
+  String get validationFailure =>
+      'يرجى التحقق من البيانات المدخلة والمحاولة مرة أخرى.';
+
+  @override
+  String get rateLimitFailure =>
+      'طلبات كثيرة جدًا. يرجى الانتظار قليلًا ثم المحاولة مرة أخرى.';
+
+  @override
+  String get serverFailure => 'حدث خطأ من جانبنا. يرجى المحاولة لاحقًا.';
+
+  @override
+  String get serializationFailure => 'تعذّر معالجة استجابة الخادم.';
+
+  @override
+  String get unexpectedFailure => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get locateMe => 'حدّد موقعي';
+
+  @override
+  String get locationServicesDisabled =>
+      'خدمات الموقع متوقفة. فعّلها لعرض موقعك.';
+
+  @override
+  String get locationPermissionDenied => 'نحتاج إلى إذن الموقع لعرض مكانك.';
+
+  @override
+  String get locationPermissionDeniedForever =>
+      'إذن الموقع محظور. فعّله من الإعدادات لعرض مكانك.';
+
+  @override
+  String get locationTimeout =>
+      'استغرق تحديد موقعك وقتًا طويلًا. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get locationUnavailable =>
+      'تعذّر تحديد موقعك. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get locationOutsideArea => 'أنت خارج المنطقة التي تغطيها الخريطة.';
+
+  @override
+  String get openSettings => 'الإعدادات';
 }
