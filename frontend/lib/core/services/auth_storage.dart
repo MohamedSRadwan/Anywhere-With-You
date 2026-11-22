@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:frontend/features/login/model/auth_response.dart';
@@ -26,11 +28,7 @@ class AuthStorage {
   Future<StoredAuthData?> getStoredAuthData() async {
     final rawAuthData = await _storage.read(key: _authDataKey);
     if (rawAuthData == null || rawAuthData.isEmpty) return null;
-
-    final parts = rawAuthData.split('|');
-    if (parts.length != 3 || parts.any((part) => part.isEmpty)) return null;
-
-    return StoredAuthData(username: parts[0], email: parts[1], role: parts[2]);
+    return _decode(rawAuthData);
   }
 
   Future<String?> getAccessToken() => _storage.read(key: _accessTokenKey);
@@ -38,9 +36,12 @@ class AuthStorage {
   Future<String?> getRefreshToken() => _storage.read(key: _refreshTokenKey);
 
   Future<void> saveAuthData(AuthResponse authResponse) async {
-    await _storage.write(
-      key: _authDataKey,
-      value: '${authResponse.username}|${authResponse.email}|${authResponse.role}',
+    await _writeAuthData(
+      StoredAuthData(
+        username: authResponse.username,
+        email: authResponse.email,
+        role: authResponse.role,
+      ),
     );
     await _storage.write(
       key: _accessTokenKey,
@@ -52,10 +53,63 @@ class AuthStorage {
     );
   }
 
+  /// Rewrites only the stored username (after a successful profile edit).
+  Future<void> updateUsername(String username) async {
+    final current = await getStoredAuthData();
+    if (current == null) return;
+    await _writeAuthData(
+      StoredAuthData(
+        username: username,
+        email: current.email,
+        role: current.role,
+      ),
+    );
+  }
+
   Future<void> clearAuthData() async {
     await _storage.delete(key: _authDataKey);
     await _storage.delete(key: _accessTokenKey);
     await _storage.delete(key: _refreshTokenKey);
+  }
+
+  Future<void> _writeAuthData(StoredAuthData data) {
+    return _storage.write(
+      key: _authDataKey,
+      value: jsonEncode({
+        'username': data.username,
+        'email': data.email,
+        'role': data.role,
+      }),
+    );
+  }
+
+  /// New format is JSON. Falls back to the legacy `username|email|role`
+  /// format so users who are already logged in stay logged in; their entry
+  /// is rewritten as JSON the next time auth data is saved or updated.
+  StoredAuthData? _decode(String raw) {
+    try {
+      final json = jsonDecode(raw);
+      if (json is Map<String, dynamic>) {
+        final username = json['username'];
+        final email = json['email'];
+        final role = json['role'];
+        if (username is String &&
+            email is String &&
+            role is String &&
+            username.isNotEmpty &&
+            email.isNotEmpty &&
+            role.isNotEmpty) {
+          return StoredAuthData(username: username, email: email, role: role);
+        }
+        return null;
+      }
+    } on FormatException {
+      // Not JSON: try the legacy format below.
+    }
+
+    final parts = raw.split('|');
+    if (parts.length != 3 || parts.any((part) => part.isEmpty)) return null;
+    return StoredAuthData(username: parts[0], email: parts[1], role: parts[2]);
   }
 }
 

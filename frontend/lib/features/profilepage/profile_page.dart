@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'data/profile_repository.dart';
+import 'presentation/user_profile_provider.dart';
+import 'widgets/edit_username_dialog.dart';
 import 'widgets/favorite_places_section.dart';
 import 'widgets/profile_header.dart';
 import 'widgets/profile_menu_card.dart';
@@ -30,6 +33,14 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     // TODO: navigate to contributions
   }
 
+  Future<void> _onEditTap(UserProfile profile) async {
+    final result = await EditUsernameDialog.show(context, profile.username);
+    if (!mounted) return;
+    if (result == EditUsernameResult.sessionExpired) {
+      await _onLogoutTap();
+    }
+  }
+
   Future<void> _onLogoutTap() async {
     if (_isLoggingOut) return;
     setState(() => _isLoggingOut = true);
@@ -44,6 +55,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     } finally {
       ref.invalidate(startupDestinationProvider);
       ref.invalidate(storedAuthDataProvider);
+      // Drop the cached profile so the next account never sees this one's.
+      ref.invalidate(userProfileProvider);
       if (mounted) {
         context.go('/login');
       }
@@ -53,10 +66,27 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final storedAuthData = ref.watch(storedAuthDataProvider);
     final textDirection = Localizations.localeOf(context).languageCode == 'ar'
         ? TextDirection.rtl
         : TextDirection.ltr;
+
+    // A final 401 means the session is dead (refresh already failed and
+    // cleared the stored auth data) or the account was deleted.
+    ref.listen<AsyncValue<UserProfile>>(userProfileProvider, (previous, next) {
+      if (next.hasError && next.error is ProfileUnauthorizedException) {
+        _onLogoutTap();
+      }
+    });
+
+    final profile = ref.watch(userProfileProvider);
+    // Locally stored copy: shown while loading and as a fallback on error.
+    final stored = ref
+        .watch(storedAuthDataProvider)
+        .when<StoredAuthData?>(
+          data: (data) => data,
+          loading: () => null,
+          error: (error, stackTrace) => null,
+        );
 
     return Directionality(
       textDirection: textDirection,
@@ -72,14 +102,21 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   onSettingsTap: () => _onSettingsTap(context),
                 ),
                 const SizedBox(height: 16),
-                storedAuthData.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (error, stackTrace) =>
-                      const UserInfoCard(name: '', email: ''),
-                  data: (authData) => UserInfoCard(
-                    name: authData?.username ?? '',
-                    email: authData?.email ?? '',
+                profile.when(
+                  loading: () => stored == null
+                      ? const Center(child: CircularProgressIndicator())
+                      : UserInfoCard(name: stored.username, email: stored.email),
+                  error: (error, stackTrace) => _ProfileLoadError(
+                    stored: stored,
+                    message: l10n.profileLoadFailed,
+                    retryLabel: l10n.retry,
+                    onRetry: () => ref.invalidate(userProfileProvider),
+                  ),
+                  data: (data) => UserInfoCard(
+                    name: data.username,
+                    email: data.email,
+                    editTooltip: l10n.editProfile,
+                    onEdit: () => _onEditTap(data),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -95,6 +132,46 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ProfileLoadError extends StatelessWidget {
+  const _ProfileLoadError({
+    required this.stored,
+    required this.message,
+    required this.retryLabel,
+    required this.onRetry,
+  });
+
+  final StoredAuthData? stored;
+  final String message;
+  final String retryLabel;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        UserInfoCard(name: stored?.username ?? '', email: stored?.email ?? ''),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                message,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
+              ),
+            ),
+            TextButton(onPressed: onRetry, child: Text(retryLabel)),
+          ],
+        ),
+      ],
     );
   }
 }
