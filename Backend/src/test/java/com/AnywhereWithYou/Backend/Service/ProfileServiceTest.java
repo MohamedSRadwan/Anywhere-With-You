@@ -4,7 +4,7 @@ import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
 import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.exceptions.UserNotFoundException;
-import com.AnywhereWithYou.Backend.Repository.UserRepository;
+import com.AnywhereWithYou.Backend.repository.UserRepository;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -38,7 +38,7 @@ class ProfileServiceTest {
 
     private void stubUserGetters() {
         when(user.getEmail()).thenReturn(EMAIL);
-        when(user.getUsername()).thenReturn("user");
+        when(user.getName()).thenReturn("user");
     }
 
     @Nested
@@ -97,7 +97,7 @@ class ProfileServiceTest {
 
             profileService.updateProfile(EMAIL, new UpdateProfileDTO("  newName  "));
 
-            verify(user).setUsername("newName");
+            verify(user).setName("newName");
         }
 
         @Test
@@ -107,7 +107,7 @@ class ProfileServiceTest {
 
             profileService.updateProfile(EMAIL, new UpdateProfileDTO(null));
 
-            verify(user, never()).setUsername(any());
+            verify(user, never()).setName(any());
         }
 
         @Test
@@ -117,7 +117,7 @@ class ProfileServiceTest {
 
             profileService.updateProfile(EMAIL, new UpdateProfileDTO("newName"));
 
-            verify(user).setUsername("newName");
+            verify(user).setName("newName");
         }
 
         @Test
@@ -127,7 +127,7 @@ class ProfileServiceTest {
 
             profileService.updateProfile(EMAIL, new UpdateProfileDTO(null));
 
-            verify(user, never()).setUsername(any());
+            verify(user, never()).setName(any());
         }
 
         @Test
@@ -160,7 +160,7 @@ class ProfileServiceTest {
 
             profileService.updateProfile(id, new UpdateProfileDTO("  padded "));
 
-            verify(user).setUsername("padded");
+            verify(user).setName("padded");
         }
 
         @Test
@@ -171,7 +171,7 @@ class ProfileServiceTest {
 
             profileService.updateProfile(id, new UpdateProfileDTO(null));
 
-            verify(user, never()).setUsername(any());
+            verify(user, never()).setName(any());
         }
 
         @Test

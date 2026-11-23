@@ -29,7 +29,7 @@ public class User {
     private String email;
 
     @Column(nullable = false, length = 100)
-    private String username;
+    private String name;
 
     @Column(nullable = true, name = "password_hash")
     private String hashedPassword;
@@ -38,7 +38,6 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private AuthenticationProvider authenticationProvider = AuthenticationProvider.LOCAL ;
-
 
     @Builder.Default
     @Enumerated(EnumType.STRING)

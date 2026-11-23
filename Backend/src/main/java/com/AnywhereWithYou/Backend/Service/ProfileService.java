@@ -3,7 +3,7 @@ package com.AnywhereWithYou.Backend.Service;
 import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
 import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.Repository.UserRepository;
+import com.AnywhereWithYou.Backend.repository.UserRepository;
 import com.AnywhereWithYou.Backend.exceptions.UserNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -28,7 +28,7 @@ public class ProfileService {
     @Transactional
     public ProfileDTO  updateProfile(UUID userId,UpdateProfileDTO updateDTO){
         User user = userRepository.findById(userId).orElseThrow(()-> new UserNotFoundException(userId)) ;
-        if(updateDTO.username() != null) user.setUsername(updateDTO.username().trim());
+        if(updateDTO.username() != null) user.setName(updateDTO.username().trim());
         return ProfileDTO.from(user) ;
     }
 
@@ -40,7 +40,7 @@ public class ProfileService {
     @Transactional
     public ProfileDTO updateProfile(String email, UpdateProfileDTO dto) {
         User user = userRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException(email));
-        if (dto.username() != null) user.setUsername(dto.username().trim());
+        if (dto.username() != null) user.setName(dto.username().trim());
         return ProfileDTO.from(user);
     }
 }

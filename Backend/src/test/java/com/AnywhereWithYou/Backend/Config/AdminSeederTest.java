@@ -69,7 +69,7 @@ class AdminSeederTest {
 
         User admin = realUsers.findByEmail(EMAIL);
         assertEquals(Role.ADMIN, admin.getRole());
-        assertEquals(USERNAME, admin.getUsername());
+        assertEquals(USERNAME, admin.getName());
         assertNotEquals(PASSWORD, admin.getHashedPassword());
         assertTrue(bcrypt.matches(PASSWORD, admin.getHashedPassword()));
     }

@@ -13,7 +13,7 @@ import java.util.UUID;
 @Builder
 public class UserDTO {
     private UUID id;
-    private String username;
+    private String name;
     private String email;
     private String role;
     private String status;

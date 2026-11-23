@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Repository;
+package com.AnywhereWithYou.Backend.repository;
 
 import com.AnywhereWithYou.Backend.Entity.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;

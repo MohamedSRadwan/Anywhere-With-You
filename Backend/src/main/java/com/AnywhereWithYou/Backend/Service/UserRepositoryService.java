@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.Repository.UserRepository;
+import com.AnywhereWithYou.Backend.repository.UserRepository;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 
@@ -39,7 +39,7 @@ public class UserRepositoryService implements UserService {
                            AuthenticationProvider authenticationProvider) {
         return userRepository.save(User.builder()
                 .email(normalizeEmail(email))
-                .username(username)
+                .name(username)
                 .hashedPassword(hashedPassword)
                 .authenticationProvider(authenticationProvider)
                 .role(role)
