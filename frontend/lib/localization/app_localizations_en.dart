@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -175,4 +176,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profileUpdateFailed =>
       'Couldn\'t update your profile. Please try again.';
+
+  @override
+  String get noConnectionFailure => 'No internet connection available.';
+
+  @override
+  String get timeoutFailure => 'The request timed out. Please try again.';
+
+  @override
+  String get requestCancelledFailure => 'The request was cancelled.';
+
+  @override
+  String get connectionSecurityFailure =>
+      'Unable to establish a secure connection.';
+
+  @override
+  String get unauthorizedFailure =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get forbiddenFailure =>
+      'You do not have permission to perform this action.';
+
+  @override
+  String get notFoundFailure => 'We could not find what you were looking for.';
+
+  @override
+  String get validationFailure => 'Please check your input and try again.';
+
+  @override
+  String get rateLimitFailure =>
+      'Too many requests. Please wait a moment and try again.';
+
+  @override
+  String get serverFailure =>
+      'Something went wrong on our side. Please try again later.';
+
+  @override
+  String get serializationFailure =>
+      'Unable to process the response from the server.';
+
+  @override
+  String get unexpectedFailure => 'Something went wrong. Please try again.';
+
+  @override
+  String get locateMe => 'Locate me';
+
+  @override
+  String get locationServicesDisabled =>
+      'Location services are turned off. Turn them on to see where you are.';
+
+  @override
+  String get locationPermissionDenied =>
+      'Location permission is needed to show where you are.';
+
+  @override
+  String get locationPermissionDeniedForever =>
+      'Location permission is blocked. Enable it in your settings to see where you are.';
+
+  @override
+  String get locationTimeout =>
+      'Finding your location took too long. Please try again.';
+
+  @override
+  String get locationUnavailable =>
+      'Your location could not be found. Please try again.';
+
+  @override
+  String get locationOutsideArea =>
+      'You are outside the area covered by the map.';
+
+  @override
+  String get openSettings => 'Settings';
 }
