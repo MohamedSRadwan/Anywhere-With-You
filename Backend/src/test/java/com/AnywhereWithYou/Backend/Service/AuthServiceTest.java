@@ -1,6 +1,6 @@
 package com.AnywhereWithYou.Backend.Service;
 
-import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
+import com.AnywhereWithYou.Backend.authentication.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.user.entity.User;
 import com.AnywhereWithYou.Backend.authentication.service.AccessTokenService;
 import com.AnywhereWithYou.Backend.authentication.service.AuthService;

@@ -15,7 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
-import com.AnywhereWithYou.Backend.Config.SecurityConfig;
+import com.AnywhereWithYou.Backend.authentication.config.SecurityConfig;
 import com.AnywhereWithYou.Backend.authentication.service.JwtAuthFilter;
 import com.AnywhereWithYou.Backend.road.exception.InvalidTileCoordinateException;
 import com.AnywhereWithYou.Backend.road.model.TileCoordinate;

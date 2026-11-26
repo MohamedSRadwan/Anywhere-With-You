@@ -1,8 +1,9 @@
 package com.AnywhereWithYou.Backend.Controller;
 
-import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
-import com.AnywhereWithYou.Backend.DTO.LoginDTO;
-import com.AnywhereWithYou.Backend.DTO.RefreshTokenDTO;
+import com.AnywhereWithYou.Backend.authentication.DTO.AuthResponseDTO;
+import com.AnywhereWithYou.Backend.authentication.DTO.LoginDTO;
+import com.AnywhereWithYou.Backend.authentication.DTO.RefreshTokenDTO;
+import com.AnywhereWithYou.Backend.authentication.controller.LoginController;
 import com.AnywhereWithYou.Backend.user.entity.User;
 import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.user.enums.Role;

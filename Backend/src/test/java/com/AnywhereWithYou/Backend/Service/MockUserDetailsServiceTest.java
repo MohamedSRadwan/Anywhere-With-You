@@ -1,10 +1,12 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.user.enums.Role;
 import com.AnywhereWithYou.Backend.user.enums.Status;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
 import com.AnywhereWithYou.Backend.user.service.MockUserDetailsService;
+import com.AnywhereWithYou.Backend.user.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -25,31 +27,31 @@ class MockUserDetailsServiceTest {
     private MockUserData mockUserData;
 
     private static User user(String email, String username, String password, Role role) {
-        return new User(null, email, username, password, role, Status.ACTIVATED, null, null);
+        return new User(null, email, username, password, AuthenticationProvider.LOCAL, role, Status.ACTIVATED, null, null);
     }
 
     @Test
     void getUserDetailsByEmailDelegatesToDataStore() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         User user = user("user@example.com", "test_user", "hashed-password", Role.USER);
         when(mockUserData.findByEmail("USER@example.com")).thenReturn(user);
 
-        assertSame(user, service.getUserDetailsByEmail("USER@example.com"));
+        assertSame(user, service.findByEmail("USER@example.com"));
         verify(mockUserData).findByEmail("USER@example.com");
     }
 
     @Test
     void doesUserExistDelegatesToDataStore() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.containsEmail("user@example.com")).thenReturn(true);
 
-        assertTrue(service.doesUserExist("user@example.com"));
+        assertTrue(service.existsByEmail("user@example.com"));
         verify(mockUserData).containsEmail("user@example.com");
     }
 
     @Test
     void createUserStoresAUserWithTheRequestedRole() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         User storedUser = user("user@example.com", "test_user", "hashed-password", Role.USER);
         when(mockUserData.addUser(any(User.class))).thenReturn(storedUser);
 
@@ -58,14 +60,14 @@ class MockUserDetailsServiceTest {
         assertSame(storedUser, result);
         verify(mockUserData).addUser(argThat(user ->
                 user.getEmail().equals("user@example.com")
-                        && user.getUsername().equals("test_user")
+                        && user.getName().equals("test_user")
                         && user.getHashedPassword().equals("hashed-password")
                         && user.getRole() == Role.USER));
     }
 
     @Test
     void createUserHonoursAdminRole() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.addUser(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
 
         User result = service.createUser("admin@awy.local", "admin", "hashed-password", Role.ADMIN);
@@ -76,9 +78,9 @@ class MockUserDetailsServiceTest {
 
     @Test
     void doesUserExistReturnsFalseWhenDataStoreDoesNotContainEmail() {
-        UserDetailsService service = new MockUserDetailsService(mockUserData);
+        UserService service = new MockUserDetailsService(mockUserData);
         when(mockUserData.containsEmail("missing@example.com")).thenReturn(false);
 
-        assertFalse(service.doesUserExist("missing@example.com"));
+        assertFalse(service.existsByEmail("missing@example.com"));
     }
 }
