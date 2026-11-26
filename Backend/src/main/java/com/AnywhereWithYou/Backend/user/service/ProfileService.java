@@ -1,9 +1,9 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.user.service;
 
-import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
-import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.repository.UserRepository;
+import com.AnywhereWithYou.Backend.user.dto.ProfileDTO;
+import com.AnywhereWithYou.Backend.user.dto.UpdateProfileDTO;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.repository.UserRepository;
 import com.AnywhereWithYou.Backend.exceptions.UserNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;

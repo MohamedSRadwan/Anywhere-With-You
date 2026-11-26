@@ -6,7 +6,7 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.user.entity.User;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;

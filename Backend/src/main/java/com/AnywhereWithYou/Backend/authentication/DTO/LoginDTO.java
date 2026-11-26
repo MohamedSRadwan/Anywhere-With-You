@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.DTO;
+package com.AnywhereWithYou.Backend.authentication.DTO;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

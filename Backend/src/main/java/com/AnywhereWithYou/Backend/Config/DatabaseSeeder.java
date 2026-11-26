@@ -1,10 +1,10 @@
 package com.AnywhereWithYou.Backend.Config;
 
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.repository.UserRepository;
-import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.enums.Status;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.repository.UserRepository;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.user.enums.Status;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;

@@ -1,8 +1,8 @@
 package com.AnywhereWithYou.Backend.Service;
 
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.enums.Status;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.user.enums.Status;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import org.junit.jupiter.api.Test;

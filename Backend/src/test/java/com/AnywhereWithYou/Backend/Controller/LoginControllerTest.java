@@ -3,11 +3,11 @@ package com.AnywhereWithYou.Backend.Controller;
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.DTO.LoginDTO;
 import com.AnywhereWithYou.Backend.DTO.RefreshTokenDTO;
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.enums.Status;
-import com.AnywhereWithYou.Backend.Service.UserService;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.user.enums.Status;
+import com.AnywhereWithYou.Backend.user.service.UserService;
 import com.AnywhereWithYou.Backend.authentication.service.AuthService;
 
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,7 @@
-package com.AnywhereWithYou.Backend.repository;
+package com.AnywhereWithYou.Backend.user.repository;
 
-import com.AnywhereWithYou.Backend.DTO.UserDTO;
-import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.user.dto.UserDTO;
+import com.AnywhereWithYou.Backend.user.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

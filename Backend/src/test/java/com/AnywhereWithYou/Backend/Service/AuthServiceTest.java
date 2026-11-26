@@ -1,13 +1,14 @@
 package com.AnywhereWithYou.Backend.Service;
 
 import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
-import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.user.entity.User;
 import com.AnywhereWithYou.Backend.authentication.service.AccessTokenService;
 import com.AnywhereWithYou.Backend.authentication.service.AuthService;
 import com.AnywhereWithYou.Backend.authentication.service.RefreshTokenService;
-import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.enums.Status;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.user.enums.Status;
+import com.AnywhereWithYou.Backend.user.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

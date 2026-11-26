@@ -1,8 +1,8 @@
-package com.AnywhereWithYou.Backend.Controller;
+package com.AnywhereWithYou.Backend.user.controller;
 
-import com.AnywhereWithYou.Backend.DTO.ProfileDTO;
-import com.AnywhereWithYou.Backend.DTO.UpdateProfileDTO;
-import com.AnywhereWithYou.Backend.Service.ProfileService;
+import com.AnywhereWithYou.Backend.user.dto.ProfileDTO;
+import com.AnywhereWithYou.Backend.user.dto.UpdateProfileDTO;
+import com.AnywhereWithYou.Backend.user.service.ProfileService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;

@@ -6,8 +6,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.Service.UserService;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.service.UserService;
 import com.AnywhereWithYou.Backend.authentication.DTO.AuthResponseDTO;
 
 @Service

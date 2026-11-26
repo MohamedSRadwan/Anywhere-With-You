@@ -1,8 +1,8 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.user.service;
 
-import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.user.entity.User;
 
 public interface UserService {
     User findByEmail(String email);

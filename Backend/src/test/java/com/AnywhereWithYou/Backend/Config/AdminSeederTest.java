@@ -1,10 +1,10 @@
 package com.AnywhereWithYou.Backend.Config;
 
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.enums.Role;
 import com.AnywhereWithYou.Backend.Mock.MockUserData;
-import com.AnywhereWithYou.Backend.Service.MockUserDetailsService;
-import com.AnywhereWithYou.Backend.Service.UserService;
+import com.AnywhereWithYou.Backend.user.service.MockUserDetailsService;
+import com.AnywhereWithYou.Backend.user.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

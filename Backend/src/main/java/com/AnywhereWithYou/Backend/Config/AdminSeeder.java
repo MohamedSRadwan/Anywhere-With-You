@@ -1,7 +1,7 @@
 package com.AnywhereWithYou.Backend.Config;
 
-import com.AnywhereWithYou.Backend.Service.UserService;
-import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.user.service.UserService;
+import com.AnywhereWithYou.Backend.user.enums.Role;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;

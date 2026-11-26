@@ -1,6 +1,6 @@
-package com.AnywhereWithYou.Backend.repository;
+package com.AnywhereWithYou.Backend.authentication.repository;
 
-import com.AnywhereWithYou.Backend.Entity.RefreshToken;
+import com.AnywhereWithYou.Backend.authentication.entity.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

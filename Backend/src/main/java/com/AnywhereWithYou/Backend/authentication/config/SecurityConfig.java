@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Config;
+package com.AnywhereWithYou.Backend.authentication.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.DTO;
+package com.AnywhereWithYou.Backend.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

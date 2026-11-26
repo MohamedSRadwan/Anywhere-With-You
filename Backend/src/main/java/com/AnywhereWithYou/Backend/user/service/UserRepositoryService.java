@@ -1,14 +1,16 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.user.service;
 
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.repository.UserRepository;
-import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Role;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.repository.UserRepository;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.user.enums.Role;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 
 import java.util.Locale;
 
+@Primary
 @Service
 public class UserRepositoryService implements UserService {
 

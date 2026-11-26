@@ -1,9 +1,9 @@
 package com.AnywhereWithYou.Backend.Mock;
 
-import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.enums.Status;
-import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.user.enums.AuthenticationProvider;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.user.enums.Status;
+import com.AnywhereWithYou.Backend.user.entity.User;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;

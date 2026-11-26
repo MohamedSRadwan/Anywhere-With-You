@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.exception;
+package com.AnywhereWithYou.Backend.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException {
 

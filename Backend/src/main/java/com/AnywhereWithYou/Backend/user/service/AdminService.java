@@ -1,11 +1,11 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.user.service;
 
-import com.AnywhereWithYou.Backend.DTO.UserDTO;
-import com.AnywhereWithYou.Backend.Entity.User;
-import com.AnywhereWithYou.Backend.enums.Role;
-import com.AnywhereWithYou.Backend.exception.ResourceNotFoundException;
-import com.AnywhereWithYou.Backend.mapper.UserMapper;
-import com.AnywhereWithYou.Backend.repository.UserRepository;
+import com.AnywhereWithYou.Backend.user.dto.UserDTO;
+import com.AnywhereWithYou.Backend.user.entity.User;
+import com.AnywhereWithYou.Backend.user.enums.Role;
+import com.AnywhereWithYou.Backend.exceptions.ResourceNotFoundException;
+import com.AnywhereWithYou.Backend.user.mapper.UserMapper;
+import com.AnywhereWithYou.Backend.user.repository.UserRepository;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

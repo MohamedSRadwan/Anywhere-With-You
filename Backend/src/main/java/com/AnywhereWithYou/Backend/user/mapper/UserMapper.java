@@ -1,7 +1,7 @@
-package com.AnywhereWithYou.Backend.mapper;
+package com.AnywhereWithYou.Backend.user.mapper;
 
-import com.AnywhereWithYou.Backend.DTO.UserDTO;
-import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.user.dto.UserDTO;
+import com.AnywhereWithYou.Backend.user.entity.User;
 
 import org.mapstruct.Mapper;
 

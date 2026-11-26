@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.enums;
+package com.AnywhereWithYou.Backend.user.enums;
 
 public enum Role {
     USER,
