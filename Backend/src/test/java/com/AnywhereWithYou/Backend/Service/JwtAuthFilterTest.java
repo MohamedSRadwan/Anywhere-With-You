@@ -8,6 +8,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.AnywhereWithYou.Backend.authentication.service.AccessTokenService;
+import com.AnywhereWithYou.Backend.authentication.service.JwtAuthFilter;
+
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)

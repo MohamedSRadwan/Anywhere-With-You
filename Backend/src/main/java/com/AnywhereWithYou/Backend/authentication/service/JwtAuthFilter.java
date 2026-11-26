@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.authentication.service;
 
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+
 import io.jsonwebtoken.Claims;
 import java.io.IOException;
 import java.util.List;

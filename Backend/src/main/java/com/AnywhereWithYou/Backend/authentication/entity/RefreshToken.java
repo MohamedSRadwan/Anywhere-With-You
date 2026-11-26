@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Entity;
+package com.AnywhereWithYou.Backend.authentication.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

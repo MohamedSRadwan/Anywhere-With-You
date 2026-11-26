@@ -7,8 +7,9 @@ import com.AnywhereWithYou.Backend.Entity.User;
 import com.AnywhereWithYou.Backend.enums.AuthenticationProvider;
 import com.AnywhereWithYou.Backend.enums.Role;
 import com.AnywhereWithYou.Backend.enums.Status;
-import com.AnywhereWithYou.Backend.Service.AuthService;
 import com.AnywhereWithYou.Backend.Service.UserService;
+import com.AnywhereWithYou.Backend.authentication.service.AuthService;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;

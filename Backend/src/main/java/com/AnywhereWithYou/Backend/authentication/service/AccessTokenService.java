@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.authentication.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

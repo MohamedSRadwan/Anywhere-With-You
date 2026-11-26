@@ -1,4 +1,4 @@
-package com.AnywhereWithYou.Backend.Service;
+package com.AnywhereWithYou.Backend.authentication.service;
 
 import org.springframework.http.HttpStatus;
 import org.slf4j.Logger;
@@ -6,8 +6,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.AnywhereWithYou.Backend.DTO.AuthResponseDTO;
 import com.AnywhereWithYou.Backend.Entity.User;
+import com.AnywhereWithYou.Backend.Service.UserService;
+import com.AnywhereWithYou.Backend.authentication.DTO.AuthResponseDTO;
 
 @Service
 public class AuthService {
@@ -31,7 +32,7 @@ public class AuthService {
         return new AuthResponseDTO(
                 accessTokenService.generateToken(user),
                 refreshTokenService.create(user.getEmail()),
-                user.getUsername(),
+                user.getName(),
                 user.getEmail(),
                 user.getRole().name());
     }

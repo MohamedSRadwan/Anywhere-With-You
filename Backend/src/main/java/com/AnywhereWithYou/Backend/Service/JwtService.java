@@ -25,7 +25,7 @@ public class JwtService {
      */
     public String generateToken(User ud) {
         return Jwts.builder()
-                .setSubject(ud.getUsername())
+                .setSubject(ud.getName())
                 .claim("role", ud.getRole()) // make sure this line don't cause errors 
                 .signWith(SECRET_KEY)
                 .compact();
