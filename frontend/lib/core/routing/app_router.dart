@@ -1,3 +1,7 @@
+import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_map_form_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/screens/contribution_success_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/widgets/mode_segmented_switcher.dart';
 import 'package:anywhere_with_you/features/home/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -18,6 +22,19 @@ final GoRouter appRouter = GoRouter(
       path: '/settings',
       builder: (context, state) => const SettingsPage(),
     ),
+    GoRoute(
+      path: '/contribute/map-form',
+      builder: (context, state) {
+        final mode = state.extra is ContributeMapMode
+            ? state.extra! as ContributeMapMode
+            : ContributeMapMode.route;
+        return ContributeMapFormScreen(initialMode: mode);
+      },
+    ),
+    GoRoute(
+      path: '/contribute/success',
+      builder: (context, state) => const ContributionSuccessScreen(),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
@@ -35,14 +52,11 @@ final GoRouter appRouter = GoRouter(
         ),
 
         // Contribute branch
-        // I feel that we don't need a contribute page, and it can be moved to profile
-        // Maybe a better page would be favourite locations
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: '/contribute',
-              builder: (context, state) =>
-                  const _PlaceholderPage(title: 'Contribute'),
+              builder: (context, state) => const ContributeScreen(),
             ),
           ],
         ),
@@ -60,18 +74,6 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
-
-// Temporary pages until the actual screens are ready.
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text(title)));
-  }
-}
 
 class AppRouterHost extends StatelessWidget {
   const AppRouterHost({super.key});

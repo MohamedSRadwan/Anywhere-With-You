@@ -41,7 +41,7 @@ class LanguageCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'Language',
+                l10n.languageAltLabel,
                 textAlign: TextAlign.start,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.secondaryText,
@@ -61,14 +61,14 @@ class LanguageCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _LanguageOption(
-                    label: 'العربية',
+                    label: l10n.arabicLanguageName,
                     isSelected: selected == AppLanguage.arabic,
                     onTap: () => onChanged(AppLanguage.arabic),
                   ),
                 ),
                 Expanded(
                   child: _LanguageOption(
-                    label: 'English',
+                    label: l10n.englishLanguageName,
                     isSelected: selected == AppLanguage.english,
                     onTap: () => onChanged(AppLanguage.english),
                   ),

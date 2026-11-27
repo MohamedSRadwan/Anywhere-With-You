@@ -28,7 +28,7 @@ Future<void> main() async {
   final locale = await AppPreferences().getLocale();
   runApp(
     ProviderScope(
-      overrides: [localeProvider.overrideWithValue(locale)],
+      overrides: [localeProvider.overrideWith(() => LocaleNotifier(locale))],
       child: const MyApp(),
     ),
   );

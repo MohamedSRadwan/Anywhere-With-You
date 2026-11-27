@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:anywhere_with_you/app.dart';
+import 'package:anywhere_with_you/core/routing/app_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -14,6 +16,8 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues({'onboarding_completed': true});
+    FlutterSecureStorage.setMockInitialValues({});
+    appRouter.go('/startup');
   });
 
   testWidgets('shows sign in form and opens sign up page', (tester) async {
@@ -23,18 +27,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome back'), findsOneWidget);
-    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Sign In'), findsOneWidget);
     expect(find.text('Email'), findsOneWidget);
 
-    final createAccount = find.text('Create a new account');
+    final createAccount = find.text('Sign Up');
     await tester.ensureVisible(createAccount);
     await tester.tap(createAccount);
     await tester.pumpAndSettle();
 
-    expect(find.text('Create your account'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
     expect(find.text('Username'), findsOneWidget);
     expect(find.text('Email'), findsOneWidget);
-    expect(find.text('Create account'), findsOneWidget);
+    expect(find.text('Sign Up'), findsOneWidget);
   });
 
   testWidgets('validates required credentials', (tester) async {
@@ -43,7 +47,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.text('Sign In'));
     await tester.pumpAndSettle();
 
     expect(find.text('Enter your email.'), findsOneWidget);

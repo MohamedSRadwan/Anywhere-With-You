@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/services/onboarding_storage.dart';
 import 'package:anywhere_with_you/core/splash-screen/on_boarding_screen.dart';
-import 'package:anywhere_with_you/features/login/view/login_page.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -59,7 +59,98 @@ class _StartupLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    final theme = Theme.of(context);
+    final colors = theme.extension<AppThemeColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final backgroundColor = theme.brightness == Brightness.dark
+        ? theme.scaffoldBackgroundColor
+        : Colors.white;
+
+    return Scaffold(
+      backgroundColor: backgroundColor,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const Spacer(),
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    'assets/images/anywhere_with_you.jpeg',
+                    width: 180,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 28),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: SizedBox(
+                      width: 110,
+                      height: 4,
+                      child: LinearProgressIndicator(
+                        backgroundColor: colors.surfaceVariant,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          colors.accent,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 24, left: 24, right: 24),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      Icons.groups_outlined,
+                      size: 20,
+                      color: colors.primaryIcon,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.madeInAlexandria,
+                          textAlign: TextAlign.start,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: 12,
+                            color: colors.secondaryText,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.csedCredit,
+                          textAlign: TextAlign.start,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: colors.primaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -73,7 +164,10 @@ class _StartupError extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: FilledButton(onPressed: onRetry, child: Text(retryLabel)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: FilledButton(onPressed: onRetry, child: Text(retryLabel)),
+        ),
       ),
     );
   }

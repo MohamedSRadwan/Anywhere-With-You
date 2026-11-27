@@ -71,7 +71,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final themeMode = ref.watch(themeModeProvider);
-    final locale = ref.watch(localeProvider);
+    final locale = ref.watch(localeProvider) ?? Localizations.localeOf(context);
+    final isDarkMode =
+        themeMode == ThemeMode.dark ||
+        (themeMode == ThemeMode.system &&
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
     return Directionality(
       textDirection: locale.languageCode == 'ar'
@@ -97,7 +101,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 ),
                 const SizedBox(height: 16),
                 SettingsOptionsCard(
-                  isDarkMode: themeMode == ThemeMode.dark,
+                  isDarkMode: isDarkMode,
                   notificationsEnabled: _notificationsEnabled,
                   version: 'v1.0',
                   onDarkModeChanged: _onDarkModeChanged,

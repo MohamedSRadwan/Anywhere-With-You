@@ -54,7 +54,7 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.home,
+                currentIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
                 size: 24,
                 color: currentIndex == 0
                     ? theme.colorScheme.onPrimary
@@ -75,7 +75,7 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.add,
+                Icons.add_rounded,
                 size: 24,
                 color: currentIndex == 1
                     ? theme.colorScheme.onPrimary
@@ -96,7 +96,7 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.person,
+                currentIndex == 2 ? Icons.person_rounded : Icons.person_outline_rounded,
                 size: 24,
                 color: currentIndex == 2
                     ? theme.colorScheme.onPrimary

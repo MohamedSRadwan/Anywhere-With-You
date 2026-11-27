@@ -167,6 +167,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: Stack(
@@ -194,7 +195,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               RichAttributionWidget(
                 attributions: [
                   TextSourceAttribution(
-                    'OpenStreetMap contributors',
+                    l10n.osmContributors,
                     onTap: () => launchUrl(
                       Uri.parse('https://openstreetmap.org/copyright'),
                     ),

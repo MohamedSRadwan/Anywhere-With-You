@@ -30,7 +30,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
   }
 
   void _onContributionsTap() {
-    // TODO: navigate to contributions
+    context.go('/contribute');
   }
 
   Future<void> _onEditTap(UserProfile profile) async {

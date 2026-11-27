@@ -26,7 +26,7 @@ class MyApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
-      locale: locale,
+      locale: this.locale ?? locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: (deviceLocale, supportedLocales) {
         if (deviceLocale == null) return supportedLocales.first;
