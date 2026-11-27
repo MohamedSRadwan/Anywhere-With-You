@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:frontend/features/home/domain/entities/geo_bounds.dart';
-import 'package:frontend/features/home/domain/entities/tile_coordinate.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.dart';
 
 abstract final class TileService {
   static const double maximumLatitude = 85.0511287798;

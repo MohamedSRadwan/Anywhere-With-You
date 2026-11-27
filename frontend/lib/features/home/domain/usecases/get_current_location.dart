@@ -1,5 +1,5 @@
-import 'package:frontend/features/home/domain/entities/geo_point.dart';
-import 'package:frontend/features/home/domain/repositories/location_repository.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/home/domain/repositories/location_repository.dart';
 
 class GetCurrentLocation {
   const GetCurrentLocation(this._repository);

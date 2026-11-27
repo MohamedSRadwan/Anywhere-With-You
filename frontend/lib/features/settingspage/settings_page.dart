@@ -7,11 +7,11 @@ import 'widgets/settings_header.dart';
 import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/themes/theme_provider.dart';
-import 'package:frontend/core/services/app_preferences.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
-import 'package:frontend/features/login/model/auth_repository.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/themes/theme_provider.dart';
+import 'package:anywhere_with_you/core/services/app_preferences.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {

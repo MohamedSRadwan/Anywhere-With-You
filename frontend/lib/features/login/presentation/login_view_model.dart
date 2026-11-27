@@ -1,7 +1,7 @@
 import 'dart:developer' as developer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/features/login/model/auth_repository.dart';
-import 'package:frontend/features/login/model/auth_state.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/features/login/model/auth_state.dart';
 
 final loginViewModelProvider = NotifierProvider<LoginViewModel, AuthState>(
   LoginViewModel.new,

@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:frontend/features/home/domain/entities/geo_bounds.dart';
-import 'package:frontend/features/home/domain/entities/tile_coordinate.dart';
-import 'package:frontend/features/home/domain/services/tile_service.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.dart';
+import 'package:anywhere_with_you/features/home/domain/services/tile_service.dart';
 
 final class GetVisibleTiles {
   const GetVisibleTiles({

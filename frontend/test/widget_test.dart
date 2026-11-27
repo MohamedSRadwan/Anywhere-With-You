@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:frontend/app.dart';
+import 'package:anywhere_with_you/app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

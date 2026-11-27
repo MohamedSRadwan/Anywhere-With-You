@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:frontend/core/errors/failure.dart';
-import 'package:frontend/core/errors/dio_failure_mapper.dart';
-import 'package:frontend/features/home/data/datasources/road_remote_data_source.dart';
-import 'package:frontend/features/home/domain/entities/road.dart';
-import 'package:frontend/features/home/domain/entities/tile_coordinate.dart';
-import 'package:frontend/features/home/domain/repositories/road_repository.dart';
+import 'package:anywhere_with_you/core/errors/failure.dart';
+import 'package:anywhere_with_you/core/errors/dio_failure_mapper.dart';
+import 'package:anywhere_with_you/features/home/data/datasources/road_remote_data_source.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/road.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.dart';
+import 'package:anywhere_with_you/features/home/domain/repositories/road_repository.dart';
 
 final class RoadRepositoryImpl implements RoadRepository {
   const RoadRepositoryImpl(this._remote);

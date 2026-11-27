@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:frontend/features/login/model/auth_response.dart';
+import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 
 final authStorageProvider = Provider<AuthStorage>((ref) => AuthStorage());
 

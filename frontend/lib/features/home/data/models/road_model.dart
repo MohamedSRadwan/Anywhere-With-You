@@ -1,5 +1,5 @@
-import 'package:frontend/features/home/domain/entities/geo_point.dart';
-import 'package:frontend/features/home/domain/entities/road.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/road.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'road_model.freezed.dart';

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 
 abstract final class DarkTheme {
   static const primary = Color(0xFF63C4E0);

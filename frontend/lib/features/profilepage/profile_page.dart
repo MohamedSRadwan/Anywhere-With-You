@@ -8,10 +8,10 @@ import 'widgets/profile_header.dart';
 import 'widgets/profile_menu_card.dart';
 import 'widgets/user_info_card.dart';
 import 'package:go_router/go_router.dart';
-import 'package:frontend/localization/app_localizations.dart';
-import 'package:frontend/core/services/auth_storage.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
-import 'package:frontend/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'dart:developer' as developer;
 

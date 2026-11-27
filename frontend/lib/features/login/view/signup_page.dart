@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/features/login/model/auth_state.dart';
-import 'package:frontend/features/login/presentation/signup_view_model.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/features/login/model/auth_state.dart';
+import 'package:anywhere_with_you/features/login/presentation/signup_view_model.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
   const SignupPage({super.key});

@@ -1,0 +1,51 @@
+package com.sweetpotato.anywherewithyou.user.service;
+
+import com.sweetpotato.anywherewithyou.user.dto.ProfileDTO;
+import com.sweetpotato.anywherewithyou.user.dto.UpdateProfileDTO;
+import com.sweetpotato.anywherewithyou.user.entity.User;
+import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
+import com.sweetpotato.anywherewithyou.user.exception.UserNotFoundException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.UUID;
+
+@Service
+public class ProfileService {
+	private UserRepository userRepository;
+
+	public ProfileService(UserRepository userRepository) {
+		this.userRepository = userRepository;
+	}
+
+
+	// TODO : Settle for an exception
+	public ProfileDTO getProfile(UUID userId) {
+		User user = userRepository.findById(userId)
+				.orElseThrow(() -> new UserNotFoundException(userId));
+		return ProfileDTO.from(user);
+	}
+
+	@Transactional
+	public ProfileDTO updateProfile(UUID userId, UpdateProfileDTO updateDTO) {
+		User user = userRepository.findById(userId)
+				.orElseThrow(() -> new UserNotFoundException(userId));
+		if (updateDTO.username() != null)
+			user.setName(updateDTO.username().trim());
+		return ProfileDTO.from(user);
+	}
+
+	public ProfileDTO getProfile(String email) {
+		User user = userRepository.findByEmail(email)
+				.orElseThrow(() -> new UserNotFoundException(email));
+		return ProfileDTO.from(user);
+	}
+
+	@Transactional
+	public ProfileDTO updateProfile(String email, UpdateProfileDTO dto) {
+		User user = userRepository.findByEmail(email)
+				.orElseThrow(() -> new UserNotFoundException(email));
+		if (dto.username() != null)
+			user.setName(dto.username().trim());
+		return ProfileDTO.from(user);
+	}
+}

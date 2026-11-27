@@ -1,14 +1,14 @@
-import 'package:frontend/core/API/api_client.dart';
-import 'package:frontend/features/home/data/datasources/road_remote_data_source.dart';
-import 'package:frontend/features/home/data/repositories/road_repository_impl.dart';
-import 'package:frontend/features/home/domain/entities/road.dart';
-import 'package:frontend/features/home/domain/entities/tile_coordinate.dart';
-import 'package:frontend/features/home/domain/repositories/road_repository.dart';
-import 'package:frontend/features/home/domain/usecases/get_roads_in_tile.dart';
-import 'package:frontend/features/home/domain/usecases/get_visible_tiles.dart';
-import 'package:frontend/features/home/presentation/states/map_viewport.dart';
-import 'package:frontend/features/home/presentation/states/visible_roads.dart';
-import 'package:frontend/features/home/presentation/states/visible_tiles.dart';
+import 'package:anywhere_with_you/core/api/api_client.dart';
+import 'package:anywhere_with_you/features/home/data/datasources/road_remote_data_source.dart';
+import 'package:anywhere_with_you/features/home/data/repositories/road_repository_impl.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/road.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.dart';
+import 'package:anywhere_with_you/features/home/domain/repositories/road_repository.dart';
+import 'package:anywhere_with_you/features/home/domain/usecases/get_roads_in_tile.dart';
+import 'package:anywhere_with_you/features/home/domain/usecases/get_visible_tiles.dart';
+import 'package:anywhere_with_you/features/home/presentation/states/map_viewport.dart';
+import 'package:anywhere_with_you/features/home/presentation/states/visible_roads.dart';
+import 'package:anywhere_with_you/features/home/presentation/states/visible_tiles.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'roads_providers.g.dart';

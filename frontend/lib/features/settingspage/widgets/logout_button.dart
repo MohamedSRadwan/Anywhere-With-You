@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key, required this.onPressed});

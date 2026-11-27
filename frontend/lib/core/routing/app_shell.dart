@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 class AppShell extends StatelessWidget {
   /// A Shell is something common that is displayed across many different pages

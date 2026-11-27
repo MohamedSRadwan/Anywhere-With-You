@@ -1,8 +1,8 @@
 // lib/features/profilepage/data/profile_repository.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/API/api_client.dart';
-import 'package:frontend/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/core/api/api_client.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 
 final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
   // Reuse the ApiClient owned by AuthRepository so token refresh stays

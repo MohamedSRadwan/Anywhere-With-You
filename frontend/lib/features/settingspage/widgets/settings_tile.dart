@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 
 /// One row of a settings card: icon, label, and a trailing widget
 /// (switch, version text, chevron...).

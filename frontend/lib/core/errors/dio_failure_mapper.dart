@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:frontend/core/errors/failure.dart';
+import 'package:anywhere_with_you/core/errors/failure.dart';
 
 Failure mapDioExceptionToFailure(
   DioException exception, [

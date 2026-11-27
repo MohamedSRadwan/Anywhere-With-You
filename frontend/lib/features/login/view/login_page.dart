@@ -4,19 +4,19 @@ import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
-import 'package:frontend/features/login/model/auth_state.dart';
-import 'package:frontend/features/login/model/auth_response.dart';
-import 'package:frontend/features/login/presentation/login_view_model.dart';
-import 'package:frontend/features/login/model/google_auth_service.dart';
-import 'package:frontend/core/services/auth_storage.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/features/login/model/auth_state.dart';
+import 'package:anywhere_with_you/features/login/model/auth_response.dart';
+import 'package:anywhere_with_you/features/login/presentation/login_view_model.dart';
+import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:frontend/features/login/widgets/google_sign_in_button.dart'
-    if (dart.library.js_interop) 'package:frontend/features/login/widgets/google_sign_in_button_web.dart'
+import 'package:anywhere_with_you/features/login/widgets/google_sign_in_button.dart'
+    if (dart.library.js_interop) 'package:anywhere_with_you/features/login/widgets/google_sign_in_button_web.dart'
     as google_sign_in_button;
 import 'package:go_router/go_router.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});

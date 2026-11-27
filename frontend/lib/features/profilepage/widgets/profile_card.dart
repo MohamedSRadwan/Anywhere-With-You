@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 
 /// White (themed) rounded card used by every section of the profile page.
 class ProfileCard extends StatelessWidget {
