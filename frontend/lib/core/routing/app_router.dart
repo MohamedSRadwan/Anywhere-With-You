@@ -1,7 +1,7 @@
-import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_map_form_screen.dart';
-import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_screen.dart';
-import 'package:anywhere_with_you/features/contribute/presentation/screens/contribution_success_screen.dart';
-import 'package:anywhere_with_you/features/contribute/presentation/widgets/mode_segmented_switcher.dart';
+// import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_map_form_screen.dart';
+// import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_screen.dart';
+// import 'package:anywhere_with_you/features/contribute/presentation/screens/contribution_success_screen.dart';
+// import 'package:anywhere_with_you/features/contribute/presentation/widgets/mode_segmented_switcher.dart';
 import 'package:anywhere_with_you/features/home/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -22,19 +22,19 @@ final GoRouter appRouter = GoRouter(
       path: '/settings',
       builder: (context, state) => const SettingsPage(),
     ),
-    GoRoute(
-      path: '/contribute/map-form',
-      builder: (context, state) {
-        final mode = state.extra is ContributeMapMode
-            ? state.extra! as ContributeMapMode
-            : ContributeMapMode.route;
-        return ContributeMapFormScreen(initialMode: mode);
-      },
-    ),
-    GoRoute(
-      path: '/contribute/success',
-      builder: (context, state) => const ContributionSuccessScreen(),
-    ),
+    // GoRoute(
+    //   path: '/contribute/map-form',
+    //   builder: (context, state) {
+    //     final mode = state.extra is ContributeMapMode
+    //         ? state.extra! as ContributeMapMode
+    //         : ContributeMapMode.route;
+    //     return ContributeMapFormScreen(initialMode: mode);
+    //   },
+    // ),
+    // GoRoute(
+    //   path: '/contribute/success',
+    //   builder: (context, state) => const ContributionSuccessScreen(),
+    // ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
@@ -52,14 +52,14 @@ final GoRouter appRouter = GoRouter(
         ),
 
         // Contribute branch
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/contribute',
-              builder: (context, state) => const ContributeScreen(),
-            ),
-          ],
-        ),
+        // StatefulShellBranch(
+        //   routes: [
+        //     GoRoute(
+        //       path: '/contribute',
+        //       builder: (context, state) => const ContributeScreen(),
+        //     ),
+        //   ],
+        // ),
 
         // Profile branch
         StatefulShellBranch(
