@@ -5,97 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3194f054-e314-4dda-9207-8d53b979a621" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Config/DatabaseSeeder.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Controller/ProfileController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/DTO/ProfileDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/DTO/RefreshTokenDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/DTO/UpdateProfileDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Entity/RefreshToken.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/AccessTokenService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/AuthService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/DatabaseUserDetailsService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/ProfileService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/RefreshTokenService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/UserRepositoryService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/UserService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/enums/AuthenticationProvider.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/exceptions/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/exceptions/UserNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/repository/RefreshTokenRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/AuthServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/ProfileServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/RefreshTokenServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/UserRepositoryServiceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/exceptions/GlobalExceptionHandlerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/core/services/app_preferences.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/core/services/auth_storage.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/core/services/onboarding_storage.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/core/themes/theme_provider.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/login/model/auth_response.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/models/favorite_place.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/presentation/profile_state.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/presentation/profile_view_model.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/profile_page.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/favorite_place_tile.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/favorite_places_section.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/profile_card.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/profile_header.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/profile_menu_card.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/profile_menu_tile.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/profilepage/widgets/user_info_card.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/settings_page.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/widgets/language_card.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/widgets/logout_button.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/widgets/made_in_card.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/widgets/settings_header.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/widgets/settings_options_card.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/lib/features/settingspage/widgets/settings_tile.dart" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/test/app_preferences_test.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/env.example" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Config/AdminSeeder.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Config/AdminSeeder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Config/SecurityConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Controller/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/DTO/AuthResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/DTO/AuthResponseDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Entity/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Mock/MockUserData.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Mock/MockUserData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/JwtAuthFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/JwtAuthFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/JwtService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/MockUserDetailsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/MockUserDetailsService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/Service/UserDetailsService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/java/com/AnywhereWithYou/Backend/repository/UserRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Config/AdminSeederTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Config/AdminSeederTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Controller/LoginControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Controller/LoginControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Mock/MockUserDataTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Mock/MockUserDataTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/JwtAuthFilterTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/JwtAuthFilterTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/JwtServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/JwtServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/MockUserDetailsServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/src/test/java/com/AnywhereWithYou/Backend/Service/MockUserDetailsServiceTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/app.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/app.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/core/API/api_client.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/core/API/api_client.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/core/routing/app_router.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/core/routing/app_router.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/core/services/startup_storage.dart" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/core/splash-screen/on_boarding_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/core/splash-screen/on_boarding_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/core/startup/startup_gate.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/core/startup/startup_gate.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/features/login/model/auth_repository.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/features/login/model/auth_repository.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/features/login/model/google_auth_service.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/features/login/model/google_auth_service.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/features/login/presentation/login_view_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/features/login/presentation/login_view_model.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/features/login/presentation/signup_view_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/features/login/presentation/signup_view_model.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/features/login/view/login_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/features/login/view/login_page.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/l10n/app_ar.arb" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/l10n/app_ar.arb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/l10n/app_en.arb" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/l10n/app_en.arb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/localization/app_localizations.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/localization/app_localizations.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/localization/app_localizations_ar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/localization/app_localizations_ar.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/localization/app_localizations_en.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/localization/app_localizations_en.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/lib/main.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/linux/flutter/generated_plugin_registrant.cc" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/linux/flutter/generated_plugin_registrant.cc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/linux/flutter/generated_plugins.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/linux/flutter/generated_plugins.cmake" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/macos/Flutter/GeneratedPluginRegistrant.swift" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/macos/Flutter/GeneratedPluginRegistrant.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/pubspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/windows/flutter/generated_plugin_registrant.cc" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/windows/flutter/generated_plugin_registrant.cc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/windows/flutter/generated_plugins.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/windows/flutter/generated_plugins.cmake" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -150,9 +60,10 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.AnywhereWithYouApplication.executor": "Run",
     "Spring Boot.BackendApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "#9 on feat-SCRUM-32-manage-users",
+    "git-widget-placeholder": "#15 on SCRUM-40/Sprint-Setup",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/PCCV/Desktop/all code files/Anywhere-With-You",
     "node.js.detected.package.jshint": "true",
@@ -161,7 +72,20 @@
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.AnywhereWithYou.Backend.exceptions" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Spring Boot.AnywhereWithYouApplication">
+    <configuration name="AnywhereWithYouApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="Backend" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.sweetpotato.anywherewithyou.AnywhereWithYouApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="Backend" />
@@ -192,12 +116,27 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <breakpoint enabled="true" type="java-exception">
           <properties class="org.springframework.data.core.PropertyReferenceException" package="org.springframework.data.core" />
           <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IllegalArgumentException" package="java.lang" />
+          <option name="timeStamp" value="2" />
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>
