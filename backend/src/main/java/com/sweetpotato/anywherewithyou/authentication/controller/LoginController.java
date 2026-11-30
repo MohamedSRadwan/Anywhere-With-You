@@ -21,7 +21,8 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.LoginDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
 import com.sweetpotato.anywherewithyou.authentication.service.AuthService;
 import com.sweetpotato.anywherewithyou.user.entity.User;
@@ -50,7 +51,7 @@ public class LoginController {
         }
 
         @PostMapping("/signin")
-        public ResponseEntity<?> signIn(@RequestBody LoginDTO loginDTO) {
+        public ResponseEntity<?> signIn(@RequestBody SignInDTO loginDTO) {
                 logger.info("HTTP POST /auth/signin received");
                 if (loginDTO == null || loginDTO.getEmail() == null
                                 || loginDTO.getPassword() == null) {
@@ -76,7 +77,7 @@ public class LoginController {
         }
 
         @PostMapping("/signup")
-        public ResponseEntity<?> signUp(@RequestBody LoginDTO loginDTO) {
+        public ResponseEntity<?> signUp(@RequestBody SignUpDTO loginDTO) {
                 logger.info("HTTP POST /auth/signup received");
                 if (loginDTO == null || loginDTO.getEmail() == null
                                 || loginDTO.getUsername() == null

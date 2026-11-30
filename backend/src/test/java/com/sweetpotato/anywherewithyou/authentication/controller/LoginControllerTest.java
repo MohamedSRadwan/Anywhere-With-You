@@ -1,7 +1,8 @@
 package com.sweetpotato.anywherewithyou.authentication.controller;
 
 import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.LoginDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
 import com.sweetpotato.anywherewithyou.authentication.service.AuthService;
 import com.sweetpotato.anywherewithyou.user.entity.User;
@@ -52,7 +53,7 @@ class LoginControllerTest {
 
     @Test
     void signInReturnsUnauthorizedWhenUserNotFound() {
-        LoginDTO login = new LoginDTO("missing@example.com", "missing", "password");
+        SignInDTO login = new SignInDTO("missing@example.com", "password");
         when(userDetailsService.findByEmail(login.getEmail())).thenReturn(Optional.empty());
 
         ResponseEntity<?> response = controller().signIn(login);
@@ -63,7 +64,7 @@ class LoginControllerTest {
 
     @Test
     void signInReturnsUnauthorizedForIncorrectPassword() {
-        LoginDTO login = new LoginDTO("user@example.com", "user", "wrong");
+        SignInDTO login = new SignInDTO("user@example.com", "wrong");
         User user = user(login.getEmail(), "user", "hashed-password", Role.USER);
         when(userDetailsService.findByEmail(login.getEmail())).thenReturn(Optional.of(user));
         when(passwordEncoder.matches(login.getPassword(), user.getHashedPassword())).thenReturn(false);
@@ -76,7 +77,7 @@ class LoginControllerTest {
 
     @Test
     void signInReturnsTokenAndUserRoleForValidCredentials() {
-        LoginDTO login = new LoginDTO("user@example.com", "user", "password");
+        SignInDTO login = new SignInDTO("user@example.com", "password");
         User user = user(login.getEmail(), "user", "hashed-password", Role.USER);
         when(userDetailsService.findByEmail(login.getEmail())).thenReturn(Optional.of(user));
         when(passwordEncoder.matches(login.getPassword(), user.getHashedPassword())).thenReturn(true);
@@ -93,7 +94,7 @@ class LoginControllerTest {
 
     @Test
     void signInReturnsAdminRoleForAdminAccount() {
-        LoginDTO login = new LoginDTO("admin@awy.local", null, "password");
+        SignInDTO login = new SignInDTO("admin@awy.local", "password");
         User admin = user(login.getEmail(), "admin", "hashed-password", Role.ADMIN);
         when(userDetailsService.findByEmail(login.getEmail())).thenReturn(Optional.of(admin));
         when(passwordEncoder.matches(login.getPassword(), admin.getHashedPassword())).thenReturn(true);
@@ -110,7 +111,7 @@ class LoginControllerTest {
 
     @Test
     void signUpReturnsConflictWhenEmailAlreadyExists() {
-        LoginDTO login = new LoginDTO("existing@example.com", "existing", "password");
+        SignUpDTO login = new SignUpDTO("existing@example.com", "existing", "password");
         when(userDetailsService.existsByEmail(login.getEmail())).thenReturn(true);
 
         ResponseEntity<?> response = controller().signUp(login);
@@ -121,7 +122,7 @@ class LoginControllerTest {
 
     @Test
     void signUpEncodesPasswordCreatesUserWithUserRoleAndReturnsResponse() {
-        LoginDTO login = new LoginDTO("new@example.com", "new_user", "password");
+        SignUpDTO login = new SignUpDTO("new@example.com", "new_user", "password");
         User user = user(login.getEmail(), login.getUsername(), "hashed-password", Role.USER);
         when(userDetailsService.existsByEmail(login.getEmail())).thenReturn(false);
         when(passwordEncoder.encode(login.getPassword())).thenReturn("hashed-password");

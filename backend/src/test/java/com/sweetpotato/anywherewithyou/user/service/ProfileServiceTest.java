@@ -49,7 +49,7 @@ class ProfileServiceTest {
 
             ProfileDTO dto = profileService.getProfile(EMAIL);
 
-            assertEquals("user", dto.username());
+            assertEquals("user", dto.name());
             assertEquals(EMAIL, dto.email());
         }
 
@@ -74,7 +74,7 @@ class ProfileServiceTest {
 
             ProfileDTO dto = profileService.getProfile(id);
 
-            assertEquals("user", dto.username());
+            assertEquals("user", dto.name());
             assertEquals(EMAIL, dto.email());
         }
 
@@ -101,7 +101,7 @@ class ProfileServiceTest {
                     new UpdateProfileDTO("  new_name  "));
 
             verify(user).setName("new_name");
-            assertEquals("user", dto.username());
+            assertEquals("user", dto.name());
         }
 
         @Test
@@ -114,7 +114,7 @@ class ProfileServiceTest {
                     new UpdateProfileDTO(null));
 
             verify(user, never()).setName(any());
-            assertEquals("user", dto.username());
+            assertEquals("user", dto.name());
         }
 
         @Test
@@ -140,7 +140,7 @@ class ProfileServiceTest {
                     new UpdateProfileDTO("  new_name  "));
 
             verify(user).setName("new_name");
-            assertEquals("user", dto.username());
+            assertEquals("user", dto.name());
         }
 
         @Test
@@ -153,7 +153,7 @@ class ProfileServiceTest {
                     new UpdateProfileDTO(null));
 
             verify(user, never()).setName(any());
-            assertEquals("user", dto.username());
+            assertEquals("user", dto.name());
         }
 
         @Test

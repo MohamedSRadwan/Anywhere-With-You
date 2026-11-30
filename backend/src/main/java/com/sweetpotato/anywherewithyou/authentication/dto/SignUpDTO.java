@@ -9,7 +9,7 @@ import lombok.ToString;
 @ToString
 @Getter
 @Setter
-public class LoginDTO {
+public class SignUpDTO {
     private String email;
     private String username; // nullable for sign in
     private String password;
