@@ -45,6 +45,19 @@ void main() {
         container.read(profileViewModelProvider).requireValue.favoritePlaces,
         [work],
       );
+
+      const updatedWork = FavoritePlace(
+        id: 'work-id',
+        title: 'Office',
+        subtitle: 'Smouha',
+        type: FavoritePlaceType.work,
+      );
+      await viewModel.editPlace(updatedWork);
+      expect(repository.updatedPlaces, [updatedWork]);
+      expect(
+        container.read(profileViewModelProvider).requireValue.favoritePlaces,
+        [updatedWork],
+      );
     },
   );
 }
@@ -55,6 +68,7 @@ class _FakeProfileRepository implements ProfileRepository {
   final List<FavoritePlace> favoritePlaces;
   final addedPlaces = <FavoritePlace>[];
   final removedPlaceIds = <String>[];
+  final updatedPlaces = <FavoritePlace>[];
 
   @override
   Future<void> addPlaceToFavorites(FavoritePlace place) async {
@@ -74,6 +88,15 @@ class _FakeProfileRepository implements ProfileRepository {
   Future<void> removePlaceFromFavorites(String placeId) async {
     removedPlaceIds.add(placeId);
     favoritePlaces.removeWhere((place) => place.id == placeId);
+  }
+
+  @override
+  Future<void> updateFavoritePlace(FavoritePlace place) async {
+    updatedPlaces.add(place);
+    final index = favoritePlaces.indexWhere(
+      (favoritePlace) => favoritePlace.id == place.id,
+    );
+    favoritePlaces[index] = place;
   }
 
   @override

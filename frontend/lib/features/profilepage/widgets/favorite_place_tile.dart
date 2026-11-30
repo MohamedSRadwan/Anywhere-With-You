@@ -13,7 +13,7 @@ class FavoritePlaceTile extends StatelessWidget {
   });
 
   final FavoritePlace place;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
   final VoidCallback? onDelete;
 
   IconData get _icon => switch (place.type) {

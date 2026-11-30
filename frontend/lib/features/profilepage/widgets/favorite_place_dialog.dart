@@ -4,12 +4,17 @@ import 'package:anywhere_with_you/localization/app_localizations.dart';
 import '../models/favorite_place.dart';
 
 class FavoritePlaceDialog extends StatefulWidget {
-  const FavoritePlaceDialog({super.key});
+  const FavoritePlaceDialog({super.key, this.initialPlace});
 
-  static Future<FavoritePlace?> show(BuildContext context) {
+  final FavoritePlace? initialPlace;
+
+  static Future<FavoritePlace?> show(
+    BuildContext context, {
+    FavoritePlace? initialPlace,
+  }) {
     return showDialog<FavoritePlace>(
       context: context,
-      builder: (_) => const FavoritePlaceDialog(),
+      builder: (_) => FavoritePlaceDialog(initialPlace: initialPlace),
     );
   }
 
@@ -19,9 +24,21 @@ class FavoritePlaceDialog extends StatefulWidget {
 
 class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
   final _formKey = GlobalKey<FormState>();
-  final _titleController = TextEditingController();
-  final _subtitleController = TextEditingController();
-  FavoritePlaceType _type = FavoritePlaceType.other;
+  late final TextEditingController _titleController;
+  late final TextEditingController _subtitleController;
+  late FavoritePlaceType _type;
+
+  @override
+  void initState() {
+    super.initState();
+    _titleController = TextEditingController(
+      text: widget.initialPlace?.title ?? '',
+    );
+    _subtitleController = TextEditingController(
+      text: widget.initialPlace?.subtitle ?? '',
+    );
+    _type = widget.initialPlace?.type ?? FavoritePlaceType.other;
+  }
 
   @override
   void dispose() {
@@ -34,7 +51,7 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
     if (!_formKey.currentState!.validate()) return;
     Navigator.of(context).pop(
       FavoritePlace(
-        id: '',
+        id: widget.initialPlace?.id ?? '',
         title: _titleController.text.trim(),
         subtitle: _subtitleController.text.trim(),
         type: _type,
@@ -47,7 +64,9 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
     final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
-      title: Text(l10n.addPlace),
+      title: Text(
+        widget.initialPlace == null ? l10n.addPlace : l10n.editFavoritePlace,
+      ),
       scrollable: true,
       content: Form(
         key: _formKey,

@@ -16,8 +16,23 @@ class ProfileViewModel extends AsyncNotifier<ProfileState> {
     return ProfileState(favoritePlaces: favoritePlaces);
   }
 
-  void openEditPlace(FavoritePlace place) {
-    // TODO: Open the edit-place flow and persist the result.
+  Future<void> editPlace(FavoritePlace place) async {
+    final current = _beginMutation();
+    if (current == null) return;
+    try {
+      await ref.read(profileRepositoryProvider).updateFavoritePlace(place);
+      state = AsyncData(
+        current.copyWith(
+          favoritePlaces: [
+            for (final favoritePlace in current.favoritePlaces)
+              if (favoritePlace.id == place.id) place else favoritePlace,
+          ],
+        ),
+      );
+    } catch (error, stackTrace) {
+      _restoreAfterFailure(current, error, stackTrace);
+      rethrow;
+    }
   }
 
   Future<void> addPlace(FavoritePlace place) async {

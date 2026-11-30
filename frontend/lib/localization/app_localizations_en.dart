@@ -260,6 +260,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritePlaceOther => 'Other';
 
   @override
+  String get editFavoritePlace => 'Edit favorite place';
+
+  @override
   String get favoritePlacesLoadFailed => 'Couldn\'t load favorite places.';
 
   @override

@@ -81,6 +81,7 @@
   "favoritePlaceType": "نوع المكان",
   "favoritePlaceWork": "العمل",
   "favoritePlaceOther": "أخرى",
+  "editFavoritePlace": "تعديل المكان المفضل",
   "favoritePlacesLoadFailed": "تعذّر تحميل الأماكن المفضلة.",
   "favoritePlacesUpdateFailed": "تعذّر تحديث الأماكن المفضلة. حاول مرة أخرى.",
   "madeInAlexandria": "صنع في الإسكندرية بواسطة",

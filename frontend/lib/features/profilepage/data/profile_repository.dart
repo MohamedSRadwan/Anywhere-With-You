@@ -97,6 +97,17 @@ class ProfileRepository {
     }
   }
 
+  Future<void> updateFavoritePlace(FavoritePlace fp) async {
+    try {
+      await _apiClient.patch(
+        '/users/favorites',
+        data: {'id': fp.id, ...fp.toRequestJson()},
+      );
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
   UserProfile _parse(Response response) {
     final data = response.data;
     if (data is! Map) throw const ProfileRequestException();

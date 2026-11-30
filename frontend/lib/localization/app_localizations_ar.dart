@@ -259,6 +259,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favoritePlaceOther => 'أخرى';
 
   @override
+  String get editFavoritePlace => 'تعديل المكان المفضل';
+
+  @override
   String get favoritePlacesLoadFailed => 'تعذّر تحميل الأماكن المفضلة.';
 
   @override

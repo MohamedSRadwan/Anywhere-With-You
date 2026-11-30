@@ -584,6 +584,12 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get favoritePlaceOther;
 
+  /// No description provided for @editFavoritePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit favorite place'**
+  String get editFavoritePlace;
+
   /// No description provided for @favoritePlacesLoadFailed.
   ///
   /// In en, this message translates to:

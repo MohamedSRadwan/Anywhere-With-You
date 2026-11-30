@@ -81,6 +81,7 @@
   "favoritePlaceType": "Place type",
   "favoritePlaceWork": "Work",
   "favoritePlaceOther": "Other",
+  "editFavoritePlace": "Edit favorite place",
   "favoritePlacesLoadFailed": "Couldn't load favorite places.",
   "favoritePlacesUpdateFailed": "Couldn't update favorite places. Please try again.",
   "madeInAlexandria": "Made in Alexandria by",

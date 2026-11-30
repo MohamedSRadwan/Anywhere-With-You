@@ -18,7 +18,6 @@ class FavoritePlacesSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
     final places = ref.watch(profileViewModelProvider);
-    final viewModel = ref.read(profileViewModelProvider.notifier);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,7 +48,9 @@ class FavoritePlacesSection extends ConsumerWidget {
               for (final place in state.favoritePlaces) ...[
                 FavoritePlaceTile(
                   place: place,
-                  onEdit: () => viewModel.openEditPlace(place),
+                  onEdit: state.isMutating
+                      ? null
+                      : () => _editPlace(context, ref, place),
                   onDelete: state.isMutating
                       ? null
                       : () => _deletePlace(context, ref, place),
@@ -92,6 +93,34 @@ class FavoritePlacesSection extends ConsumerWidget {
     if (place == null) return;
     try {
       await ref.read(profileViewModelProvider.notifier).addPlace(place);
+    } on ProfileUnauthorizedException {
+      return;
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.favoritePlacesUpdateFailed,
+            ),
+          ),
+        );
+    }
+  }
+
+  Future<void> _editPlace(
+    BuildContext context,
+    WidgetRef ref,
+    FavoritePlace place,
+  ) async {
+    final updatedPlace = await FavoritePlaceDialog.show(
+      context,
+      initialPlace: place,
+    );
+    if (updatedPlace == null) return;
+    try {
+      await ref.read(profileViewModelProvider.notifier).editPlace(updatedPlace);
     } on ProfileUnauthorizedException {
       return;
     } catch (_) {
