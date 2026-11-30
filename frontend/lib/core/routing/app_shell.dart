@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 class AppShell extends StatelessWidget {
   /// A Shell is something common that is displayed across many different pages
@@ -54,7 +54,7 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.home,
+                currentIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
                 size: 24,
                 color: currentIndex == 0
                     ? theme.colorScheme.onPrimary
@@ -75,7 +75,7 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.add,
+                Icons.add_rounded,
                 size: 24,
                 color: currentIndex == 1
                     ? theme.colorScheme.onPrimary
@@ -96,7 +96,7 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.person,
+                currentIndex == 2 ? Icons.person_rounded : Icons.person_outline_rounded,
                 size: 24,
                 color: currentIndex == 2
                     ? theme.colorScheme.onPrimary

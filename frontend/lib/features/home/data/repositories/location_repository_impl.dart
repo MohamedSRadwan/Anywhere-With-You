@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:frontend/features/home/domain/entities/geo_point.dart';
-import 'package:frontend/features/home/domain/errors/location_failure.dart';
-import 'package:frontend/features/home/domain/repositories/location_repository.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/home/domain/errors/location_failure.dart';
+import 'package:anywhere_with_you/features/home/domain/repositories/location_repository.dart';
 import 'package:geolocator/geolocator.dart';
 
 class LocationRepositoryImpl implements LocationRepository {

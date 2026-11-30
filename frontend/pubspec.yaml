@@ -1,4 +1,4 @@
-name: frontend
+name: anywhere_with_you
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -58,6 +58,8 @@ dependencies:
   material_ui: any
   intl: any
   geolocator: ^14.0.2
+  flutter_launcher_icons: ^0.14.4
+  image_picker: ^1.2.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

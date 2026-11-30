@@ -3,7 +3,7 @@ import 'dart:developer' as developer;
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:frontend/features/login/model/auth_response.dart';
+import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:http/http.dart' as http;
 
 /// Handles Google Sign-In and sends ID token to backend

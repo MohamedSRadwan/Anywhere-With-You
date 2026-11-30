@@ -1,4 +1,4 @@
-import 'package:frontend/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 
 abstract interface class LocationRepository {
   Future<GeoPoint> getCurrentLocation();

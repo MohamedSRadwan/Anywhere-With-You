@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 
 class ProfileMenuTile extends StatelessWidget {
   const ProfileMenuTile({

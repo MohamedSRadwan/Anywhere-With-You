@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frontend/features/login/model/google_auth_service.dart';
+import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 

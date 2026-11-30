@@ -1,4 +1,4 @@
-import 'package:frontend/features/home/domain/entities/geo_bounds.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'map_viewport.freezed.dart';

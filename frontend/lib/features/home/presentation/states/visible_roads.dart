@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/features/home/domain/entities/road.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/road.dart';
 
 part 'visible_roads.freezed.dart';
 

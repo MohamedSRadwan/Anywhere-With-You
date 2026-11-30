@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:frontend/app.dart';
-import 'package:frontend/core/services/app_preferences.dart';
-import 'package:frontend/core/themes/theme_provider.dart';
+import 'package:anywhere_with_you/app.dart';
+import 'package:anywhere_with_you/core/services/app_preferences.dart';
+import 'package:anywhere_with_you/core/themes/theme_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -28,7 +28,7 @@ Future<void> main() async {
   final locale = await AppPreferences().getLocale();
   runApp(
     ProviderScope(
-      overrides: [localeProvider.overrideWithValue(locale)],
+      overrides: [localeProvider.overrideWith(() => LocaleNotifier(locale))],
       child: const MyApp(),
     ),
   );

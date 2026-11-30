@@ -2,12 +2,12 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     as flutter_localizations;
-import 'package:frontend/core/routing/app_router.dart';
-import 'package:frontend/core/themes/dark_theme.dart';
-import 'package:frontend/core/themes/light_theme.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/routing/app_router.dart';
+import 'package:anywhere_with_you/core/themes/dark_theme.dart';
+import 'package:anywhere_with_you/core/themes/light_theme.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/themes/theme_provider.dart';
+import 'package:anywhere_with_you/core/themes/theme_provider.dart';
 
 class MyApp extends ConsumerWidget {
   const MyApp({super.key, this.locale});
@@ -26,7 +26,7 @@ class MyApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
-      locale: locale,
+      locale: this.locale ?? locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: (deviceLocale, supportedLocales) {
         if (deviceLocale == null) return supportedLocales.first;

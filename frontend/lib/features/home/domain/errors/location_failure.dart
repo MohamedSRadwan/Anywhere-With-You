@@ -1,4 +1,4 @@
-import 'package:frontend/core/errors/failure.dart';
+import 'package:anywhere_with_you/core/errors/failure.dart';
 
 sealed class LocationFailure extends Failure {
   const LocationFailure();

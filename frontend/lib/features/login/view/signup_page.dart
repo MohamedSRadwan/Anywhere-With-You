@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/features/login/model/auth_state.dart';
-import 'package:frontend/features/login/presentation/signup_view_model.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/features/login/model/auth_state.dart';
+import 'package:anywhere_with_you/features/login/presentation/signup_view_model.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
   const SignupPage({super.key});
@@ -51,20 +53,18 @@ class _SignupPageState extends ConsumerState<SignupPage> {
   Widget build(BuildContext context) {
     final state = ref.watch(signupViewModelProvider);
     final theme = Theme.of(context);
+    final colors = theme.extension<AppThemeColors>()!;
     final l10n = AppLocalizations.of(context)!;
+    final backgroundColor = theme.brightness == Brightness.dark
+        ? theme.scaffoldBackgroundColor
+        : Colors.white;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.go('/login'),
-          icon: const Icon(Icons.arrow_back),
-        ),
-      ),
+      backgroundColor: backgroundColor,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 430),
               child: Form(
@@ -72,45 +72,75 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Center(
+                      child: Image.asset(
+                        'assets/images/anywhere_with_you.jpeg',
+                        height: 92,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                     Text(
                       l10n.createYourAccount,
-                      style: theme.textTheme.headlineSmall,
-                      textAlign: TextAlign.center,
+                      textAlign: TextAlign.start,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontSize: 26,
+                        fontWeight: FontWeight.w700,
+                        color: colors.primaryText,
+                      ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     Text(
                       l10n.signUpSubtitle,
-                      style: theme.textTheme.bodyMedium,
-                      textAlign: TextAlign.center,
+                      textAlign: TextAlign.start,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: 14,
+                        color: colors.secondaryText,
+                      ),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
+                    _FieldLabel(label: l10n.username),
+                    const SizedBox(height: 8),
                     TextFormField(
                       controller: _usernameController,
                       textInputAction: TextInputAction.next,
                       decoration: InputDecoration(
-                        labelText: l10n.username,
-                        prefixIcon: const Icon(Icons.person_outline),
+                        hintText: l10n.usernameHint,
+                        prefixIcon: Icon(
+                          Icons.person_outline,
+                          color: colors.secondaryText,
+                        ),
                       ),
                       validator: (value) =>
                           value == null || value.trim().isEmpty
                           ? l10n.enterUsername
                           : null,
                     ),
-                    const SizedBox(height: 14),
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      decoration: InputDecoration(
-                        labelText: l10n.email,
-                        prefixIcon: const Icon(Icons.email_outlined),
+                    const SizedBox(height: 16),
+                    _FieldLabel(label: l10n.email),
+                    const SizedBox(height: 8),
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: TextFormField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                          hintText: l10n.emailHint,
+                          prefixIcon: Icon(
+                            Icons.mail_outline,
+                            color: colors.secondaryText,
+                          ),
+                        ),
+                        validator: (value) =>
+                            value == null || value.trim().isEmpty
+                            ? l10n.enterEmail
+                            : null,
                       ),
-                      validator: (value) =>
-                          value == null || value.trim().isEmpty
-                          ? l10n.enterEmail
-                          : null,
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
+                    _FieldLabel(label: l10n.password),
+                    const SizedBox(height: 8),
                     _PasswordField(
                       controller: _passwordController,
                       passwordObscured: state.passwordObscured,
@@ -119,24 +149,38 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                           .togglePasswordVisibility(),
                       onSubmitted: (_) => _submit(),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 20),
                     _StatusMessage(error: state.error),
                     FilledButton(
                       onPressed: state.isLoading ? null : _submit,
                       child: state.isLoading
                           ? const _LoadingIndicator()
-                          : Text(l10n.createAccount),
+                          : Text(l10n.signUp),
                     ),
-                    const SizedBox(height: 16),
-                    TextButton(
-                      onPressed: () => context.go('/login'),
-                      child: Text(l10n.alreadyHaveAccount),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.legalNotice,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(height: 1.4),
+                    const SizedBox(height: 24),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          '${l10n.alreadyHaveAccount} ',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontSize: 14,
+                            color: colors.secondaryText,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => context.go('/login'),
+                          child: Text(
+                            l10n.signIn,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -144,6 +188,26 @@ class _SignupPageState extends ConsumerState<SignupPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _FieldLabel extends StatelessWidget {
+  const _FieldLabel({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<AppThemeColors>()!;
+    return Text(
+      label,
+      textAlign: TextAlign.start,
+      style: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: colors.primaryText,
       ),
     );
   }
@@ -165,13 +229,15 @@ class _PasswordField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).extension<AppThemeColors>()!;
+
     return TextFormField(
       controller: controller,
       obscureText: passwordObscured,
       onFieldSubmitted: onSubmitted,
       decoration: InputDecoration(
-        labelText: l10n.password,
-        prefixIcon: const Icon(Icons.lock_outline),
+        hintText: l10n.passwordHint,
+        prefixIcon: Icon(Icons.lock_outline, color: colors.secondaryText),
         suffixIcon: IconButton(
           tooltip: passwordObscured ? l10n.showPassword : l10n.hidePassword,
           onPressed: onTogglePasswordVisibility,
@@ -179,6 +245,7 @@ class _PasswordField extends StatelessWidget {
             passwordObscured
                 ? Icons.visibility_outlined
                 : Icons.visibility_off_outlined,
+            color: colors.secondaryText,
           ),
         ),
       ),
@@ -196,6 +263,7 @@ class _StatusMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (error == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final message = switch (error!) {
       AuthError.invalidUsername => l10n.enterUsername,
@@ -208,7 +276,9 @@ class _StatusMessage extends StatelessWidget {
       child: Text(
         message,
         textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.labelLarge,
+        style: theme.textTheme.labelLarge?.copyWith(
+          color: theme.colorScheme.error,
+        ),
       ),
     );
   }
@@ -219,10 +289,13 @@ class _LoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return SizedBox(
       height: 22,
       width: 22,
-      child: CircularProgressIndicator(strokeWidth: 2),
+      child: CircularProgressIndicator(
+        strokeWidth: 2.2,
+        color: Theme.of(context).colorScheme.onPrimary,
+      ),
     );
   }
 }

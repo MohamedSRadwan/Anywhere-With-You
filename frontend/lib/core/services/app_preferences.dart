@@ -8,15 +8,14 @@ final appPreferencesProvider = Provider<AppPreferences>(
 
 class AppPreferences {
   static const _languageKey = 'language';
-  static const _defaultLocale = Locale('ar');
 
-  Future<Locale> getLocale() async {
+  Future<Locale?> getLocale() async {
     final preferences = await SharedPreferences.getInstance();
     final languageCode = preferences.getString(_languageKey);
     return switch (languageCode) {
       'ar' => const Locale('ar'),
       'en' => const Locale('en'),
-      _ => _defaultLocale,
+      _ => null,
     };
   }
 
