@@ -1,6 +1,9 @@
 package com.sweetpotato.anywherewithyou.authentication.service;
 
 import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
 import com.sweetpotato.anywherewithyou.user.entity.User;
 import com.sweetpotato.anywherewithyou.user.enums.AuthenticationProvider;
 import com.sweetpotato.anywherewithyou.user.enums.Role;
@@ -10,12 +13,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -31,44 +38,125 @@ class AuthServiceTest {
     @Mock
     private AccessTokenService accessTokenService;
 
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    private AuthService service() {
+        return new AuthService(refreshTokenService, userService,
+                accessTokenService, passwordEncoder, "google-client-id");
+    }
+
     @Test
-    void issueTokensCombinesAccessRefreshAndUserDetails() {
-        User user = user("user@example.com", "user", Role.USER);
+    void signInRejectsMissingBody() {
+        ResponseEntity<?> response = service().handleSignIn(null);
+
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(Map.of("error", "Email and password are required"),
+                response.getBody());
+    }
+
+    @Test
+    void signInRejectsUnknownEmail() {
+        SignInDTO request = new SignInDTO("missing@example.com", "password");
+        when(userService.findByEmail(request.getEmail()))
+                .thenReturn(Optional.empty());
+
+        ResponseEntity<?> response = service().handleSignIn(request);
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(Map.of("error", "Invalid credentials"), response.getBody());
+    }
+
+    @Test
+    void signInReturnsTokensForValidCredentials() {
+        SignInDTO request = new SignInDTO("user@example.com", "password");
+        User user = user(request.getEmail(), "user", "hashed-password", Role.USER);
+        when(userService.findByEmail(request.getEmail()))
+                .thenReturn(Optional.of(user));
+        when(passwordEncoder.matches(request.getPassword(),
+                user.getHashedPassword())).thenReturn(true);
         when(accessTokenService.generateToken(user)).thenReturn("access-token");
-        when(refreshTokenService.create(user.getEmail())).thenReturn("refresh-token");
-        AuthService service = new AuthService(
-                refreshTokenService, userService, accessTokenService);
+        when(refreshTokenService.create(user.getEmail()))
+                .thenReturn("refresh-token");
 
-        AuthResponseDTO response = service.issueTokens(user);
+        ResponseEntity<?> response = service().handleSignIn(request);
 
-        assertEquals(new AuthResponseDTO(
-                "access-token", "refresh-token", "user", "user@example.com", "USER"), response);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(new AuthResponseDTO("access-token", "refresh-token",
+                "user", "user@example.com", "USER"), response.getBody());
     }
 
     @Test
-    void refreshRejectsTokenWhenOwnerNoLongerExists() {
-        when(refreshTokenService.validate("refresh-token"))
-                .thenReturn("missing@example.com");
-        when(userService.findByEmail("missing@example.com")).thenReturn(Optional.empty());
-        AuthService service = new AuthService(refreshTokenService, userService,
-                accessTokenService);
+    void signUpRejectsExistingEmail() {
+        SignUpDTO request =
+                new SignUpDTO("existing@example.com", "existing", "password");
+        when(userService.existsByEmail(request.getEmail())).thenReturn(true);
 
-        assertThrows(ResponseStatusException.class,
-                () -> service.refresh("refresh-token"));
+        ResponseEntity<?> response = service().handleSignUp(request);
+
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+        assertEquals(Map.of("error", "User already exists"), response.getBody());
     }
 
     @Test
-    void logoutDelegatesTokenRevocation() {
-        AuthService service = new AuthService(refreshTokenService, userService,
-                accessTokenService);
+    void signUpCreatesUserWithEncodedPasswordAndReturnsTokens() {
+        SignUpDTO request = new SignUpDTO("new@example.com", "new_user",
+                "password");
+        User user = user(request.getEmail(), request.getUsername(),
+                "hashed-password", Role.USER);
+        when(userService.existsByEmail(request.getEmail())).thenReturn(false);
+        when(passwordEncoder.encode(request.getPassword()))
+                .thenReturn("hashed-password");
+        when(userService.createUser(request.getEmail(), request.getUsername(),
+                "hashed-password", Role.USER)).thenReturn(user);
+        when(accessTokenService.generateToken(user)).thenReturn("access-token");
+        when(refreshTokenService.create(user.getEmail()))
+                .thenReturn("refresh-token");
 
-        service.logout("refresh-token");
+        ResponseEntity<?> response = service().handleSignUp(request);
 
+        assertEquals(HttpStatus.CREATED, response.getStatusCode());
+        assertEquals(new AuthResponseDTO("access-token", "refresh-token",
+                "new_user", "new@example.com", "USER"), response.getBody());
+        verify(userService).createUser(eq(request.getEmail()),
+                eq(request.getUsername()), eq("hashed-password"), eq(Role.USER));
+    }
+
+    @Test
+    void refreshRejectsInvalidTokenWithUnauthorizedResponse() {
+        when(refreshTokenService.validate("invalid-token"))
+                .thenThrow(new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
+        ResponseEntity<?> response =
+                service().handleRefresh(new RefreshTokenDTO("invalid-token"));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(Map.of("error", "Invalid refresh token"),
+                response.getBody());
+    }
+
+    @Test
+    void logoutRevokesTokenAndReturnsNoContent() {
+        ResponseEntity<?> response =
+                service().handleLogout(new RefreshTokenDTO("refresh-token"));
+
+        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         verify(refreshTokenService).revoke("refresh-token");
     }
 
-    private static User user(String email, String username, Role role) {
-        return new User(null, email, username, "hashed-password",
+    @Test
+    void logoutRejectsMissingToken() {
+        ResponseEntity<?> response =
+                service().handleLogout(new RefreshTokenDTO(" "));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(Map.of("error", "Invalid refresh token"),
+                response.getBody());
+    }
+
+    private static User user(String email, String username, String password,
+            Role role) {
+        return new User(null, email, username, password,
                 AuthenticationProvider.LOCAL, role, Status.ACTIVATED, null,
                 null);
     }
