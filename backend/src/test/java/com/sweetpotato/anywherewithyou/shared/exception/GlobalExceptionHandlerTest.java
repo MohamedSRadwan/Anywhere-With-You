@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,6 +24,19 @@ class GlobalExceptionHandlerTest {
 		assertEquals(HttpStatus.NOT_FOUND.value(), problem.getStatus());
 		assertEquals("Resource Not Found", problem.getTitle());
 		assertEquals("Entity not found", problem.getDetail());
+		assertThat(problem.getProperties()).isNotNull().containsKey("timestamp");
+	}
+
+	@Test
+	@DisplayName("maps access denied to 403 ProblemDetail")
+	void accessDeniedMapsTo403() {
+		ProblemDetail problem =
+				handler.handleAccessDenied(new AccessDeniedException("denied"));
+
+		assertEquals(HttpStatus.FORBIDDEN.value(), problem.getStatus());
+		assertEquals("Forbidden", problem.getTitle());
+		assertEquals("You do not have permission to access this resource.",
+				problem.getDetail());
 		assertThat(problem.getProperties()).isNotNull().containsKey("timestamp");
 	}
 
