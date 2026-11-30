@@ -16,7 +16,6 @@ import 'package:anywhere_with_you/features/login/widgets/google_sign_in_button.d
     as google_sign_in_button;
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 

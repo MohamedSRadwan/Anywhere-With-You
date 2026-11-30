@@ -238,6 +238,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addPlace => 'إضافة مكان';
 
   @override
+  String get favoritePlaceName => 'اسم المكان';
+
+  @override
+  String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
+
+  @override
+  String get favoritePlaceAddress => 'العنوان أو المنطقة';
+
+  @override
+  String get favoritePlaceAddressRequired => 'أدخل العنوان أو المنطقة.';
+
+  @override
+  String get favoritePlaceType => 'نوع المكان';
+
+  @override
+  String get favoritePlaceWork => 'العمل';
+
+  @override
+  String get favoritePlaceOther => 'أخرى';
+
+  @override
+  String get favoritePlacesLoadFailed => 'تعذّر تحميل الأماكن المفضلة.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'تعذّر تحديث الأماكن المفضلة. حاول مرة أخرى.';
+
+  @override
   String get madeInAlexandria => 'صنع في الإسكندرية بواسطة';
 
   @override

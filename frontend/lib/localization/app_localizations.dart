@@ -542,6 +542,60 @@ abstract class AppLocalizations {
   /// **'Add place'**
   String get addPlace;
 
+  /// No description provided for @favoritePlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get favoritePlaceName;
+
+  /// No description provided for @favoritePlaceNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a place name.'**
+  String get favoritePlaceNameRequired;
+
+  /// No description provided for @favoritePlaceAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address or area'**
+  String get favoritePlaceAddress;
+
+  /// No description provided for @favoritePlaceAddressRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address or area.'**
+  String get favoritePlaceAddressRequired;
+
+  /// No description provided for @favoritePlaceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Place type'**
+  String get favoritePlaceType;
+
+  /// No description provided for @favoritePlaceWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get favoritePlaceWork;
+
+  /// No description provided for @favoritePlaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get favoritePlaceOther;
+
+  /// No description provided for @favoritePlacesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load favorite places.'**
+  String get favoritePlacesLoadFailed;
+
+  /// No description provided for @favoritePlacesUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update favorite places. Please try again.'**
+  String get favoritePlacesUpdateFailed;
+
   /// No description provided for @madeInAlexandria.
   ///
   /// In en, this message translates to:

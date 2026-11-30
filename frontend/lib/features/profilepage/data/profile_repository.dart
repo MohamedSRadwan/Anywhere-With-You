@@ -1,4 +1,5 @@
 // lib/features/profilepage/data/profile_repository.dart
+import 'package:anywhere_with_you/features/profilepage/models/favorite_place.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/api/api_client.dart';
@@ -52,6 +53,45 @@ class ProfileRepository {
         data: {'username': username},
       );
       return _parse(response);
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<void> addPlaceToFavorites(FavoritePlace fp) async {
+    try {
+      await _apiClient.post('/users/favorites', data: fp.toRequestJson());
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<void> removePlaceFromFavorites(String placeId) async {
+    try {
+      await _apiClient.delete(
+        '/users/favorites/${Uri.encodeComponent(placeId)}',
+      );
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<List<FavoritePlace>> fetchFavoritePlaces() async {
+    try {
+      final response = await _apiClient.get('/users/favorites');
+      final data = response.data as List;
+      return data.map((item) {
+        final type = FavoritePlaceType.values.firstWhere(
+          (t) => t.name == item['type'],
+          orElse: () => FavoritePlaceType.other,
+        );
+        return FavoritePlace(
+          id: item['id'].toString(),
+          title: item['title'],
+          subtitle: item['subtitle'],
+          type: type,
+        );
+      }).toList();
     } on DioException catch (error) {
       throw _toFailure(error);
     }

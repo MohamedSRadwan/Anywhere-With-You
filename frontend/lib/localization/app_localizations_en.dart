@@ -239,6 +239,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlace => 'Add place';
 
   @override
+  String get favoritePlaceName => 'Place name';
+
+  @override
+  String get favoritePlaceNameRequired => 'Enter a place name.';
+
+  @override
+  String get favoritePlaceAddress => 'Address or area';
+
+  @override
+  String get favoritePlaceAddressRequired => 'Enter an address or area.';
+
+  @override
+  String get favoritePlaceType => 'Place type';
+
+  @override
+  String get favoritePlaceWork => 'Work';
+
+  @override
+  String get favoritePlaceOther => 'Other';
+
+  @override
+  String get favoritePlacesLoadFailed => 'Couldn\'t load favorite places.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'Couldn\'t update favorite places. Please try again.';
+
+  @override
   String get madeInAlexandria => 'Made in Alexandria by';
 
   @override

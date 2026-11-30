@@ -12,4 +12,10 @@ class FavoritePlace {
   final String title;
   final String subtitle;
   final FavoritePlaceType type;
+
+  Map<String, dynamic> toRequestJson() => {
+    'title': title,
+    'subtitle': subtitle,
+    'type': type.name,
+  };
 }

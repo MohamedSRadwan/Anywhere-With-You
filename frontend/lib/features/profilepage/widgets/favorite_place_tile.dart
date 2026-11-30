@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+
 import '../models/favorite_place.dart';
 import 'profile_card.dart';
 
@@ -13,7 +14,7 @@ class FavoritePlaceTile extends StatelessWidget {
 
   final FavoritePlace place;
   final VoidCallback onEdit;
-  final VoidCallback onDelete;
+  final VoidCallback? onDelete;
 
   IconData get _icon => switch (place.type) {
     FavoritePlaceType.home => Icons.home_outlined,
