@@ -81,15 +81,11 @@ class ProfileRepository {
       final response = await _apiClient.get('/users/favorites');
       final data = response.data as List;
       return data.map((item) {
-        final type = FavoritePlaceType.values.firstWhere(
-          (t) => t.name == item['type'],
-          orElse: () => FavoritePlaceType.other,
-        );
         return FavoritePlace(
           id: item['id'].toString(),
           title: item['title'],
           subtitle: item['subtitle'],
-          type: type,
+          type: FavoritePlaceType.fromApiValue(item['type']),
         );
       }).toList();
     } on DioException catch (error) {

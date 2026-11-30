@@ -5,6 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('converts favorite-place types to and from the API enum casing', () {
+    expect(FavoritePlaceType.home.apiValue, 'HOME');
+    expect(FavoritePlaceType.fromApiValue('HOME'), FavoritePlaceType.home);
+  });
+
   test(
     'loads favorites and persists add and delete through the repository',
     () async {

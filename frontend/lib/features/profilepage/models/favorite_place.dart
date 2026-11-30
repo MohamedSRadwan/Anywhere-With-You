@@ -1,4 +1,17 @@
-enum FavoritePlaceType { home, work, other }
+enum FavoritePlaceType {
+  home,
+  work,
+  other;
+
+  String get apiValue => name.toUpperCase();
+
+  static FavoritePlaceType fromApiValue(String value) {
+    return FavoritePlaceType.values.firstWhere(
+      (type) => type.apiValue == value,
+      orElse: () => FavoritePlaceType.other,
+    );
+  }
+}
 
 class FavoritePlace {
   const FavoritePlace({
@@ -16,6 +29,6 @@ class FavoritePlace {
   Map<String, dynamic> toRequestJson() => {
     'title': title,
     'subtitle': subtitle,
-    'type': type.name,
+    'type': type.apiValue,
   };
 }

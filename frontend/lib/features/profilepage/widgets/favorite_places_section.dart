@@ -18,6 +18,7 @@ class FavoritePlacesSection extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
     final places = ref.watch(profileViewModelProvider);
+    final profileState = places.asData?.value;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,31 +58,32 @@ class FavoritePlacesSection extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
               ],
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: state.isMutating
-                      ? null
-                      : () => _addPlace(context, ref),
-                  icon: const Icon(Icons.add, size: 20),
-                  label: state.isMutating
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(
-                          l10n.addPlace,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    side: BorderSide(color: colors.outlinedButtonBorder),
-                    foregroundColor: colors.outlinedButtonForeground,
-                  ),
-                ),
-              ),
             ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: profileState == null || profileState.isMutating
+                ? null
+                : () => _addPlace(context, ref),
+            icon: const Icon(Icons.add, size: 20),
+            label: profileState?.isMutating ?? false
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(
+                    l10n.addPlace,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              side: BorderSide(color: colors.outlinedButtonBorder),
+              foregroundColor: colors.outlinedButtonForeground,
+            ),
           ),
         ),
       ],
