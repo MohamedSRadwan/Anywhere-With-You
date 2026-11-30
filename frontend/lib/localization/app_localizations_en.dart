@@ -622,4 +622,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removePhoto => 'Remove photo';
+
+  @override
+  String get adminPanelTitle => 'Admin panel';
+
+  @override
+  String get staffBadge => 'Staff';
+
+  @override
+  String get communityOverviewSubtitle => 'Community overview';
+
+  @override
+  String get totalUsersLabel => 'Total users';
+
+  @override
+  String activePercentageLabel(int percent) {
+    return '$percent% Active';
+  }
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusDeactivated => 'Deactivated';
+
+  @override
+  String get roleModerators => 'Moderators';
+
+  @override
+  String get reviewQueueTitle => 'Review queue';
+
+  @override
+  String get contributionsPendingReview => 'Contributions pending review';
+
+  @override
+  String get abuseReportsLabel => 'Abuse reports';
+
+  @override
+  String get needsAttentionTitle => 'Needs attention';
+
+  @override
+  String reportsCountLabel(int count) {
+    return '$count reports';
+  }
+
+  @override
+  String get manageUsersButton => 'Manage users';
+
+  @override
+  String get searchByNameOrEmailHint => 'Search by name or email';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterActive => 'Active';
+
+  @override
+  String get filterDeactivated => 'Deactivated';
+
+  @override
+  String get filterModerators => 'Moderators';
+
+  @override
+  String get noUsersFound => 'No users found';
+
+  @override
+  String get roleUser => 'User';
+
+  @override
+  String get roleModerator => 'Moderator';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get contributionsLabel => 'contributions';
+
+  @override
+  String get reportsLabel => 'reports';
+
+  @override
+  String get accountActiveLabel => 'Account active';
+
+  @override
+  String get accountActiveSubtitle => 'Can log in and contribute';
+
+  @override
+  String get accountDeactivatedSubtitle =>
+      'Blocked from logging in and contributing';
+
+  @override
+  String get promoteToModeratorButton => 'Promote to moderator';
+
+  @override
+  String get removeModeratorButton => 'Remove moderator role';
+
+  @override
+  String get onlyAdminCanPromoteMessage => 'Only the admin can promote users';
+
+  @override
+  String get activateAccountButton => 'Activate account';
+
+  @override
+  String get deactivateAccountButton => 'Deactivate account';
+
+  @override
+  String userPromotedSnackbar(String name) {
+    return '$name promoted to moderator';
+  }
+
+  @override
+  String userDemotedSnackbar(String name) {
+    return '$name removed from moderators';
+  }
+
+  @override
+  String accountActivatedSnackbar(String name) {
+    return '$name\'s account activated';
+  }
+
+  @override
+  String accountDeactivatedSnackbar(String name) {
+    return '$name\'s account deactivated';
+  }
 }

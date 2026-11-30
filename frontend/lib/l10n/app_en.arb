@@ -230,5 +230,84 @@
   "validationValidFare": "Enter a valid fare greater than 0",
   "validationMinProblemDetails": "Please enter at least 5 characters",
   "photoAttached": "Photo attached",
-  "removePhoto": "Remove photo"
+  "removePhoto": "Remove photo",
+  "adminPanelTitle": "Admin panel",
+  "staffBadge": "Staff",
+  "communityOverviewSubtitle": "Community overview",
+  "totalUsersLabel": "Total users",
+  "activePercentageLabel": "{percent}% Active",
+  "@activePercentageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusActive": "Active",
+  "statusDeactivated": "Deactivated",
+  "roleModerators": "Moderators",
+  "reviewQueueTitle": "Review queue",
+  "contributionsPendingReview": "Contributions pending review",
+  "abuseReportsLabel": "Abuse reports",
+  "needsAttentionTitle": "Needs attention",
+  "reportsCountLabel": "{count} reports",
+  "@reportsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageUsersButton": "Manage users",
+  "searchByNameOrEmailHint": "Search by name or email",
+  "filterAll": "All",
+  "filterActive": "Active",
+  "filterDeactivated": "Deactivated",
+  "filterModerators": "Moderators",
+  "noUsersFound": "No users found",
+  "roleUser": "User",
+  "roleModerator": "Moderator",
+  "roleAdmin": "Admin",
+  "contributionsLabel": "contributions",
+  "reportsLabel": "reports",
+  "accountActiveLabel": "Account active",
+  "accountActiveSubtitle": "Can log in and contribute",
+  "accountDeactivatedSubtitle": "Blocked from logging in and contributing",
+  "promoteToModeratorButton": "Promote to moderator",
+  "removeModeratorButton": "Remove moderator role",
+  "onlyAdminCanPromoteMessage": "Only the admin can promote users",
+  "activateAccountButton": "Activate account",
+  "deactivateAccountButton": "Deactivate account",
+  "userPromotedSnackbar": "{name} promoted to moderator",
+  "@userPromotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDemotedSnackbar": "{name} removed from moderators",
+  "@userDemotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountActivatedSnackbar": "{name}'s account activated",
+  "@accountActivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeactivatedSnackbar": "{name}'s account deactivated",
+  "@accountDeactivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
