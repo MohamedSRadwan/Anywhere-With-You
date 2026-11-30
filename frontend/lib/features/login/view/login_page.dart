@@ -11,6 +11,7 @@ import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
 import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
 import 'package:anywhere_with_you/features/login/presentation/login_view_model.dart';
+import 'package:anywhere_with_you/features/profilepage/presentation/user_profile_provider.dart';
 import 'package:anywhere_with_you/features/login/widgets/google_sign_in_button.dart'
     if (dart.library.js_interop) 'package:anywhere_with_you/features/login/widgets/google_sign_in_button_web.dart'
     as google_sign_in_button;
@@ -102,6 +103,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
     try {
       await ref.read(authStorageProvider).saveAuthData(appAuth);
+      ref.invalidate(storedAuthDataProvider);
+      ref.invalidate(userProfileProvider);
     } catch (error, stackTrace) {
       developer.log(
         'Google auth persistence failed',

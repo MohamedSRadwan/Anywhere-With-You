@@ -244,5 +244,84 @@
   "validationValidFare": "أدخل أجرة صحيحة أكبر من 0",
   "validationMinProblemDetails": "اكتب 5 أحرف على الأقل",
   "photoAttached": "تم إرفاق الصورة",
-  "removePhoto": "حذف الصورة"
+  "removePhoto": "حذف الصورة",
+  "adminPanelTitle": "لوحة الإدارة",
+  "staffBadge": "للمشرفين",
+  "communityOverviewSubtitle": "نظرة عامة على المجتمع",
+  "totalUsersLabel": "إجمالي المستخدمين",
+  "activePercentageLabel": "{percent}% نشط",
+  "@activePercentageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusActive": "نشط",
+  "statusDeactivated": "معطّل",
+  "roleModerators": "المشرفون",
+  "reviewQueueTitle": "قائمة المراجعة",
+  "contributionsPendingReview": "مساهمات قيد المراجعة",
+  "abuseReportsLabel": "بلاغات إساءة",
+  "needsAttentionTitle": "تحتاج انتباه",
+  "reportsCountLabel": "{count} بلاغات",
+  "@reportsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageUsersButton": "إدارة المستخدمين",
+  "searchByNameOrEmailHint": "ابحث بالاسم أو البريد",
+  "filterAll": "الكل",
+  "filterActive": "نشط",
+  "filterDeactivated": "معطّل",
+  "filterModerators": "المشرفون",
+  "noUsersFound": "لا يوجد مستخدمون",
+  "roleUser": "مستخدم",
+  "roleModerator": "مشرف",
+  "roleAdmin": "مسؤول",
+  "contributionsLabel": "مساهمات",
+  "reportsLabel": "بلاغات",
+  "accountActiveLabel": "الحساب نشط",
+  "accountActiveSubtitle": "يمكنه تسجيل الدخول والمساهمة",
+  "accountDeactivatedSubtitle": "ممنوع من تسجيل الدخول والمساهمة",
+  "promoteToModeratorButton": "ترقية إلى مشرف",
+  "removeModeratorButton": "إزالة صلاحية المشرف",
+  "onlyAdminCanPromoteMessage": "المسؤول فقط يمكنه ترقية المستخدمين",
+  "activateAccountButton": "تفعيل الحساب",
+  "deactivateAccountButton": "تعطيل الحساب",
+  "userPromotedSnackbar": "تمت ترقية {name} إلى مشرف",
+  "@userPromotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDemotedSnackbar": "تمت إزالة صلاحية المشرف عن {name}",
+  "@userDemotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountActivatedSnackbar": "تم تفعيل حساب {name}",
+  "@accountActivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeactivatedSnackbar": "تم تعطيل حساب {name}",
+  "@accountDeactivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

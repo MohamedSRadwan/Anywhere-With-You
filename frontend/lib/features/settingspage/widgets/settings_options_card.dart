@@ -13,6 +13,8 @@ class SettingsOptionsCard extends StatelessWidget {
     required this.onDarkModeChanged,
     required this.onNotificationsChanged,
     this.onAboutTap,
+    this.showAdminPanel = false,
+    this.onAdminPanelTap,
   });
 
   final bool isDarkMode;
@@ -21,6 +23,8 @@ class SettingsOptionsCard extends StatelessWidget {
   final ValueChanged<bool> onDarkModeChanged;
   final ValueChanged<bool> onNotificationsChanged;
   final VoidCallback? onAboutTap;
+  final bool showAdminPanel;
+  final VoidCallback? onAdminPanelTap;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +39,32 @@ class SettingsOptionsCard extends StatelessWidget {
         padding: EdgeInsets.zero,
         child: Column(
           children: [
+            if (showAdminPanel) ...[
+              SettingsTile(
+                icon: Icons.verified_user_outlined,
+                label: l10n.adminPanelTitle,
+                onTap: onAdminPanelTap,
+                trailing: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colors.warningContainer,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    l10n.staffBadge,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: colors.accent,
+                    ),
+                  ),
+                ),
+              ),
+              divider,
+            ],
             SettingsTile(
               icon: Icons.dark_mode_outlined,
               label: l10n.darkMode,
