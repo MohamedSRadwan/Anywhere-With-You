@@ -32,6 +32,9 @@ jobs:
             - name: Install Dependencies
               run: flutter pub get
 
+            - name: Create placeholder env.dev
+              run: touch env.dev
+
             - name: Analyze code
               run: flutter analyze
 
