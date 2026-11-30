@@ -32,8 +32,8 @@ public class FavoritePlaceController {
         return ResponseEntity.ok().build();
     }
 
-    @DeleteMapping
-    public ResponseEntity<?> deleteFavoritePlace(@RequestParam String favoritePlaceId) {
+    @DeleteMapping("/{favoritePlaceId}")
+    public ResponseEntity<?> deleteFavoritePlace(@PathVariable String favoritePlaceId) {
         this.logger.info("Deleting favorite place with ID: {}", favoritePlaceId);
         favoritePlacesService.deleteFavoritePlace(favoritePlaceId);
         return ResponseEntity.ok().build();
