@@ -165,8 +165,8 @@ public class AuthService {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Invalid refresh token"));
         }
-
-        logout(request.getRefreshToken());
+        String raw = request.getRefreshToken();
+        refreshTokenService.revoke(raw);
         logger.info("Logout succeeded");
         return ResponseEntity.noContent().build();
     }
@@ -187,11 +187,6 @@ public class AuthService {
         });
         logger.info("Refresh-token validation succeeded");
         return issueTokens(user);
-    }
-
-    private void logout(String raw) {
-        logger.info("Revoking refresh token");
-        refreshTokenService.revoke(raw);
     }
 
     private GoogleIdToken verifyGoogleToken(String idToken)
