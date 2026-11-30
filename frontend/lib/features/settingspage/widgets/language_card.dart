@@ -57,23 +57,26 @@ class LanguageCard extends StatelessWidget {
               color: theme.colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _LanguageOption(
-                    label: l10n.arabicLanguageName,
-                    isSelected: selected == AppLanguage.arabic,
-                    onTap: () => onChanged(AppLanguage.arabic),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _LanguageOption(
+                      label: l10n.englishLanguageName,
+                      isSelected: selected == AppLanguage.english,
+                      onTap: () => onChanged(AppLanguage.english),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _LanguageOption(
-                    label: l10n.englishLanguageName,
-                    isSelected: selected == AppLanguage.english,
-                    onTap: () => onChanged(AppLanguage.english),
+                  Expanded(
+                    child: _LanguageOption(
+                      label: l10n.arabicLanguageName,
+                      isSelected: selected == AppLanguage.arabic,
+                      onTap: () => onChanged(AppLanguage.arabic),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
