@@ -2,12 +2,14 @@ name: Backend CI
 
 on:
     push:
-        paths: ["backend/**", ".github/workflows/backend.yml"]
+        branches: [main, "milestone**"]
     pull_request:
-        paths: ["backend/**", ".github/workflows/backend.yml"]
+        branches: [main, "milestone**"]
 
 jobs:
     build:
+        name: Backend build and coverage
+
         runs-on: ubuntu-latest
         services:
             postgres:
