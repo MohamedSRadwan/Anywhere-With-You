@@ -1,6 +1,7 @@
 package com.sweetpotato.anywherewithyou.authentication.service;
 
 import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
@@ -56,10 +57,37 @@ class AuthServiceTest {
     }
 
     @Test
+    void signInRejectsMissingEmailOrPassword() {
+        AuthService authService = service();
+
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleSignIn(new SignInDTO(null, "password"))
+                        .getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleSignIn(new SignInDTO("user@example.com", null))
+                        .getStatusCode());
+    }
+
+    @Test
     void signInRejectsUnknownEmail() {
         SignInDTO request = new SignInDTO("missing@example.com", "password");
         when(userService.findByEmail(request.getEmail()))
                 .thenReturn(Optional.empty());
+
+        ResponseEntity<?> response = service().handleSignIn(request);
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(Map.of("error", "Invalid credentials"), response.getBody());
+    }
+
+    @Test
+    void signInRejectsIncorrectPassword() {
+        SignInDTO request = new SignInDTO("user@example.com", "wrong-password");
+        User user = user(request.getEmail(), "user", "hashed-password", Role.USER);
+        when(userService.findByEmail(request.getEmail()))
+                .thenReturn(Optional.of(user));
+        when(passwordEncoder.matches(request.getPassword(),
+                user.getHashedPassword())).thenReturn(false);
 
         ResponseEntity<?> response = service().handleSignIn(request);
 
@@ -99,6 +127,23 @@ class AuthServiceTest {
     }
 
     @Test
+    void signUpRejectsMissingRequiredFields() {
+        AuthService authService = service();
+
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleSignUp(null).getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleSignUp(new SignUpDTO(null, "user", "password"))
+                        .getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleSignUp(new SignUpDTO("user@example.com", null,
+                        "password")).getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleSignUp(new SignUpDTO("user@example.com", "user",
+                        null)).getStatusCode());
+    }
+
+    @Test
     void signUpCreatesUserWithEncodedPasswordAndReturnsTokens() {
         SignUpDTO request = new SignUpDTO("new@example.com", "new_user",
                 "password");
@@ -123,12 +168,73 @@ class AuthServiceTest {
     }
 
     @Test
+    void googleSignInRejectsMissingToken() {
+        AuthService authService = service();
+
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleGoogleAuth(null).getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleGoogleAuth(new GoogleAuthDTO(null))
+                        .getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST,
+                authService.handleGoogleAuth(new GoogleAuthDTO(" "))
+                        .getStatusCode());
+    }
+
+    @Test
+    void refreshRejectsMissingToken() {
+        AuthService authService = service();
+
+        assertEquals(HttpStatus.UNAUTHORIZED,
+                authService.handleRefresh(null).getStatusCode());
+        assertEquals(HttpStatus.UNAUTHORIZED,
+                authService.handleRefresh(new RefreshTokenDTO(null))
+                        .getStatusCode());
+        assertEquals(HttpStatus.UNAUTHORIZED,
+                authService.handleRefresh(new RefreshTokenDTO(" "))
+                        .getStatusCode());
+    }
+
+    @Test
     void refreshRejectsInvalidTokenWithUnauthorizedResponse() {
         when(refreshTokenService.validate("invalid-token"))
                 .thenThrow(new ResponseStatusException(HttpStatus.UNAUTHORIZED));
 
         ResponseEntity<?> response =
                 service().handleRefresh(new RefreshTokenDTO("invalid-token"));
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals(Map.of("error", "Invalid refresh token"),
+                response.getBody());
+    }
+
+    @Test
+    void refreshReturnsNewTokensForExistingUser() {
+        User user = user("user@example.com", "user", "hashed-password", Role.USER);
+        when(refreshTokenService.validate("refresh-token"))
+                .thenReturn(user.getEmail());
+        when(userService.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
+        when(accessTokenService.generateToken(user)).thenReturn("new-access-token");
+        when(refreshTokenService.create(user.getEmail()))
+                .thenReturn("new-refresh-token");
+
+        ResponseEntity<?> response =
+                service().handleRefresh(new RefreshTokenDTO("refresh-token"));
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals(new AuthResponseDTO("new-access-token", "new-refresh-token",
+                "user", user.getEmail(), "USER"), response.getBody());
+    }
+
+    @Test
+    void refreshRejectsTokenWhenUserNoLongerExists() {
+        when(refreshTokenService.validate("refresh-token"))
+                .thenReturn("missing@example.com");
+        when(userService.findByEmail("missing@example.com"))
+                .thenReturn(Optional.empty());
+
+        ResponseEntity<?> response =
+                service().handleRefresh(new RefreshTokenDTO("refresh-token"));
 
         assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
         assertEquals(Map.of("error", "Invalid refresh token"),
@@ -146,12 +252,18 @@ class AuthServiceTest {
 
     @Test
     void logoutRejectsMissingToken() {
+        AuthService authService = service();
+
+        assertEquals(HttpStatus.UNAUTHORIZED,
+                authService.handleLogout(null).getStatusCode());
+        assertEquals(HttpStatus.UNAUTHORIZED,
+                authService.handleLogout(new RefreshTokenDTO(null))
+                        .getStatusCode());
         ResponseEntity<?> response =
-                service().handleLogout(new RefreshTokenDTO(" "));
+                authService.handleLogout(new RefreshTokenDTO(" "));
 
         assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
-        assertEquals(Map.of("error", "Invalid refresh token"),
-                response.getBody());
+        assertEquals(Map.of("error", "Invalid refresh token"), response.getBody());
     }
 
     private static User user(String email, String username, String password,
