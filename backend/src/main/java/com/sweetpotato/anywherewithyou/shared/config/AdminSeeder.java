@@ -5,7 +5,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
 @Component
@@ -33,6 +33,6 @@ public class AdminSeeder implements ApplicationRunner {
 		if (userDetailsService.existsByEmail(email))
 			return;
 		userDetailsService.createUser(email, username,
-				passwordEncoder.encode(password), Role.ADMIN);
+				passwordEncoder.encode(password), UserRole.ADMIN);
 	}
 }

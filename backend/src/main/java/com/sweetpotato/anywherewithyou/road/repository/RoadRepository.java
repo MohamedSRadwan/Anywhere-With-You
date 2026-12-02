@@ -15,7 +15,8 @@ public interface RoadRepository extends JpaRepository<Road, Long> {
 					        'type', 'Feature',
 					        'id', r.id,
 					        'properties', json_build_object(
-					            'name', r.name,
+					            'name_en', r.name_en,
+					            'name_ar', r.name_ar,
 					            'type', r.type
 					        ),
 					        'geometry', CAST(ST_AsGeoJSON(ST_Simplify(r.geom, :tolerance, true), 6) AS json)

@@ -1,7 +1,7 @@
 package com.sweetpotato.anywherewithyou.user.repository;
 
 import com.sweetpotato.anywherewithyou.user.dto.UserDTO;
-import com.sweetpotato.anywherewithyou.user.entity.User;
+import com.sweetpotato.anywherewithyou.user.model.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

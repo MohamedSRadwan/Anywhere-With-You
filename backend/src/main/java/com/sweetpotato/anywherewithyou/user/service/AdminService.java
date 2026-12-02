@@ -7,8 +7,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
 import com.sweetpotato.anywherewithyou.user.dto.UserDTO;
-import com.sweetpotato.anywherewithyou.user.entity.User;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.mapper.UserMapper;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -38,7 +38,7 @@ public class AdminService {
 	}
 
 	@Transactional
-	public boolean changeRole(UUID id, Role role) {
+	public boolean changeRole(UUID id, UserRole role) {
 		User user = userRepository.findById(id).orElseThrow(
 				() -> new ResourceNotFoundException("User not found: " + id));
 		if (user.getRole().equals(role)) {
