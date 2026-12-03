@@ -7,6 +7,5 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface FavoritePlaceMapper {
 
-    public FavoritePlaceDTO toResponse(FavoritePlace favoritePlace);
-    public FavoritePlace toEntity(FavoritePlaceDTO favoritePlaceDTO);
+    FavoritePlaceDTO toResponse(FavoritePlace favoritePlace);
 }
