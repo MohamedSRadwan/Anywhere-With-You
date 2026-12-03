@@ -60,7 +60,7 @@ class ProfileRepository {
   UserProfile _parse(Response response) {
     final data = response.data;
     if (data is! Map) throw const ProfileRequestException();
-    final username = data['username'];
+    final username = data['name'] ?? data['username'];
     final email = data['email'];
     if (username is! String || email is! String) {
       throw const ProfileRequestException();

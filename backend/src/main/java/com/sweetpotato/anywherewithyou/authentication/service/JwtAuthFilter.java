@@ -16,6 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import io.jsonwebtoken.Claims;
 import java.io.IOException;
 import java.util.List;
+import java.util.UUID;
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -63,6 +64,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 String subject = claims.getSubject();
                 String role = claims.get("role", String.class);
                 if (subject != null && role != null) {
+                    UUID userId = UUID.fromString(subject); // validate uuid (for old stored tokens) can be remved later
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     subject,

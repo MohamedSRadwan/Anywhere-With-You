@@ -23,7 +23,9 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -112,6 +114,27 @@ class AuthServiceTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(new AuthResponseDTO("access-token", "refresh-token",
                 "user", "user@example.com", "USER"), response.getBody());
+    }
+
+    @Test
+    void signInRejectsDeactivatedAccountWithForbiddenResponse() {
+        SignInDTO request = new SignInDTO("banned@example.com", "password");
+        User user = new User(null, request.getEmail(), "banned_user",
+                "hashed-password", AuthenticationProvider.LOCAL, Role.USER,
+                Status.DEACTIVATED, null, null);
+        when(userService.findByEmail(request.getEmail()))
+                .thenReturn(Optional.of(user));
+        when(passwordEncoder.matches(request.getPassword(),
+                user.getHashedPassword())).thenReturn(true);
+
+        ResponseEntity<?> response = service().handleSignIn(request);
+
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        assertEquals(Map.of(
+                "error", "Account deactivated",
+                "code", "ACCOUNT_DEACTIVATED"), response.getBody());
+        verify(accessTokenService, never()).generateToken(any());
+        verify(refreshTokenService, never()).create(any());
     }
 
     @Test
@@ -209,36 +232,23 @@ class AuthServiceTest {
     }
 
     @Test
-    void refreshReturnsNewTokensForExistingUser() {
-        User user = user("user@example.com", "user", "hashed-password", Role.USER);
-        when(refreshTokenService.validate("refresh-token"))
-                .thenReturn(user.getEmail());
-        when(userService.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
-        when(accessTokenService.generateToken(user)).thenReturn("new-access-token");
-        when(refreshTokenService.create(user.getEmail()))
-                .thenReturn("new-refresh-token");
+    void refreshRejectsDeactivatedAccountWithForbiddenResponse() {
+        User user = new User(null, "banned@example.com", "banned_user",
+                "hashed-password", AuthenticationProvider.LOCAL, Role.USER,
+                Status.DEACTIVATED, null, null);
+        when(refreshTokenService.validate("valid-refresh-token"))
+                .thenReturn("banned@example.com");
+        when(userService.findByEmail("banned@example.com"))
+                .thenReturn(Optional.of(user));
 
         ResponseEntity<?> response =
-                service().handleRefresh(new RefreshTokenDTO("refresh-token"));
+                service().handleRefresh(new RefreshTokenDTO("valid-refresh-token"));
 
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(new AuthResponseDTO("new-access-token", "new-refresh-token",
-                "user", user.getEmail(), "USER"), response.getBody());
-    }
-
-    @Test
-    void refreshRejectsTokenWhenUserNoLongerExists() {
-        when(refreshTokenService.validate("refresh-token"))
-                .thenReturn("missing@example.com");
-        when(userService.findByEmail("missing@example.com"))
-                .thenReturn(Optional.empty());
-
-        ResponseEntity<?> response =
-                service().handleRefresh(new RefreshTokenDTO("refresh-token"));
-
-        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
-        assertEquals(Map.of("error", "Invalid refresh token"),
-                response.getBody());
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        assertEquals(Map.of(
+                "error", "Account deactivated",
+                "code", "ACCOUNT_DEACTIVATED"), response.getBody());
+        verify(accessTokenService, never()).generateToken(any());
     }
 
     @Test

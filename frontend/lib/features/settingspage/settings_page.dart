@@ -9,8 +9,12 @@ import 'widgets/settings_options_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/themes/theme_provider.dart';
 import 'package:anywhere_with_you/core/services/app_preferences.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
+import 'package:anywhere_with_you/features/admin/presentation/providers/manage_users_provider.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/features/profilepage/presentation/user_profile_provider.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -61,6 +65,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       }
     } finally {
       ref.invalidate(startupDestinationProvider);
+      ref.invalidate(storedAuthDataProvider);
+      ref.invalidate(userProfileProvider);
+      ref.invalidate(adminDashboardProvider);
+      ref.invalidate(manageUsersProvider);
       if (mounted) {
         context.go('/login');
       }
@@ -71,6 +79,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final themeMode = ref.watch(themeModeProvider);
+    final isStaff = ref.watch(isStaffProvider);
     final locale = ref.watch(localeProvider) ?? Localizations.localeOf(context);
     final isDarkMode =
         themeMode == ThemeMode.dark ||
@@ -106,6 +115,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   version: 'v1.0',
                   onDarkModeChanged: _onDarkModeChanged,
                   onNotificationsChanged: _onNotificationsChanged,
+                  showAdminPanel: isStaff,
+                  onAdminPanelTap: () => context.push('/admin'),
                 ),
                 const SizedBox(height: 16),
                 MadeInCard(

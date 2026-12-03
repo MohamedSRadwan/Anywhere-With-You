@@ -8,6 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -15,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import com.sweetpotato.anywherewithyou.user.entity.User;
 import com.sweetpotato.anywherewithyou.user.enums.Role;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
@@ -36,7 +38,7 @@ class AdminSeederTest {
 
     @Test
     void createsAdminWithHashedPasswordWhenMissing() throws Exception {
-        when(users.existsByEmail(EMAIL)).thenReturn(false);
+        when(users.findByEmail(EMAIL)).thenReturn(Optional.empty());
         when(encoder.encode(PASSWORD)).thenReturn("hashed-password");
 
         seeder(PASSWORD).run(null);
@@ -47,7 +49,8 @@ class AdminSeederTest {
 
     @Test
     void doesNothingWhenAdminAlreadyExists() throws Exception {
-        when(users.existsByEmail(EMAIL)).thenReturn(true);
+        User existing = User.builder().email(EMAIL).name(USERNAME).role(Role.ADMIN).build();
+        when(users.findByEmail(EMAIL)).thenReturn(Optional.of(existing));
 
         seeder(PASSWORD).run(null);
 
@@ -56,8 +59,19 @@ class AdminSeederTest {
     }
 
     @Test
+    void restoresAdminRoleIfExistingAdminRowWasDemoted() throws Exception {
+        User existing = User.builder().email(EMAIL).name(USERNAME).role(Role.USER).build();
+        when(users.findByEmail(EMAIL)).thenReturn(Optional.of(existing));
+
+        seeder(PASSWORD).run(null);
+
+        org.junit.jupiter.api.Assertions.assertEquals(Role.ADMIN, existing.getRole());
+        verify(users, never()).createUser(any(), any(), any(), any());
+    }
+
+    @Test
     void seededAdminHasAdminRoleAndRealBcryptHash() throws Exception {
-        when(users.existsByEmail(EMAIL)).thenReturn(false);
+        when(users.findByEmail(EMAIL)).thenReturn(Optional.empty());
         PasswordEncoder bcrypt = new BCryptPasswordEncoder();
         AdminSeeder realSeeder =
                 new AdminSeeder(users, bcrypt, EMAIL, USERNAME, PASSWORD);
@@ -75,7 +89,8 @@ class AdminSeederTest {
 
     @Test
     void runningTwiceDoesNotReplaceTheAdmin() throws Exception {
-        when(users.existsByEmail(EMAIL)).thenReturn(false, true);
+        User existing = User.builder().email(EMAIL).name(USERNAME).role(Role.ADMIN).build();
+        when(users.findByEmail(EMAIL)).thenReturn(Optional.empty(), Optional.of(existing));
 
         AdminSeeder seeder = seeder(PASSWORD);
         seeder.run(null);
