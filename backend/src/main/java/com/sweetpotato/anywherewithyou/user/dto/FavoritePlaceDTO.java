@@ -1,5 +1,7 @@
 package com.sweetpotato.anywherewithyou.user.dto;
 
+import org.locationtech.jts.geom.Coordinate;
+
 import com.sweetpotato.anywherewithyou.user.enums.FavoritePlaceType;
 import lombok.*;
 
@@ -10,7 +12,7 @@ import lombok.*;
 @ToString
 public class FavoritePlaceDTO {
     private String id;
-    private String title;
-    private String subtitle;
+    private String name;
+    private Coordinate location;
     private FavoritePlaceType type;
 }
