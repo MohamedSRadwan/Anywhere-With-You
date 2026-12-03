@@ -1,0 +1,68 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, "milestone**"]
+  pull_request:
+    branches: [main, "milestone**"]
+
+jobs:
+  build_android_apk:
+    name: Frontend build
+
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Create placeholder env.dev
+        run: touch env.dev
+
+      - name: Analyze code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build APK
+        run: flutter build apk --split-per-abi
+
+      - name: Upload arm64-v8a APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-arm64-v8a-release
+          path: frontend/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: ignore
+
+      - name: Upload armeabi-v7a APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-armeabi-v7a-release
+          path: frontend/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          if-no-files-found: ignore
+
+      - name: Upload x86_64 APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-x86_64-release
+          path: frontend/build/app/outputs/flutter-apk/app-x86_64-release.apk
+          if-no-files-found: ignore
