@@ -124,4 +124,58 @@ void main() {
     expect(find.text('Deactivate account'), findsNothing);
     expect(find.text('Remove moderator role'), findsNothing);
   });
+
+  testWidgets('UserDetailSheet allows ADMIN to edit another ADMIN status but not MODERATOR', (tester) async {
+    const otherAdmin = ManagedUser(
+      id: 'u-99',
+      name: 'Other Admin',
+      email: 'other.admin@email.com',
+      role: ManagedUserRole.admin,
+      status: ManagedUserStatus.active,
+      contributions: 10,
+      reports: 0,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          isAdminProvider.overrideWithValue(true),
+          storedAuthDataProvider.overrideWith(
+            (ref) async => const StoredAuthData(
+              username: 'Main Admin',
+              email: 'main.admin@email.com',
+              role: 'ADMIN',
+            ),
+          ),
+        ],
+        child: _wrapWithApp(const UserDetailSheet(user: otherAdmin)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Account active'), findsOneWidget);
+    expect(find.text('Deactivate account'), findsOneWidget);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          isAdminProvider.overrideWithValue(false),
+          storedAuthDataProvider.overrideWith(
+            (ref) async => const StoredAuthData(
+              username: 'Mod',
+              email: 'mod@email.com',
+              role: 'MODERATOR',
+            ),
+          ),
+        ],
+        child: _wrapWithApp(const UserDetailSheet(user: otherAdmin)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Account active'), findsNothing);
+    expect(find.text('Deactivate account'), findsNothing);
+  });
 }

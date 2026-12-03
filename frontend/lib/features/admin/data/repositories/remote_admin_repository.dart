@@ -13,6 +13,7 @@ class RemoteAdminRepository implements AdminRepository {
 
   final ApiClient _apiClient;
   final Map<String, ManagedUser> _userCache = {};
+  AdminDashboardStats? _cachedStats;
 
   @override
   Future<AdminDashboardStats> getDashboardStats() async {
@@ -22,7 +23,9 @@ class RemoteAdminRepository implements AdminRepository {
       if (data is! Map<String, dynamic>) {
         throw const SerializationFailure();
       }
-      return adminStatsFromJson(data);
+      final stats = adminStatsFromJson(data);
+      _cachedStats = stats;
+      return stats;
     } on DioException catch (error, stackTrace) {
       throw mapDioExceptionToFailure(error, stackTrace);
     }
@@ -48,13 +51,23 @@ class RemoteAdminRepository implements AdminRepository {
     };
 
     try {
-      final results = await Future.wait<Object>([
-        _apiClient.get('/admin/users', queryParameters: queryParams),
-        getDashboardStats(),
-      ]);
-
-      final response = results[0] as Response;
-      final stats = results[1] as AdminDashboardStats;
+      final cachedStats = _cachedStats;
+      late final Response response;
+      late final AdminDashboardStats stats;
+      if (cachedStats != null) {
+        response = await _apiClient.get(
+          '/admin/users',
+          queryParameters: queryParams,
+        );
+        stats = cachedStats;
+      } else {
+        final results = await Future.wait<Object>([
+          _apiClient.get('/admin/users', queryParameters: queryParams),
+          getDashboardStats(),
+        ]);
+        response = results[0] as Response;
+        stats = results[1] as AdminDashboardStats;
+      }
 
       final data = response.data;
       if (data is! Map<String, dynamic>) {
@@ -71,9 +84,10 @@ class RemoteAdminRepository implements AdminRepository {
         _userCache[user.id] = user;
       }
 
+      final rawPage = data['page'] as Map<String, dynamic>?;
       final totalElements =
-          (data['totalElements'] as num?)?.toInt() ?? users.length;
-      final serverPage = ((data['number'] as num?)?.toInt() ?? (page - 1)) + 1;
+          (rawPage?['totalElements'] as num?)?.toInt() ?? users.length;
+      final serverPage = ((rawPage?['number'] as num?)?.toInt() ?? (page - 1)) + 1;
 
       return PaginatedUsersResult(
         users: List.unmodifiable(users),
@@ -111,6 +125,7 @@ class RemoteAdminRepository implements AdminRepository {
       );
       final updated = current.copyWith(status: nextStatus);
       _userCache[userId] = updated;
+      _cachedStats = null;
       return updated;
     } on DioException catch (error, stackTrace) {
       throw mapDioExceptionToFailure(error, stackTrace);
@@ -131,6 +146,7 @@ class RemoteAdminRepository implements AdminRepository {
       );
       final updated = current.copyWith(role: role);
       _userCache[userId] = updated;
+      _cachedStats = null;
       return updated;
     } on DioException catch (error, stackTrace) {
       throw mapDioExceptionToFailure(error, stackTrace);

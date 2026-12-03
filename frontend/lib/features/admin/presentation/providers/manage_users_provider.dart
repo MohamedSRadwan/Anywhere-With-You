@@ -110,7 +110,7 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
     await goToPage(current.page - 1);
   }
 
-  bool _isSelfOrAdminTarget(String userId) {
+  bool _isBlockedTarget(String userId) {
     final currentEmail =
         ref.read(storedAuthDataProvider).value?.email.trim().toLowerCase();
     final target = state.value?.users.where((u) => u.id == userId).firstOrNull;
@@ -119,18 +119,18 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
         target.email.trim().toLowerCase() == currentEmail) {
       return true;
     }
-    return target.isAdmin;
+    return !ref.read(isAdminProvider) && target.isAdmin;
   }
 
   Future<ManagedUser?> toggleUserActive(String userId) async {
-    if (_isSelfOrAdminTarget(userId)) {
+    if (_isBlockedTarget(userId)) {
       return null;
     }
     final updated = await ref
         .read(adminRepositoryProvider)
         .toggleUserActive(userId);
-    state = AsyncData(await _fetch());
     await ref.read(adminDashboardProvider.notifier).refresh();
+    state = AsyncData(await _fetch());
     return updated;
   }
 
@@ -138,14 +138,14 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
     String userId,
     ManagedUserRole role,
   ) async {
-    if (!ref.read(isAdminProvider) || _isSelfOrAdminTarget(userId)) {
+    if (!ref.read(isAdminProvider) || _isBlockedTarget(userId)) {
       return null;
     }
     final updated = await ref
         .read(adminRepositoryProvider)
         .setUserRole(userId, role);
-    state = AsyncData(await _fetch());
     await ref.read(adminDashboardProvider.notifier).refresh();
+    state = AsyncData(await _fetch());
     return updated;
   }
 }
