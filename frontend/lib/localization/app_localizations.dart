@@ -1370,6 +1370,12 @@ abstract class AppLocalizations {
   /// **'Moderators'**
   String get filterModerators;
 
+  /// No description provided for @filterAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get filterAdmins;
+
   /// No description provided for @noUsersFound.
   ///
   /// In en, this message translates to:
@@ -1477,6 +1483,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}\'s account deactivated'**
   String accountDeactivatedSnackbar(String name);
+
+  /// No description provided for @cannotEditOwnAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot modify your own role or account status'**
+  String get cannotEditOwnAccountMessage;
+
+  /// No description provided for @accountDeactivatedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deactivated due to policy violations. Please contact support.'**
+  String get accountDeactivatedError;
 }
 
 class _AppLocalizationsDelegate

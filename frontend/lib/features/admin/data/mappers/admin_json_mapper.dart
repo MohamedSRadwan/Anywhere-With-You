@@ -57,6 +57,7 @@ AdminDashboardStats adminStatsFromJson(Map<String, dynamic> json) {
     activeUsers: (json['activeUsers'] as num).toInt(),
     deactivatedUsers: (json['deactivatedUsers'] as num).toInt(),
     moderatorsCount: (json['moderatorUsers'] as num).toInt(),
+    adminsCount: (json['adminUsers'] as num?)?.toInt() ?? 0,
     pendingContributions: (json['pendingContributions'] as num?)?.toInt() ?? 0,
     abuseReports: (json['abuseReports'] as num?)?.toInt() ?? 0,
     needsAttentionUsers: List.unmodifiable(needsAttention),

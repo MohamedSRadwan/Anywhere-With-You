@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
 import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
@@ -122,8 +123,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   void _handleGoogleAuthenticationError(Object error) {
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    final message = error is AccountDeactivatedFailure
+        ? l10n.accountDeactivatedError
+        : l10n.authRequestFailed;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.authRequestFailed)),
+      SnackBar(content: Text(message)),
     );
   }
 
@@ -410,6 +415,7 @@ class _StatusMessage extends StatelessWidget {
       AuthError.invalidEmail => l10n.enterEmail,
       AuthError.passwordTooShort => l10n.passwordTooShort,
       AuthError.requestFailed => l10n.authRequestFailed,
+      AuthError.accountDeactivated => l10n.accountDeactivatedError,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

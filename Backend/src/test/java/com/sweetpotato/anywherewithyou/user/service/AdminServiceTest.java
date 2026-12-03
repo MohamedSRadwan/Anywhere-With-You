@@ -3,6 +3,7 @@ package com.sweetpotato.anywherewithyou.user.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -122,10 +123,11 @@ class AdminServiceTest {
         @Test
         void updatesRoleWhenDifferent() {
             UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
             when(userRepository.findById(id)).thenReturn(Optional.of(user));
             when(user.getRole()).thenReturn(Role.USER);
 
-            adminService.changeRole(id, Role.MODERATOR);
+            adminService.changeRole(id, Role.MODERATOR, callerId);
 
             verify(user).setRole(Role.MODERATOR);
         }
@@ -133,10 +135,11 @@ class AdminServiceTest {
         @Test
         void skipsUpdateWhenRoleAlreadyMatches() {
             UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
             when(userRepository.findById(id)).thenReturn(Optional.of(user));
             when(user.getRole()).thenReturn(Role.MODERATOR);
 
-            adminService.changeRole(id, Role.MODERATOR);
+            adminService.changeRole(id, Role.MODERATOR, callerId);
 
             verify(user, never()).setRole(any());
         }
@@ -144,10 +147,22 @@ class AdminServiceTest {
         @Test
         void throwsWhenUserNotFound() {
             UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
             when(userRepository.findById(id)).thenReturn(Optional.empty());
 
             assertThrows(ResourceNotFoundException.class,
-                    () -> adminService.changeRole(id, Role.MODERATOR));
+                    () -> adminService.changeRole(id, Role.MODERATOR, callerId));
+        }
+
+        @Test
+        void throwsWhenChangingOwnRole() {
+            String rawId = UUID.randomUUID().toString();
+            UUID targetId = UUID.fromString(rawId);
+            UUID callerId = UUID.fromString(rawId);
+
+            assertThrows(IllegalArgumentException.class,
+                    () -> adminService.changeRole(targetId, Role.MODERATOR, callerId));
+            verify(userRepository, never()).findById(any());
         }
     }
 
@@ -157,10 +172,14 @@ class AdminServiceTest {
         @Test
         void updatesStatusWhenDifferent() {
             UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
+            User caller = mock(User.class);
             when(userRepository.findById(id)).thenReturn(Optional.of(user));
+            when(userRepository.findById(callerId)).thenReturn(Optional.of(caller));
+            when(caller.getRole()).thenReturn(Role.ADMIN);
             when(user.getStatus()).thenReturn(Status.ACTIVATED);
 
-            adminService.changeStatus(id, Status.DEACTIVATED);
+            adminService.changeStatus(id, Status.DEACTIVATED, callerId);
 
             verify(user).setStatus(Status.DEACTIVATED);
         }
@@ -168,10 +187,14 @@ class AdminServiceTest {
         @Test
         void skipsUpdateWhenStatusAlreadyMatches() {
             UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
+            User caller = mock(User.class);
             when(userRepository.findById(id)).thenReturn(Optional.of(user));
+            when(userRepository.findById(callerId)).thenReturn(Optional.of(caller));
+            when(caller.getRole()).thenReturn(Role.ADMIN);
             when(user.getStatus()).thenReturn(Status.DEACTIVATED);
 
-            adminService.changeStatus(id, Status.DEACTIVATED);
+            adminService.changeStatus(id, Status.DEACTIVATED, callerId);
 
             verify(user, never()).setStatus(any());
         }
@@ -179,10 +202,63 @@ class AdminServiceTest {
         @Test
         void throwsWhenUserNotFound() {
             UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
             when(userRepository.findById(id)).thenReturn(Optional.empty());
 
             assertThrows(ResourceNotFoundException.class,
-                    () -> adminService.changeStatus(id, Status.DEACTIVATED));
+                    () -> adminService.changeStatus(id, Status.DEACTIVATED, callerId));
+        }
+
+        @Test
+        void throwsWhenChangingOwnStatus() {
+            String rawId = UUID.randomUUID().toString();
+            UUID targetId = UUID.fromString(rawId);
+            UUID callerId = UUID.fromString(rawId);
+
+            assertThrows(IllegalArgumentException.class,
+                    () -> adminService.changeStatus(targetId, Status.DEACTIVATED, callerId));
+            verify(userRepository, never()).findById(any());
+        }
+
+        @Test
+        void throwsWhenCallerNotFound() {
+            UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
+            when(userRepository.findById(id)).thenReturn(Optional.of(user));
+            when(userRepository.findById(callerId)).thenReturn(Optional.empty());
+
+            assertThrows(ResourceNotFoundException.class,
+                    () -> adminService.changeStatus(id, Status.DEACTIVATED, callerId));
+        }
+
+        @Test
+        void throwsWhenModeratorModifiesAdmin() {
+            UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
+            User caller = mock(User.class);
+            when(userRepository.findById(id)).thenReturn(Optional.of(user));
+            when(userRepository.findById(callerId)).thenReturn(Optional.of(caller));
+            when(caller.getRole()).thenReturn(Role.MODERATOR);
+            when(user.getRole()).thenReturn(Role.ADMIN);
+
+            assertThrows(IllegalArgumentException.class,
+                    () -> adminService.changeStatus(id, Status.DEACTIVATED, callerId));
+            verify(user, never()).setStatus(any());
+        }
+
+        @Test
+        void allowsAdminToDeactivateModerator() {
+            UUID id = UUID.randomUUID();
+            UUID callerId = UUID.randomUUID();
+            User caller = mock(User.class);
+            when(userRepository.findById(id)).thenReturn(Optional.of(user));
+            when(userRepository.findById(callerId)).thenReturn(Optional.of(caller));
+            when(caller.getRole()).thenReturn(Role.ADMIN);
+            when(user.getStatus()).thenReturn(Status.ACTIVATED);
+
+            adminService.changeStatus(id, Status.DEACTIVATED, callerId);
+
+            verify(user).setStatus(Status.DEACTIVATED);
         }
     }
 }

@@ -33,6 +33,9 @@ class LoginViewModel extends Notifier<AuthState> {
       ref.invalidate(userProfileProvider);
       state = const AuthState(status: AuthStatus.success);
       return true;
+    } on AccountDeactivatedFailure {
+      _fail(AuthError.accountDeactivated);
+      return false;
     } on AuthFailure {
       _fail(AuthError.requestFailed);
       return false;

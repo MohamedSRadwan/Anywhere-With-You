@@ -35,8 +35,9 @@ public class AccessTokenService {
      */
     public String generateToken(User user) {
         logger.debug("Generating access token for authenticated user");
-        return Jwts.builder().subject(user.getEmail())
+        return Jwts.builder()
                 .claim("role", user.getRole().name())
+                .subject(user.getId().toString())
                 .issuedAt(java.util.Date.from(Instant.now()))
                 .expiration(java.util.Date.from(
                         Instant.now().plus(JWT_MINUTES, ChronoUnit.MINUTES)))
@@ -64,7 +65,7 @@ public class AccessTokenService {
         }
     }
 
-    public String extractEmail(String token) {
+    public String extractUserId(String token) {
         return validateToken(token).getSubject();
     }
 }

@@ -126,6 +126,7 @@ class MockAdminRepository implements AdminRepository {
     final activeUsers = _users.where((u) => u.isActive).length;
     final deactivatedUsers = _users.length - activeUsers;
     final moderatorsCount = _users.where((u) => u.isModerator).length;
+    final adminsCount = _users.where((u) => u.isAdmin).length;
     final needsAttention =
         _users.where((u) => u.isActive && u.reports >= 3).toList()
           ..sort((a, b) => b.reports.compareTo(a.reports));
@@ -135,6 +136,7 @@ class MockAdminRepository implements AdminRepository {
       activeUsers: activeUsers,
       deactivatedUsers: deactivatedUsers,
       moderatorsCount: moderatorsCount,
+      adminsCount: adminsCount,
       pendingContributions: _pendingContributions,
       abuseReports: _abuseReports,
       needsAttentionUsers: List.unmodifiable(needsAttention),
@@ -161,6 +163,7 @@ class MockAdminRepository implements AdminRepository {
       active: searched.where((u) => u.isActive).length,
       deactivated: searched.where((u) => !u.isActive).length,
       moderators: searched.where((u) => u.isModerator).length,
+      admins: searched.where((u) => u.isAdmin).length,
     );
 
     final filtered = switch (filter) {
@@ -170,6 +173,7 @@ class MockAdminRepository implements AdminRepository {
         searched.where((u) => !u.isActive).toList(),
       UserFilterTab.moderators =>
         searched.where((u) => u.isModerator).toList(),
+      UserFilterTab.admins => searched.where((u) => u.isAdmin).toList(),
     };
 
     final totalPages =

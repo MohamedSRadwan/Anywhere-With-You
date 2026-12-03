@@ -27,6 +27,7 @@ import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
 import com.sweetpotato.anywherewithyou.user.entity.User;
 import com.sweetpotato.anywherewithyou.user.enums.Role;
+import com.sweetpotato.anywherewithyou.user.enums.Status;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
 @Service
@@ -67,6 +68,10 @@ public class AuthService {
             logger.warn("Password sign-in rejected: invalid credentials");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Invalid credentials"));
+        }
+        if (user.get().getStatus() == Status.DEACTIVATED) {
+            logger.warn("Password sign-in rejected: account is deactivated");
+            return deactivatedAccountResponse();
         }
 
         ResponseEntity<?> response =
@@ -129,6 +134,10 @@ public class AuthService {
         }
 
         User user = findOrCreateGoogleUser(verifiedToken.getPayload());
+        if (user.getStatus() == Status.DEACTIVATED) {
+            logger.warn("Google sign-in rejected: account is deactivated");
+            return deactivatedAccountResponse();
+        }
         ResponseEntity<?> response =
                 ResponseEntity.ok(issueTokens(user));
         logCompletion("/auth/google", response);
@@ -152,6 +161,9 @@ public class AuthService {
         } catch (ResponseStatusException exception) {
             logger.warn("HTTP POST /auth/refresh failed: {}",
                     exception.getStatusCode());
+            if (exception.getStatusCode() == HttpStatus.FORBIDDEN) {
+                return deactivatedAccountResponse();
+            }
             return ResponseEntity.status(exception.getStatusCode())
                     .body(Map.of("error", "Invalid refresh token"));
         }
@@ -185,8 +197,20 @@ public class AuthService {
             logger.warn("Refresh rejected: token owner no longer exists");
             return new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         });
+        if (user.getStatus() == Status.DEACTIVATED) {
+            logger.warn("Refresh rejected: account is deactivated");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Account deactivated");
+        }
         logger.info("Refresh-token validation succeeded");
         return issueTokens(user);
+    }
+
+    private ResponseEntity<Map<String, String>> deactivatedAccountResponse() {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(Map.of(
+                        "error", "Account deactivated",
+                        "code", "ACCOUNT_DEACTIVATED"));
     }
 
     private GoogleIdToken verifyGoogleToken(String idToken)

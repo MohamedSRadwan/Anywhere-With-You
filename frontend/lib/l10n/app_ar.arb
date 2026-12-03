@@ -264,6 +264,7 @@
   "filterActive": "نشط",
   "filterDeactivated": "معطّل",
   "filterModerators": "المشرفون",
+  "filterAdmins": "المسؤولون",
   "noUsersFound": "لا يوجد مستخدمون",
   "roleUser": "مستخدم",
   "roleModerator": "مشرف",
@@ -309,5 +310,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cannotEditOwnAccountMessage": "لا يمكنك تعديل دورك أو حالة حسابك",
+  "accountDeactivatedError": "تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم."
 }

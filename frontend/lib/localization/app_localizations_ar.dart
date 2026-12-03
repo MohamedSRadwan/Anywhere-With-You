@@ -675,6 +675,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get filterModerators => 'المشرفون';
 
   @override
+  String get filterAdmins => 'المسؤولون';
+
+  @override
   String get noUsersFound => 'لا يوجد مستخدمون';
 
   @override
@@ -735,4 +738,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String accountDeactivatedSnackbar(String name) {
     return 'تم تعطيل حساب $name';
   }
+
+  @override
+  String get cannotEditOwnAccountMessage => 'لا يمكنك تعديل دورك أو حالة حسابك';
+
+  @override
+  String get accountDeactivatedError =>
+      'تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.';
 }

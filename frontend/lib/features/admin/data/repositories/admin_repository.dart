@@ -7,6 +7,7 @@ enum UserFilterTab {
   active,
   deactivated,
   moderators,
+  admins,
 }
 
 /// Counts for each filter tab in Manage Users.
@@ -16,12 +17,14 @@ class UserFilterCounts {
     required this.active,
     required this.deactivated,
     required this.moderators,
+    this.admins = 0,
   });
 
   final int all;
   final int active;
   final int deactivated;
   final int moderators;
+  final int admins;
 }
 
 /// Paginated response for Manage Users.

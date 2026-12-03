@@ -6,6 +6,8 @@ import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willReturn;
 import static org.mockito.Mockito.mock;
 
+import java.util.UUID;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,21 +40,22 @@ class ProfileControllerTest {
     @MockitoBean
     private ProfileService profileService;
 
-    private Authentication authFor(String email) {
+    private Authentication authFor(String userId) {
         Authentication auth = mock(Authentication.class);
-        willReturn(email).given(auth).getName();
+        willReturn(userId).given(auth).getName();
         return auth;
     }
 
     @Test
     @DisplayName("GET /users/profile returns 200 with ProfileDTO")
     void getProfileReturns200() {
-        given(profileService.getProfile("admin@awy.local"))
+        UUID userId = UUID.randomUUID();
+        given(profileService.getProfile(userId))
                 .willReturn(new ProfileDTO("admin", "admin@awy.local"));
 
         var result = mvc.get()
                 .uri("/users/profile")
-                .principal(authFor("admin@awy.local"))
+                .principal(authFor(userId.toString()))
                 .exchange();
 
         assertThat(result).hasStatusOk();
@@ -63,12 +66,13 @@ class ProfileControllerTest {
     @Test
     @DisplayName("GET /users/profile returns 401 when user no longer exists")
     void getProfileReturns401WhenUserMissing() {
-        given(profileService.getProfile("missing@awy.local"))
-                .willThrow(new UserNotFoundException("missing@awy.local"));
+        UUID userId = UUID.randomUUID();
+        given(profileService.getProfile(userId))
+                .willThrow(new UserNotFoundException(userId.toString()));
 
         var result = mvc.get()
                 .uri("/users/profile")
-                .principal(authFor("missing@awy.local"))
+                .principal(authFor(userId.toString()))
                 .exchange();
 
         assertThat(result).hasStatus(HttpStatus.UNAUTHORIZED);
@@ -77,12 +81,13 @@ class ProfileControllerTest {
     @Test
     @DisplayName("PATCH /users/profile updates username and returns 200")
     void updateProfileReturns200() {
-        given(profileService.updateProfile("admin@awy.local", new UpdateProfileDTO("new_admin")))
+        UUID userId = UUID.randomUUID();
+        given(profileService.updateProfile(userId, new UpdateProfileDTO("new_admin")))
                 .willReturn(new ProfileDTO("new_admin", "admin@awy.local"));
 
         var result = mvc.patch()
                 .uri("/users/profile")
-                .principal(authFor("admin@awy.local"))
+                .principal(authFor(userId.toString()))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"new_admin\"}")
                 .exchange();
@@ -90,7 +95,7 @@ class ProfileControllerTest {
         assertThat(result).hasStatusOk();
         assertThat(result).bodyJson().extractingPath("$.name").isEqualTo("new_admin");
         then(profileService).should()
-                .updateProfile("admin@awy.local", new UpdateProfileDTO("new_admin"));
+                .updateProfile(userId, new UpdateProfileDTO("new_admin"));
     }
 
     @Test
@@ -98,7 +103,7 @@ class ProfileControllerTest {
     void updateProfileRejectsBlankUsername() {
         var result = mvc.patch()
                 .uri("/users/profile")
-                .principal(authFor("admin@awy.local"))
+                .principal(authFor(UUID.randomUUID().toString()))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"   \"}")
                 .exchange();

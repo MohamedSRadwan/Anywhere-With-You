@@ -264,6 +264,7 @@
   "filterActive": "Active",
   "filterDeactivated": "Deactivated",
   "filterModerators": "Moderators",
+  "filterAdmins": "Admins",
   "noUsersFound": "No users found",
   "roleUser": "User",
   "roleModerator": "Moderator",
@@ -309,5 +310,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
+  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support."
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/admin/data/models/managed_user.dart';
 import 'package:anywhere_with_you/features/admin/data/repositories/admin_repository.dart';
 import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
@@ -109,7 +110,22 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
     await goToPage(current.page - 1);
   }
 
-  Future<ManagedUser> toggleUserActive(String userId) async {
+  bool _isSelfOrAdminTarget(String userId) {
+    final currentEmail =
+        ref.read(storedAuthDataProvider).value?.email.trim().toLowerCase();
+    final target = state.value?.users.where((u) => u.id == userId).firstOrNull;
+    if (target == null) return false;
+    if (currentEmail != null &&
+        target.email.trim().toLowerCase() == currentEmail) {
+      return true;
+    }
+    return target.isAdmin;
+  }
+
+  Future<ManagedUser?> toggleUserActive(String userId) async {
+    if (_isSelfOrAdminTarget(userId)) {
+      return null;
+    }
     final updated = await ref
         .read(adminRepositoryProvider)
         .toggleUserActive(userId);
@@ -122,7 +138,7 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
     String userId,
     ManagedUserRole role,
   ) async {
-    if (!ref.read(isAdminProvider)) {
+    if (!ref.read(isAdminProvider) || _isSelfOrAdminTarget(userId)) {
       return null;
     }
     final updated = await ref

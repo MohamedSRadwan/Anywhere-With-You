@@ -58,6 +58,7 @@ void main() {
     expect(stats.activeUsers, 10);
     expect(stats.deactivatedUsers, 2);
     expect(stats.moderatorsCount, 2);
+    expect(stats.adminsCount, 1);
     expect(stats.activePercentage, 83);
   });
 
@@ -114,6 +115,10 @@ void main() {
     expect(result.page, 2);
     expect(result.users.single.isModerator, isTrue);
     expect(result.users.single.isActive, isTrue);
+    expect(result.counts.admins, 1);
+
+    await repo.getUsers(filter: UserFilterTab.admins);
+    expect(capturedQuery!['role'], 'ADMIN');
   });
 
   test('toggleUserActive and setUserRole send PATCH payloads', () async {

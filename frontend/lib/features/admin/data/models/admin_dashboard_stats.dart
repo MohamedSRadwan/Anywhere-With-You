@@ -7,6 +7,7 @@ class AdminDashboardStats {
     required this.activeUsers,
     required this.deactivatedUsers,
     required this.moderatorsCount,
+    this.adminsCount = 0,
     required this.pendingContributions,
     required this.abuseReports,
     required this.needsAttentionUsers,
@@ -16,6 +17,7 @@ class AdminDashboardStats {
   final int activeUsers;
   final int deactivatedUsers;
   final int moderatorsCount;
+  final int adminsCount;
   final int pendingContributions;
   final int abuseReports;
   final List<ManagedUser> needsAttentionUsers;

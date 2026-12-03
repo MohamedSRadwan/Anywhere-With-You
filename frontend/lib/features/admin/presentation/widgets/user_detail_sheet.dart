@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/errors/failure.dart';
 import 'package:anywhere_with_you/core/errors/failure_messages.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 import 'package:anywhere_with_you/features/admin/data/models/managed_user.dart';
 import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
@@ -35,30 +36,41 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
   late ManagedUser _user = widget.user;
   bool _busy = false;
 
+  bool get _isSelf {
+    final currentEmail =
+        ref.read(storedAuthDataProvider).value?.email.trim().toLowerCase();
+    return currentEmail != null &&
+        _user.email.trim().toLowerCase() == currentEmail;
+  }
+
   Future<void> _toggleActive() async {
-    if (_busy) return;
+    if (_busy || _isSelf || _user.isAdmin) return;
     setState(() => _busy = true);
     try {
       final updated = await ref
           .read(manageUsersProvider.notifier)
           .toggleUserActive(_user.id);
       if (!mounted) return;
-      setState(() {
-        _user = updated;
-        _busy = false;
-      });
-      final l10n = AppLocalizations.of(context)!;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              updated.isActive
-                  ? l10n.accountActivatedSnackbar(updated.name)
-                  : l10n.accountDeactivatedSnackbar(updated.name),
+      if (updated != null) {
+        setState(() {
+          _user = updated;
+          _busy = false;
+        });
+        final l10n = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                updated.isActive
+                    ? l10n.accountActivatedSnackbar(updated.name)
+                    : l10n.accountDeactivatedSnackbar(updated.name),
+              ),
             ),
-          ),
-        );
+          );
+      } else {
+        setState(() => _busy = false);
+      }
     } on Failure catch (failure) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -77,7 +89,7 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
   }
 
   Future<void> _toggleModeratorRole() async {
-    if (_busy || !ref.read(isAdminProvider)) return;
+    if (_busy || _isSelf || _user.isAdmin || !ref.read(isAdminProvider)) return;
     setState(() => _busy = true);
     final nextRole = _user.isModerator
         ? ManagedUserRole.user
@@ -131,6 +143,11 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
     final l10n = AppLocalizations.of(context)!;
     final isDark = theme.brightness == Brightness.dark;
     final isAdmin = ref.watch(isAdminProvider);
+    final currentEmail =
+        ref.watch(storedAuthDataProvider).value?.email.trim().toLowerCase();
+    final isSelf = currentEmail != null &&
+        _user.email.trim().toLowerCase() == currentEmail;
+    final canEditTarget = !isSelf && !_user.isAdmin;
 
     final avatarBg = _user.isAdmin
         ? theme.colorScheme.primary
@@ -331,7 +348,29 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
                 ),
               ),
             ),
-            if (!_user.isAdmin) ...[
+            if (isSelf) ...[
+              const SizedBox(height: 14),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  vertical: 14,
+                  horizontal: 16,
+                ),
+                decoration: BoxDecoration(
+                  color: tealBannerBg,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  l10n.cannotEditOwnAccountMessage,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: colors.secondary,
+                  ),
+                ),
+              ),
+            ] else if (canEditTarget) ...[
               const SizedBox(height: 14),
               Container(
                 width: double.infinity,

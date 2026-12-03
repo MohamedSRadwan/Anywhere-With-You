@@ -26,6 +26,7 @@ class UserFilterTabs extends StatelessWidget {
       (UserFilterTab.active, l10n.filterActive, counts.active),
       (UserFilterTab.deactivated, l10n.filterDeactivated, counts.deactivated),
       (UserFilterTab.moderators, l10n.filterModerators, counts.moderators),
+      (UserFilterTab.admins, l10n.filterAdmins, counts.admins),
     ];
 
     return Container(
