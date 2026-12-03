@@ -19,8 +19,8 @@ class FavoritePlaceRepositoryTest {
 
         assertThat(Arrays.stream(queryMethods).map(Method::getName).toList())
                 .containsExactlyInAnyOrder(
-                        "findAllByUser_EmailOrderByNameAsc",
-                        "findByIdAndUser_Email");
+                        "findAllByUser_IdOrderByNameAsc",
+                        "findByIdAndUser_Id");
         for (Method method : queryMethods) {
             assertThatCode(() -> new PartTree(method.getName(), FavoritePlace.class))
                     .doesNotThrowAnyException();

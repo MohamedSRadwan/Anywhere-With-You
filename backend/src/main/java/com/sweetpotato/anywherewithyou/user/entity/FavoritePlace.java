@@ -20,15 +20,13 @@ import jakarta.persistence.Table;
 import com.sweetpotato.anywherewithyou.user.enums.FavoritePlaceType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Getter;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.ToString;
 
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Data
 @ToString
 @Builder
 @Entity

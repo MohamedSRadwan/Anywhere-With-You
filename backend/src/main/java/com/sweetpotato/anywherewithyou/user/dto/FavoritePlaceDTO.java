@@ -7,8 +7,7 @@ import lombok.*;
 
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Data
 @ToString
 public class FavoritePlaceDTO {
     private String id;

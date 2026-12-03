@@ -34,6 +34,8 @@ import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 
 @ExtendWith(MockitoExtension.class)
 class FavoritePlacesServiceTest {
+    private static final UUID USER_ID =
+            UUID.fromString("5b9cbb28-e112-46f2-8591-ceb2bbdba95c");
     private static final String EMAIL = "user@example.com";
     private static final GeometryFactory GEOMETRY_FACTORY =
             new GeometryFactory(new PrecisionModel(), 4326);
@@ -49,12 +51,12 @@ class FavoritePlacesServiceTest {
 
     @Test
     void addsFavoritePlaceForTheAuthenticatedUserAndPersistsSpatialPoint() {
-        User user = User.builder().email(EMAIL).build();
-        when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.of(user));
+        User user = User.builder().id(USER_ID).email(EMAIL).build();
+        when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
         FavoritePlaceDTO dto = new FavoritePlaceDTO(
                 null, "Home", new Coordinate(12.5, 41.9), FavoritePlaceType.HOME);
 
-        service.addFavoritePlace(EMAIL, dto);
+        service.addFavoritePlace(USER_ID, dto);
 
         ArgumentCaptor<FavoritePlace> captor = ArgumentCaptor.forClass(FavoritePlace.class);
         verify(favoritePlaceRepository).save(captor.capture());
@@ -71,12 +73,12 @@ class FavoritePlacesServiceTest {
     void rejectsMissingNameOrTypeWhenAdding() {
         ResponseStatusException missingName = assertThrows(
                 ResponseStatusException.class,
-                () -> service.addFavoritePlace(EMAIL,
+                () -> service.addFavoritePlace(USER_ID,
                         new FavoritePlaceDTO(null, " ", new Coordinate(1, 2),
                                 FavoritePlaceType.HOME)));
         ResponseStatusException missingType = assertThrows(
                 ResponseStatusException.class,
-                () -> service.addFavoritePlace(EMAIL,
+                () -> service.addFavoritePlace(USER_ID,
                         new FavoritePlaceDTO(null, "Home", new Coordinate(1, 2), null)));
 
         assertThat(missingName.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
@@ -86,16 +88,16 @@ class FavoritePlacesServiceTest {
 
     @Test
     void rejectsMissingOrNonFiniteLocationWhenAdding() {
-        when(userRepository.findByEmail(EMAIL))
-                .thenReturn(Optional.of(User.builder().email(EMAIL).build()));
+        when(userRepository.findById(USER_ID))
+                .thenReturn(Optional.of(User.builder().id(USER_ID).email(EMAIL).build()));
 
         ResponseStatusException missing = assertThrows(
                 ResponseStatusException.class,
-                () -> service.addFavoritePlace(EMAIL,
+                () -> service.addFavoritePlace(USER_ID,
                         new FavoritePlaceDTO(null, "Home", null, FavoritePlaceType.HOME)));
         ResponseStatusException nonFinite = assertThrows(
                 ResponseStatusException.class,
-                () -> service.addFavoritePlace(EMAIL,
+                () -> service.addFavoritePlace(USER_ID,
                         new FavoritePlaceDTO(null, "Home",
                                 new Coordinate(Double.NaN, 2), FavoritePlaceType.HOME)));
 
@@ -106,10 +108,10 @@ class FavoritePlacesServiceTest {
 
     @Test
     void throwsWhenAddingForUnknownUser() {
-        when(userRepository.findByEmail(EMAIL)).thenReturn(Optional.empty());
+        when(userRepository.findById(USER_ID)).thenReturn(Optional.empty());
 
         assertThrows(ResourceNotFoundException.class,
-                () -> service.addFavoritePlace(EMAIL,
+                () -> service.addFavoritePlace(USER_ID,
                         new FavoritePlaceDTO(null, "Home", new Coordinate(1, 2),
                                 FavoritePlaceType.HOME)));
 
@@ -120,10 +122,10 @@ class FavoritePlacesServiceTest {
     void deletesOnlyTheFavoritePlaceOwnedByTheUser() {
         UUID id = UUID.randomUUID();
         FavoritePlace favoritePlace = FavoritePlace.builder().id(id).build();
-        when(favoritePlaceRepository.findByIdAndUser_Email(id, EMAIL))
+        when(favoritePlaceRepository.findByIdAndUser_Id(id, USER_ID))
                 .thenReturn(Optional.of(favoritePlace));
 
-        service.deleteFavoritePlace(EMAIL, id.toString());
+        service.deleteFavoritePlace(USER_ID, id.toString());
 
         verify(favoritePlaceRepository).delete(favoritePlace);
     }
@@ -131,15 +133,15 @@ class FavoritePlacesServiceTest {
     @Test
     void rejectsMalformedDeleteIdsAndReportsMissingPlaces() {
         UUID id = UUID.randomUUID();
-        when(favoritePlaceRepository.findByIdAndUser_Email(id, EMAIL))
+        when(favoritePlaceRepository.findByIdAndUser_Id(id, USER_ID))
                 .thenReturn(Optional.empty());
 
         ResponseStatusException malformed = assertThrows(
                 ResponseStatusException.class,
-                () -> service.deleteFavoritePlace(EMAIL, "not-a-uuid"));
+                () -> service.deleteFavoritePlace(USER_ID, "not-a-uuid"));
         assertThat(malformed.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThrows(ResourceNotFoundException.class,
-                () -> service.deleteFavoritePlace(EMAIL, id.toString()));
+                () -> service.deleteFavoritePlace(USER_ID, id.toString()));
         verify(favoritePlaceRepository, never()).delete(org.mockito.ArgumentMatchers.any());
     }
 
@@ -153,10 +155,10 @@ class FavoritePlacesServiceTest {
                 .location(location)
                 .type(FavoritePlaceType.HOME)
                 .build();
-        when(favoritePlaceRepository.findAllByUser_EmailOrderByNameAsc(EMAIL))
+        when(favoritePlaceRepository.findAllByUser_IdOrderByNameAsc(USER_ID))
                 .thenReturn(List.of(favoritePlace));
 
-        List<FavoritePlaceDTO> result = service.getFavoritePlaces(EMAIL);
+        List<FavoritePlaceDTO> result = service.getFavoritePlaces(USER_ID);
 
         assertThat(result).singleElement().satisfies(dto -> {
             assertThat(dto.getId()).isEqualTo(id.toString());
@@ -170,12 +172,12 @@ class FavoritePlacesServiceTest {
     void updatesOnlyProvidedFieldsForTheOwningUser() {
         UUID id = UUID.randomUUID();
         FavoritePlace favoritePlace = org.mockito.Mockito.mock(FavoritePlace.class);
-        when(favoritePlaceRepository.findByIdAndUser_Email(id, EMAIL))
+        when(favoritePlaceRepository.findByIdAndUser_Id(id, USER_ID))
                 .thenReturn(Optional.of(favoritePlace));
         FavoritePlaceDTO dto = new FavoritePlaceDTO(
                 id.toString(), "Work", new Coordinate(10, 20), FavoritePlaceType.WORK);
 
-        service.updateFavoritePlace(EMAIL, dto);
+        service.updateFavoritePlace(USER_ID, dto);
 
         verify(favoritePlace).setName("Work");
         ArgumentCaptor<Point> pointCaptor = ArgumentCaptor.forClass(Point.class);
@@ -188,11 +190,11 @@ class FavoritePlacesServiceTest {
     void skipsUnspecifiedFieldsDuringPatch() {
         UUID id = UUID.randomUUID();
         FavoritePlace favoritePlace = org.mockito.Mockito.mock(FavoritePlace.class);
-        when(favoritePlaceRepository.findByIdAndUser_Email(id, EMAIL))
+        when(favoritePlaceRepository.findByIdAndUser_Id(id, USER_ID))
                 .thenReturn(Optional.of(favoritePlace));
 
         service.updateFavoritePlace(
-                EMAIL, new FavoritePlaceDTO(id.toString(), null, null, null));
+                USER_ID, new FavoritePlaceDTO(id.toString(), null, null, null));
 
         verify(favoritePlace, never()).setName(org.mockito.ArgumentMatchers.any());
         verify(favoritePlace, never()).setLocation(org.mockito.ArgumentMatchers.any());
@@ -202,22 +204,22 @@ class FavoritePlacesServiceTest {
     @Test
     void rejectsPatchWithoutValidIdAndReportsUnknownPlace() {
         UUID id = UUID.randomUUID();
-        when(favoritePlaceRepository.findByIdAndUser_Email(id, EMAIL))
+        when(favoritePlaceRepository.findByIdAndUser_Id(id, USER_ID))
                 .thenReturn(Optional.empty());
 
         ResponseStatusException missingId = assertThrows(
                 ResponseStatusException.class,
                 () -> service.updateFavoritePlace(
-                        EMAIL, new FavoritePlaceDTO(null, "Home", null, null)));
+                        USER_ID, new FavoritePlaceDTO(null, "Home", null, null)));
         ResponseStatusException malformedId = assertThrows(
                 ResponseStatusException.class,
                 () -> service.updateFavoritePlace(
-                        EMAIL, new FavoritePlaceDTO("bad-id", "Home", null, null)));
+                        USER_ID, new FavoritePlaceDTO("bad-id", "Home", null, null)));
 
         assertThat(missingId.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(malformedId.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThrows(ResourceNotFoundException.class,
                 () -> service.updateFavoritePlace(
-                        EMAIL, new FavoritePlaceDTO(id.toString(), "Home", null, null)));
+                        USER_ID, new FavoritePlaceDTO(id.toString(), "Home", null, null)));
     }
 }

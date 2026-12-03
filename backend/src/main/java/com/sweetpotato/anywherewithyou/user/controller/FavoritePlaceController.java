@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 import com.sweetpotato.anywherewithyou.user.dto.FavoritePlaceDTO;
 import com.sweetpotato.anywherewithyou.user.service.FavoritePlacesService;
 
@@ -23,7 +25,8 @@ public class FavoritePlaceController {
     @GetMapping
     public ResponseEntity<?> getFavoritePlaces(Authentication authentication) {
         this.logger.info("Fetching favorite places");
-        return ResponseEntity.ok(favoritePlacesService.getFavoritePlaces(authentication.getName()));
+        return ResponseEntity.ok(favoritePlacesService.getFavoritePlaces(
+                UUID.fromString(authentication.getName())));
     }
 
     @PostMapping
@@ -31,7 +34,8 @@ public class FavoritePlaceController {
             Authentication authentication,
             @RequestBody FavoritePlaceDTO favoritePlaceDTO) {
         this.logger.info("Adding favorite place");
-        favoritePlacesService.addFavoritePlace(authentication.getName(), favoritePlaceDTO);
+        favoritePlacesService.addFavoritePlace(
+                UUID.fromString(authentication.getName()), favoritePlaceDTO);
         return ResponseEntity.ok().build();
     }
 
@@ -40,7 +44,8 @@ public class FavoritePlaceController {
             Authentication authentication,
             @PathVariable String favoritePlaceId) {
         this.logger.info("Deleting favorite place with ID: {}", favoritePlaceId);
-        favoritePlacesService.deleteFavoritePlace(authentication.getName(), favoritePlaceId);
+        favoritePlacesService.deleteFavoritePlace(
+                UUID.fromString(authentication.getName()), favoritePlaceId);
         return ResponseEntity.ok().build();
     }
 
@@ -49,7 +54,8 @@ public class FavoritePlaceController {
             Authentication authentication,
             @RequestBody FavoritePlaceDTO favoritePlaceDTO) {
         this.logger.info("Updating favorite place with ID: {}", favoritePlaceDTO.getId());
-        favoritePlacesService.updateFavoritePlace(authentication.getName(), favoritePlaceDTO);
+        favoritePlacesService.updateFavoritePlace(
+                UUID.fromString(authentication.getName()), favoritePlaceDTO);
         return ResponseEntity.ok().build();
     }
 

@@ -35,14 +35,14 @@ public class FavoritePlacesService {
     }
 
     @Transactional
-    public void addFavoritePlace(String userEmail, FavoritePlaceDTO favoritePlaceDTO) {
+    public void addFavoritePlace(UUID userId, FavoritePlaceDTO favoritePlaceDTO) {
         if (favoritePlaceDTO.getName() == null || favoritePlaceDTO.getName().isBlank()
                 || favoritePlaceDTO.getType() == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "Name and favorite place type are required");
         }
 
-        User user = findUser(userEmail);
+        User user = findUser(userId);
         FavoritePlace favoritePlace = FavoritePlace.builder()
                 .user(user)
                 .name(favoritePlaceDTO.getName())
@@ -54,22 +54,22 @@ public class FavoritePlacesService {
     }
 
     @Transactional
-    public void deleteFavoritePlace(String userEmail, String favoritePlaceId) {
-        FavoritePlace favoritePlace = findFavoritePlace(userEmail, favoritePlaceId);
+    public void deleteFavoritePlace(UUID userId, String favoritePlaceId) {
+        FavoritePlace favoritePlace = findFavoritePlace(userId, favoritePlaceId);
         favoritePlaceRepository.delete(favoritePlace);
     }
 
     @Transactional(readOnly = true)
-    public List<FavoritePlaceDTO> getFavoritePlaces(String userEmail) {
-        return favoritePlaceRepository.findAllByUser_EmailOrderByNameAsc(userEmail)
+    public List<FavoritePlaceDTO> getFavoritePlaces(UUID userId) {
+        return favoritePlaceRepository.findAllByUser_IdOrderByNameAsc(userId)
                 .stream()
-                .map(FavoritePlacesService::toDTO)
+                .map(favoritePlace -> favoritePlaceMapper.toResponse(favoritePlace))
                 .toList();
     }
 
     @Transactional
-    public void updateFavoritePlace(String userEmail, FavoritePlaceDTO favoritePlaceDTO) {
-        FavoritePlace favoritePlace = findFavoritePlace(userEmail, favoritePlaceDTO.getId());
+    public void updateFavoritePlace(UUID userId, FavoritePlaceDTO favoritePlaceDTO) {
+        FavoritePlace favoritePlace = findFavoritePlace(userId, favoritePlaceDTO.getId());
 
         if (favoritePlaceDTO.getName() != null) {
             favoritePlace.setName(favoritePlaceDTO.getName());
@@ -82,12 +82,12 @@ public class FavoritePlacesService {
         }
     }
 
-    private User findUser(String email) {
-        return userRepository.findByEmail(email)
+    private User findUser(UUID userId) {
+        return userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
 
-    private FavoritePlace findFavoritePlace(String userEmail, String favoritePlaceId) {
+    private FavoritePlace findFavoritePlace(UUID userId, String favoritePlaceId) {
         if (favoritePlaceId == null || favoritePlaceId.isBlank()) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "A favorite place ID is required");
@@ -101,7 +101,7 @@ public class FavoritePlacesService {
                     HttpStatus.BAD_REQUEST, "Favorite place ID must be a UUID");
         }
 
-        return favoritePlaceRepository.findByIdAndUser_Email(id, userEmail)
+        return favoritePlaceRepository.findByIdAndUser_Id(id, userId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Favorite place not found: " + favoritePlaceId));
     }
@@ -116,14 +116,6 @@ public class FavoritePlacesService {
                 new Coordinate(coordinate.x, coordinate.y));
         point.setSRID(4326);
         return point;
-    }
-
-    private static FavoritePlaceDTO toDTO(FavoritePlace favoritePlace) {
-        return new FavoritePlaceDTO(
-                favoritePlace.getId().toString(),
-                favoritePlace.getName(),
-                favoritePlace.getLocation().getCoordinate(),
-                favoritePlace.getType());
     }
 
 }
