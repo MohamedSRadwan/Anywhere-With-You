@@ -5,36 +5,38 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.UUID;
 
-import com.sweetpotato.anywherewithyou.user.dto.FavoritePlaceDTO;
-import com.sweetpotato.anywherewithyou.user.service.FavoritePlacesService;
+import com.sweetpotato.anywherewithyou.user.dto.CreateFavoritePlaceDTO;
+import com.sweetpotato.anywherewithyou.user.dto.UpdateFavoritePlaceDTO;
+import com.sweetpotato.anywherewithyou.user.service.FavoritePlaceService;
 
 
 @RestController
 @RequestMapping("/users/favorites")
 public class FavoritePlaceController {
-    private final FavoritePlacesService favoritePlacesService;
+    private final FavoritePlaceService favoritePlaceService;
     private static final Logger logger = LoggerFactory.getLogger(FavoritePlaceController.class);
 
-    public FavoritePlaceController(FavoritePlacesService favoritePlacesService) {
-        this.favoritePlacesService = favoritePlacesService;
+    public FavoritePlaceController(FavoritePlaceService favoritePlaceService) {
+        this.favoritePlaceService = favoritePlaceService;
     }
 
     @GetMapping
     public ResponseEntity<?> getFavoritePlaces(Authentication authentication) {
         this.logger.info("Fetching favorite places");
-        return ResponseEntity.ok(favoritePlacesService.getFavoritePlaces(
+        return ResponseEntity.ok(favoritePlaceService.getFavoritePlaces(
                 UUID.fromString(authentication.getName())));
     }
 
     @PostMapping
     public ResponseEntity<?> addFavoritePlace(
             Authentication authentication,
-            @RequestBody FavoritePlaceDTO favoritePlaceDTO) {
+            @Valid @RequestBody CreateFavoritePlaceDTO favoritePlaceDTO) {
         this.logger.info("Adding favorite place");
-        favoritePlacesService.addFavoritePlace(
+        favoritePlaceService.addFavoritePlace(
                 UUID.fromString(authentication.getName()), favoritePlaceDTO);
         return ResponseEntity.ok().build();
     }
@@ -42,9 +44,9 @@ public class FavoritePlaceController {
     @DeleteMapping("/{favoritePlaceId}")
     public ResponseEntity<?> deleteFavoritePlace(
             Authentication authentication,
-            @PathVariable String favoritePlaceId) {
+            @PathVariable UUID favoritePlaceId) {
         this.logger.info("Deleting favorite place with ID: {}", favoritePlaceId);
-        favoritePlacesService.deleteFavoritePlace(
+        favoritePlaceService.deleteFavoritePlace(
                 UUID.fromString(authentication.getName()), favoritePlaceId);
         return ResponseEntity.ok().build();
     }
@@ -52,9 +54,9 @@ public class FavoritePlaceController {
     @PatchMapping
     public ResponseEntity<?> updateFavoritePlace(
             Authentication authentication,
-            @RequestBody FavoritePlaceDTO favoritePlaceDTO) {
-        this.logger.info("Updating favorite place with ID: {}", favoritePlaceDTO.getId());
-        favoritePlacesService.updateFavoritePlace(
+            @Valid @RequestBody UpdateFavoritePlaceDTO favoritePlaceDTO) {
+        this.logger.info("Updating favorite place with ID: {}", favoritePlaceDTO.id());
+        favoritePlaceService.updateFavoritePlace(
                 UUID.fromString(authentication.getName()), favoritePlaceDTO);
         return ResponseEntity.ok().build();
     }
