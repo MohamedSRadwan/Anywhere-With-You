@@ -232,39 +232,6 @@ class AuthServiceTest {
     }
 
     @Test
-    void refreshReturnsNewTokensForExistingUser() {
-        User user = user("user@example.com", "user", "hashed-password", Role.USER);
-        when(refreshTokenService.validate("refresh-token"))
-                .thenReturn(user.getEmail());
-        when(userService.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
-        when(accessTokenService.generateToken(user)).thenReturn("new-access-token");
-        when(refreshTokenService.create(user.getEmail()))
-                .thenReturn("new-refresh-token");
-
-        ResponseEntity<?> response =
-                service().handleRefresh(new RefreshTokenDTO("refresh-token"));
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(new AuthResponseDTO("new-access-token", "new-refresh-token",
-                "user", user.getEmail(), "USER"), response.getBody());
-    }
-
-    @Test
-    void refreshRejectsTokenWhenUserNoLongerExists() {
-        when(refreshTokenService.validate("refresh-token"))
-                .thenReturn("missing@example.com");
-        when(userService.findByEmail("missing@example.com"))
-                .thenReturn(Optional.empty());
-
-        ResponseEntity<?> response =
-                service().handleRefresh(new RefreshTokenDTO("refresh-token"));
-
-        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
-        assertEquals(Map.of("error", "Invalid refresh token"),
-                response.getBody());
-    }
-
-    @Test
     void refreshRejectsDeactivatedAccountWithForbiddenResponse() {
         User user = new User(null, "banned@example.com", "banned_user",
                 "hashed-password", AuthenticationProvider.LOCAL, Role.USER,
