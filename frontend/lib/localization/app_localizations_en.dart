@@ -730,6 +730,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterModerators => 'Moderators';
 
   @override
+  String get filterAdmins => 'Admins';
+
+  @override
   String get noUsersFound => 'No users found';
 
   @override
@@ -791,4 +794,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String accountDeactivatedSnackbar(String name) {
     return '$name\'s account deactivated';
   }
+
+  @override
+  String get cannotEditOwnAccountMessage =>
+      'You cannot modify your own role or account status';
+
+  @override
+  String get accountDeactivatedError =>
+      'Your account has been deactivated due to policy violations. Please contact support.';
 }

@@ -269,6 +269,7 @@ class _StatusMessage extends StatelessWidget {
       AuthError.invalidEmail => l10n.enterEmail,
       AuthError.passwordTooShort => l10n.passwordTooShort,
       AuthError.requestFailed => l10n.authRequestFailed,
+      AuthError.accountDeactivated => l10n.accountDeactivatedError,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

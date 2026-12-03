@@ -44,6 +44,7 @@ class RemoteAdminRepository implements AdminRepository {
       if (filter == UserFilterTab.active) 'status': 'ACTIVATED',
       if (filter == UserFilterTab.deactivated) 'status': 'DEACTIVATED',
       if (filter == UserFilterTab.moderators) 'role': 'MODERATOR',
+      if (filter == UserFilterTab.admins) 'role': 'ADMIN',
     };
 
     try {
@@ -84,6 +85,7 @@ class RemoteAdminRepository implements AdminRepository {
           active: stats.activeUsers,
           deactivated: stats.deactivatedUsers,
           moderators: stats.moderatorsCount,
+          admins: stats.adminsCount,
         ),
       );
     } on DioException catch (error, stackTrace) {

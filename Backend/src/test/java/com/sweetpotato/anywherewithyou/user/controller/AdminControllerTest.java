@@ -3,7 +3,9 @@ package com.sweetpotato.anywherewithyou.user.controller;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
+import static org.mockito.BDDMockito.willReturn;
 import static org.mockito.BDDMockito.willThrow;
+import static org.mockito.Mockito.mock;
 
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +21,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
@@ -42,6 +45,12 @@ class AdminControllerTest {
 
     @MockitoBean
     private AdminService adminService;
+
+    private Authentication authFor(UUID callerId) {
+        Authentication auth = mock(Authentication.class);
+        willReturn(callerId.toString()).given(auth).getName();
+        return auth;
+    }
 
     @Test
     @DisplayName("GET /admin/statistics returns user statistics")
@@ -107,24 +116,28 @@ class AdminControllerTest {
     @DisplayName("PATCH /admin/users/{id}/role returns 204 and delegates to AdminService")
     void changeRoleReturns204() {
         UUID id = UUID.randomUUID();
+        UUID callerId = UUID.randomUUID();
 
         var result = mvc.patch()
                 .uri("/admin/users/{id}/role", id)
+                .principal(authFor(callerId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"role\":\"MODERATOR\"}")
                 .exchange();
 
         assertThat(result).hasStatus(HttpStatus.NO_CONTENT);
-        then(adminService).should().changeRole(id, Role.MODERATOR);
+        then(adminService).should().changeRole(id, Role.MODERATOR, callerId);
     }
 
     @Test
     @DisplayName("PATCH /admin/users/{id}/role returns 400 when role is missing")
     void changeRoleRejectsNullRole() {
         UUID id = UUID.randomUUID();
+        UUID callerId = UUID.randomUUID();
 
         var result = mvc.patch()
                 .uri("/admin/users/{id}/role", id)
+                .principal(authFor(callerId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{}")
                 .exchange();
@@ -137,11 +150,13 @@ class AdminControllerTest {
     @DisplayName("PATCH /admin/users/{id}/role returns 404 when user is not found")
     void changeRoleReturns404WhenMissing() {
         UUID id = UUID.randomUUID();
+        UUID callerId = UUID.randomUUID();
         willThrow(new ResourceNotFoundException("User not found: " + id))
-                .given(adminService).changeRole(id, Role.MODERATOR);
+                .given(adminService).changeRole(id, Role.MODERATOR, callerId);
 
         var result = mvc.patch()
                 .uri("/admin/users/{id}/role", id)
+                .principal(authFor(callerId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"role\":\"MODERATOR\"}")
                 .exchange();
@@ -153,24 +168,28 @@ class AdminControllerTest {
     @DisplayName("PATCH /admin/users/{id}/status returns 204 and delegates to AdminService")
     void changeStatusReturns204() {
         UUID id = UUID.randomUUID();
+        UUID callerId = UUID.randomUUID();
 
         var result = mvc.patch()
                 .uri("/admin/users/{id}/status", id)
+                .principal(authFor(callerId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"status\":\"DEACTIVATED\"}")
                 .exchange();
 
         assertThat(result).hasStatus(HttpStatus.NO_CONTENT);
-        then(adminService).should().changeStatus(id, Status.DEACTIVATED);
+        then(adminService).should().changeStatus(id, Status.DEACTIVATED, callerId);
     }
 
     @Test
     @DisplayName("PATCH /admin/users/{id}/status returns 400 when status is missing")
     void changeStatusRejectsNullStatus() {
         UUID id = UUID.randomUUID();
+        UUID callerId = UUID.randomUUID();
 
         var result = mvc.patch()
                 .uri("/admin/users/{id}/status", id)
+                .principal(authFor(callerId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{}")
                 .exchange();
@@ -183,11 +202,13 @@ class AdminControllerTest {
     @DisplayName("PATCH /admin/users/{id}/status returns 404 when user is not found")
     void changeStatusReturns404WhenMissing() {
         UUID id = UUID.randomUUID();
+        UUID callerId = UUID.randomUUID();
         willThrow(new ResourceNotFoundException("User not found: " + id))
-                .given(adminService).changeStatus(id, Status.ACTIVATED);
+                .given(adminService).changeStatus(id, Status.ACTIVATED, callerId);
 
         var result = mvc.patch()
                 .uri("/admin/users/{id}/status", id)
+                .principal(authFor(callerId))
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"status\":\"ACTIVATED\"}")
                 .exchange();

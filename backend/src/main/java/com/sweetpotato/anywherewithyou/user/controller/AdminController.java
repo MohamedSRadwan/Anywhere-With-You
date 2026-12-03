@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,21 +48,27 @@ public class AdminController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PatchMapping("/users/{id}/role")
+    @PatchMapping("/users/{targetId}/role")
     public ResponseEntity<Void> changeRole(
-            @PathVariable UUID id,
-            @Valid @RequestBody UpdateUserRoleRequest request) {
+            @PathVariable UUID targetId,
+            @Valid @RequestBody UpdateUserRoleRequest request,
+            Authentication auth) {
+        
+        UUID callerId = UUID.fromString(auth.getName());
 
-        adminService.changeRole(id, request.role());
+        adminService.changeRole(targetId, request.role(), callerId);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/users/{id}/status")
+    @PatchMapping("/users/{targetId}/status")
     public ResponseEntity<Void> changeStatus(
-            @PathVariable UUID id,
-            @Valid @RequestBody UpdateUserStatusRequest request) {
+            @PathVariable UUID targetId,
+            @Valid @RequestBody UpdateUserStatusRequest request,
+            Authentication auth) {
 
-        adminService.changeStatus(id, request.status());
+        UUID callerId = UUID.fromString(auth.getName());
+
+        adminService.changeStatus(targetId, request.status(), callerId);
         return ResponseEntity.noContent().build();
     }
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/themes/light_theme.dart';
 import 'package:anywhere_with_you/features/admin/data/models/managed_user.dart';
 import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
@@ -86,5 +87,41 @@ void main() {
 
     expect(find.text('Promote to moderator'), findsNothing);
     expect(find.text('Only the admin can promote users'), findsOneWidget);
+  });
+
+  testWidgets('UserDetailSheet hides status and role controls for own account', (tester) async {
+    const modSelf = ManagedUser(
+      id: 'u-1',
+      name: 'Mohamed Ahmed',
+      email: 'mohamed@email.com',
+      role: ManagedUserRole.moderator,
+      status: ManagedUserStatus.active,
+      contributions: 40,
+      reports: 0,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storedAuthDataProvider.overrideWith(
+            (ref) async => const StoredAuthData(
+              username: 'Mohamed Ahmed',
+              email: 'mohamed@email.com',
+              role: 'MODERATOR',
+            ),
+          ),
+        ],
+        child: _wrapWithApp(const UserDetailSheet(user: modSelf)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('You cannot modify your own role or account status'),
+      findsOneWidget,
+    );
+    expect(find.text('Account active'), findsNothing);
+    expect(find.text('Deactivate account'), findsNothing);
+    expect(find.text('Remove moderator role'), findsNothing);
   });
 }

@@ -1,5 +1,6 @@
 package com.sweetpotato.anywherewithyou.user.service;
 
+import java.util.Objects;
 import java.util.UUID;
 
 import com.sweetpotato.anywherewithyou.user.dto.UserStatisticsDTO;
@@ -68,9 +69,15 @@ public class AdminService {
 	}
 
 	@Transactional
-	public void changeRole(UUID id, Role role) {
-		User user = userRepository.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + id));
+	// change role allowed only for system admins 
+	public void changeRole(UUID targetId, Role role, UUID callerId) {
+
+		if (Objects.equals(targetId, callerId)) {
+			throw new IllegalArgumentException("You cannot modify your own account role");
+		}
+
+		User user = userRepository.findById(targetId)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + targetId));
 
 		if (user.getRole() == role) {
 			return;
@@ -80,9 +87,21 @@ public class AdminService {
 	}
 
 	@Transactional
-	public void changeStatus(UUID id, Status status) {
-		User user = userRepository.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + id));
+	public void changeStatus(UUID targetId, Status status, UUID callerId) {
+		
+		if (Objects.equals(targetId, callerId)) {
+			throw new IllegalArgumentException("You cannot modify your own account status");
+		}
+
+		User user = userRepository.findById(targetId)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + targetId));
+
+		User caller = userRepository.findById(callerId)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + callerId));
+
+		if (caller.getRole() == Role.MODERATOR && user.getRole() == Role.ADMIN) {
+			throw new IllegalArgumentException("AS a moderator, you cannot modify admin account status");
+		}
 
 		if (user.getStatus() == status) {
 			return;
