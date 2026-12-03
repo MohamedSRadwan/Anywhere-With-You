@@ -44,7 +44,8 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
   }
 
   Future<void> _toggleActive() async {
-    if (_busy || _isSelf || _user.isAdmin) return;
+    final isAdmin = ref.read(isAdminProvider);
+    if (_busy || _isSelf || (!isAdmin && _user.isAdmin)) return;
     setState(() => _busy = true);
     try {
       final updated = await ref
@@ -147,7 +148,7 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
         ref.watch(storedAuthDataProvider).value?.email.trim().toLowerCase();
     final isSelf = currentEmail != null &&
         _user.email.trim().toLowerCase() == currentEmail;
-    final canEditTarget = !isSelf && !_user.isAdmin;
+    final canEditTarget = !isSelf && (isAdmin || !_user.isAdmin);
 
     final avatarBg = _user.isAdmin
         ? theme.colorScheme.primary
@@ -424,7 +425,7 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
                 ),
               ),
               const SizedBox(height: 16),
-              if (isAdmin)
+              if (isAdmin && !_user.isAdmin)
                 SizedBox(
                   width: double.infinity,
                   height: 52,
@@ -471,7 +472,7 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
                           label: Text(l10n.promoteToModeratorButton),
                         ),
                 )
-              else
+              else if (!isAdmin)
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(

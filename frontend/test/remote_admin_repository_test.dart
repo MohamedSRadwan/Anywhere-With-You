@@ -200,4 +200,57 @@ void main() {
       throwsA(isA<ForbiddenFailure>()),
     );
   });
+
+  test('getUsers reuses cached dashboard stats across searches and invalidates on mutation', () async {
+    var statsCalls = 0;
+    final api = _FakeApiClient()
+      ..onGet = (url, _) async {
+        if (url == '/admin/statistics') {
+          statsCalls++;
+          return Response(
+            requestOptions: RequestOptions(path: url),
+            statusCode: 200,
+            data: {
+              'totalUsers': 1,
+              'activeUsers': 1,
+              'deactivatedUsers': 0,
+              'adminUsers': 0,
+              'moderatorUsers': 0,
+              'normalUsers': 1,
+            },
+          );
+        }
+        return Response(
+          requestOptions: RequestOptions(path: url),
+          statusCode: 200,
+          data: {
+            'content': [
+              {
+                'id': 'u-2',
+                'name': 'Sara Ali',
+                'email': 'sara@email.com',
+                'role': 'USER',
+                'status': 'ACTIVATED',
+              },
+            ],
+            'totalElements': 1,
+            'number': 0,
+          },
+        );
+      }
+      ..onPatch = (url, data) async => Response(
+            requestOptions: RequestOptions(path: url),
+            statusCode: 204,
+          );
+
+    final repo = RemoteAdminRepository(api);
+    await repo.getUsers();
+    await repo.getUsers(query: 'sara');
+    await repo.getUsers(page: 2);
+    expect(statsCalls, 1);
+
+    await repo.toggleUserActive('u-2');
+    await repo.getUsers();
+    expect(statsCalls, 2);
+  });
 }
