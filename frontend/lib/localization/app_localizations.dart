@@ -554,17 +554,41 @@ abstract class AppLocalizations {
   /// **'Enter a place name.'**
   String get favoritePlaceNameRequired;
 
-  /// No description provided for @favoritePlaceAddress.
+  /// No description provided for @favoritePlaceLatitude.
   ///
   /// In en, this message translates to:
-  /// **'Address or area'**
-  String get favoritePlaceAddress;
+  /// **'Latitude'**
+  String get favoritePlaceLatitude;
 
-  /// No description provided for @favoritePlaceAddressRequired.
+  /// No description provided for @favoritePlaceLatitudeRequired.
   ///
   /// In en, this message translates to:
-  /// **'Enter an address or area.'**
-  String get favoritePlaceAddressRequired;
+  /// **'Enter a latitude.'**
+  String get favoritePlaceLatitudeRequired;
+
+  /// No description provided for @favoritePlaceLatitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a latitude between -90 and 90.'**
+  String get favoritePlaceLatitudeInvalid;
+
+  /// No description provided for @favoritePlaceLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get favoritePlaceLongitude;
+
+  /// No description provided for @favoritePlaceLongitudeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a longitude.'**
+  String get favoritePlaceLongitudeRequired;
+
+  /// No description provided for @favoritePlaceLongitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a longitude between -180 and 180.'**
+  String get favoritePlaceLongitudeInvalid;
 
   /// No description provided for @favoritePlaceType.
   ///

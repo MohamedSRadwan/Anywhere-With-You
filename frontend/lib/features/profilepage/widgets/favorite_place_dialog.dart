@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 import '../models/favorite_place.dart';
@@ -24,26 +25,31 @@ class FavoritePlaceDialog extends StatefulWidget {
 
 class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _titleController;
-  late final TextEditingController _subtitleController;
+  late final TextEditingController _nameController;
+  late final TextEditingController _latitudeController;
+  late final TextEditingController _longitudeController;
   late FavoritePlaceType _type;
 
   @override
   void initState() {
     super.initState();
-    _titleController = TextEditingController(
-      text: widget.initialPlace?.title ?? '',
+    _nameController = TextEditingController(
+      text: widget.initialPlace?.name ?? '',
     );
-    _subtitleController = TextEditingController(
-      text: widget.initialPlace?.subtitle ?? '',
+    _latitudeController = TextEditingController(
+      text: widget.initialPlace?.location.latitude.toString() ?? '',
+    );
+    _longitudeController = TextEditingController(
+      text: widget.initialPlace?.location.longitude.toString() ?? '',
     );
     _type = widget.initialPlace?.type ?? FavoritePlaceType.other;
   }
 
   @override
   void dispose() {
-    _titleController.dispose();
-    _subtitleController.dispose();
+    _nameController.dispose();
+    _latitudeController.dispose();
+    _longitudeController.dispose();
     super.dispose();
   }
 
@@ -52,8 +58,11 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
     Navigator.of(context).pop(
       FavoritePlace(
         id: widget.initialPlace?.id ?? '',
-        title: _titleController.text.trim(),
-        subtitle: _subtitleController.text.trim(),
+        name: _nameController.text.trim(),
+        location: GeoPoint(
+          latitude: double.parse(_latitudeController.text.trim()),
+          longitude: double.parse(_longitudeController.text.trim()),
+        ),
         type: _type,
       ),
     );
@@ -74,7 +83,7 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             TextFormField(
-              controller: _titleController,
+              controller: _nameController,
               autofocus: true,
               maxLength: 80,
               textCapitalization: TextCapitalization.sentences,
@@ -84,13 +93,48 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
               decoration: InputDecoration(labelText: l10n.favoritePlaceName),
             ),
             TextFormField(
-              controller: _subtitleController,
-              maxLength: 160,
-              textCapitalization: TextCapitalization.sentences,
-              validator: (value) => (value ?? '').trim().isEmpty
-                  ? l10n.favoritePlaceAddressRequired
-                  : null,
-              decoration: InputDecoration(labelText: l10n.favoritePlaceAddress),
+              controller: _latitudeController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+              validator: (value) {
+                final text = (value ?? '').trim();
+                if (text.isEmpty) return l10n.favoritePlaceLatitudeRequired;
+                final latitude = double.tryParse(text);
+                if (latitude == null ||
+                    !latitude.isFinite ||
+                    latitude < -90 ||
+                    latitude > 90) {
+                  return l10n.favoritePlaceLatitudeInvalid;
+                }
+                return null;
+              },
+              decoration: InputDecoration(
+                labelText: l10n.favoritePlaceLatitude,
+              ),
+            ),
+            TextFormField(
+              controller: _longitudeController,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+              validator: (value) {
+                final text = (value ?? '').trim();
+                if (text.isEmpty) return l10n.favoritePlaceLongitudeRequired;
+                final longitude = double.tryParse(text);
+                if (longitude == null ||
+                    !longitude.isFinite ||
+                    longitude < -180 ||
+                    longitude > 180) {
+                  return l10n.favoritePlaceLongitudeInvalid;
+                }
+                return null;
+              },
+              decoration: InputDecoration(
+                labelText: l10n.favoritePlaceLongitude,
+              ),
             ),
             DropdownButtonFormField<FavoritePlaceType>(
               initialValue: _type,

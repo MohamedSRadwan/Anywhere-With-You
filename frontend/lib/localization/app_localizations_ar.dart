@@ -244,10 +244,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
 
   @override
-  String get favoritePlaceAddress => 'العنوان أو المنطقة';
+  String get favoritePlaceLatitude => 'خط العرض';
 
   @override
-  String get favoritePlaceAddressRequired => 'أدخل العنوان أو المنطقة.';
+  String get favoritePlaceLatitudeRequired => 'أدخل خط العرض.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid => 'أدخل خط عرض بين -90 و90.';
+
+  @override
+  String get favoritePlaceLongitude => 'خط الطول';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'أدخل خط الطول.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid => 'أدخل خط طول بين -180 و180.';
 
   @override
   String get favoritePlaceType => 'نوع المكان';

@@ -1,6 +1,7 @@
 import 'package:anywhere_with_you/features/profilepage/data/profile_repository.dart';
 import 'package:anywhere_with_you/features/profilepage/models/favorite_place.dart';
 import 'package:anywhere_with_you/features/profilepage/presentation/profile_view_model.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,18 +12,60 @@ void main() {
   });
 
   test(
+    'maps favorite-place fields and coordinates to the backend DTO shape',
+    () {
+      const place = FavoritePlace(
+        id: 'home-id',
+        name: 'Home',
+        location: GeoPoint(latitude: 31.2, longitude: 29.9),
+        type: FavoritePlaceType.home,
+      );
+
+      expect(place.toRequestJson(), {
+        'name': 'Home',
+        'location': {'x': 29.9, 'y': 31.2},
+        'type': 'HOME',
+      });
+
+      final decoded = FavoritePlace.fromJson({
+        'id': 'home-id',
+        'name': 'Home',
+        'location': {'x': 29.9, 'y': 31.2},
+        'type': 'HOME',
+      });
+      expect(decoded.id, 'home-id');
+      expect(decoded.name, 'Home');
+      expect(decoded.location.latitude, 31.2);
+      expect(decoded.location.longitude, 29.9);
+      expect(decoded.type, FavoritePlaceType.home);
+    },
+  );
+
+  test('rejects invalid favorite-place response coordinates', () {
+    expect(
+      () => FavoritePlace.fromJson({
+        'id': 'home-id',
+        'name': 'Home',
+        'location': {'x': 200, 'y': 31.2},
+        'type': 'HOME',
+      }),
+      throwsFormatException,
+    );
+  });
+
+  test(
     'loads favorites and persists add and delete through the repository',
     () async {
       const home = FavoritePlace(
         id: 'home-id',
-        title: 'Home',
-        subtitle: 'Alexandria',
+        name: 'Home',
+        location: GeoPoint(latitude: 31.2, longitude: 29.9),
         type: FavoritePlaceType.home,
       );
       const work = FavoritePlace(
         id: 'work-id',
-        title: 'Work',
-        subtitle: 'Alexandria',
+        name: 'Work',
+        location: GeoPoint(latitude: 31.2, longitude: 29.9),
         type: FavoritePlaceType.work,
       );
       final repository = _FakeProfileRepository([home]);
@@ -53,8 +96,8 @@ void main() {
 
       const updatedWork = FavoritePlace(
         id: 'work-id',
-        title: 'Office',
-        subtitle: 'Smouha',
+        name: 'Office',
+        location: GeoPoint(latitude: 31.2, longitude: 29.9),
         type: FavoritePlaceType.work,
       );
       await viewModel.editPlace(updatedWork);

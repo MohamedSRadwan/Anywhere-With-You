@@ -79,15 +79,18 @@ class ProfileRepository {
   Future<List<FavoritePlace>> fetchFavoritePlaces() async {
     try {
       final response = await _apiClient.get('/users/favorites');
-      final data = response.data as List;
-      return data.map((item) {
-        return FavoritePlace(
-          id: item['id'].toString(),
-          title: item['title'],
-          subtitle: item['subtitle'],
-          type: FavoritePlaceType.fromApiValue(item['type']),
-        );
-      }).toList();
+      final data = response.data;
+      if (data is! List) throw const ProfileRequestException();
+      try {
+        return data.map((item) {
+          if (item is! Map) {
+            throw const FormatException('Invalid favorite-place item');
+          }
+          return FavoritePlace.fromJson(Map<String, dynamic>.from(item));
+        }).toList();
+      } on FormatException {
+        throw const ProfileRequestException();
+      }
     } on DioException catch (error) {
       throw _toFailure(error);
     }

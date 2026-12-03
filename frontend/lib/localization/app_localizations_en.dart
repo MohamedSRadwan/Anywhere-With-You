@@ -245,10 +245,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritePlaceNameRequired => 'Enter a place name.';
 
   @override
-  String get favoritePlaceAddress => 'Address or area';
+  String get favoritePlaceLatitude => 'Latitude';
 
   @override
-  String get favoritePlaceAddressRequired => 'Enter an address or area.';
+  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid =>
+      'Enter a latitude between -90 and 90.';
+
+  @override
+  String get favoritePlaceLongitude => 'Longitude';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid =>
+      'Enter a longitude between -180 and 180.';
 
   @override
   String get favoritePlaceType => 'Place type';
