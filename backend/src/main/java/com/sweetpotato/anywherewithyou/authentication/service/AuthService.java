@@ -27,6 +27,7 @@ import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
 import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
 import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.model.UserRole;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
 @Service
@@ -68,6 +69,10 @@ public class AuthService {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
 					.body(Map.of("error", "Invalid credentials"));
 		}
+		if (user.get().getStatus() == UserStatus.DEACTIVATED) {
+            logger.warn("Password sign-in rejected: account is deactivated");
+            return deactivatedAccountResponse();
+        }
 
 		ResponseEntity<?> response = ResponseEntity.ok(issueTokens(user.get()));
 		logCompletion("/auth/signin", response);
@@ -125,10 +130,14 @@ public class AuthService {
 		}
 
 		User user = findOrCreateGoogleUser(verifiedToken.getPayload());
+		if (user.getStatus() == UserStatus.DEACTIVATED) {
+            logger.warn("Google sign-in rejected: account is deactivated");
+            return deactivatedAccountResponse();
+        }
 		ResponseEntity<?> response = ResponseEntity.ok(issueTokens(user));
-		logCompletion("/auth/google", response);
-		return response;
-	}
+        logCompletion("/auth/google", response);
+        return response;
+    }
 
 	public ResponseEntity<?> handleRefresh(RefreshTokenDTO request) {
 		logger.info("HTTP POST /auth/refresh received");
@@ -147,6 +156,9 @@ public class AuthService {
 		} catch (ResponseStatusException exception) {
 			logger.warn("HTTP POST /auth/refresh failed: {}",
 					exception.getStatusCode());
+			if (exception.getStatusCode() == HttpStatus.FORBIDDEN) {
+				return deactivatedAccountResponse();
+			}
 			return ResponseEntity.status(exception.getStatusCode())
 					.body(Map.of("error", "Invalid refresh token"));
 		}
@@ -180,6 +192,11 @@ public class AuthService {
 			logger.warn("Refresh rejected: token owner no longer exists");
 			return new ResponseStatusException(HttpStatus.UNAUTHORIZED);
 		});
+		if (user.getStatus() == UserStatus.DEACTIVATED) {
+			logger.warn("Refresh rejected: account is deactivated");
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+					"Account deactivated");
+		}
 		logger.info("Refresh-token validation succeeded");
 		return issueTokens(user);
 	}
@@ -191,6 +208,11 @@ public class AuthService {
 						GsonFactory.getDefaultInstance())
 								.setAudience(List.of(googleClientId)).build();
 		return verifier.verify(idToken);
+	}
+	private ResponseEntity<Map<String, String>> deactivatedAccountResponse() {
+		return ResponseEntity.status(HttpStatus.FORBIDDEN)
+				.body(Map.of("error", "Account deactivated",
+						"code", "ACCOUNT_DEACTIVATED"));
 	}
 
 	private User findOrCreateGoogleUser(GoogleIdToken.Payload payload) {

@@ -1,7 +1,9 @@
 import 'dart:developer' as developer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
+import 'package:anywhere_with_you/features/profilepage/presentation/user_profile_provider.dart';
 
 final loginViewModelProvider = NotifierProvider<LoginViewModel, AuthState>(
   LoginViewModel.new,
@@ -27,8 +29,13 @@ class LoginViewModel extends Notifier<AuthState> {
       await ref
           .read(authRepositoryProvider)
           .signIn(email: normalizedEmail, password: password);
+      ref.invalidate(storedAuthDataProvider);
+      ref.invalidate(userProfileProvider);
       state = const AuthState(status: AuthStatus.success);
       return true;
+    } on AccountDeactivatedFailure {
+      _fail(AuthError.accountDeactivated);
+      return false;
     } on AuthFailure {
       _fail(AuthError.requestFailed);
       return false;

@@ -15,7 +15,7 @@ Widget buildGoogleSignInButton({
   required String label,
   bool isLoading = false,
 }) {
-  final theme = Theme.of(context);
+  Theme.of(context);
   final width = (MediaQuery.sizeOf(context).width - 48).clamp(240.0, 400.0);
 
   return Align(

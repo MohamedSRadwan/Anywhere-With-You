@@ -5,6 +5,8 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
@@ -29,9 +31,16 @@ public class AdminSeeder implements ApplicationRunner {
 	}
 
 	@Override
+	@Transactional
 	public void run(ApplicationArguments args) throws Exception {
-		if (userDetailsService.existsByEmail(email))
+		var existing = userDetailsService.findByEmail(email);
+		if (existing.isPresent()) {
+			User admin = existing.get();
+			if (admin.getRole() != UserRole.ADMIN) {
+				admin.setRole(UserRole.ADMIN);
+			}
 			return;
+		}
 		userDetailsService.createUser(email, username,
 				passwordEncoder.encode(password), UserRole.ADMIN);
 	}
