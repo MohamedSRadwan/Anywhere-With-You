@@ -13,11 +13,21 @@ public class CoordinateValidator implements ConstraintValidator<ValidCoordinate,
             return true;
         }
 
-        return Double.isFinite(coordinate.x)
-                && coordinate.x >= -180
-                && coordinate.x <= 180
-                && Double.isFinite(coordinate.y)
-                && coordinate.y >= -90
-                && coordinate.y <= 90;
+        boolean valid = true;
+        if (!Double.isFinite(coordinate.x) || coordinate.x < -180 || coordinate.x > 180) {
+            addViolation(context, "Longitude must be finite and between -180 and 180.");
+            valid = false;
+        }
+        if (!Double.isFinite(coordinate.y) || coordinate.y < -90 || coordinate.y > 90) {
+            addViolation(context, "Latitude must be finite and between -90 and 90.");
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    private void addViolation(ConstraintValidatorContext context, String message) {
+        context.disableDefaultConstraintViolation();
+        context.buildConstraintViolationWithTemplate(message).addConstraintViolation();
     }
 }
