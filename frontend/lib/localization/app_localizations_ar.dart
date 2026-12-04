@@ -238,6 +238,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addPlace => 'إضافة مكان';
 
   @override
+  String get favoritePlaceName => 'اسم المكان';
+
+  @override
+  String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
+
+  @override
+  String get favoritePlaceLatitude => 'خط العرض';
+
+  @override
+  String get favoritePlaceLatitudeRequired => 'أدخل خط العرض.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid => 'أدخل خط عرض بين -90 و90.';
+
+  @override
+  String get favoritePlaceLongitude => 'خط الطول';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'أدخل خط الطول.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid => 'أدخل خط طول بين -180 و180.';
+
+  @override
+  String get favoritePlaceType => 'نوع المكان';
+
+  @override
+  String get favoritePlaceWork => 'العمل';
+
+  @override
+  String get favoritePlaceOther => 'أخرى';
+
+  @override
+  String get editFavoritePlace => 'تعديل المكان المفضل';
+
+  @override
+  String get favoritePlacesLoadFailed => 'تعذّر تحميل الأماكن المفضلة.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'تعذّر تحديث الأماكن المفضلة. حاول مرة أخرى.';
+
+  @override
   String get madeInAlexandria => 'صنع في الإسكندرية بواسطة';
 
   @override

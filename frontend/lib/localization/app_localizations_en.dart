@@ -239,6 +239,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlace => 'Add place';
 
   @override
+  String get favoritePlaceName => 'Place name';
+
+  @override
+  String get favoritePlaceNameRequired => 'Enter a place name.';
+
+  @override
+  String get favoritePlaceLatitude => 'Latitude';
+
+  @override
+  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid =>
+      'Enter a latitude between -90 and 90.';
+
+  @override
+  String get favoritePlaceLongitude => 'Longitude';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid =>
+      'Enter a longitude between -180 and 180.';
+
+  @override
+  String get favoritePlaceType => 'Place type';
+
+  @override
+  String get favoritePlaceWork => 'Work';
+
+  @override
+  String get favoritePlaceOther => 'Other';
+
+  @override
+  String get editFavoritePlace => 'Edit favorite place';
+
+  @override
+  String get favoritePlacesLoadFailed => 'Couldn\'t load favorite places.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'Couldn\'t update favorite places. Please try again.';
+
+  @override
   String get madeInAlexandria => 'Made in Alexandria by';
 
   @override

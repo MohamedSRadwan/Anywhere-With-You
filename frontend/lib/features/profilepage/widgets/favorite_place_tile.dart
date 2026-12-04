@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
+
 import '../models/favorite_place.dart';
 import 'profile_card.dart';
 
@@ -12,8 +14,8 @@ class FavoritePlaceTile extends StatelessWidget {
   });
 
   final FavoritePlace place;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   IconData get _icon => switch (place.type) {
     FavoritePlaceType.home => Icons.home_outlined,
@@ -25,6 +27,10 @@ class FavoritePlaceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
+    final l10n = AppLocalizations.of(context)!;
+    final coordinates =
+        '${place.location.latitude.toStringAsFixed(6)}, '
+        '${place.location.longitude.toStringAsFixed(6)}';
 
     return ProfileCard(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -43,7 +49,7 @@ class FavoritePlaceTile extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  place.title,
+                  place.name,
                   textAlign: TextAlign.start,
                   style: theme.textTheme.titleSmall?.copyWith(
                     color: colors.primaryText,
@@ -52,7 +58,7 @@ class FavoritePlaceTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  place.subtitle,
+                  '${l10n.locationLabel}: $coordinates',
                   textAlign: TextAlign.start,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: colors.secondaryText,

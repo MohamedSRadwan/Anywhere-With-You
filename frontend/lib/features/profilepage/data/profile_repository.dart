@@ -1,4 +1,5 @@
 // lib/features/profilepage/data/profile_repository.dart
+import 'package:anywhere_with_you/features/profilepage/models/favorite_place.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/api/api_client.dart';
@@ -29,6 +30,18 @@ class ProfileRequestException implements Exception {
   const ProfileRequestException();
 }
 
+class FavoritePlacesPage {
+  const FavoritePlacesPage({
+    required this.content,
+    required this.number,
+    required this.totalPages,
+  });
+
+  final List<FavoritePlace> content;
+  final int number;
+  final int totalPages;
+}
+
 class ProfileRepository {
   ProfileRepository(this._apiClient);
 
@@ -52,6 +65,82 @@ class ProfileRepository {
         data: {'username': username},
       );
       return _parse(response);
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<void> addPlaceToFavorites(FavoritePlace fp) async {
+    try {
+      await _apiClient.post('/users/favorites', data: fp.toRequestJson());
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<void> removePlaceFromFavorites(String placeId) async {
+    try {
+      await _apiClient.delete(
+        '/users/favorites/${Uri.encodeComponent(placeId)}',
+      );
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<FavoritePlacesPage> fetchFavoritePlaces({
+    int page = 0,
+    int size = 10,
+  }) async {
+    if (page < 0) throw ArgumentError.value(page, 'page');
+    if (size < 1) throw ArgumentError.value(size, 'size');
+
+    try {
+      final response = await _apiClient.get(
+        '/users/favorites',
+        queryParameters: {'page': page, 'size': size},
+      );
+      final data = response.data;
+      if (data is! Map || data['content'] is! List || data['page'] is! Map) {
+        throw const ProfileRequestException();
+      }
+
+      final pageData = data['page'] as Map;
+      final number = pageData['number'];
+      final totalPages = pageData['totalPages'];
+      if (number is! num ||
+          totalPages is! num ||
+          number < 0 ||
+          totalPages < 0) {
+        throw const ProfileRequestException();
+      }
+
+      try {
+        final content = (data['content'] as List).map((item) {
+          if (item is! Map) {
+            throw const FormatException('Invalid favorite-place item');
+          }
+          return FavoritePlace.fromJson(Map<String, dynamic>.from(item));
+        }).toList();
+        return FavoritePlacesPage(
+          content: List.unmodifiable(content),
+          number: number.toInt(),
+          totalPages: totalPages.toInt(),
+        );
+      } on FormatException {
+        throw const ProfileRequestException();
+      }
+    } on DioException catch (error) {
+      throw _toFailure(error);
+    }
+  }
+
+  Future<void> updateFavoritePlace(FavoritePlace fp) async {
+    try {
+      await _apiClient.patch(
+        '/users/favorites',
+        data: {'id': fp.id, ...fp.toRequestJson()},
+      );
     } on DioException catch (error) {
       throw _toFailure(error);
     }

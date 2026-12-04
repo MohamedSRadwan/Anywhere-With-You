@@ -542,6 +542,90 @@ abstract class AppLocalizations {
   /// **'Add place'**
   String get addPlace;
 
+  /// No description provided for @favoritePlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get favoritePlaceName;
+
+  /// No description provided for @favoritePlaceNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a place name.'**
+  String get favoritePlaceNameRequired;
+
+  /// No description provided for @favoritePlaceLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get favoritePlaceLatitude;
+
+  /// No description provided for @favoritePlaceLatitudeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a latitude.'**
+  String get favoritePlaceLatitudeRequired;
+
+  /// No description provided for @favoritePlaceLatitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a latitude between -90 and 90.'**
+  String get favoritePlaceLatitudeInvalid;
+
+  /// No description provided for @favoritePlaceLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get favoritePlaceLongitude;
+
+  /// No description provided for @favoritePlaceLongitudeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a longitude.'**
+  String get favoritePlaceLongitudeRequired;
+
+  /// No description provided for @favoritePlaceLongitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a longitude between -180 and 180.'**
+  String get favoritePlaceLongitudeInvalid;
+
+  /// No description provided for @favoritePlaceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Place type'**
+  String get favoritePlaceType;
+
+  /// No description provided for @favoritePlaceWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get favoritePlaceWork;
+
+  /// No description provided for @favoritePlaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get favoritePlaceOther;
+
+  /// No description provided for @editFavoritePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit favorite place'**
+  String get editFavoritePlace;
+
+  /// No description provided for @favoritePlacesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load favorite places.'**
+  String get favoritePlacesLoadFailed;
+
+  /// No description provided for @favoritePlacesUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update favorite places. Please try again.'**
+  String get favoritePlacesUpdateFailed;
+
   /// No description provided for @madeInAlexandria.
   ///
   /// In en, this message translates to:

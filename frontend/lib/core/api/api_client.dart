@@ -57,6 +57,10 @@ class ApiClient {
     return _request(url, method: 'PATCH', data: data);
   }
 
+  Future<Response> delete(String url, {dynamic data}) async {
+    return _request(url, method: 'DELETE', data: data);
+  }
+
   Future<Response> _request(
     String url, {
     required String method,
