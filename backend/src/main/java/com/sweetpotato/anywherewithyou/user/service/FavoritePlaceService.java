@@ -1,9 +1,11 @@
 package com.sweetpotato.anywherewithyou.user.service;
 
-import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import lombok.RequiredArgsConstructor;
 
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
 import com.sweetpotato.anywherewithyou.user.dto.CreateFavoritePlaceDTO;
@@ -16,6 +18,7 @@ import com.sweetpotato.anywherewithyou.user.mapper.PointMapper;
 import com.sweetpotato.anywherewithyou.user.repository.FavoritePlaceRepository;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 
+@RequiredArgsConstructor
 @Service
 public class FavoritePlaceService {
 
@@ -24,26 +27,11 @@ public class FavoritePlaceService {
     private final FavoritePlaceMapper favoritePlaceMapper;
     private final PointMapper pointMapper;
 
-    public FavoritePlaceService(
-            FavoritePlaceRepository favoritePlaceRepository,
-            UserRepository userRepository,
-            FavoritePlaceMapper favoritePlaceMapper,
-            PointMapper pointMapper) {
-        this.favoritePlaceRepository = favoritePlaceRepository;
-        this.userRepository = userRepository;
-        this.favoritePlaceMapper = favoritePlaceMapper;
-        this.pointMapper = pointMapper;
-    }
 
     @Transactional
     public void addFavoritePlace(UUID userId, CreateFavoritePlaceDTO favoritePlaceDTO) {
         User user = findUser(userId);
-        FavoritePlace favoritePlace = FavoritePlace.builder()
-                .user(user)
-                .name(favoritePlaceDTO.name())
-                .location(pointMapper.toPoint(favoritePlaceDTO.location()))
-                .type(favoritePlaceDTO.type())
-                .build();
+        FavoritePlace favoritePlace = this.favoritePlaceMapper.toEntity(favoritePlaceDTO, pointMapper, user);
 
         favoritePlaceRepository.save(favoritePlace);
     }
@@ -55,11 +43,9 @@ public class FavoritePlaceService {
     }
 
     @Transactional(readOnly = true)
-    public List<FavoritePlaceDTO> getFavoritePlaces(UUID userId) {
-        return favoritePlaceRepository.findAllByUser_IdOrderByNameAsc(userId)
-                .stream()
-                .map(favoritePlace -> favoritePlaceMapper.toResponse(favoritePlace))
-                .toList();
+    public Page<FavoritePlaceDTO> getFavoritePlaces(UUID userId, Pageable pageable) {
+        return favoritePlaceRepository.findAllByUser_IdOrderByNameAsc(userId, pageable)
+                .map(favoritePlaceMapper::toResponse);
     }
 
     @Transactional
@@ -75,6 +61,8 @@ public class FavoritePlaceService {
         if (favoritePlaceDTO.type() != null) {
             favoritePlace.setType(favoritePlaceDTO.type());
         }
+
+        favoritePlaceRepository.save(favoritePlace);
     }
 
     private User findUser(UUID userId) {

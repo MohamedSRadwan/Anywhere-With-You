@@ -23,6 +23,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
 import com.sweetpotato.anywherewithyou.user.dto.CreateFavoritePlaceDTO;
@@ -65,6 +69,13 @@ class FavoritePlaceServiceTest {
         when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
         CreateFavoritePlaceDTO dto = new CreateFavoritePlaceDTO(
                 "Home", new Coordinate(12.5, 41.9), FavoritePlaceType.HOME);
+        FavoritePlace mappedFavoritePlace = FavoritePlace.builder()
+                .user(user)
+                .name(dto.name())
+                .location(pointMapper.toPoint(dto.location()))
+                .type(dto.type())
+                .build();
+        when(favoritePlaceMapper.toEntity(dto, pointMapper, user)).thenReturn(mappedFavoritePlace);
 
         service.addFavoritePlace(USER_ID, dto);
 
@@ -115,8 +126,9 @@ class FavoritePlaceServiceTest {
     }
 
     @Test
-    void listsFavoritePlacesAsDtosWithCoordinates() {
+    void pagesFavoritePlacesAsDtosWithCoordinates() {
         UUID id = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0, 10);
         Point location = GEOMETRY_FACTORY.createPoint(new Coordinate(12.5, 41.9));
         FavoritePlace favoritePlace = FavoritePlace.builder()
                 .id(id)
@@ -126,13 +138,14 @@ class FavoritePlaceServiceTest {
                 .build();
         FavoritePlaceDTO response = new FavoritePlaceDTO(
                 id.toString(), "Home", new Coordinate(12.5, 41.9), FavoritePlaceType.HOME);
-        when(favoritePlaceRepository.findAllByUser_IdOrderByNameAsc(USER_ID))
-                .thenReturn(List.of(favoritePlace));
+        when(favoritePlaceRepository.findAllByUser_IdOrderByNameAsc(USER_ID, pageable))
+                .thenReturn(new PageImpl<>(List.of(favoritePlace), pageable, 1));
         when(favoritePlaceMapper.toResponse(favoritePlace)).thenReturn(response);
 
-        List<FavoritePlaceDTO> result = service.getFavoritePlaces(USER_ID);
+        Page<FavoritePlaceDTO> result = service.getFavoritePlaces(USER_ID, pageable);
 
-        assertThat(result).containsExactly(response);
+        assertThat(result.getContent()).containsExactly(response);
+        assertThat(result.getTotalElements()).isEqualTo(1);
     }
 
     @Test

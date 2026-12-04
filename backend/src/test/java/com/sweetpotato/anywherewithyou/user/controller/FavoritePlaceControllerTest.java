@@ -12,6 +12,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.locationtech.jts.geom.Coordinate;
@@ -47,15 +50,16 @@ class FavoritePlaceControllerTest {
 
     @Test
     void getsFavoritePlacesForAuthenticatedUser() {
-        List<FavoritePlaceDTO> places = List.of(
-                new FavoritePlaceDTO("id", "Home", null, FavoritePlaceType.HOME));
-        when(favoritePlaceService.getFavoritePlaces(USER_ID)).thenReturn(places);
+        var pageable = PageRequest.of(0, 10);
+        Page<FavoritePlaceDTO> places = new PageImpl<>(List.of(
+                new FavoritePlaceDTO("id", "Home", null, FavoritePlaceType.HOME)), pageable, 1);
+        when(favoritePlaceService.getFavoritePlaces(USER_ID, pageable)).thenReturn(places);
 
-        var response = controller.getFavoritePlaces(authentication);
+        var response = controller.getFavoritePlaces(authentication, pageable);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isSameAs(places);
-        verify(favoritePlaceService).getFavoritePlaces(USER_ID);
+        verify(favoritePlaceService).getFavoritePlaces(USER_ID, pageable);
     }
 
     @Test
