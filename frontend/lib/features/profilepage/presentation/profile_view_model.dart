@@ -8,12 +8,43 @@ final profileViewModelProvider =
     AsyncNotifierProvider<ProfileViewModel, ProfileState>(ProfileViewModel.new);
 
 class ProfileViewModel extends AsyncNotifier<ProfileState> {
+  static const int pageSize = 5;
+
   @override
-  Future<ProfileState> build() async {
-    final favoritePlaces = await ref
+  Future<ProfileState> build() => _fetchPage(0);
+
+  Future<ProfileState> _fetchPage(int page) async {
+    final result = await ref
         .read(profileRepositoryProvider)
-        .fetchFavoritePlaces();
-    return ProfileState(favoritePlaces: favoritePlaces);
+        .fetchFavoritePlaces(page: page, size: pageSize);
+    return ProfileState(
+      favoritePlaces: result.content,
+      page: result.number,
+      totalPages: result.totalPages,
+    );
+  }
+
+  Future<void> goToPage(int page) async {
+    final current = state.asData?.value;
+    if (current == null ||
+        current.isMutating ||
+        page < 0 ||
+        page >= current.totalPages ||
+        page == current.page) {
+      return;
+    }
+
+    state = await AsyncValue.guard(() => _fetchPage(page));
+  }
+
+  Future<void> previousPage() async {
+    final current = state.asData?.value;
+    if (current != null) await goToPage(current.page - 1);
+  }
+
+  Future<void> nextPage() async {
+    final current = state.asData?.value;
+    if (current != null) await goToPage(current.page + 1);
   }
 
   Future<void> editPlace(FavoritePlace place) async {
@@ -41,8 +72,7 @@ class ProfileViewModel extends AsyncNotifier<ProfileState> {
     try {
       final repository = ref.read(profileRepositoryProvider);
       await repository.addPlaceToFavorites(place);
-      final favoritePlaces = await repository.fetchFavoritePlaces();
-      state = AsyncData(ProfileState(favoritePlaces: favoritePlaces));
+      state = AsyncData(await _fetchPage(current.page));
     } catch (error, stackTrace) {
       _restoreAfterFailure(current, error, stackTrace);
       rethrow;
@@ -56,13 +86,11 @@ class ProfileViewModel extends AsyncNotifier<ProfileState> {
       await ref
           .read(profileRepositoryProvider)
           .removePlaceFromFavorites(place.id);
+      final refreshed = await _fetchPage(current.page);
       state = AsyncData(
-        ProfileState(
-          favoritePlaces: [
-            for (final favoritePlace in current.favoritePlaces)
-              if (favoritePlace.id != place.id) favoritePlace,
-          ],
-        ),
+        refreshed.favoritePlaces.isEmpty && current.page > 0
+            ? await _fetchPage(current.page - 1)
+            : refreshed,
       );
     } catch (error, stackTrace) {
       _restoreAfterFailure(current, error, stackTrace);

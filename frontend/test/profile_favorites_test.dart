@@ -108,6 +108,36 @@ void main() {
       );
     },
   );
+
+  test('loads next and previous favorite-place pages', () async {
+    final favoritePlaces = List.generate(
+      6,
+      (index) => FavoritePlace(
+        id: 'place-$index',
+        name: 'Place $index',
+        location: const GeoPoint(latitude: 31.2, longitude: 29.9),
+        type: FavoritePlaceType.other,
+      ),
+    );
+    final repository = _FakeProfileRepository(favoritePlaces);
+    final container = ProviderContainer(
+      overrides: [profileRepositoryProvider.overrideWithValue(repository)],
+    );
+    addTearDown(container.dispose);
+
+    final viewModel = container.read(profileViewModelProvider.notifier);
+    final firstPage = await container.read(profileViewModelProvider.future);
+    expect(firstPage.favoritePlaces, favoritePlaces.take(5));
+    expect(firstPage.totalPages, 2);
+
+    await viewModel.nextPage();
+    final secondPage = container.read(profileViewModelProvider).requireValue;
+    expect(secondPage.page, 1);
+    expect(secondPage.favoritePlaces, [favoritePlaces.last]);
+
+    await viewModel.previousPage();
+    expect(container.read(profileViewModelProvider).requireValue.page, 0);
+  });
 }
 
 class _FakeProfileRepository implements ProfileRepository {
@@ -125,8 +155,19 @@ class _FakeProfileRepository implements ProfileRepository {
   }
 
   @override
-  Future<List<FavoritePlace>> fetchFavoritePlaces() async =>
-      List.of(favoritePlaces);
+  Future<FavoritePlacesPage> fetchFavoritePlaces({
+    int page = 0,
+    int size = 10,
+  }) async {
+    final start = page * size;
+    final end = (start + size).clamp(0, favoritePlaces.length).toInt();
+    final totalPages = (favoritePlaces.length / size).ceil();
+    return FavoritePlacesPage(
+      content: favoritePlaces.sublist(start.clamp(0, end).toInt(), end),
+      number: page,
+      totalPages: totalPages,
+    );
+  }
 
   @override
   Future<UserProfile> fetchProfile() async =>

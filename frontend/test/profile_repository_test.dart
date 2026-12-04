@@ -10,12 +10,11 @@ class _FakeProfileApiClient extends ApiClient {
 
   Future<Response> Function(String url)? onGet;
   Future<Response> Function(String url, dynamic data)? onPatch;
+  Map<String, dynamic>? lastGetQueryParameters;
 
   @override
-  Future<Response> get(
-    String url, {
-    Map<String, dynamic>? queryParameters,
-  }) {
+  Future<Response> get(String url, {Map<String, dynamic>? queryParameters}) {
+    lastGetQueryParameters = queryParameters;
     return onGet!(url);
   }
 
@@ -47,19 +46,52 @@ void main() {
     expect(profile.email, 'admin@awy.local');
   });
 
-  test('fetchProfile falls back to username field when name is absent', () async {
+  test('fetchFavoritePlaces requests and parses the requested page', () async {
     final api = _FakeProfileApiClient()
-      ..onGet = (url) async => Response(
-        requestOptions: RequestOptions(path: url),
-        statusCode: 200,
-        data: {'username': 'legacy_user', 'email': 'legacy@awy.local'},
-      );
+      ..onGet = (url) async {
+        expect(url, '/users/favorites');
+        return Response(
+          requestOptions: RequestOptions(path: url),
+          statusCode: 200,
+          data: {
+            'content': [
+              {
+                'id': 'home-id',
+                'name': 'Home',
+                'location': {'x': 29.9, 'y': 31.2},
+                'type': 'HOME',
+              },
+            ],
+            'page': {'number': 1, 'totalPages': 3, 'totalElements': 11},
+          },
+        );
+      };
 
-    final profile = await ProfileRepository(api).fetchProfile();
+    final result = await ProfileRepository(api)
+        .fetchFavoritePlaces(page: 1, size: 5);
 
-    expect(profile.username, 'legacy_user');
-    expect(profile.email, 'legacy@awy.local');
+    expect(api.lastGetQueryParameters, {'page': 1, 'size': 5});
+    expect(result.number, 1);
+    expect(result.totalPages, 3);
+    expect(result.content.single.id, 'home-id');
   });
+
+  test(
+    'fetchProfile falls back to username field when name is absent',
+    () async {
+      final api = _FakeProfileApiClient()
+        ..onGet = (url) async => Response(
+          requestOptions: RequestOptions(path: url),
+          statusCode: 200,
+          data: {'username': 'legacy_user', 'email': 'legacy@awy.local'},
+        );
+
+      final profile = await ProfileRepository(api).fetchProfile();
+
+      expect(profile.username, 'legacy_user');
+      expect(profile.email, 'legacy@awy.local');
+    },
+  );
 
   test('updateUsername patches /users/profile with username payload', () async {
     dynamic sentData;

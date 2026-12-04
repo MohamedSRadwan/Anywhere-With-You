@@ -58,6 +58,34 @@ class FavoritePlacesSection extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
               ],
+              if (state.totalPages > 1)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(context)
+                          .previousPageTooltip,
+                      onPressed: state.isMutating || state.page == 0
+                          ? null
+                          : () => ref
+                                .read(profileViewModelProvider.notifier)
+                                .previousPage(),
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                    Text(l10n.pageOfTotal(state.page + 1, state.totalPages)),
+                    IconButton(
+                      tooltip: MaterialLocalizations.of(context)
+                          .nextPageTooltip,
+                      onPressed:
+                          state.isMutating || state.page + 1 >= state.totalPages
+                          ? null
+                          : () => ref
+                                .read(profileViewModelProvider.notifier)
+                                .nextPage(),
+                      icon: const Icon(Icons.chevron_right),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

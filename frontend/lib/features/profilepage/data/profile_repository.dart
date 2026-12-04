@@ -30,6 +30,18 @@ class ProfileRequestException implements Exception {
   const ProfileRequestException();
 }
 
+class FavoritePlacesPage {
+  const FavoritePlacesPage({
+    required this.content,
+    required this.number,
+    required this.totalPages,
+  });
+
+  final List<FavoritePlace> content;
+  final int number;
+  final int totalPages;
+}
+
 class ProfileRepository {
   ProfileRepository(this._apiClient);
 
@@ -76,18 +88,45 @@ class ProfileRepository {
     }
   }
 
-  Future<List<FavoritePlace>> fetchFavoritePlaces() async {
+  Future<FavoritePlacesPage> fetchFavoritePlaces({
+    int page = 0,
+    int size = 10,
+  }) async {
+    if (page < 0) throw ArgumentError.value(page, 'page');
+    if (size < 1) throw ArgumentError.value(size, 'size');
+
     try {
-      final response = await _apiClient.get('/users/favorites');
+      final response = await _apiClient.get(
+        '/users/favorites',
+        queryParameters: {'page': page, 'size': size},
+      );
       final data = response.data;
-      if (data is! List) throw const ProfileRequestException();
+      if (data is! Map || data['content'] is! List || data['page'] is! Map) {
+        throw const ProfileRequestException();
+      }
+
+      final pageData = data['page'] as Map;
+      final number = pageData['number'];
+      final totalPages = pageData['totalPages'];
+      if (number is! num ||
+          totalPages is! num ||
+          number < 0 ||
+          totalPages < 0) {
+        throw const ProfileRequestException();
+      }
+
       try {
-        return data.map((item) {
+        final content = (data['content'] as List).map((item) {
           if (item is! Map) {
             throw const FormatException('Invalid favorite-place item');
           }
           return FavoritePlace.fromJson(Map<String, dynamic>.from(item));
         }).toList();
+        return FavoritePlacesPage(
+          content: List.unmodifiable(content),
+          number: number.toInt(),
+          totalPages: totalPages.toInt(),
+        );
       } on FormatException {
         throw const ProfileRequestException();
       }
