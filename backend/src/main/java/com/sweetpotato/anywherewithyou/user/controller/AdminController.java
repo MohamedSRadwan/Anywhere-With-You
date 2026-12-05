@@ -4,8 +4,8 @@ import com.sweetpotato.anywherewithyou.user.dto.UpdateUserRoleRequest;
 import com.sweetpotato.anywherewithyou.user.dto.UpdateUserStatusRequest;
 import com.sweetpotato.anywherewithyou.user.dto.UserDTO;
 import com.sweetpotato.anywherewithyou.user.dto.UserStatisticsDTO;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
-import com.sweetpotato.anywherewithyou.user.enums.Status;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.service.AdminService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -38,8 +38,8 @@ public class AdminController {
     @GetMapping("/users")
     public ResponseEntity<Page<UserDTO>> getUsers(
             @RequestParam(required = false) @Size(min = 2, max = 100) String query,
-            @RequestParam(required = false) Role role,
-            @RequestParam(required = false) Status status,
+            @RequestParam(required = false) UserRole role,
+            @RequestParam(required = false) UserStatus status,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "10") @Min(1) @Max(50) int size) {
 
@@ -53,7 +53,7 @@ public class AdminController {
             @PathVariable UUID targetId,
             @Valid @RequestBody UpdateUserRoleRequest request,
             Authentication auth) {
-        
+
         UUID callerId = UUID.fromString(auth.getName());
 
         adminService.changeRole(targetId, request.role(), callerId);

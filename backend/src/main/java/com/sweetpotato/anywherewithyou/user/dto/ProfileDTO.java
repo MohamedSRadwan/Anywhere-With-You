@@ -1,6 +1,6 @@
 package com.sweetpotato.anywherewithyou.user.dto;
 
-import com.sweetpotato.anywherewithyou.user.entity.User;
+import com.sweetpotato.anywherewithyou.user.model.User;
 
 public record ProfileDTO(String name, String email) {
     public static ProfileDTO from(User user) {

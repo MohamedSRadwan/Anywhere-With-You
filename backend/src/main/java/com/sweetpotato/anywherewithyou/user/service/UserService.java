@@ -1,9 +1,9 @@
 package com.sweetpotato.anywherewithyou.user.service;
 
 import java.util.Optional;
-import com.sweetpotato.anywherewithyou.user.entity.User;
-import com.sweetpotato.anywherewithyou.user.enums.AuthenticationProvider;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.AuthenticationProvider;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
 
 public interface UserService {
 	Optional<User> findByEmail(String email);
@@ -11,8 +11,8 @@ public interface UserService {
 	boolean existsByEmail(String email);
 
 	User createUser(String email, String username, String hashedPassword,
-			Role role);
+			UserRole role);
 
 	User createUser(String email, String username, String hashedPassword,
-			Role role, AuthenticationProvider authenticationProvider);
+			UserRole role, AuthenticationProvider authenticationProvider);
 }

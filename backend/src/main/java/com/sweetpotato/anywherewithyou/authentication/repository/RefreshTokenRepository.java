@@ -1,6 +1,6 @@
 package com.sweetpotato.anywherewithyou.authentication.repository;
 
-import com.sweetpotato.anywherewithyou.authentication.entity.RefreshToken;
+import com.sweetpotato.anywherewithyou.authentication.model.RefreshToken;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

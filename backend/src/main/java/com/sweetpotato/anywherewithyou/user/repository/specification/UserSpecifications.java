@@ -1,8 +1,8 @@
 package com.sweetpotato.anywherewithyou.user.repository.specification;
 
-import com.sweetpotato.anywherewithyou.user.entity.User;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
-import com.sweetpotato.anywherewithyou.user.enums.Status;
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import org.springframework.util.StringUtils;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -12,14 +12,14 @@ public final class UserSpecifications {
 
     private UserSpecifications() {}
 
-    public static Specification<User> hasRole(Role role) {
+    public static Specification<User> hasRole(UserRole role) {
         if (role == null) {
             return (root, cq, cb) -> null;
         }
         return (root, cq, cb) -> cb.equal(root.get("role"), role);
     }
 
-    public static Specification<User> hasStatus(Status status) {
+    public static Specification<User> hasStatus(UserStatus status) {
         if (status == null) {
             return (root, cq, cb) -> null;
         }

@@ -1,8 +1,8 @@
 package com.sweetpotato.anywherewithyou.user.repository;
 
-import com.sweetpotato.anywherewithyou.user.entity.User;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
-import com.sweetpotato.anywherewithyou.user.enums.Status;
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
@@ -17,7 +17,7 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
     boolean existsByEmail(String email);
 
 //    long countUsers();
-    long countByRoleAndStatus(Role role, Status status);
-    long countByRole(Role role);
-    long countByStatus(Status status);
+    long countByRoleAndStatus(UserRole role, UserStatus status);
+    long countByRole(UserRole role);
+    long countByStatus(UserStatus status);
 }
