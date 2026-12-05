@@ -161,8 +161,22 @@
   "statusUnderReview": "Under review",
   "statusApproved": "Approved",
   "statusRejected": "Rejected",
+  "showContributionGuide": "Contribution guide",
+  "addContributionButton": "Add contribution",
+  "closeContributionGuide": "Close contribution guide",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "noContributionsForStatus": "No contributions yet",
   "daysAgo": "{count} days ago",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "{count}d ago",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"

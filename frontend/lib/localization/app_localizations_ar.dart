@@ -441,7 +441,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusRejected => 'مرفوض';
 
   @override
+  String get showContributionGuide => 'دليل المساهمة';
+
+  @override
+  String get addContributionButton => 'إضافة مساهمة';
+
+  @override
+  String get closeContributionGuide => 'إغلاق دليل المساهمة';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
+
+  @override
+  String get noContributionsForStatus => 'لا توجد مساهمات بعد';
+
+  @override
   String daysAgo(int count) {
+    return 'منذ $count يوم';
+  }
+
+  @override
+  String daysAgoShort(int count) {
     return 'منذ $count يوم';
   }
 

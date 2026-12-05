@@ -71,34 +71,36 @@ class AppShell extends StatelessWidget {
               ),
             ],
           ),
-          // Column(
-          //   mainAxisAlignment: MainAxisAlignment.center,
-          //   children: [
-          //     Icon(
-          //       Icons.add_rounded,
-          //       size: 24,
-          //       color: currentIndex == 1
-          //           ? theme.colorScheme.onPrimary
-          //           : appColors.secondaryText,
-          //     ),
-          //     Text(
-          //       l10n.contribute,
-          //       style: TextStyle(
-          //         fontSize: 10,
-          //         color: currentIndex == 1
-          //             ? theme.colorScheme.onPrimary
-          //             : appColors.secondaryText,
-          //       ),
-          //     ),
-          //   ],
-          // ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                currentIndex == 1 ? Icons.person_rounded : Icons.person_outline_rounded,
+                Icons.add_rounded,
                 size: 24,
                 color: currentIndex == 1
+                    ? theme.colorScheme.onPrimary
+                    : appColors.secondaryText,
+              ),
+              Text(
+                l10n.contribute,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: currentIndex == 1
+                      ? theme.colorScheme.onPrimary
+                      : appColors.secondaryText,
+                ),
+              ),
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                currentIndex == 2
+                    ? Icons.person_rounded
+                    : Icons.person_outline_rounded,
+                size: 24,
+                color: currentIndex == 2
                     ? theme.colorScheme.onPrimary
                     : appColors.secondaryText,
               ),
@@ -106,7 +108,7 @@ class AppShell extends StatelessWidget {
                 l10n.profile,
                 style: TextStyle(
                   fontSize: 10,
-                  color: currentIndex == 1
+                  color: currentIndex == 2
                       ? theme.colorScheme.onPrimary
                       : appColors.secondaryText,
                 ),

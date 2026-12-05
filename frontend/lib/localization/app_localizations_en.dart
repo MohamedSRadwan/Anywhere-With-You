@@ -451,8 +451,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusRejected => 'Rejected';
 
   @override
+  String get showContributionGuide => 'Contribution guide';
+
+  @override
+  String get addContributionButton => 'Add contribution';
+
+  @override
+  String get closeContributionGuide => 'Close contribution guide';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get noContributionsForStatus => 'No contributions yet';
+
+  @override
   String daysAgo(int count) {
     return '$count days ago';
+  }
+
+  @override
+  String daysAgoShort(int count) {
+    return '${count}d ago';
   }
 
   @override

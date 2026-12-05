@@ -1,4 +1,4 @@
-import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/contribute_screen.dart';
 import 'package:anywhere_with_you/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,7 +26,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/admin',
       redirect: (context, state) {
-        final isStaff = ProviderScope.containerOf(context).read(isStaffProvider);
+        final isStaff = ProviderScope.containerOf(context)
+            .read(isStaffProvider);
         return isStaff ? null : '/home';
       },
       builder: (context, state) => const AdminDashboardScreen(),
@@ -34,7 +35,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/admin/users',
       redirect: (context, state) {
-        final isStaff = ProviderScope.containerOf(context).read(isStaffProvider);
+        final isStaff = ProviderScope.containerOf(context)
+            .read(isStaffProvider);
         return isStaff ? null : '/home';
       },
       builder: (context, state) => const ManageUsersScreen(),

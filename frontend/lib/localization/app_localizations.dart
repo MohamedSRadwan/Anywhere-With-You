@@ -920,11 +920,53 @@ abstract class AppLocalizations {
   /// **'Rejected'**
   String get statusRejected;
 
+  /// No description provided for @showContributionGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution guide'**
+  String get showContributionGuide;
+
+  /// No description provided for @addContributionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contribution'**
+  String get addContributionButton;
+
+  /// No description provided for @closeContributionGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Close contribution guide'**
+  String get closeContributionGuide;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @noContributionsForStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'No contributions yet'**
+  String get noContributionsForStatus;
+
   /// No description provided for @daysAgo.
   ///
   /// In en, this message translates to:
   /// **'{count} days ago'**
   String daysAgo(int count);
+
+  /// No description provided for @daysAgoShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d ago'**
+  String daysAgoShort(int count);
 
   /// No description provided for @justNow.
   ///
