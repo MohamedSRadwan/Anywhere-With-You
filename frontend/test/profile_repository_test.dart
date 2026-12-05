@@ -59,7 +59,6 @@ void main() {
                 'id': 'home-id',
                 'name': 'Home',
                 'location': {'x': 29.9, 'y': 31.2},
-                'type': 'HOME',
               },
             ],
             'page': {'number': 1, 'totalPages': 3, 'totalElements': 11},

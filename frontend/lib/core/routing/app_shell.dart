@@ -96,7 +96,9 @@ class AppShell extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                currentIndex == 1 ? Icons.person_rounded : Icons.person_outline_rounded,
+                currentIndex == 1
+                    ? Icons.person_rounded
+                    : Icons.person_outline_rounded,
                 size: 24,
                 color: currentIndex == 1
                     ? theme.colorScheme.onPrimary

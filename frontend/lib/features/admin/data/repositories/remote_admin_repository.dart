@@ -87,7 +87,8 @@ class RemoteAdminRepository implements AdminRepository {
       final rawPage = data['page'] as Map<String, dynamic>?;
       final totalElements =
           (rawPage?['totalElements'] as num?)?.toInt() ?? users.length;
-      final serverPage = ((rawPage?['number'] as num?)?.toInt() ?? (page - 1)) + 1;
+      final serverPage =
+          ((rawPage?['number'] as num?)?.toInt() ?? (page - 1)) + 1;
 
       return PaginatedUsersResult(
         users: List.unmodifiable(users),

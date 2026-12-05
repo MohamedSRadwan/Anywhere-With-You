@@ -30,9 +30,7 @@ void main() {
 
   test('localeProvider defaults to null (system) and supports switching', () {
     final container = ProviderContainer(
-      overrides: [
-        localeProvider.overrideWith(() => LocaleNotifier(null)),
-      ],
+      overrides: [localeProvider.overrideWith(() => LocaleNotifier(null))],
     );
     addTearDown(container.dispose);
 

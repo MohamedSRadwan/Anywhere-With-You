@@ -76,10 +76,7 @@ class NeedsAttentionCard extends StatelessWidget {
 }
 
 class _NeedsAttentionRow extends StatelessWidget {
-  const _NeedsAttentionRow({
-    required this.user,
-    required this.onTap,
-  });
+  const _NeedsAttentionRow({required this.user, required this.onTap});
 
   final ManagedUser user;
   final VoidCallback onTap;

@@ -19,10 +19,7 @@ class _ForbiddenApiClient extends ApiClient {
       response: Response(
         requestOptions: options,
         statusCode: 403,
-        data: {
-          'error': 'Account deactivated',
-          'code': 'ACCOUNT_DEACTIVATED',
-        },
+        data: {'error': 'Account deactivated', 'code': 'ACCOUNT_DEACTIVATED'},
       ),
       type: DioExceptionType.badResponse,
     );
@@ -34,23 +31,26 @@ void main() {
     dotenv.loadFromString(envString: 'BACKEND_API=http://localhost:8080');
   });
 
-  test('LoginViewModel sets AuthError.accountDeactivated on 403 response', () async {
-    final repo = AuthRepository(
-      apiClient: _ForbiddenApiClient(),
-      storage: AuthStorage(),
-    );
-    final container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(repo)],
-    );
-    addTearDown(container.dispose);
+  test(
+    'LoginViewModel sets AuthError.accountDeactivated on 403 response',
+    () async {
+      final repo = AuthRepository(
+        apiClient: _ForbiddenApiClient(),
+        storage: AuthStorage(),
+      );
+      final container = ProviderContainer(
+        overrides: [authRepositoryProvider.overrideWithValue(repo)],
+      );
+      addTearDown(container.dispose);
 
-    final ok = await container
-        .read(loginViewModelProvider.notifier)
-        .signIn(email: 'banned@awy.local', password: 'password123');
+      final ok = await container
+          .read(loginViewModelProvider.notifier)
+          .signIn(email: 'banned@awy.local', password: 'password123');
 
-    expect(ok, isFalse);
-    final state = container.read(loginViewModelProvider);
-    expect(state.status, AuthStatus.failure);
-    expect(state.error, AuthError.accountDeactivated);
-  });
+      expect(ok, isFalse);
+      final state = container.read(loginViewModelProvider);
+      expect(state.status, AuthStatus.failure);
+      expect(state.error, AuthError.accountDeactivated);
+    },
+  );
 }

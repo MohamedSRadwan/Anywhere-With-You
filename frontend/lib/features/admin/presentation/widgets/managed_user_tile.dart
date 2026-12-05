@@ -4,11 +4,7 @@ import 'package:anywhere_with_you/features/admin/data/models/managed_user.dart';
 
 /// User row card for the Manage Users paginated list.
 class ManagedUserTile extends StatelessWidget {
-  const ManagedUserTile({
-    super.key,
-    required this.user,
-    required this.onTap,
-  });
+  const ManagedUserTile({super.key, required this.user, required this.onTap});
 
   final ManagedUser user;
   final VoidCallback onTap;

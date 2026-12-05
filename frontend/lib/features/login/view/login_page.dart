@@ -20,7 +20,6 @@ import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
@@ -127,9 +126,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final message = error is AccountDeactivatedFailure
         ? l10n.accountDeactivatedError
         : l10n.authRequestFailed;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _signInWithGoogle() async {
@@ -142,11 +140,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
       await GoogleSignIn.instance.authenticate();
     } on GoogleSignInException catch (error) {
-      developer.log(
-        'Google authentication failed',
-        name: 'auth',
-        error: error,
-      );
+      developer.log('Google authentication failed', name: 'auth', error: error);
       _handleGoogleAuthenticationError(error);
     } finally {
       if (mounted) {
@@ -459,9 +453,8 @@ class _DividerLabel extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             AppLocalizations.of(context)!.or,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.secondaryText,
-            ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colors.secondaryText),
           ),
         ),
         Expanded(child: Divider(color: colors.inputBorder)),

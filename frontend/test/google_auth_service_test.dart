@@ -54,26 +54,29 @@ void main() {
     service.dispose();
   });
 
-  test('exchangeIdToken throws AccountDeactivatedFailure on 403 response', () async {
-    final client = MockClient(
-      (request) async => http.Response(
-        jsonEncode({
-          'error': 'Account deactivated',
-          'code': 'ACCOUNT_DEACTIVATED',
-        }),
-        403,
-      ),
-    );
-    final service = GoogleAuthService(
-      baseUrl: 'http://localhost:8080',
-      client: client,
-    );
+  test(
+    'exchangeIdToken throws AccountDeactivatedFailure on 403 response',
+    () async {
+      final client = MockClient(
+        (request) async => http.Response(
+          jsonEncode({
+            'error': 'Account deactivated',
+            'code': 'ACCOUNT_DEACTIVATED',
+          }),
+          403,
+        ),
+      );
+      final service = GoogleAuthService(
+        baseUrl: 'http://localhost:8080',
+        client: client,
+      );
 
-    await expectLater(
-      service.exchangeIdToken('google-id-token'),
-      throwsA(isA<AccountDeactivatedFailure>()),
-    );
+      await expectLater(
+        service.exchangeIdToken('google-id-token'),
+        throwsA(isA<AccountDeactivatedFailure>()),
+      );
 
-    service.dispose();
-  });
+      service.dispose();
+    },
+  );
 }

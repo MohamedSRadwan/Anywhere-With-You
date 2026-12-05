@@ -186,9 +186,8 @@ class _ManageUsersScreenState extends ConsumerState<ManageUsersScreen> {
                     UserFilterTabs(
                       selected: state.filter,
                       counts: state.counts,
-                      onChanged: (tab) => ref
-                          .read(manageUsersProvider.notifier)
-                          .setFilter(tab),
+                      onChanged: (tab) =>
+                          ref.read(manageUsersProvider.notifier).setFilter(tab),
                     ),
                     Expanded(
                       child: state.users.isEmpty
@@ -202,12 +201,7 @@ class _ManageUsersScreenState extends ConsumerState<ManageUsersScreen> {
                               ),
                             )
                           : ListView.builder(
-                              padding: const EdgeInsets.fromLTRB(
-                                20,
-                                16,
-                                20,
-                                8,
-                              ),
+                              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                               itemCount: state.users.length,
                               itemBuilder: (context, index) {
                                 final user = state.users[index];

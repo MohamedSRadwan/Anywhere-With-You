@@ -116,9 +116,7 @@ void main() {
       expect(updated, isNotNull);
       expect(updated!.isActive, isTrue);
 
-      await container
-          .read(manageUsersProvider.notifier)
-          .setSearchQuery('');
+      await container.read(manageUsersProvider.notifier).setSearchQuery('');
       await container
           .read(manageUsersProvider.notifier)
           .setFilter(UserFilterTab.admins);
@@ -164,66 +162,69 @@ void main() {
       expect(stats.moderatorsCount, 3);
     });
 
-    test('prevents moderators and admins from editing their own status or role', () async {
-      // MockAdminRepository u-1 is Mohamed Ahmed (mohamed.ahmed@email.com)
-      // and u-4 is Mona Khaled (mona.khaled@email.com).
-      final modContainer = ProviderContainer(
-        overrides: [
-          adminRepositoryProvider.overrideWithValue(MockAdminRepository()),
-          storedAuthDataProvider.overrideWith(
-            (ref) async => const StoredAuthData(
-              username: 'Mohamed Ahmed',
-              email: 'mohamed.ahmed@email.com',
-              role: 'MODERATOR',
+    test(
+      'prevents moderators and admins from editing their own status or role',
+      () async {
+        // MockAdminRepository u-1 is Mohamed Ahmed (mohamed.ahmed@email.com)
+        // and u-4 is Mona Khaled (mona.khaled@email.com).
+        final modContainer = ProviderContainer(
+          overrides: [
+            adminRepositoryProvider.overrideWithValue(MockAdminRepository()),
+            storedAuthDataProvider.overrideWith(
+              (ref) async => const StoredAuthData(
+                username: 'Mohamed Ahmed',
+                email: 'mohamed.ahmed@email.com',
+                role: 'MODERATOR',
+              ),
             ),
-          ),
-        ],
-      );
-      addTearDown(modContainer.dispose);
+          ],
+        );
+        addTearDown(modContainer.dispose);
 
-      await modContainer.read(storedAuthDataProvider.future);
-      await modContainer.read(manageUsersProvider.future);
-      expect(
-        await modContainer
-            .read(manageUsersProvider.notifier)
-            .toggleUserActive('u-1'),
-        isNull,
-      );
-      expect(
-        await modContainer
-            .read(manageUsersProvider.notifier)
-            .setUserRole('u-2', ManagedUserRole.moderator),
-        isNull,
-      );
+        await modContainer.read(storedAuthDataProvider.future);
+        await modContainer.read(manageUsersProvider.future);
+        expect(
+          await modContainer
+              .read(manageUsersProvider.notifier)
+              .toggleUserActive('u-1'),
+          isNull,
+        );
+        expect(
+          await modContainer
+              .read(manageUsersProvider.notifier)
+              .setUserRole('u-2', ManagedUserRole.moderator),
+          isNull,
+        );
 
-      final adminContainer = ProviderContainer(
-        overrides: [
-          adminRepositoryProvider.overrideWithValue(MockAdminRepository()),
-          storedAuthDataProvider.overrideWith(
-            (ref) async => const StoredAuthData(
-              username: 'Mona Khaled',
-              email: 'mona.khaled@email.com',
-              role: 'ADMIN',
+        final adminContainer = ProviderContainer(
+          overrides: [
+            adminRepositoryProvider.overrideWithValue(MockAdminRepository()),
+            storedAuthDataProvider.overrideWith(
+              (ref) async => const StoredAuthData(
+                username: 'Mona Khaled',
+                email: 'mona.khaled@email.com',
+                role: 'ADMIN',
+              ),
             ),
-          ),
-        ],
-      );
-      addTearDown(adminContainer.dispose);
+          ],
+        );
+        addTearDown(adminContainer.dispose);
 
-      await adminContainer.read(storedAuthDataProvider.future);
-      await adminContainer.read(manageUsersProvider.future);
-      expect(
-        await adminContainer
-            .read(manageUsersProvider.notifier)
-            .toggleUserActive('u-4'),
-        isNull,
-      );
-      expect(
-        await adminContainer
-            .read(manageUsersProvider.notifier)
-            .setUserRole('u-4', ManagedUserRole.user),
-        isNull,
-      );
-    });
+        await adminContainer.read(storedAuthDataProvider.future);
+        await adminContainer.read(manageUsersProvider.future);
+        expect(
+          await adminContainer
+              .read(manageUsersProvider.notifier)
+              .toggleUserActive('u-4'),
+          isNull,
+        );
+        expect(
+          await adminContainer
+              .read(manageUsersProvider.notifier)
+              .setUserRole('u-4', ManagedUserRole.user),
+          isNull,
+        );
+      },
+    );
   });
 }

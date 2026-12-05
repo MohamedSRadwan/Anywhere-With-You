@@ -1,4 +1,4 @@
-package com.sweetpotato.anywherewithyou.favorite_place.model;
+package com.sweetpotato.anywherewithyou.favoriteplace.model;
 
 import java.time.Instant;
 import org.hibernate.annotations.Generated;

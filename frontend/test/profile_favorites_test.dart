@@ -6,11 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('converts favorite-place types to and from the API enum casing', () {
-    expect(FavoritePlaceType.home.apiValue, 'HOME');
-    expect(FavoritePlaceType.fromApiValue('HOME'), FavoritePlaceType.home);
-  });
-
   test(
     'maps favorite-place fields and coordinates to the backend DTO shape',
     () {
@@ -18,26 +13,22 @@ void main() {
         id: 'home-id',
         name: 'Home',
         location: GeoPoint(latitude: 31.2, longitude: 29.9),
-        type: FavoritePlaceType.home,
       );
 
       expect(place.toRequestJson(), {
         'name': 'Home',
         'location': {'x': 29.9, 'y': 31.2},
-        'type': 'HOME',
       });
 
       final decoded = FavoritePlace.fromJson({
         'id': 'home-id',
         'name': 'Home',
         'location': {'x': 29.9, 'y': 31.2},
-        'type': 'HOME',
       });
       expect(decoded.id, 'home-id');
       expect(decoded.name, 'Home');
       expect(decoded.location.latitude, 31.2);
       expect(decoded.location.longitude, 29.9);
-      expect(decoded.type, FavoritePlaceType.home);
     },
   );
 
@@ -47,7 +38,6 @@ void main() {
         'id': 'home-id',
         'name': 'Home',
         'location': {'x': 200, 'y': 31.2},
-        'type': 'HOME',
       }),
       throwsFormatException,
     );
@@ -60,13 +50,11 @@ void main() {
         id: 'home-id',
         name: 'Home',
         location: GeoPoint(latitude: 31.2, longitude: 29.9),
-        type: FavoritePlaceType.home,
       );
       const work = FavoritePlace(
         id: 'work-id',
         name: 'Work',
         location: GeoPoint(latitude: 31.2, longitude: 29.9),
-        type: FavoritePlaceType.work,
       );
       final repository = _FakeProfileRepository([home]);
       final container = ProviderContainer(
@@ -98,7 +86,6 @@ void main() {
         id: 'work-id',
         name: 'Office',
         location: GeoPoint(latitude: 31.2, longitude: 29.9),
-        type: FavoritePlaceType.work,
       );
       await viewModel.editPlace(updatedWork);
       expect(repository.updatedPlaces, [updatedWork]);
@@ -116,7 +103,6 @@ void main() {
         id: 'place-$index',
         name: 'Place $index',
         location: const GeoPoint(latitude: 31.2, longitude: 29.9),
-        type: FavoritePlaceType.other,
       ),
     );
     final repository = _FakeProfileRepository(favoritePlaces);

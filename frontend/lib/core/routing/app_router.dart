@@ -29,7 +29,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/admin',
       redirect: (context, state) {
-        final isStaff = ProviderScope.containerOf(context).read(isStaffProvider);
+        final isStaff = ProviderScope.containerOf(context)
+            .read(isStaffProvider);
         return isStaff ? null : '/home';
       },
       builder: (context, state) => const AdminDashboardScreen(),
@@ -37,7 +38,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/admin/users',
       redirect: (context, state) {
-        final isStaff = ProviderScope.containerOf(context).read(isStaffProvider);
+        final isStaff = ProviderScope.containerOf(context)
+            .read(isStaffProvider);
         return isStaff ? null : '/home';
       },
       builder: (context, state) => const ManageUsersScreen(),

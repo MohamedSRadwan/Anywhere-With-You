@@ -15,10 +15,7 @@ class _FakeApiClient extends ApiClient {
   Future<Response> Function(String url, dynamic data)? onPatch;
 
   @override
-  Future<Response> get(
-    String url, {
-    Map<String, dynamic>? queryParameters,
-  }) {
+  Future<Response> get(String url, {Map<String, dynamic>? queryParameters}) {
     return onGet!(url, queryParameters);
   }
 
@@ -62,64 +59,67 @@ void main() {
     expect(stats.activePercentage, 83);
   });
 
-  test('getUsers sends 0-based page, omits 1-char query, and maps enums', () async {
-    Map<String, dynamic>? capturedQuery;
-    final api = _FakeApiClient()
-      ..onGet = (url, query) async {
-        if (url == '/admin/users') {
-          capturedQuery = query;
+  test(
+    'getUsers sends 0-based page, omits 1-char query, and maps enums',
+    () async {
+      Map<String, dynamic>? capturedQuery;
+      final api = _FakeApiClient()
+        ..onGet = (url, query) async {
+          if (url == '/admin/users') {
+            capturedQuery = query;
+            return Response(
+              requestOptions: RequestOptions(path: url),
+              statusCode: 200,
+              data: {
+                'content': [
+                  {
+                    'id': 'u-1',
+                    'name': 'Mohamed Ahmed',
+                    'email': 'mohamed@email.com',
+                    'role': 'MODERATOR',
+                    'status': 'ACTIVATED',
+                  },
+                ],
+                'totalElements': 1,
+                'number': 1,
+              },
+            );
+          }
           return Response(
             requestOptions: RequestOptions(path: url),
             statusCode: 200,
             data: {
-              'content': [
-                {
-                  'id': 'u-1',
-                  'name': 'Mohamed Ahmed',
-                  'email': 'mohamed@email.com',
-                  'role': 'MODERATOR',
-                  'status': 'ACTIVATED',
-                },
-              ],
-              'totalElements': 1,
-              'number': 1,
+              'totalUsers': 12,
+              'activeUsers': 10,
+              'deactivatedUsers': 2,
+              'adminUsers': 1,
+              'moderatorUsers': 2,
+              'normalUsers': 9,
             },
           );
-        }
-        return Response(
-          requestOptions: RequestOptions(path: url),
-          statusCode: 200,
-          data: {
-            'totalUsers': 12,
-            'activeUsers': 10,
-            'deactivatedUsers': 2,
-            'adminUsers': 1,
-            'moderatorUsers': 2,
-            'normalUsers': 9,
-          },
-        );
-      };
+        };
 
-    final repo = RemoteAdminRepository(api);
-    final result = await repo.getUsers(
-      query: 'a',
-      filter: UserFilterTab.moderators,
-      page: 2,
-      pageSize: 5,
-    );
+      final repo = RemoteAdminRepository(api);
+      final result = await repo.getUsers(
+        query: 'a',
+        filter: UserFilterTab.moderators,
+        page: 2,
+        pageSize: 5,
+      );
 
-    expect(capturedQuery!['page'], 1);
-    expect(capturedQuery!['size'], 5);
-    expect(capturedQuery!.containsKey('query'), isFalse);
-    expect(capturedQuery!['role'], 'MODERATOR');
-    expect(result.page, 2);
-    expect(result.users.single.isModerator, isTrue);
-    expect(result.users.single.isActive, isTrue);
-    expect(result.counts.admins, 1);
+      expect(capturedQuery!['page'], 1);
+      expect(capturedQuery!['size'], 5);
+      expect(capturedQuery!.containsKey('query'), isFalse);
+      expect(capturedQuery!['role'], 'MODERATOR');
+      expect(result.page, 2);
+      expect(result.users.single.isModerator, isTrue);
+      expect(result.users.single.isActive, isTrue);
+      expect(result.counts.admins, 1);
 
-    await repo.getUsers(filter: UserFilterTab.admins);
-    expect(capturedQuery!['role'], 'ADMIN');
-  });
+      await repo.getUsers(filter: UserFilterTab.admins);
+      expect(capturedQuery!['role'], 'ADMIN');
+    },
+  );
 
   test('toggleUserActive and setUserRole send PATCH payloads', () async {
     String? patchedUrl;
@@ -195,10 +195,7 @@ void main() {
       };
 
     final repo = RemoteAdminRepository(api);
-    expect(
-      () => repo.getDashboardStats(),
-      throwsA(isA<ForbiddenFailure>()),
-    );
+    expect(() => repo.getDashboardStats(), throwsA(isA<ForbiddenFailure>()));
   });
 
   test('getUsers reuses cached dashboard stats across searches and invalidates on mutation', () async {
@@ -238,10 +235,8 @@ void main() {
           },
         );
       }
-      ..onPatch = (url, data) async => Response(
-            requestOptions: RequestOptions(path: url),
-            statusCode: 204,
-          );
+      ..onPatch = (url, data) async =>
+          Response(requestOptions: RequestOptions(path: url), statusCode: 204);
 
     final repo = RemoteAdminRepository(api);
     await repo.getUsers();

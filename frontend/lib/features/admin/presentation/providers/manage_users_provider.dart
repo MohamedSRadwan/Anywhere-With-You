@@ -111,8 +111,12 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
   }
 
   bool _isBlockedTarget(String userId) {
-    final currentEmail =
-        ref.read(storedAuthDataProvider).value?.email.trim().toLowerCase();
+    final currentEmail = ref
+        .read(storedAuthDataProvider)
+        .value
+        ?.email
+        .trim()
+        .toLowerCase();
     final target = state.value?.users.where((u) => u.id == userId).firstOrNull;
     if (target == null) return false;
     if (currentEmail != null &&
@@ -134,10 +138,7 @@ class ManageUsersNotifier extends AsyncNotifier<ManageUsersState> {
     return updated;
   }
 
-  Future<ManagedUser?> setUserRole(
-    String userId,
-    ManagedUserRole role,
-  ) async {
+  Future<ManagedUser?> setUserRole(String userId, ManagedUserRole role) async {
     if (!ref.read(isAdminProvider) || _isBlockedTarget(userId)) {
       return null;
     }

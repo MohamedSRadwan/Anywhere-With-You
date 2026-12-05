@@ -28,7 +28,6 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
   late final TextEditingController _nameController;
   late final TextEditingController _latitudeController;
   late final TextEditingController _longitudeController;
-  late FavoritePlaceType _type;
 
   @override
   void initState() {
@@ -42,7 +41,6 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
     _longitudeController = TextEditingController(
       text: widget.initialPlace?.location.longitude.toString() ?? '',
     );
-    _type = widget.initialPlace?.type ?? FavoritePlaceType.other;
   }
 
   @override
@@ -63,7 +61,6 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
           latitude: double.parse(_latitudeController.text.trim()),
           longitude: double.parse(_longitudeController.text.trim()),
         ),
-        type: _type,
       ),
     );
   }
@@ -135,24 +132,6 @@ class _FavoritePlaceDialogState extends State<FavoritePlaceDialog> {
               decoration: InputDecoration(
                 labelText: l10n.favoritePlaceLongitude,
               ),
-            ),
-            DropdownButtonFormField<FavoritePlaceType>(
-              initialValue: _type,
-              decoration: InputDecoration(labelText: l10n.favoritePlaceType),
-              items: [
-                for (final type in FavoritePlaceType.values)
-                  DropdownMenuItem(
-                    value: type,
-                    child: Text(switch (type) {
-                      FavoritePlaceType.home => l10n.home,
-                      FavoritePlaceType.work => l10n.favoritePlaceWork,
-                      FavoritePlaceType.other => l10n.favoritePlaceOther,
-                    }),
-                  ),
-              ],
-              onChanged: (type) {
-                if (type != null) setState(() => _type = type);
-              },
             ),
           ],
         ),
