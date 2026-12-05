@@ -56,4 +56,20 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('contribute route opens the placeholder page', (tester) async {
+    appRouter.go('/contribute');
+    await tester.pumpWidget(
+      const ProviderScope(child: MyApp(locale: Locale('en'))),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Contribute to the map'), findsOneWidget);
+    expect(
+      find.text(
+        'Every detail you add helps people reach their destination faster.',
+      ),
+      findsOneWidget,
+    );
+  });
 }
