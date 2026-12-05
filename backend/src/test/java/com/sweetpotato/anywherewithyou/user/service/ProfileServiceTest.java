@@ -16,7 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import com.sweetpotato.anywherewithyou.user.dto.ProfileDTO;
 import com.sweetpotato.anywherewithyou.user.dto.UpdateProfileDTO;
-import com.sweetpotato.anywherewithyou.user.entity.User;
+import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.exception.UserNotFoundException;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 

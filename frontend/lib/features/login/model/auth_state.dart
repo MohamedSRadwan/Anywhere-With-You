@@ -5,6 +5,7 @@ enum AuthError {
   invalidEmail,
   passwordTooShort,
   requestFailed,
+  accountDeactivated,
 }
 
 class AuthState {

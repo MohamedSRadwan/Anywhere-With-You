@@ -32,7 +32,8 @@ enum RoadType {
 @freezed
 class const Road({
   required final int id,
-  final String? name,
+  final String? nameEn,
+  final String? nameAr,
   required final List<GeoPoint> points,
   required final RoadType type,
 }) with _$Road;

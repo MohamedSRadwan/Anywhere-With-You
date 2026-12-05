@@ -1,8 +1,9 @@
 import 'dart:convert';
 
+import 'package:flutter_test/flutter_test.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
@@ -49,6 +50,29 @@ void main() {
     );
 
     expect(await service.exchangeIdToken('google-id-token'), isNull);
+
+    service.dispose();
+  });
+
+  test('exchangeIdToken throws AccountDeactivatedFailure on 403 response', () async {
+    final client = MockClient(
+      (request) async => http.Response(
+        jsonEncode({
+          'error': 'Account deactivated',
+          'code': 'ACCOUNT_DEACTIVATED',
+        }),
+        403,
+      ),
+    );
+    final service = GoogleAuthService(
+      baseUrl: 'http://localhost:8080',
+      client: client,
+    );
+
+    await expectLater(
+      service.exchangeIdToken('google-id-token'),
+      throwsA(isA<AccountDeactivatedFailure>()),
+    );
 
     service.dispose();
   });

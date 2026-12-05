@@ -11,27 +11,36 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Entity
-@Table(name = "roads")
-@Getter
-@Setter
+@Data
+@Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
+@Entity
+@Table(name = "roads")
 public class Road {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	private String name;
+	@Column(name = "osm_id", nullable = false, unique = true)
+	private Long osmId;
 
-	@Column(columnDefinition = "geometry(LineString, 4326)", nullable = false)
-	private LineString geom;
+	@Column(name = "name_en", length = 200)
+	private String nameEn;
 
-	@Column(nullable = false)
+	@Column(name = "name_ar", length = 200)
+	private String nameAr;
+
 	@Enumerated(EnumType.STRING)
-	private RoadType type;
+	@Column(name = "type", nullable = false, length = 20)
+	@Builder.Default
+	private RoadType type = RoadType.OTHER;
+
+	@Column(name = "geom", nullable = false,
+			columnDefinition = "geometry(LineString,4326)")
+	private LineString geom;
 }

@@ -542,6 +542,90 @@ abstract class AppLocalizations {
   /// **'Add place'**
   String get addPlace;
 
+  /// No description provided for @favoritePlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get favoritePlaceName;
+
+  /// No description provided for @favoritePlaceNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a place name.'**
+  String get favoritePlaceNameRequired;
+
+  /// No description provided for @favoritePlaceLatitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get favoritePlaceLatitude;
+
+  /// No description provided for @favoritePlaceLatitudeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a latitude.'**
+  String get favoritePlaceLatitudeRequired;
+
+  /// No description provided for @favoritePlaceLatitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a latitude between -90 and 90.'**
+  String get favoritePlaceLatitudeInvalid;
+
+  /// No description provided for @favoritePlaceLongitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get favoritePlaceLongitude;
+
+  /// No description provided for @favoritePlaceLongitudeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a longitude.'**
+  String get favoritePlaceLongitudeRequired;
+
+  /// No description provided for @favoritePlaceLongitudeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a longitude between -180 and 180.'**
+  String get favoritePlaceLongitudeInvalid;
+
+  /// No description provided for @favoritePlaceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Place type'**
+  String get favoritePlaceType;
+
+  /// No description provided for @favoritePlaceWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get favoritePlaceWork;
+
+  /// No description provided for @favoritePlaceOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get favoritePlaceOther;
+
+  /// No description provided for @editFavoritePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit favorite place'**
+  String get editFavoritePlace;
+
+  /// No description provided for @favoritePlacesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load favorite places.'**
+  String get favoritePlacesLoadFailed;
+
+  /// No description provided for @favoritePlacesUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update favorite places. Please try again.'**
+  String get favoritePlacesUpdateFailed;
+
   /// No description provided for @madeInAlexandria.
   ///
   /// In en, this message translates to:
@@ -1255,6 +1339,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove photo'**
   String get removePhoto;
+
+  /// No description provided for @adminPanelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin panel'**
+  String get adminPanelTitle;
+
+  /// No description provided for @staffBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get staffBadge;
+
+  /// No description provided for @communityOverviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community overview'**
+  String get communityOverviewSubtitle;
+
+  /// No description provided for @totalUsersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total users'**
+  String get totalUsersLabel;
+
+  /// No description provided for @activePercentageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% Active'**
+  String activePercentageLabel(int percent);
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get statusDeactivated;
+
+  /// No description provided for @roleModerators.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderators'**
+  String get roleModerators;
+
+  /// No description provided for @reviewQueueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review queue'**
+  String get reviewQueueTitle;
+
+  /// No description provided for @contributionsPendingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributions pending review'**
+  String get contributionsPendingReview;
+
+  /// No description provided for @abuseReportsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Abuse reports'**
+  String get abuseReportsLabel;
+
+  /// No description provided for @needsAttentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get needsAttentionTitle;
+
+  /// No description provided for @reportsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reports'**
+  String reportsCountLabel(int count);
+
+  /// No description provided for @manageUsersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage users'**
+  String get manageUsersButton;
+
+  /// No description provided for @searchByNameOrEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email'**
+  String get searchByNameOrEmailHint;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get filterActive;
+
+  /// No description provided for @filterDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get filterDeactivated;
+
+  /// No description provided for @filterModerators.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderators'**
+  String get filterModerators;
+
+  /// No description provided for @filterAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get filterAdmins;
+
+  /// No description provided for @noUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get noUsersFound;
+
+  /// No description provided for @roleUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get roleUser;
+
+  /// No description provided for @roleModerator.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderator'**
+  String get roleModerator;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// No description provided for @contributionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'contributions'**
+  String get contributionsLabel;
+
+  /// No description provided for @reportsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'reports'**
+  String get reportsLabel;
+
+  /// No description provided for @accountActiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account active'**
+  String get accountActiveLabel;
+
+  /// No description provided for @accountActiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can log in and contribute'**
+  String get accountActiveSubtitle;
+
+  /// No description provided for @accountDeactivatedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked from logging in and contributing'**
+  String get accountDeactivatedSubtitle;
+
+  /// No description provided for @promoteToModeratorButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Promote to moderator'**
+  String get promoteToModeratorButton;
+
+  /// No description provided for @removeModeratorButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove moderator role'**
+  String get removeModeratorButton;
+
+  /// No description provided for @onlyAdminCanPromoteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the admin can promote users'**
+  String get onlyAdminCanPromoteMessage;
+
+  /// No description provided for @activateAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate account'**
+  String get activateAccountButton;
+
+  /// No description provided for @deactivateAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate account'**
+  String get deactivateAccountButton;
+
+  /// No description provided for @userPromotedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} promoted to moderator'**
+  String userPromotedSnackbar(String name);
+
+  /// No description provided for @userDemotedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed from moderators'**
+  String userDemotedSnackbar(String name);
+
+  /// No description provided for @accountActivatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s account activated'**
+  String accountActivatedSnackbar(String name);
+
+  /// No description provided for @accountDeactivatedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s account deactivated'**
+  String accountDeactivatedSnackbar(String name);
+
+  /// No description provided for @cannotEditOwnAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot modify your own role or account status'**
+  String get cannotEditOwnAccountMessage;
+
+  /// No description provided for @accountDeactivatedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deactivated due to policy violations. Please contact support.'**
+  String get accountDeactivatedError;
 }
 
 class _AppLocalizationsDelegate
