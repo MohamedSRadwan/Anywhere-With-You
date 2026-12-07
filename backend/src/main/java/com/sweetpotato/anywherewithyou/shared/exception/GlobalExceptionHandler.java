@@ -1,6 +1,8 @@
 package com.sweetpotato.anywherewithyou.shared.exception;
 
 import java.time.Instant;
+
+import com.sweetpotato.anywherewithyou.routing.exception.InvalidJourneyRequestException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
@@ -47,6 +49,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return problem;
 	}
 
+	@ExceptionHandler(InvalidJourneyRequestException.class)
+	public ProblemDetail handleInvalidJourneyRequest(InvalidJourneyRequestException ex) {
+		log.warn("Invalid journey request: {}", ex.getMessage());
+
+		ProblemDetail problem =
+				ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+		problem.setTitle("Invalid Journey Request");
+		problem.setProperty("timestamp", Instant.now());
+		return problem;
+	}
+
 	// Catch-all for unexpected bugs -> 500 Internal Server Error
 	@ExceptionHandler(Exception.class)
 	public ProblemDetail handleGenericException(Exception ex) {
@@ -58,6 +71,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		problem.setProperty("timestamp", Instant.now());
 		return problem;
 	}
+
+
 
 	@Override
 	protected ResponseEntity<Object> handleMethodArgumentNotValid(
