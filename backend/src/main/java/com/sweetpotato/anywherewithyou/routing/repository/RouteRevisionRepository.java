@@ -11,6 +11,8 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 	/**
 	 * Live revisions that pass within radius metres of both ends, in travel order.
 	 * Fractions are computed in lon/lat space, so they are slightly approximate.
+	 * rideGeometry is cut from the path with those same fractions, so it starts and
+	 * ends exactly at the board and alight points.
 	 * Later migration: GiST index on CAST(path AS geography).
 	 */
 	@Query(
@@ -21,11 +23,17 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 					),
 					c AS (
 					    SELECT rv.id, rv.fare, rv.duration_min, rv.path,
+					           rv.title_en, rv.title_ar,
+					           vt.code AS vehicle_code,
+					           vt.name_en AS vehicle_name_en,
+					           vt.name_ar AS vehicle_name_ar,
+					           vt.color AS vehicle_color,
 					           q.origin, q.destination,
 					           ST_LineLocatePoint(rv.path, q.origin) AS board_f,
 					           ST_LineLocatePoint(rv.path, q.destination) AS alight_f
 					    FROM routes r
 					    JOIN route_revisions rv ON rv.id = r.current_revision_id
+					    JOIN vehicle_types vt ON vt.id = rv.vehicle_type_id
 					    CROSS JOIN q
 					    WHERE r.archived_at IS NULL
 					      AND ST_DWithin(CAST(rv.path AS geography),
@@ -41,6 +49,12 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 					    WHERE c.board_f < c.alight_f
 					)
 					SELECT p.id AS "revisionId",
+					       p.title_en AS "titleEn",
+					       p.title_ar AS "titleAr",
+					       p.vehicle_code AS "vehicleCode",
+					       p.vehicle_name_en AS "vehicleNameEn",
+					       p.vehicle_name_ar AS "vehicleNameAr",
+					       p.vehicle_color AS "vehicleColor",
 					       p.fare AS "fare",
 					       p.duration_min AS "durationMin",
 					       p.board_f AS "boardFraction",
@@ -52,7 +66,9 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 					       ST_Distance(CAST(p.origin AS geography),
 					                   CAST(p.board AS geography)) AS "walkToBoardMeters",
 					       ST_Distance(CAST(p.alight AS geography),
-					                   CAST(p.destination AS geography)) AS "walkFromAlightMeters"
+					                   CAST(p.destination AS geography)) AS "walkFromAlightMeters",
+					       ST_AsGeoJSON(ST_LineSubstring(p.path, p.board_f, p.alight_f), 6)
+					           AS "rideGeometry"
 					FROM p
 					""",
 			nativeQuery = true)
