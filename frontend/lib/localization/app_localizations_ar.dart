@@ -703,6 +703,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String get manageUsersButton => 'إدارة المستخدمين';
 
   @override
+  String get suggestionReviewButton => 'مراجعة المقترحات';
+
+  @override
+  String get suggestionReviewTitle => 'مراجعة المقترحات';
+
+  @override
+  String get suggestionReviewSubtitle =>
+      'راجع تعديلات المسارات المقترحة من المجتمع.';
+
+  @override
+  String get noPendingSuggestions => 'لا توجد مقترحات بانتظار المراجعة.';
+
+  @override
+  String get suggestionPendingLabel => 'قيد المراجعة';
+
+  @override
+  String get suggestionIdLabel => 'المقترح';
+
+  @override
+  String get suggestionSubmitterLabel => 'مُرسل من';
+
+  @override
+  String get suggestionRouteLabel => 'المسار';
+
+  @override
+  String get suggestionRevisionLabel => 'مبني على المراجعة';
+
+  @override
+  String get suggestionFieldLabel => 'التعديل المقترح';
+
+  @override
+  String get suggestionValueLabel => 'القيمة المقترحة';
+
+  @override
+  String get approveSuggestionButton => 'موافقة';
+
+  @override
+  String get rejectSuggestionButton => 'رفض';
+
+  @override
+  String get suggestionApprovedMessage => 'تمت الموافقة على المقترح.';
+
+  @override
+  String get suggestionRejectedMessage => 'تم رفض المقترح.';
+
+  @override
+  String get rejectSuggestionDialogTitle => 'رفض المقترح';
+
+  @override
+  String get rejectionReasonHint => 'سبب الرفض';
+
+  @override
+  String get rejectionReasonRequired => 'أدخل سبباً لرفض هذا المقترح.';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
+
+  @override
   String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';
 
   @override
