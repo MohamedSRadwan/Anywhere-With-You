@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.springframework.security.core.Authentication;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -15,7 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @RestController
-@RequestMapping("/api/suggestions")
+@RequestMapping("/suggestions")
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN') or hasRole('MODERATOR')")
 public class SuggestionController {
@@ -36,7 +37,7 @@ public class SuggestionController {
     }
 
     @PostMapping("/{suggestionId}/reject")
-    public ResponseEntity<SuggestionDTO> rejectSuggestion(Authentication authentication, @PathVariable Long suggestionId, @RequestBody String rejectionReason) {
+    public ResponseEntity<SuggestionDTO> rejectSuggestion(Authentication authentication, @PathVariable Long suggestionId, @Valid @RequestBody String rejectionReason) {
         logger.info("Rejecting suggestion with ID: {}", suggestionId);
         return ResponseEntity.ok(suggestionService.rejectSuggestion(
             getUserIdFromAuthentication(authentication), suggestionId, rejectionReason));

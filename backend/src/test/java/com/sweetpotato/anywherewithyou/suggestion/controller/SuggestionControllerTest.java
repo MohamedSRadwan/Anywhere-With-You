@@ -22,6 +22,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @ExtendWith(MockitoExtension.class)
 class SuggestionControllerTest {
@@ -39,6 +40,14 @@ class SuggestionControllerTest {
     private SuggestionController controller;
 
     @Test
+    void mapsSuggestionsAtTheFrontendApiPath() {
+        RequestMapping mapping =
+                SuggestionController.class.getAnnotation(RequestMapping.class);
+
+        assertThat(mapping.value()).containsExactly("/suggestions");
+    }
+
+    @Test
     void getsSuggestionsUsingTheRequestedPage() {
         Pageable pageable = PageRequest.of(0, 10);
         Page<SuggestionDTO> suggestions =
@@ -49,6 +58,20 @@ class SuggestionControllerTest {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isSameAs(suggestions);
+        verify(suggestionService).getPendingSuggestions(pageable);
+    }
+
+    @Test
+    void returnsAnEmptyPageWhenNoSuggestionsArePending() {
+        Pageable pageable = PageRequest.of(0, 10);
+        Page<SuggestionDTO> emptyPage = Page.empty(pageable);
+        when(suggestionService.getPendingSuggestions(pageable)).thenReturn(emptyPage);
+
+        var response = controller.getAllSuggestions(pageable);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getBody()).isSameAs(emptyPage);
+        assertThat(response.getBody().getContent()).isEmpty();
         verify(suggestionService).getPendingSuggestions(pageable);
     }
 
