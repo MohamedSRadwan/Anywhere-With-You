@@ -230,5 +230,126 @@
   "validationValidFare": "أدخل أجرة صحيحة أكبر من 0",
   "validationMinProblemDetails": "اكتب 5 أحرف على الأقل",
   "photoAttached": "تم إرفاق الصورة",
-  "removePhoto": "حذف الصورة"
+  "removePhoto": "حذف الصورة",
+  "durationMinutes": "{count} دقيقة",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} ساعة",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} ساعة و{minutes} دقيقة",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceMeters": "{meters} متر",
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKilometers": "{km} كم",
+  "@distanceKilometers": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "fareAmount": "{amount} جنيه",
+  "@fareAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fareUnknown": "الأجرة غير معروفة",
+  "journeyOption": "الاختيار {number}",
+  "@journeyOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNoResults": "لسه ملقيناش طريق بين المكانين دول.",
+  "journeyNoResultsHint": "جرّب نقاط تانية، أو ساعدنا وضيف خط تعرفه.",
+  "walkLegTitle": "امشي",
+  "rideLegTitle": "اركب {vehicle}",
+  "@rideLegTitle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "waitAbout": "استنى حوالي {time}",
+  "@waitAbout": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rideFor": "هتركب لمدة {time}",
+  "@rideFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFollow": "تابع مشوارك",
+  "journeyStopFollowing": "أوقف المتابعة",
+  "journeyLocating": "بندوّر على مكانك…",
+  "journeyStepOf": "الخطوة {current} من {total}",
+  "@journeyStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRemaining": "فاضل {time}",
+  "@journeyRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyToEndOfStep": "فاضل {distance} على آخر الخطوة دي",
+  "@journeyToEndOfStep": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyOffRoute": "شكلك خرجت عن الطريق.",
+  "journeyArrived": "وصلت!",
+  "journeyDone": "تمام",
+  "journeyNow": "دلوقتي"
 }
