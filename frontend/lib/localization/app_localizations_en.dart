@@ -825,4 +825,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'Your account has been deactivated due to policy violations. Please contact support.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'Reason: $reason';
+  }
 }

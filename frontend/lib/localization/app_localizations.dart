@@ -1621,6 +1621,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deactivated due to policy violations. Please contact support.'**
   String get accountDeactivatedError;
+
+  /// No description provided for @rejectionReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String rejectionReasonLabel(String reason);
 }
 
 class _AppLocalizationsDelegate

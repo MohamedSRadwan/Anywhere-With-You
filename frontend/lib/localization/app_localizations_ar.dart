@@ -811,4 +811,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'السبب: $reason';
+  }
 }

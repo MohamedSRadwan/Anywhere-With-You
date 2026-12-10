@@ -340,5 +340,13 @@
     }
   },
   "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
-  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support."
+  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support.",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }
