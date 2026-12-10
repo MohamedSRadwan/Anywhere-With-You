@@ -12,6 +12,7 @@ import 'package:anywhere_with_you/features/profilepage/profile_page.dart';
 import 'package:anywhere_with_you/features/login/view/login_page.dart';
 import 'package:anywhere_with_you/features/login/view/signup_page.dart';
 import 'package:anywhere_with_you/features/settingspage/settings_page.dart';
+import 'package:anywhere_with_you/features/journey/presentation/journey_route.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/startup',
@@ -40,6 +41,10 @@ final GoRouter appRouter = GoRouter(
         return isStaff ? null : '/home';
       },
       builder: (context, state) => const ManageUsersScreen(),
+    ),
+    GoRoute(
+      path: journeyRoutePath, // '/journeys'
+      builder: journeyRouteBuilder,
     ),
     // GoRoute(
     //   path: '/contribute/map-form',
