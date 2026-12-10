@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'dart:developer' as developer;
+
 import 'widgets/language_card.dart';
 import 'widgets/logout_button.dart';
 import 'widgets/made_in_card.dart';
 import 'widgets/settings_header.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'widgets/settings_options_card.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/themes/theme_provider.dart';
 import 'package:anywhere_with_you/core/services/app_preferences.dart';
@@ -42,9 +47,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   }
 
   void _onDarkModeChanged(bool value) {
-    ref.read(themeModeProvider.notifier).setThemeMode(value
-        ? ThemeMode.dark
-        : ThemeMode.light);
+    ref
+        .read(themeModeProvider.notifier)
+        .setThemeMode(value ? ThemeMode.dark : ThemeMode.light);
   }
 
   void _onNotificationsChanged(bool value) {

@@ -31,7 +31,10 @@ class AuthRepository {
       await _saveAuthResponse(response);
     } on DioException catch (error) {
       _logRequestFailure('SignIn', error);
-      if (_isDeactivatedError(error.response?.statusCode, error.response?.data)) {
+      if (_isDeactivatedError(
+        error.response?.statusCode,
+        error.response?.data,
+      )) {
         throw const AccountDeactivatedFailure();
       }
       throw const AuthFailure();
@@ -127,6 +130,7 @@ class AuthRepository {
       error: error,
     );
   }
+
   bool _isDeactivatedError(int? statusCode, dynamic data) {
     if (statusCode == 403) return true;
     if (data is Map) {

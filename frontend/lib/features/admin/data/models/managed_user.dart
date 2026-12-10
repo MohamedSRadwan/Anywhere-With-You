@@ -3,17 +3,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'managed_user.freezed.dart';
 
 /// Role assigned to a user in the community management list.
-enum ManagedUserRole {
-  user,
-  moderator,
-  admin,
-}
+enum ManagedUserRole { user, moderator, admin }
 
 /// Account activation state of a managed user.
-enum ManagedUserStatus {
-  active,
-  deactivated,
-}
+enum ManagedUserStatus { active, deactivated }
 
 /// User record displayed in Admin Panel & Manage Users.
 @freezed

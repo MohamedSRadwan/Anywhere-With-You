@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
+
 import '../../profilepage/widgets/profile_card.dart';
 import 'settings_tile.dart';
 

@@ -20,162 +20,174 @@ Widget _wrapWithApp(Widget child) {
 }
 
 void main() {
-  testWidgets('SettingsOptionsCard hides Admin panel for non-staff and shows it for staff', (tester) async {
-    await tester.pumpWidget(
-      _wrapWithApp(
-        SettingsOptionsCard(
-          isDarkMode: false,
-          notificationsEnabled: true,
-          version: 'v1.0',
-          onDarkModeChanged: (_) {},
-          onNotificationsChanged: (_) {},
-          showAdminPanel: false,
+  testWidgets(
+    'SettingsOptionsCard hides Admin panel for non-staff and shows it for staff',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrapWithApp(
+          SettingsOptionsCard(
+            isDarkMode: false,
+            notificationsEnabled: true,
+            version: 'v1.0',
+            onDarkModeChanged: (_) {},
+            onNotificationsChanged: (_) {},
+            showAdminPanel: false,
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Admin panel'), findsNothing);
+      expect(find.text('Admin panel'), findsNothing);
 
-    await tester.pumpWidget(
-      _wrapWithApp(
-        SettingsOptionsCard(
-          isDarkMode: false,
-          notificationsEnabled: true,
-          version: 'v1.0',
-          onDarkModeChanged: (_) {},
-          onNotificationsChanged: (_) {},
-          showAdminPanel: true,
+      await tester.pumpWidget(
+        _wrapWithApp(
+          SettingsOptionsCard(
+            isDarkMode: false,
+            notificationsEnabled: true,
+            version: 'v1.0',
+            onDarkModeChanged: (_) {},
+            onNotificationsChanged: (_) {},
+            showAdminPanel: true,
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Admin panel'), findsOneWidget);
-    expect(find.text('Staff'), findsOneWidget);
-  });
+      expect(find.text('Admin panel'), findsOneWidget);
+      expect(find.text('Staff'), findsOneWidget);
+    },
+  );
 
-  testWidgets('UserDetailSheet shows Promote button for ADMIN and info banner for MODERATOR', (tester) async {
-    const targetUser = ManagedUser(
-      id: 'u-2',
-      name: 'Sara Ali',
-      email: 'sara@email.com',
-      role: ManagedUserRole.user,
-      status: ManagedUserStatus.active,
-      contributions: 12,
-      reports: 0,
-    );
+  testWidgets(
+    'UserDetailSheet shows Promote button for ADMIN and info banner for MODERATOR',
+    (tester) async {
+      const targetUser = ManagedUser(
+        id: 'u-2',
+        name: 'Sara Ali',
+        email: 'sara@email.com',
+        role: ManagedUserRole.user,
+        status: ManagedUserStatus.active,
+        contributions: 12,
+        reports: 0,
+      );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [isAdminProvider.overrideWithValue(true)],
-        child: _wrapWithApp(const UserDetailSheet(user: targetUser)),
-      ),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [isAdminProvider.overrideWithValue(true)],
+          child: _wrapWithApp(const UserDetailSheet(user: targetUser)),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Promote to moderator'), findsOneWidget);
-    expect(find.text('Only the admin can promote users'), findsNothing);
+      expect(find.text('Promote to moderator'), findsOneWidget);
+      expect(find.text('Only the admin can promote users'), findsNothing);
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [isAdminProvider.overrideWithValue(false)],
-        child: _wrapWithApp(const UserDetailSheet(user: targetUser)),
-      ),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [isAdminProvider.overrideWithValue(false)],
+          child: _wrapWithApp(const UserDetailSheet(user: targetUser)),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Promote to moderator'), findsNothing);
-    expect(find.text('Only the admin can promote users'), findsOneWidget);
-  });
+      expect(find.text('Promote to moderator'), findsNothing);
+      expect(find.text('Only the admin can promote users'), findsOneWidget);
+    },
+  );
 
-  testWidgets('UserDetailSheet hides status and role controls for own account', (tester) async {
-    const modSelf = ManagedUser(
-      id: 'u-1',
-      name: 'Mohamed Ahmed',
-      email: 'mohamed@email.com',
-      role: ManagedUserRole.moderator,
-      status: ManagedUserStatus.active,
-      contributions: 40,
-      reports: 0,
-    );
+  testWidgets(
+    'UserDetailSheet hides status and role controls for own account',
+    (tester) async {
+      const modSelf = ManagedUser(
+        id: 'u-1',
+        name: 'Mohamed Ahmed',
+        email: 'mohamed@email.com',
+        role: ManagedUserRole.moderator,
+        status: ManagedUserStatus.active,
+        contributions: 40,
+        reports: 0,
+      );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          storedAuthDataProvider.overrideWith(
-            (ref) async => const StoredAuthData(
-              username: 'Mohamed Ahmed',
-              email: 'mohamed@email.com',
-              role: 'MODERATOR',
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            storedAuthDataProvider.overrideWith(
+              (ref) async => const StoredAuthData(
+                username: 'Mohamed Ahmed',
+                email: 'mohamed@email.com',
+                role: 'MODERATOR',
+              ),
             ),
-          ),
-        ],
-        child: _wrapWithApp(const UserDetailSheet(user: modSelf)),
-      ),
-    );
-    await tester.pumpAndSettle();
+          ],
+          child: _wrapWithApp(const UserDetailSheet(user: modSelf)),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(
-      find.text('You cannot modify your own role or account status'),
-      findsOneWidget,
-    );
-    expect(find.text('Account active'), findsNothing);
-    expect(find.text('Deactivate account'), findsNothing);
-    expect(find.text('Remove moderator role'), findsNothing);
-  });
+      expect(
+        find.text('You cannot modify your own role or account status'),
+        findsOneWidget,
+      );
+      expect(find.text('Account active'), findsNothing);
+      expect(find.text('Deactivate account'), findsNothing);
+      expect(find.text('Remove moderator role'), findsNothing);
+    },
+  );
 
-  testWidgets('UserDetailSheet allows ADMIN to edit another ADMIN status but not MODERATOR', (tester) async {
-    const otherAdmin = ManagedUser(
-      id: 'u-99',
-      name: 'Other Admin',
-      email: 'other.admin@email.com',
-      role: ManagedUserRole.admin,
-      status: ManagedUserStatus.active,
-      contributions: 10,
-      reports: 0,
-    );
+  testWidgets(
+    'UserDetailSheet allows ADMIN to edit another ADMIN status but not MODERATOR',
+    (tester) async {
+      const otherAdmin = ManagedUser(
+        id: 'u-99',
+        name: 'Other Admin',
+        email: 'other.admin@email.com',
+        role: ManagedUserRole.admin,
+        status: ManagedUserStatus.active,
+        contributions: 10,
+        reports: 0,
+      );
 
-    await tester.pumpWidget(
-      ProviderScope(
-        key: UniqueKey(),
-        overrides: [
-          isAdminProvider.overrideWithValue(true),
-          storedAuthDataProvider.overrideWith(
-            (ref) async => const StoredAuthData(
-              username: 'Main Admin',
-              email: 'main.admin@email.com',
-              role: 'ADMIN',
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            isAdminProvider.overrideWithValue(true),
+            storedAuthDataProvider.overrideWith(
+              (ref) async => const StoredAuthData(
+                username: 'Main Admin',
+                email: 'main.admin@email.com',
+                role: 'ADMIN',
+              ),
             ),
-          ),
-        ],
-        child: _wrapWithApp(const UserDetailSheet(user: otherAdmin)),
-      ),
-    );
-    await tester.pumpAndSettle();
+          ],
+          child: _wrapWithApp(const UserDetailSheet(user: otherAdmin)),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Account active'), findsOneWidget);
-    expect(find.text('Deactivate account'), findsOneWidget);
+      expect(find.text('Account active'), findsOneWidget);
+      expect(find.text('Deactivate account'), findsOneWidget);
 
-    await tester.pumpWidget(
-      ProviderScope(
-        key: UniqueKey(),
-        overrides: [
-          isAdminProvider.overrideWithValue(false),
-          storedAuthDataProvider.overrideWith(
-            (ref) async => const StoredAuthData(
-              username: 'Mod',
-              email: 'mod@email.com',
-              role: 'MODERATOR',
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            isAdminProvider.overrideWithValue(false),
+            storedAuthDataProvider.overrideWith(
+              (ref) async => const StoredAuthData(
+                username: 'Mod',
+                email: 'mod@email.com',
+                role: 'MODERATOR',
+              ),
             ),
-          ),
-        ],
-        child: _wrapWithApp(const UserDetailSheet(user: otherAdmin)),
-      ),
-    );
-    await tester.pumpAndSettle();
+          ],
+          child: _wrapWithApp(const UserDetailSheet(user: otherAdmin)),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Account active'), findsNothing);
-    expect(find.text('Deactivate account'), findsNothing);
-  });
+      expect(find.text('Account active'), findsNothing);
+      expect(find.text('Deactivate account'), findsNothing);
+    },
+  );
 }

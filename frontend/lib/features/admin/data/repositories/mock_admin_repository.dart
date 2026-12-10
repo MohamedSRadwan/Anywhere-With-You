@@ -169,15 +169,14 @@ class MockAdminRepository implements AdminRepository {
     final filtered = switch (filter) {
       UserFilterTab.all => searched,
       UserFilterTab.active => searched.where((u) => u.isActive).toList(),
-      UserFilterTab.deactivated =>
-        searched.where((u) => !u.isActive).toList(),
-      UserFilterTab.moderators =>
-        searched.where((u) => u.isModerator).toList(),
+      UserFilterTab.deactivated => searched.where((u) => !u.isActive).toList(),
+      UserFilterTab.moderators => searched.where((u) => u.isModerator).toList(),
       UserFilterTab.admins => searched.where((u) => u.isAdmin).toList(),
     };
 
-    final totalPages =
-        filtered.isEmpty ? 1 : ((filtered.length - 1) ~/ pageSize) + 1;
+    final totalPages = filtered.isEmpty
+        ? 1
+        : ((filtered.length - 1) ~/ pageSize) + 1;
     final safePage = page.clamp(1, totalPages);
     final start = (safePage - 1) * pageSize;
     final end = (start + pageSize).clamp(0, filtered.length);

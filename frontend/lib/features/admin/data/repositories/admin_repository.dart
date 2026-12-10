@@ -2,13 +2,7 @@ import 'package:anywhere_with_you/features/admin/data/models/admin_dashboard_sta
 import 'package:anywhere_with_you/features/admin/data/models/managed_user.dart';
 
 /// Filter tabs available on the Manage Users screen.
-enum UserFilterTab {
-  all,
-  active,
-  deactivated,
-  moderators,
-  admins,
-}
+enum UserFilterTab { all, active, deactivated, moderators, admins }
 
 /// Counts for each filter tab in Manage Users.
 class UserFilterCounts {

@@ -17,11 +17,7 @@ class FavoritePlaceTile extends StatelessWidget {
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
 
-  IconData get _icon => switch (place.type) {
-    FavoritePlaceType.home => Icons.home_outlined,
-    FavoritePlaceType.work => Icons.work_outline,
-    FavoritePlaceType.other => Icons.star_outline,
-  };
+  IconData get _icon => Icons.place_outlined;
 
   @override
   Widget build(BuildContext context) {

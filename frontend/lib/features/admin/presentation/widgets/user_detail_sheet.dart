@@ -37,8 +37,12 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
   bool _busy = false;
 
   bool get _isSelf {
-    final currentEmail =
-        ref.read(storedAuthDataProvider).value?.email.trim().toLowerCase();
+    final currentEmail = ref
+        .read(storedAuthDataProvider)
+        .value
+        ?.email
+        .trim()
+        .toLowerCase();
     return currentEmail != null &&
         _user.email.trim().toLowerCase() == currentEmail;
   }
@@ -144,9 +148,14 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
     final l10n = AppLocalizations.of(context)!;
     final isDark = theme.brightness == Brightness.dark;
     final isAdmin = ref.watch(isAdminProvider);
-    final currentEmail =
-        ref.watch(storedAuthDataProvider).value?.email.trim().toLowerCase();
-    final isSelf = currentEmail != null &&
+    final currentEmail = ref
+        .watch(storedAuthDataProvider)
+        .value
+        ?.email
+        .trim()
+        .toLowerCase();
+    final isSelf =
+        currentEmail != null &&
         _user.email.trim().toLowerCase() == currentEmail;
     final canEditTarget = !isSelf && (isAdmin || !_user.isAdmin);
 
@@ -248,10 +257,7 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
               child: Text(
                 _user.email,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: colors.secondaryText,
-                ),
+                style: TextStyle(fontSize: 13, color: colors.secondaryText),
               ),
             ),
             const SizedBox(height: 10),

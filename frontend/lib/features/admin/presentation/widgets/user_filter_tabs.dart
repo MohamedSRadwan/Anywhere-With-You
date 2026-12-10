@@ -31,9 +31,7 @@ class UserFilterTabs extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: colors.inputBorder),
-        ),
+        border: Border(bottom: BorderSide(color: colors.inputBorder)),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
