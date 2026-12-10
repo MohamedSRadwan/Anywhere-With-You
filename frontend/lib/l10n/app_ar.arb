@@ -161,8 +161,22 @@
   "statusUnderReview": "قيد المراجعة",
   "statusApproved": "تمت الموافقة",
   "statusRejected": "مرفوض",
+  "showContributionGuide": "دليل المساهمة",
+  "addContributionButton": "إضافة مساهمة",
+  "closeContributionGuide": "إغلاق دليل المساهمة",
+  "previousPage": "الصفحة السابقة",
+  "nextPage": "الصفحة التالية",
+  "noContributionsForStatus": "لا توجد مساهمات بعد",
   "daysAgo": "منذ {count} يوم",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "منذ {count} يوم",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"
