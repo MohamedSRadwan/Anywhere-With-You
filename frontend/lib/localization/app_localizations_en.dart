@@ -239,6 +239,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlace => 'Add place';
 
   @override
+  String get favoritePlaceName => 'Place name';
+
+  @override
+  String get favoritePlaceNameRequired => 'Enter a place name.';
+
+  @override
+  String get favoritePlaceLatitude => 'Latitude';
+
+  @override
+  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid =>
+      'Enter a latitude between -90 and 90.';
+
+  @override
+  String get favoritePlaceLongitude => 'Longitude';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid =>
+      'Enter a longitude between -180 and 180.';
+
+  @override
+  String get favoritePlaceType => 'Place type';
+
+  @override
+  String get favoritePlaceWork => 'Work';
+
+  @override
+  String get favoritePlaceOther => 'Other';
+
+  @override
+  String get editFavoritePlace => 'Edit favorite place';
+
+  @override
+  String get favoritePlacesLoadFailed => 'Couldn\'t load favorite places.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'Couldn\'t update favorite places. Please try again.';
+
+  @override
   String get madeInAlexandria => 'Made in Alexandria by';
 
   @override
@@ -406,8 +451,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusRejected => 'Rejected';
 
   @override
+  String get showContributionGuide => 'Contribution guide';
+
+  @override
+  String get addContributionButton => 'Add contribution';
+
+  @override
+  String get closeContributionGuide => 'Close contribution guide';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get noContributionsForStatus => 'No contributions yet';
+
+  @override
   String daysAgo(int count) {
     return '$count days ago';
+  }
+
+  @override
+  String daysAgoShort(int count) {
+    return '${count}d ago';
   }
 
   @override
@@ -622,4 +690,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removePhoto => 'Remove photo';
+
+  @override
+  String get adminPanelTitle => 'Admin panel';
+
+  @override
+  String get staffBadge => 'Staff';
+
+  @override
+  String get communityOverviewSubtitle => 'Community overview';
+
+  @override
+  String get totalUsersLabel => 'Total users';
+
+  @override
+  String activePercentageLabel(int percent) {
+    return '$percent% Active';
+  }
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusDeactivated => 'Deactivated';
+
+  @override
+  String get roleModerators => 'Moderators';
+
+  @override
+  String get reviewQueueTitle => 'Review queue';
+
+  @override
+  String get contributionsPendingReview => 'Contributions pending review';
+
+  @override
+  String get abuseReportsLabel => 'Abuse reports';
+
+  @override
+  String get needsAttentionTitle => 'Needs attention';
+
+  @override
+  String reportsCountLabel(int count) {
+    return '$count reports';
+  }
+
+  @override
+  String get manageUsersButton => 'Manage users';
+
+  @override
+  String get searchByNameOrEmailHint => 'Search by name or email';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterActive => 'Active';
+
+  @override
+  String get filterDeactivated => 'Deactivated';
+
+  @override
+  String get filterModerators => 'Moderators';
+
+  @override
+  String get filterAdmins => 'Admins';
+
+  @override
+  String get noUsersFound => 'No users found';
+
+  @override
+  String get roleUser => 'User';
+
+  @override
+  String get roleModerator => 'Moderator';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get contributionsLabel => 'contributions';
+
+  @override
+  String get reportsLabel => 'reports';
+
+  @override
+  String get accountActiveLabel => 'Account active';
+
+  @override
+  String get accountActiveSubtitle => 'Can log in and contribute';
+
+  @override
+  String get accountDeactivatedSubtitle =>
+      'Blocked from logging in and contributing';
+
+  @override
+  String get promoteToModeratorButton => 'Promote to moderator';
+
+  @override
+  String get removeModeratorButton => 'Remove moderator role';
+
+  @override
+  String get onlyAdminCanPromoteMessage => 'Only the admin can promote users';
+
+  @override
+  String get activateAccountButton => 'Activate account';
+
+  @override
+  String get deactivateAccountButton => 'Deactivate account';
+
+  @override
+  String userPromotedSnackbar(String name) {
+    return '$name promoted to moderator';
+  }
+
+  @override
+  String userDemotedSnackbar(String name) {
+    return '$name removed from moderators';
+  }
+
+  @override
+  String accountActivatedSnackbar(String name) {
+    return '$name\'s account activated';
+  }
+
+  @override
+  String accountDeactivatedSnackbar(String name) {
+    return '$name\'s account deactivated';
+  }
+
+  @override
+  String get cannotEditOwnAccountMessage =>
+      'You cannot modify your own role or account status';
+
+  @override
+  String get accountDeactivatedError =>
+      'Your account has been deactivated due to policy violations. Please contact support.';
 }

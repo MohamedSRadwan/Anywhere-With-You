@@ -19,10 +19,8 @@ class ProfileHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontSize: 26,
-            color: colors.primaryText,
-          ),
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(fontSize: 26, color: colors.primaryText),
         ),
         const Spacer(),
         Material(

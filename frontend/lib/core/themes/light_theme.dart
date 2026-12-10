@@ -87,26 +87,14 @@ abstract final class LightTheme {
           fontWeight: FontWeight.w700,
           letterSpacing: -0.5,
         ),
-        titleMedium: TextStyle(
-          color: primaryText,
-          fontWeight: FontWeight.w600,
-        ),
-        bodyLarge: TextStyle(
-          color: primaryText,
-          fontWeight: FontWeight.w400,
-        ),
+        titleMedium: TextStyle(color: primaryText, fontWeight: FontWeight.w600),
+        bodyLarge: TextStyle(color: primaryText, fontWeight: FontWeight.w400),
         bodyMedium: TextStyle(
           color: secondaryText,
           fontWeight: FontWeight.w400,
         ),
-        bodySmall: TextStyle(
-          color: secondaryText,
-          fontWeight: FontWeight.w400,
-        ),
-        labelLarge: TextStyle(
-          color: primary,
-          fontWeight: FontWeight.w600,
-        ),
+        bodySmall: TextStyle(color: secondaryText, fontWeight: FontWeight.w400),
+        labelLarge: TextStyle(color: primary, fontWeight: FontWeight.w600),
       ),
       cardTheme: CardThemeData(
         color: surface,
@@ -116,10 +104,7 @@ abstract final class LightTheme {
           side: BorderSide(color: inputBorder.withValues(alpha: 0.6)),
         ),
       ),
-      dividerTheme: const DividerThemeData(
-        color: inputBorder,
-        thickness: 1,
-      ),
+      dividerTheme: const DividerThemeData(color: inputBorder, thickness: 1),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
@@ -144,10 +129,7 @@ abstract final class LightTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -160,18 +142,13 @@ abstract final class LightTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       segmentedButtonTheme: const SegmentedButtonThemeData(
         style: ButtonStyle(
           visualDensity: VisualDensity.compact,
-          padding: WidgetStatePropertyAll(
-            EdgeInsets.symmetric(vertical: 13),
-          ),
+          padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 13)),
         ),
       ),
     );

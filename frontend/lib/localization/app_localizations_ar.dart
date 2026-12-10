@@ -238,6 +238,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addPlace => 'إضافة مكان';
 
   @override
+  String get favoritePlaceName => 'اسم المكان';
+
+  @override
+  String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
+
+  @override
+  String get favoritePlaceLatitude => 'خط العرض';
+
+  @override
+  String get favoritePlaceLatitudeRequired => 'أدخل خط العرض.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid => 'أدخل خط عرض بين -90 و90.';
+
+  @override
+  String get favoritePlaceLongitude => 'خط الطول';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'أدخل خط الطول.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid => 'أدخل خط طول بين -180 و180.';
+
+  @override
+  String get favoritePlaceType => 'نوع المكان';
+
+  @override
+  String get favoritePlaceWork => 'العمل';
+
+  @override
+  String get favoritePlaceOther => 'أخرى';
+
+  @override
+  String get editFavoritePlace => 'تعديل المكان المفضل';
+
+  @override
+  String get favoritePlacesLoadFailed => 'تعذّر تحميل الأماكن المفضلة.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'تعذّر تحديث الأماكن المفضلة. حاول مرة أخرى.';
+
+  @override
   String get madeInAlexandria => 'صنع في الإسكندرية بواسطة';
 
   @override
@@ -398,7 +441,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusRejected => 'مرفوض';
 
   @override
+  String get showContributionGuide => 'دليل المساهمة';
+
+  @override
+  String get addContributionButton => 'إضافة مساهمة';
+
+  @override
+  String get closeContributionGuide => 'إغلاق دليل المساهمة';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
+
+  @override
+  String get noContributionsForStatus => 'لا توجد مساهمات بعد';
+
+  @override
   String daysAgo(int count) {
+    return 'منذ $count يوم';
+  }
+
+  @override
+  String daysAgoShort(int count) {
     return 'منذ $count يوم';
   }
 
@@ -612,4 +678,137 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get removePhoto => 'حذف الصورة';
+
+  @override
+  String get adminPanelTitle => 'لوحة الإدارة';
+
+  @override
+  String get staffBadge => 'للمشرفين';
+
+  @override
+  String get communityOverviewSubtitle => 'نظرة عامة على المجتمع';
+
+  @override
+  String get totalUsersLabel => 'إجمالي المستخدمين';
+
+  @override
+  String activePercentageLabel(int percent) {
+    return '$percent% نشط';
+  }
+
+  @override
+  String get statusActive => 'نشط';
+
+  @override
+  String get statusDeactivated => 'معطّل';
+
+  @override
+  String get roleModerators => 'المشرفون';
+
+  @override
+  String get reviewQueueTitle => 'قائمة المراجعة';
+
+  @override
+  String get contributionsPendingReview => 'مساهمات قيد المراجعة';
+
+  @override
+  String get abuseReportsLabel => 'بلاغات إساءة';
+
+  @override
+  String get needsAttentionTitle => 'تحتاج انتباه';
+
+  @override
+  String reportsCountLabel(int count) {
+    return '$count بلاغات';
+  }
+
+  @override
+  String get manageUsersButton => 'إدارة المستخدمين';
+
+  @override
+  String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterActive => 'نشط';
+
+  @override
+  String get filterDeactivated => 'معطّل';
+
+  @override
+  String get filterModerators => 'المشرفون';
+
+  @override
+  String get filterAdmins => 'المسؤولون';
+
+  @override
+  String get noUsersFound => 'لا يوجد مستخدمون';
+
+  @override
+  String get roleUser => 'مستخدم';
+
+  @override
+  String get roleModerator => 'مشرف';
+
+  @override
+  String get roleAdmin => 'مسؤول';
+
+  @override
+  String get contributionsLabel => 'مساهمات';
+
+  @override
+  String get reportsLabel => 'بلاغات';
+
+  @override
+  String get accountActiveLabel => 'الحساب نشط';
+
+  @override
+  String get accountActiveSubtitle => 'يمكنه تسجيل الدخول والمساهمة';
+
+  @override
+  String get accountDeactivatedSubtitle => 'ممنوع من تسجيل الدخول والمساهمة';
+
+  @override
+  String get promoteToModeratorButton => 'ترقية إلى مشرف';
+
+  @override
+  String get removeModeratorButton => 'إزالة صلاحية المشرف';
+
+  @override
+  String get onlyAdminCanPromoteMessage => 'المسؤول فقط يمكنه ترقية المستخدمين';
+
+  @override
+  String get activateAccountButton => 'تفعيل الحساب';
+
+  @override
+  String get deactivateAccountButton => 'تعطيل الحساب';
+
+  @override
+  String userPromotedSnackbar(String name) {
+    return 'تمت ترقية $name إلى مشرف';
+  }
+
+  @override
+  String userDemotedSnackbar(String name) {
+    return 'تمت إزالة صلاحية المشرف عن $name';
+  }
+
+  @override
+  String accountActivatedSnackbar(String name) {
+    return 'تم تفعيل حساب $name';
+  }
+
+  @override
+  String accountDeactivatedSnackbar(String name) {
+    return 'تم تعطيل حساب $name';
+  }
+
+  @override
+  String get cannotEditOwnAccountMessage => 'لا يمكنك تعديل دورك أو حالة حسابك';
+
+  @override
+  String get accountDeactivatedError =>
+      'تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.';
 }

@@ -7,10 +7,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import com.sweetpotato.anywherewithyou.user.entity.User;
-import com.sweetpotato.anywherewithyou.user.enums.AuthenticationProvider;
-import com.sweetpotato.anywherewithyou.user.enums.Role;
-import com.sweetpotato.anywherewithyou.user.enums.Status;
+import com.sweetpotato.anywherewithyou.user.model.AuthenticationProvider;
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 
 @Component
@@ -34,9 +34,9 @@ public class DatabaseSeeder implements CommandLineRunner {
 		String hash = passwordEncoder.encode(DEV_PASSWORD);
 
 		List<User> seeds =
-				List.of(newUser("demo@awy.local", "demo_user", hash, Role.USER),
-						newUser("sara@awy.local", "sara", hash, Role.USER),
-						newUser("omar@awy.local", "omar", hash, Role.USER));
+				List.of(newUser("demo@awy.local", "demo_user", hash, UserRole.USER),
+						newUser("sara@awy.local", "sara", hash, UserRole.USER),
+						newUser("omar@awy.local", "omar", hash, UserRole.USER));
 
 		List<User> toInsert = seeds.stream()
 				.filter(u -> !userRepository.existsByEmail(u.getEmail())).toList();
@@ -46,8 +46,10 @@ public class DatabaseSeeder implements CommandLineRunner {
 				DEV_PASSWORD);
 	}
 
-	private User newUser(String email, String username, String hash, Role role) {
-		return new User(null, email, username, hash, AuthenticationProvider.LOCAL,
-				role, Status.ACTIVATED, null, null);
+	private User newUser(String email, String username, String hash,
+			UserRole role) {
+		return User.builder().email(email).name(username).passwordHash(hash)
+				.authenticationProvider(AuthenticationProvider.LOCAL).role(role)
+				.status(UserStatus.ACTIVATED).build();
 	}
 }

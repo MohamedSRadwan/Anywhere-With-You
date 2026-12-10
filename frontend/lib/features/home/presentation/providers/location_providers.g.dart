@@ -130,7 +130,7 @@ final class CurrentLocationNotifierProvider
 }
 
 String _$currentLocationNotifierHash() =>
-    r'23ca080c517ca65b98a890c9c0863f4e5f83ecbe';
+    r'93092a996fd57831cbb0acffe6530041723d3e43';
 
 abstract class _$CurrentLocationNotifier extends $AsyncNotifier<GeoPoint?> {
   FutureOr<GeoPoint?> build();

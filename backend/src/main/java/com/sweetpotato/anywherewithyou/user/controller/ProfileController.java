@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 
 @RestController
 @RequestMapping("/users/profile")
@@ -20,11 +22,11 @@ public class ProfileController {
 
     @GetMapping
     public ResponseEntity<ProfileDTO> getProfile(Authentication auth) {
-        return ResponseEntity.ok(profileService.getProfile(auth.getName()));
+        return ResponseEntity.ok(profileService.getProfile(UUID.fromString(auth.getName())));
     }
 
     @PatchMapping
     public ResponseEntity<ProfileDTO> updateProfile(Authentication auth , @Valid @RequestBody UpdateProfileDTO updateProfileDTO){
-        return ResponseEntity.ok(profileService.updateProfile(auth.getName(), updateProfileDTO));
+        return ResponseEntity.ok(profileService.updateProfile(UUID.fromString(auth.getName()), updateProfileDTO));
     }
 }

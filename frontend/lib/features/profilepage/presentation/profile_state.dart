@@ -2,31 +2,28 @@ import '../models/favorite_place.dart';
 
 class ProfileState {
   const ProfileState({
-    this.favoritePlaces = const [
-      FavoritePlace(
-        id: '1',
-        title: 'البيت',
-        subtitle: 'سموحة، الإسكندرية',
-        type: FavoritePlaceType.home,
-      ),
-      FavoritePlace(
-        id: '2',
-        title: 'الشغل',
-        subtitle: 'محطة الرمل، الإسكندرية',
-        type: FavoritePlaceType.work,
-      ),
-      FavoritePlace(
-        id: '3',
-        title: 'الكلية',
-        subtitle: 'الشاطبي، الإسكندرية',
-        type: FavoritePlaceType.other,
-      ),
-    ],
+    this.favoritePlaces = const [],
+    this.page = 0,
+    this.totalPages = 0,
+    this.isMutating = false,
   });
 
   final List<FavoritePlace> favoritePlaces;
+  final int page;
+  final int totalPages;
+  final bool isMutating;
 
-  ProfileState copyWith({List<FavoritePlace>? favoritePlaces}) {
-    return ProfileState(favoritePlaces: favoritePlaces ?? this.favoritePlaces);
+  ProfileState copyWith({
+    List<FavoritePlace>? favoritePlaces,
+    int? page,
+    int? totalPages,
+    bool? isMutating,
+  }) {
+    return ProfileState(
+      favoritePlaces: favoritePlaces ?? this.favoritePlaces,
+      page: page ?? this.page,
+      totalPages: totalPages ?? this.totalPages,
+      isMutating: isMutating ?? this.isMutating,
+    );
   }
 }

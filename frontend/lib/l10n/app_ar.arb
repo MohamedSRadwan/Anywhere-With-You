@@ -74,6 +74,20 @@
   "profileTitle": "حسابي",
   "favoritePlaces": "الأماكن المفضلة",
   "addPlace": "إضافة مكان",
+  "favoritePlaceName": "اسم المكان",
+  "favoritePlaceNameRequired": "أدخل اسم المكان.",
+  "favoritePlaceLatitude": "خط العرض",
+  "favoritePlaceLatitudeRequired": "أدخل خط العرض.",
+  "favoritePlaceLatitudeInvalid": "أدخل خط عرض بين -90 و90.",
+  "favoritePlaceLongitude": "خط الطول",
+  "favoritePlaceLongitudeRequired": "أدخل خط الطول.",
+  "favoritePlaceLongitudeInvalid": "أدخل خط طول بين -180 و180.",
+  "favoritePlaceType": "نوع المكان",
+  "favoritePlaceWork": "العمل",
+  "favoritePlaceOther": "أخرى",
+  "editFavoritePlace": "تعديل المكان المفضل",
+  "favoritePlacesLoadFailed": "تعذّر تحميل الأماكن المفضلة.",
+  "favoritePlacesUpdateFailed": "تعذّر تحديث الأماكن المفضلة. حاول مرة أخرى.",
   "madeInAlexandria": "صنع في الإسكندرية بواسطة",
   "csedCredit": "فريق من CSED 28 · كلية الهندسة",
   "editProfile": "تعديل الحساب",
@@ -147,8 +161,22 @@
   "statusUnderReview": "قيد المراجعة",
   "statusApproved": "تمت الموافقة",
   "statusRejected": "مرفوض",
+  "showContributionGuide": "دليل المساهمة",
+  "addContributionButton": "إضافة مساهمة",
+  "closeContributionGuide": "إغلاق دليل المساهمة",
+  "previousPage": "الصفحة السابقة",
+  "nextPage": "الصفحة التالية",
+  "noContributionsForStatus": "لا توجد مساهمات بعد",
   "daysAgo": "منذ {count} يوم",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "منذ {count} يوم",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -230,6 +258,89 @@
   "validationValidFare": "أدخل أجرة صحيحة أكبر من 0",
   "validationMinProblemDetails": "اكتب 5 أحرف على الأقل",
   "photoAttached": "تم إرفاق الصورة",
+  "removePhoto": "حذف الصورة",
+  "adminPanelTitle": "لوحة الإدارة",
+  "staffBadge": "للمشرفين",
+  "communityOverviewSubtitle": "نظرة عامة على المجتمع",
+  "totalUsersLabel": "إجمالي المستخدمين",
+  "activePercentageLabel": "{percent}% نشط",
+  "@activePercentageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusActive": "نشط",
+  "statusDeactivated": "معطّل",
+  "roleModerators": "المشرفون",
+  "reviewQueueTitle": "قائمة المراجعة",
+  "contributionsPendingReview": "مساهمات قيد المراجعة",
+  "abuseReportsLabel": "بلاغات إساءة",
+  "needsAttentionTitle": "تحتاج انتباه",
+  "reportsCountLabel": "{count} بلاغات",
+  "@reportsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageUsersButton": "إدارة المستخدمين",
+  "searchByNameOrEmailHint": "ابحث بالاسم أو البريد",
+  "filterAll": "الكل",
+  "filterActive": "نشط",
+  "filterDeactivated": "معطّل",
+  "filterModerators": "المشرفون",
+  "filterAdmins": "المسؤولون",
+  "noUsersFound": "لا يوجد مستخدمون",
+  "roleUser": "مستخدم",
+  "roleModerator": "مشرف",
+  "roleAdmin": "مسؤول",
+  "contributionsLabel": "مساهمات",
+  "reportsLabel": "بلاغات",
+  "accountActiveLabel": "الحساب نشط",
+  "accountActiveSubtitle": "يمكنه تسجيل الدخول والمساهمة",
+  "accountDeactivatedSubtitle": "ممنوع من تسجيل الدخول والمساهمة",
+  "promoteToModeratorButton": "ترقية إلى مشرف",
+  "removeModeratorButton": "إزالة صلاحية المشرف",
+  "onlyAdminCanPromoteMessage": "المسؤول فقط يمكنه ترقية المستخدمين",
+  "activateAccountButton": "تفعيل الحساب",
+  "deactivateAccountButton": "تعطيل الحساب",
+  "userPromotedSnackbar": "تمت ترقية {name} إلى مشرف",
+  "@userPromotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDemotedSnackbar": "تمت إزالة صلاحية المشرف عن {name}",
+  "@userDemotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountActivatedSnackbar": "تم تفعيل حساب {name}",
+  "@accountActivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeactivatedSnackbar": "تم تعطيل حساب {name}",
+  "@accountDeactivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotEditOwnAccountMessage": "لا يمكنك تعديل دورك أو حالة حسابك",
+  "accountDeactivatedError": "تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم."
   "removePhoto": "حذف الصورة",
   "durationMinutes": "{count} دقيقة",
   "@durationMinutes": {

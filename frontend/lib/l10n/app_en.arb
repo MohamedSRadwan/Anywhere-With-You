@@ -74,6 +74,20 @@
   "profileTitle": "My profile",
   "favoritePlaces": "Favorite places",
   "addPlace": "Add place",
+  "favoritePlaceName": "Place name",
+  "favoritePlaceNameRequired": "Enter a place name.",
+  "favoritePlaceLatitude": "Latitude",
+  "favoritePlaceLatitudeRequired": "Enter a latitude.",
+  "favoritePlaceLatitudeInvalid": "Enter a latitude between -90 and 90.",
+  "favoritePlaceLongitude": "Longitude",
+  "favoritePlaceLongitudeRequired": "Enter a longitude.",
+  "favoritePlaceLongitudeInvalid": "Enter a longitude between -180 and 180.",
+  "favoritePlaceType": "Place type",
+  "favoritePlaceWork": "Work",
+  "favoritePlaceOther": "Other",
+  "editFavoritePlace": "Edit favorite place",
+  "favoritePlacesLoadFailed": "Couldn't load favorite places.",
+  "favoritePlacesUpdateFailed": "Couldn't update favorite places. Please try again.",
   "madeInAlexandria": "Made in Alexandria by",
   "csedCredit": "A team from CSED 28 · Faculty of Engineering",
   "editProfile": "Edit profile",
@@ -147,8 +161,22 @@
   "statusUnderReview": "Under review",
   "statusApproved": "Approved",
   "statusRejected": "Rejected",
+  "showContributionGuide": "Contribution guide",
+  "addContributionButton": "Add contribution",
+  "closeContributionGuide": "Close contribution guide",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "noContributionsForStatus": "No contributions yet",
   "daysAgo": "{count} days ago",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "{count}d ago",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -230,6 +258,89 @@
   "validationValidFare": "Enter a valid fare greater than 0",
   "validationMinProblemDetails": "Please enter at least 5 characters",
   "photoAttached": "Photo attached",
+  "removePhoto": "Remove photo",
+  "adminPanelTitle": "Admin panel",
+  "staffBadge": "Staff",
+  "communityOverviewSubtitle": "Community overview",
+  "totalUsersLabel": "Total users",
+  "activePercentageLabel": "{percent}% Active",
+  "@activePercentageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusActive": "Active",
+  "statusDeactivated": "Deactivated",
+  "roleModerators": "Moderators",
+  "reviewQueueTitle": "Review queue",
+  "contributionsPendingReview": "Contributions pending review",
+  "abuseReportsLabel": "Abuse reports",
+  "needsAttentionTitle": "Needs attention",
+  "reportsCountLabel": "{count} reports",
+  "@reportsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageUsersButton": "Manage users",
+  "searchByNameOrEmailHint": "Search by name or email",
+  "filterAll": "All",
+  "filterActive": "Active",
+  "filterDeactivated": "Deactivated",
+  "filterModerators": "Moderators",
+  "filterAdmins": "Admins",
+  "noUsersFound": "No users found",
+  "roleUser": "User",
+  "roleModerator": "Moderator",
+  "roleAdmin": "Admin",
+  "contributionsLabel": "contributions",
+  "reportsLabel": "reports",
+  "accountActiveLabel": "Account active",
+  "accountActiveSubtitle": "Can log in and contribute",
+  "accountDeactivatedSubtitle": "Blocked from logging in and contributing",
+  "promoteToModeratorButton": "Promote to moderator",
+  "removeModeratorButton": "Remove moderator role",
+  "onlyAdminCanPromoteMessage": "Only the admin can promote users",
+  "activateAccountButton": "Activate account",
+  "deactivateAccountButton": "Deactivate account",
+  "userPromotedSnackbar": "{name} promoted to moderator",
+  "@userPromotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDemotedSnackbar": "{name} removed from moderators",
+  "@userDemotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountActivatedSnackbar": "{name}'s account activated",
+  "@accountActivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeactivatedSnackbar": "{name}'s account deactivated",
+  "@accountDeactivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
+  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support."
   "removePhoto": "Remove photo",
   "durationMinutes": "{count} min",
   "@durationMinutes": {

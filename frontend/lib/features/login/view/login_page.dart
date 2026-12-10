@@ -7,17 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
 import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
 import 'package:anywhere_with_you/features/login/presentation/login_view_model.dart';
+import 'package:anywhere_with_you/features/profilepage/presentation/user_profile_provider.dart';
 import 'package:anywhere_with_you/features/login/widgets/google_sign_in_button.dart'
     if (dart.library.js_interop) 'package:anywhere_with_you/features/login/widgets/google_sign_in_button_web.dart'
     as google_sign_in_button;
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -102,6 +103,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
     try {
       await ref.read(authStorageProvider).saveAuthData(appAuth);
+      ref.invalidate(storedAuthDataProvider);
+      ref.invalidate(userProfileProvider);
     } catch (error, stackTrace) {
       developer.log(
         'Google auth persistence failed',
@@ -119,9 +122,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   void _handleGoogleAuthenticationError(Object error) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.authRequestFailed)),
-    );
+    final l10n = AppLocalizations.of(context)!;
+    final message = error is AccountDeactivatedFailure
+        ? l10n.accountDeactivatedError
+        : l10n.authRequestFailed;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _signInWithGoogle() async {
@@ -134,11 +140,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
       await GoogleSignIn.instance.authenticate();
     } on GoogleSignInException catch (error) {
-      developer.log(
-        'Google authentication failed',
-        name: 'auth',
-        error: error,
-      );
+      developer.log('Google authentication failed', name: 'auth', error: error);
       _handleGoogleAuthenticationError(error);
     } finally {
       if (mounted) {
@@ -407,6 +409,7 @@ class _StatusMessage extends StatelessWidget {
       AuthError.invalidEmail => l10n.enterEmail,
       AuthError.passwordTooShort => l10n.passwordTooShort,
       AuthError.requestFailed => l10n.authRequestFailed,
+      AuthError.accountDeactivated => l10n.accountDeactivatedError,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -450,9 +453,8 @@ class _DividerLabel extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             AppLocalizations.of(context)!.or,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: colors.secondaryText,
-            ),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: colors.secondaryText),
           ),
         ),
         Expanded(child: Divider(color: colors.inputBorder)),
