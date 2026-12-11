@@ -58,7 +58,7 @@ public final class SeedRoutes {
 	}
 
 	public record SeedRoute(String titleEn, String titleAr, String descriptionEn, String descriptionAr,
-			String vehicleCode, BigDecimal fare, Integer durationMin, double[][] waypoints, State state) {
+	                        String vehicleCode, BigDecimal fare, Integer durationMin, double[][] waypoints, State state) {
 	}
 
 	// Wikipedia coordinates, decimal degrees.
@@ -110,7 +110,7 @@ public final class SeedRoutes {
 
 	/** A line that runs both ways: the route as given, then its reverse. */
 	private static List<SeedRoute> twoWay(Place from, Place to, List<Place> via, String viaEn, String viaAr,
-			String vehicle, String fare, int minutes, String source) {
+	                                      String vehicle, String fare, int minutes, String source) {
 		List<Place> forward = new ArrayList<>();
 		forward.add(from);
 		forward.addAll(via);
@@ -124,7 +124,7 @@ public final class SeedRoutes {
 	}
 
 	private static SeedRoute directed(List<Place> places, String viaEn, String viaAr, String vehicle, String fare,
-			int minutes, String source) {
+	                                  int minutes, String source) {
 		Place from = places.get(0);
 		Place to = places.get(places.size() - 1);
 
@@ -143,11 +143,11 @@ public final class SeedRoutes {
 	 * model (wait 5 min, walking 0 m because the points sit on the ends):
 	 *
 	 * <pre>
-	 * A0 -> A1   : T1 17.0 (fare 6) | T4 19.0 (fare unknown) | T2 25.0 (fare 4)
+	 * A0 -> A1   : T1 17.0 (fare 6) | T4 19.0 (fare 5) | T2 25.0 (fare 4)
 	 * A1 -> A0   : T3 17.0 only
 	 * A0 -> MID  : T1 11.0 | T8 11.0 | T4 12.0 | T2 15.0
 	 * A0 -> Abu Qir : no direct journey
-	 * never returned: T5 (no duration), T6 (archived), T7 (under review)
+	 * never returned: T6 (archived), T7 (under review)
 	 * </pre>
 	 */
 	private static List<SeedRoute> testFixtures() {
@@ -161,10 +161,8 @@ public final class SeedRoutes {
 						State.APPROVED),
 				fixture("T3 Northbound only (direction check)", "T3 شمالًا فقط", "MICROBUS", "6.00", 12, northbound,
 						State.APPROVED),
-				fixture("T4 Southbound minivan, fare unknown", "T4 تونايه جنوبًا بدون أجرة", "MINIVAN", "5.00", 14,
+				fixture("T4 Southbound minivan", "T4 تونايه جنوبًا", "MINIVAN", "5.00", 14,
 						southbound, State.APPROVED),
-				fixture("T5 No duration (must be dropped)", "T5 بدون مدة", "MICROBUS", "5.00", 15, southbound,
-						State.APPROVED),
 				fixture("T6 Archived route (must not appear)", "T6 خط مؤرشف", "MICROBUS", "5.00", 10, southbound,
 						State.ARCHIVED),
 				fixture("T7 Under review (must not appear)", "T7 قيد المراجعة", "MICROBUS", "5.00", 10, southbound,
@@ -174,7 +172,7 @@ public final class SeedRoutes {
 	}
 
 	private static SeedRoute fixture(String titleEn, String titleAr, String vehicle, String fare, Integer minutes,
-			double[][] waypoints, State state) {
+	                                 double[][] waypoints, State state) {
 		return new SeedRoute(TEST_PREFIX + titleEn, "[اختبار] " + titleAr,
 				"Synthetic test fixture for the direct-journey query. Dev seed data.",
 				"بيانات اختبار للتطوير فقط.", vehicle, fare == null ? null : new BigDecimal(fare), minutes, waypoints,
