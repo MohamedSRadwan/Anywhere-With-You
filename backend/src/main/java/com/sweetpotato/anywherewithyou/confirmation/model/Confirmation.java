@@ -5,7 +5,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.generator.EventType;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevision;
+import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 import com.sweetpotato.anywherewithyou.user.model.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
