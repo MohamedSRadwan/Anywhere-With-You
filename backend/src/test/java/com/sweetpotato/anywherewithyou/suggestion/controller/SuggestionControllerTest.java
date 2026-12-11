@@ -119,6 +119,6 @@ class SuggestionControllerTest {
 
     private SuggestionDTO dto(SuggestionStatus status) {
         return new SuggestionDTO(
-                SUGGESTION_ID, "user-id", 10L, 3L, "name", "\"New name\"", status);
+                SUGGESTION_ID, USER_ID, 10L, 3L, "name", "\"New name\"", status);
     }
 }

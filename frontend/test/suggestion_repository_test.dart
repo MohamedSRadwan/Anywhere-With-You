@@ -42,7 +42,7 @@ void main() {
             'content': [
               {
                 'id': 42,
-                'suggesterId': 'user-1',
+                'suggesterId': '5b9cbb28-e112-46f2-8591-ceb2bbdba95c',
                 'routeId': 7,
                 'baseRevisionId': 3,
                 'fieldName': 'name',
@@ -67,7 +67,10 @@ void main() {
     expect(result.totalPages, 3);
     expect(result.totalElements, 21);
     expect(result.suggestions.single.id, 42);
-    expect(result.suggestions.single.suggesterId, 'user-1');
+    expect(
+      result.suggestions.single.suggesterId,
+      '5b9cbb28-e112-46f2-8591-ceb2bbdba95c',
+    );
     expect(result.suggestions.single.routeId, 7);
     expect(result.suggestions.single.status.name, 'pending');
   });
