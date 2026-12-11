@@ -387,6 +387,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suggestRouteDesc => 'ارسم مسار مشروع أو تونايه أو اتوبيس';
 
   @override
+  String get routeContributionTitle => 'اقترح خط';
+
+  @override
+  String get routeSnapAction => 'طابق المسار مع الطرق';
+
+  @override
+  String get routeSnapAgainAction => 'أعد مطابقة المسار';
+
+  @override
+  String get routeSnapping => 'جارٍ مطابقة المسار…';
+
+  @override
+  String get routeFallbackWarning =>
+      'تعذّرت مطابقة المسار مع الطرق. هذا مسار بخط مستقيم؛ عدّل النقاط أو أعد المحاولة قبل الإرسال.';
+
+  @override
+  String get routeGeometryInvalid =>
+      'يجب أن يحتوي المسار المطابق على نقطتين على الأقل. عدّل النقاط وأعد المطابقة.';
+
+  @override
+  String get routeDistanceLabel => 'المسافة';
+
+  @override
+  String get routeDurationLabel => 'المدة';
+
+  @override
+  String get routeMinutes => 'دقيقة';
+
+  @override
+  String get routeVehicleTypeLabel => 'نوع المركبة';
+
+  @override
+  String get routeVehicleTypeHint => 'اختر نوع المركبة';
+
+  @override
+  String get vehicleTypesLoadFailed => 'تعذّر تحميل أنواع المركبات.';
+
+  @override
+  String get routeTitleEnglish => 'اسم الخط بالإنجليزية';
+
+  @override
+  String get routeTitleArabic => 'اسم الخط بالعربية';
+
+  @override
+  String get routeTitleRequired => 'أدخل اسم الخط بالعربية أو الإنجليزية.';
+
+  @override
+  String get routeDescriptionEnglish => 'الوصف بالإنجليزية (اختياري)';
+
+  @override
+  String get routeDescriptionArabic => 'الوصف بالعربية (اختياري)';
+
+  @override
+  String get routeFareLabel => 'الأجرة (جنيه)';
+
+  @override
+  String get routeSubmitAction => 'إرسال الخط';
+
+  @override
+  String get routeSubmitting => 'جارٍ إرسال الخط…';
+
+  @override
+  String get routeSubmittedTitle => 'تم إرسال الخط';
+
+  @override
+  String routeSubmittedMessage(String routeId) {
+    return 'تم إرسال الخط رقم $routeId للمراجعة.';
+  }
+
+  @override
+  String routeRemoveControlPoint(int index) {
+    return 'إزالة نقطة التحكم $index';
+  }
+
+  @override
   String get reportProblemTitle => 'بلّغ عن مشكلة';
 
   @override

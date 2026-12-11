@@ -8,9 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.sweetpotato.anywherewithyou.route.controller.RouteController;
 import com.sweetpotato.anywherewithyou.road.controller.RoadController;
 
-@RestControllerAdvice(assignableTypes = RoadController.class)
+@RestControllerAdvice(assignableTypes = {RoadController.class, RouteController.class})
 @Order(Ordered.HIGHEST_PRECEDENCE)
 class RoadExceptionHandler {
 	@ExceptionHandler(InvalidTileCoordinateException.class)

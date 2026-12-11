@@ -121,6 +121,43 @@
   "suggestRouteTitle": "اقترح خط",
   "suggestRouteTag": "اقترح خط",
   "suggestRouteDesc": "ارسم مسار مشروع أو تونايه أو اتوبيس",
+  "routeContributionTitle": "اقترح خط",
+  "routeSnapAction": "طابق المسار مع الطرق",
+  "routeSnapAgainAction": "أعد مطابقة المسار",
+  "routeSnapping": "جارٍ مطابقة المسار…",
+  "routeFallbackWarning": "تعذّرت مطابقة المسار مع الطرق. هذا مسار بخط مستقيم؛ عدّل النقاط أو أعد المحاولة قبل الإرسال.",
+  "routeGeometryInvalid": "يجب أن يحتوي المسار المطابق على نقطتين على الأقل. عدّل النقاط وأعد المطابقة.",
+  "routeDistanceLabel": "المسافة",
+  "routeDurationLabel": "المدة",
+  "routeMinutes": "دقيقة",
+  "routeVehicleTypeLabel": "نوع المركبة",
+  "routeVehicleTypeHint": "اختر نوع المركبة",
+  "vehicleTypesLoadFailed": "تعذّر تحميل أنواع المركبات.",
+  "routeTitleEnglish": "اسم الخط بالإنجليزية",
+  "routeTitleArabic": "اسم الخط بالعربية",
+  "routeTitleRequired": "أدخل اسم الخط بالعربية أو الإنجليزية.",
+  "routeDescriptionEnglish": "الوصف بالإنجليزية (اختياري)",
+  "routeDescriptionArabic": "الوصف بالعربية (اختياري)",
+  "routeFareLabel": "الأجرة (جنيه)",
+  "routeSubmitAction": "إرسال الخط",
+  "routeSubmitting": "جارٍ إرسال الخط…",
+  "routeSubmittedTitle": "تم إرسال الخط",
+  "routeSubmittedMessage": "تم إرسال الخط رقم {routeId} للمراجعة.",
+  "@routeSubmittedMessage": {
+    "placeholders": {
+      "routeId": {
+        "type": "String"
+      }
+    }
+  },
+  "routeRemoveControlPoint": "إزالة نقطة التحكم {index}",
+  "@routeRemoveControlPoint": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "reportProblemTitle": "بلّغ عن مشكلة",
   "reportProblemTag": "بلّغ عن مشكلة",
   "reportProblemDesc": "خط غلط أو أجرة غلط أو موقف مقفول",

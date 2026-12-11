@@ -1,7 +1,3 @@
-// import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_map_form_screen.dart';
-// import 'package:anywhere_with_you/features/contribute/presentation/screens/contribute_screen.dart';
-// import 'package:anywhere_with_you/features/contribute/presentation/screens/contribution_success_screen.dart';
-// import 'package:anywhere_with_you/features/contribute/presentation/widgets/mode_segmented_switcher.dart';
 import 'package:anywhere_with_you/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
