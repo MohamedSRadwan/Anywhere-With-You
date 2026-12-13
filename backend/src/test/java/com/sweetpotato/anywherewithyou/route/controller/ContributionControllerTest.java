@@ -18,7 +18,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevisionStatus;
+import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.route.service.ContributionService;
 
 @ExtendWith(MockitoExtension.class)
@@ -49,7 +49,7 @@ class ContributionControllerTest {
 						"Stanley - Misr Station",
 						"ستانلي - محطة مصر",
 						"ROUTE",
-						RouteRevisionStatus.APPROVED,
+						RevisionStatus.APPROVED,
 						null,
 						Instant.parse("2026-12-01T10:00:00Z"))),
 				pageable, 1);

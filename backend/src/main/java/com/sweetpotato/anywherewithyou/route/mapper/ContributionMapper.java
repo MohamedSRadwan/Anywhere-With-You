@@ -2,8 +2,8 @@ package com.sweetpotato.anywherewithyou.route.mapper;
 
 import org.mapstruct.Mapper;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevision;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevisionStatus;
+import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
+import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 
 @Mapper(componentModel = "spring")
 public interface ContributionMapper {
@@ -15,7 +15,7 @@ public interface ContributionMapper {
 	default ContributionDTO toResponse(RouteRevision revision) {
 		// Guard against leaking a stale rejection reason if a revision is not
 		// currently in the REJECTED state.
-		String rejectionReason = revision.getStatus() == RouteRevisionStatus.REJECTED
+		String rejectionReason = revision.getStatus() == RevisionStatus.REJECTED
 				? revision.getRejectionReason()
 				: null;
 

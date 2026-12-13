@@ -17,9 +17,9 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.route.mapper.ContributionMapper;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevision;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevisionStatus;
-import com.sweetpotato.anywherewithyou.route.repository.RouteRevisionRepository;
+import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
+import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
+import com.sweetpotato.anywherewithyou.routing.repository.RouteRevisionRepository;
 
 @ExtendWith(MockitoExtension.class)
 class ContributionServiceTest {
@@ -45,7 +45,7 @@ class ContributionServiceTest {
 				.id(10L)
 				.titleEn("Stanley - Misr Station")
 				.titleAr("ستانلي - محطة مصر")
-				.status(RouteRevisionStatus.APPROVED)
+				.status(RevisionStatus.APPROVED)
 				.rejectionReason("stale reason should be omitted")
 				.createdAt(approvedTime)
 				.build();
@@ -54,7 +54,7 @@ class ContributionServiceTest {
 				.id(11L)
 				.titleEn("Smouha - Mansheya")
 				.titleAr("سموحة - المنشية")
-				.status(RouteRevisionStatus.REJECTED)
+				.status(RevisionStatus.REJECTED)
 				.rejectionReason("Path does not follow road network")
 				.createdAt(rejectedTime)
 				.build();
@@ -74,7 +74,7 @@ class ContributionServiceTest {
 						"Smouha - Mansheya",
 						"سموحة - المنشية",
 						"ROUTE",
-						RouteRevisionStatus.REJECTED,
+						RevisionStatus.REJECTED,
 						"Path does not follow road network",
 						rejectedTime),
 				new ContributionDTO(
@@ -82,7 +82,7 @@ class ContributionServiceTest {
 						"Stanley - Misr Station",
 						"ستانلي - محطة مصر",
 						"ROUTE",
-						RouteRevisionStatus.APPROVED,
+						RevisionStatus.APPROVED,
 						null,
 						approvedTime));
 		verify(routeRevisionRepository).findByAuthorIdAndStatusInOrderByCreatedAtDesc(

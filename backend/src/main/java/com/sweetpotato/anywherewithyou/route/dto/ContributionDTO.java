@@ -1,7 +1,7 @@
 package com.sweetpotato.anywherewithyou.route.dto;
 
 import java.time.Instant;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevisionStatus;
+import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 
 /**
  * Response payload for a single item on the contributor's "My Contributions"
@@ -13,7 +13,7 @@ import com.sweetpotato.anywherewithyou.route.model.RouteRevisionStatus;
  *   <li>Both {@code titleEn} and {@code titleAr} are returned so the mobile
  *       app can pick the right title for the user's current locale.</li>
  *   <li>{@code rejectionReason} is only populated when {@code status} is
- *       {@link RouteRevisionStatus#REJECTED}.</li>
+ *       {@link RevisionStatus#REJECTED}.</li>
  * </ul>
  */
 public record ContributionDTO(
@@ -21,7 +21,7 @@ public record ContributionDTO(
 		String titleEn,
 		String titleAr,
 		String type,
-		RouteRevisionStatus status,
+		RevisionStatus status,
 		String rejectionReason,
 		Instant createdAt) {
 }
