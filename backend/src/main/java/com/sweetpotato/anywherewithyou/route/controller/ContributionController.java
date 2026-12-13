@@ -1,9 +1,10 @@
 package com.sweetpotato.anywherewithyou.route.controller;
 
-import java.util.List;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,12 +27,13 @@ public class ContributionController {
 	}
 
 	@GetMapping
-	public ResponseEntity<List<ContributionDTO>> getMyContributions(
-			Authentication authentication) {
+	public ResponseEntity<Page<ContributionDTO>> getMyContributions(
+			Authentication authentication, Pageable pageable) {
 		// Always derive the user ID from the verified JWT principal rather than a
 		// request parameter so users can only ever view their own contributions.
 		UUID userId = UUID.fromString(authentication.getName());
 		logger.info("Fetching contributions for user {}", userId);
-		return ResponseEntity.ok(contributionService.getMyContributions(userId));
+		return ResponseEntity.ok(
+				contributionService.getMyContributions(userId, pageable));
 	}
 }

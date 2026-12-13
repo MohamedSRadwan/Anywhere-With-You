@@ -12,6 +12,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
@@ -39,22 +42,24 @@ class ContributionControllerTest {
 
 	@Test
 	void getsContributionsForAuthenticatedUser() {
-		List<ContributionDTO> contributions = List.of(
-				new ContributionDTO(
+		var pageable = PageRequest.of(0, 10);
+		Page<ContributionDTO> contributions = new PageImpl<>(
+				List.of(new ContributionDTO(
 						"1",
 						"Stanley - Misr Station",
 						"ستانلي - محطة مصر",
 						"ROUTE",
 						RouteRevisionStatus.APPROVED,
 						null,
-						Instant.parse("2026-12-01T10:00:00Z")));
-		when(contributionService.getMyContributions(USER_ID))
+						Instant.parse("2026-12-01T10:00:00Z"))),
+				pageable, 1);
+		when(contributionService.getMyContributions(USER_ID, pageable))
 				.thenReturn(contributions);
 
-		var response = controller.getMyContributions(authentication);
+		var response = controller.getMyContributions(authentication, pageable);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(response.getBody()).isSameAs(contributions);
-		verify(contributionService).getMyContributions(USER_ID);
+		verify(contributionService).getMyContributions(USER_ID, pageable);
 	}
 }

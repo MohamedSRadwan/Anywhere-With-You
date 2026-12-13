@@ -2,6 +2,8 @@ package com.sweetpotato.anywherewithyou.route.service;
 
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
@@ -31,12 +33,11 @@ public class ContributionService {
 
 	// Read-only transaction avoids unnecessary Hibernate dirty-checking overhead.
 	@Transactional(readOnly = true)
-	public List<ContributionDTO> getMyContributions(UUID userId) {
+	public Page<ContributionDTO> getMyContributions(UUID userId, Pageable pageable) {
 		return routeRevisionRepository
-				.findByAuthorIdAndStatusInOrderByCreatedAtDesc(userId, VISIBLE_STATUSES)
-				.stream()
-				.map(this::toDto)
-				.toList();
+				.findByAuthorIdAndStatusInOrderByCreatedAtDesc(
+						userId, VISIBLE_STATUSES, pageable)
+				.map(this::toDto);
 	}
 
 	private ContributionDTO toDto(RouteRevision revision) {
