@@ -305,8 +305,6 @@
   "rejectSuggestionDialogTitle": "Reject suggestion",
   "rejectionReasonHint": "Reason for rejection",
   "rejectionReasonRequired": "Enter a reason to reject this suggestion.",
-  "previousPage": "Previous page",
-  "nextPage": "Next page",
   "searchByNameOrEmailHint": "Search by name or email",
   "filterAll": "All",
   "filterActive": "Active",
@@ -361,7 +359,14 @@
   },
   "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
   "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support.",
-  "removePhoto": "Remove photo",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "durationMinutes": "{count} min",
   "@durationMinutes": {
     "placeholders": {
@@ -482,5 +487,13 @@
   "journeyOffRoute": "You seem to be off the route.",
   "journeyArrived": "You've arrived!",
   "journeyDone": "Done",
-  "journeyNow": "Now"
+  "journeyNow": "Now",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

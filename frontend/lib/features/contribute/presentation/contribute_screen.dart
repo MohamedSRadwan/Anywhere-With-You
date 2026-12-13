@@ -42,17 +42,21 @@ class _ContributeScreenState extends ConsumerState<ContributeScreen> {
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
                   error: (error, _) => _buildError(context, l10n),
-                  data: (contributions) => SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(0, 4, 0, 96),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 180),
-                      child: _showGuide
-                          ? const ContributionGuide(key: ValueKey('guide'))
-                          : _buildContributions(
-                              context,
-                              contributions,
-                              key: const ValueKey('contributions'),
-                            ),
+                  data: (contributions) => RefreshIndicator(
+                    onRefresh: () => ref.refresh(myContributionsProvider.future),
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(0, 4, 0, 96),
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        child: _showGuide
+                            ? const ContributionGuide(key: ValueKey('guide'))
+                            : _buildContributions(
+                                context,
+                                contributions,
+                                key: const ValueKey('contributions'),
+                              ),
+                      ),
                     ),
                   ),
                 ),

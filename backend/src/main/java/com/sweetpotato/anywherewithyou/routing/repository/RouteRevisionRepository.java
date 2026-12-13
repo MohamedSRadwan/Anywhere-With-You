@@ -1,9 +1,14 @@
 package com.sweetpotato.anywherewithyou.routing.repository;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 
 public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Long> {
@@ -76,4 +81,10 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 			@Param("originLon") double originLon, @Param("originLat") double originLat,
 			@Param("destLon") double destLon, @Param("destLat") double destLat,
 			@Param("radius") double radiusMeters);
+
+	// Fetches a page of the signed-in contributor's revisions that match the
+	// visible statuses (excluding drafts/withdrawn), newest first so recent
+	// submissions appear at the top of each status section.
+	Page<RouteRevision> findByAuthorIdAndStatusInOrderByCreatedAtDesc(
+			UUID authorId, Collection<RevisionStatus> statuses, Pageable pageable);
 }

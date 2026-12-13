@@ -781,12 +781,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rejectionReasonRequired => 'أدخل سبباً لرفض هذا المقترح.';
 
   @override
-  String get previousPage => 'الصفحة السابقة';
-
-  @override
-  String get nextPage => 'الصفحة التالية';
-
-  @override
   String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';
 
   @override
@@ -872,4 +866,108 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours ساعة';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours ساعة و$minutes دقيقة';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters متر';
+  }
+
+  @override
+  String distanceKilometers(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String fareAmount(String amount) {
+    return '$amount جنيه';
+  }
+
+  @override
+  String get fareUnknown => 'الأجرة غير معروفة';
+
+  @override
+  String journeyOption(int number) {
+    return 'الاختيار $number';
+  }
+
+  @override
+  String get journeyNoResults => 'لسه ملقيناش طريق بين المكانين دول.';
+
+  @override
+  String get journeyNoResultsHint =>
+      'جرّب نقاط تانية، أو ساعدنا وضيف خط تعرفه.';
+
+  @override
+  String get walkLegTitle => 'امشي';
+
+  @override
+  String rideLegTitle(String vehicle) {
+    return 'اركب $vehicle';
+  }
+
+  @override
+  String waitAbout(String time) {
+    return 'استنى حوالي $time';
+  }
+
+  @override
+  String rideFor(String time) {
+    return 'هتركب لمدة $time';
+  }
+
+  @override
+  String get journeyFollow => 'تابع مشوارك';
+
+  @override
+  String get journeyStopFollowing => 'أوقف المتابعة';
+
+  @override
+  String get journeyLocating => 'بندوّر على مكانك…';
+
+  @override
+  String journeyStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String journeyRemaining(String time) {
+    return 'فاضل $time';
+  }
+
+  @override
+  String journeyToEndOfStep(String distance) {
+    return 'فاضل $distance على آخر الخطوة دي';
+  }
+
+  @override
+  String get journeyOffRoute => 'شكلك خرجت عن الطريق.';
+
+  @override
+  String get journeyArrived => 'وصلت!';
+
+  @override
+  String get journeyDone => 'تمام';
+
+  @override
+  String get journeyNow => 'دلوقتي';
 }

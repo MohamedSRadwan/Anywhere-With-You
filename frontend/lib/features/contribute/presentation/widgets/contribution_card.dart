@@ -13,11 +13,19 @@ class ContributionCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.extension<AppThemeColors>()!;
     final l10n = AppLocalizations.of(context)!;
+    final languageCode = Localizations.localeOf(context).languageCode;
+    final title = contribution.localizedTitle(languageCode);
     final ageInDays = DateTime.now().difference(contribution.createdAt).inDays;
     final ageLabel = ageInDays < 1
         ? l10n.justNow
         : l10n.daysAgoShort(ageInDays);
     final visual = _visualFor(contribution.type, colors);
+    // Only show the rejection banner when the item is rejected and actually has
+    // a non-empty reason from the moderator.
+    final showRejectionReason =
+        contribution.status == ContributionStatus.rejected &&
+        contribution.rejectionReason != null &&
+        contribution.rejectionReason!.isNotEmpty;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -37,6 +45,9 @@ class ContributionCard extends StatelessWidget {
               ],
       ),
       child: Row(
+        // Align to the top so the icon stays next to the title when a rejection
+        // reason expands the card vertically.
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 42,
@@ -53,7 +64,7 @@ class ContributionCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  contribution.title,
+                  title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleSmall?.copyWith(
@@ -70,6 +81,28 @@ class ContributionCard extends StatelessWidget {
                     fontSize: 12,
                   ),
                 ),
+                if (showRejectionReason) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.errorContainer,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      l10n.rejectionReasonLabel(contribution.rejectionReason!),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.error,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

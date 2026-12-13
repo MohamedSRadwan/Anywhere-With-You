@@ -795,12 +795,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter a reason to reject this suggestion.';
 
   @override
-  String get previousPage => 'Previous page';
-
-  @override
-  String get nextPage => 'Next page';
-
-  @override
   String get searchByNameOrEmailHint => 'Search by name or email';
 
   @override
@@ -888,4 +882,109 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'Your account has been deactivated due to policy violations. Please contact support.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String distanceKilometers(String km) {
+    return '$km km';
+  }
+
+  @override
+  String fareAmount(String amount) {
+    return '$amount EGP';
+  }
+
+  @override
+  String get fareUnknown => 'Fare unknown';
+
+  @override
+  String journeyOption(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get journeyNoResults =>
+      'We couldn\'t find a way between these two places yet.';
+
+  @override
+  String get journeyNoResultsHint =>
+      'Try different points, or help us by adding a route you know.';
+
+  @override
+  String get walkLegTitle => 'Walk';
+
+  @override
+  String rideLegTitle(String vehicle) {
+    return 'Take the $vehicle';
+  }
+
+  @override
+  String waitAbout(String time) {
+    return 'Wait about $time';
+  }
+
+  @override
+  String rideFor(String time) {
+    return 'Ride for $time';
+  }
+
+  @override
+  String get journeyFollow => 'Follow my journey';
+
+  @override
+  String get journeyStopFollowing => 'Stop following';
+
+  @override
+  String get journeyLocating => 'Finding where you are…';
+
+  @override
+  String journeyStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String journeyRemaining(String time) {
+    return '$time left';
+  }
+
+  @override
+  String journeyToEndOfStep(String distance) {
+    return '$distance to the end of this step';
+  }
+
+  @override
+  String get journeyOffRoute => 'You seem to be off the route.';
+
+  @override
+  String get journeyArrived => 'You\'ve arrived!';
+
+  @override
+  String get journeyDone => 'Done';
+
+  @override
+  String get journeyNow => 'Now';
 }
