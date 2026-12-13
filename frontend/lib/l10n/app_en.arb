@@ -305,8 +305,6 @@
   "rejectSuggestionDialogTitle": "Reject suggestion",
   "rejectionReasonHint": "Reason for rejection",
   "rejectionReasonRequired": "Enter a reason to reject this suggestion.",
-  "previousPage": "Previous page",
-  "nextPage": "Next page",
   "searchByNameOrEmailHint": "Search by name or email",
   "filterAll": "All",
   "filterActive": "Active",
@@ -368,8 +366,7 @@
         "type": "String"
       }
     }
-  }
-  "removePhoto": "Remove photo",
+  },
   "durationMinutes": "{count} min",
   "@durationMinutes": {
     "placeholders": {
@@ -490,8 +487,7 @@
   "journeyOffRoute": "You seem to be off the route.",
   "journeyArrived": "You've arrived!",
   "journeyDone": "Done",
-  "journeyNow": "Now"
-  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support.",
+  "journeyNow": "Now",
   "rejectionReasonLabel": "Reason: {reason}",
   "@rejectionReasonLabel": {
     "placeholders": {

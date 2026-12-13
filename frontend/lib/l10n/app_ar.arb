@@ -164,8 +164,6 @@
   "showContributionGuide": "دليل المساهمة",
   "addContributionButton": "إضافة مساهمة",
   "closeContributionGuide": "إغلاق دليل المساهمة",
-  "previousPage": "الصفحة السابقة",
-  "nextPage": "الصفحة التالية",
   "noContributionsForStatus": "لا توجد مساهمات بعد",
   "daysAgo": "منذ {count} يوم",
   "@daysAgo": {
@@ -368,8 +366,7 @@
         "type": "String"
       }
     }
-  }
-  "removePhoto": "حذف الصورة",
+  },
   "durationMinutes": "{count} دقيقة",
   "@durationMinutes": {
     "placeholders": {
@@ -490,8 +487,7 @@
   "journeyOffRoute": "شكلك خرجت عن الطريق.",
   "journeyArrived": "وصلت!",
   "journeyDone": "تمام",
-  "journeyNow": "دلوقتي"
-  "accountDeactivatedError": "تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.",
+  "journeyNow": "دلوقتي",
   "rejectionReasonLabel": "السبب: {reason}",
   "@rejectionReasonLabel": {
     "placeholders": {

@@ -1574,18 +1574,6 @@ abstract class AppLocalizations {
   /// **'Enter a reason to reject this suggestion.'**
   String get rejectionReasonRequired;
 
-  /// No description provided for @previousPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous page'**
-  String get previousPage;
-
-  /// No description provided for @nextPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Next page'**
-  String get nextPage;
-
   /// No description provided for @searchByNameOrEmailHint.
   ///
   /// In en, this message translates to:
@@ -1747,6 +1735,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason: {reason}'**
   String rejectionReasonLabel(String reason);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String durationMinutes(int count);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m'**
+  String distanceMeters(int meters);
+
+  /// No description provided for @distanceKilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String distanceKilometers(String km);
+
+  /// No description provided for @fareAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} EGP'**
+  String fareAmount(String amount);
+
+  /// No description provided for @fareUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare unknown'**
+  String get fareUnknown;
+
+  /// No description provided for @journeyOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {number}'**
+  String journeyOption(int number);
+
+  /// No description provided for @journeyNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find a way between these two places yet.'**
+  String get journeyNoResults;
+
+  /// No description provided for @journeyNoResultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try different points, or help us by adding a route you know.'**
+  String get journeyNoResultsHint;
+
+  /// No description provided for @walkLegTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get walkLegTitle;
+
+  /// No description provided for @rideLegTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the {vehicle}'**
+  String rideLegTitle(String vehicle);
+
+  /// No description provided for @waitAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait about {time}'**
+  String waitAbout(String time);
+
+  /// No description provided for @rideFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride for {time}'**
+  String rideFor(String time);
+
+  /// No description provided for @journeyFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my journey'**
+  String get journeyFollow;
+
+  /// No description provided for @journeyStopFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop following'**
+  String get journeyStopFollowing;
+
+  /// No description provided for @journeyLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding where you are…'**
+  String get journeyLocating;
+
+  /// No description provided for @journeyStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String journeyStepOf(int current, int total);
+
+  /// No description provided for @journeyRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String journeyRemaining(String time);
+
+  /// No description provided for @journeyToEndOfStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} to the end of this step'**
+  String journeyToEndOfStep(String distance);
+
+  /// No description provided for @journeyOffRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be off the route.'**
+  String get journeyOffRoute;
+
+  /// No description provided for @journeyArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve arrived!'**
+  String get journeyArrived;
+
+  /// No description provided for @journeyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get journeyDone;
+
+  /// No description provided for @journeyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get journeyNow;
 }
 
 class _AppLocalizationsDelegate
