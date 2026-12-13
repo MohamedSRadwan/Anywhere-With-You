@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/themes/light_theme.dart';
 import 'package:anywhere_with_you/features/admin/data/models/managed_user.dart';
+import 'package:anywhere_with_you/features/admin/data/repositories/mock_admin_repository.dart';
 import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
+import 'package:anywhere_with_you/features/admin/presentation/screens/admin_dashboard_screen.dart';
 import 'package:anywhere_with_you/features/admin/presentation/widgets/user_detail_sheet.dart';
 import 'package:anywhere_with_you/features/settingspage/widgets/settings_options_card.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
@@ -20,6 +22,25 @@ Widget _wrapWithApp(Widget child) {
 }
 
 void main() {
+  testWidgets(
+    'Admin dashboard shows suggestion review directly below Manage users',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            adminRepositoryProvider.overrideWithValue(MockAdminRepository()),
+          ],
+          child: _wrapWithApp(const AdminDashboardScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Manage users'), findsOneWidget);
+      expect(find.text('Review suggestions'), findsOneWidget);
+      expect(find.byType(FilledButton), findsNWidgets(2));
+    },
+  );
+
   testWidgets(
     'SettingsOptionsCard hides Admin panel for non-staff and shows it for staff',
     (tester) async {

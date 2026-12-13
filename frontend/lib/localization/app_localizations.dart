@@ -1466,6 +1466,126 @@ abstract class AppLocalizations {
   /// **'Manage users'**
   String get manageUsersButton;
 
+  /// No description provided for @suggestionReviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review suggestions'**
+  String get suggestionReviewButton;
+
+  /// No description provided for @suggestionReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion review'**
+  String get suggestionReviewTitle;
+
+  /// No description provided for @suggestionReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review proposed route changes from the community.'**
+  String get suggestionReviewSubtitle;
+
+  /// No description provided for @noPendingSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no suggestions waiting for review.'**
+  String get noPendingSuggestions;
+
+  /// No description provided for @suggestionPendingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get suggestionPendingLabel;
+
+  /// No description provided for @suggestionIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion'**
+  String get suggestionIdLabel;
+
+  /// No description provided for @suggestionSubmitterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by'**
+  String get suggestionSubmitterLabel;
+
+  /// No description provided for @suggestionRouteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get suggestionRouteLabel;
+
+  /// No description provided for @suggestionRevisionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on revision'**
+  String get suggestionRevisionLabel;
+
+  /// No description provided for @suggestionFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested change'**
+  String get suggestionFieldLabel;
+
+  /// No description provided for @suggestionValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed value'**
+  String get suggestionValueLabel;
+
+  /// No description provided for @approveSuggestionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approveSuggestionButton;
+
+  /// No description provided for @rejectSuggestionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get rejectSuggestionButton;
+
+  /// No description provided for @suggestionApprovedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion approved.'**
+  String get suggestionApprovedMessage;
+
+  /// No description provided for @suggestionRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion rejected.'**
+  String get suggestionRejectedMessage;
+
+  /// No description provided for @rejectSuggestionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject suggestion'**
+  String get rejectSuggestionDialogTitle;
+
+  /// No description provided for @rejectionReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for rejection'**
+  String get rejectionReasonHint;
+
+  /// No description provided for @rejectionReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason to reject this suggestion.'**
+  String get rejectionReasonRequired;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
   /// No description provided for @searchByNameOrEmailHint.
   ///
   /// In en, this message translates to:

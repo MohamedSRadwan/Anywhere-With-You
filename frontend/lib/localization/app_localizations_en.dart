@@ -738,6 +738,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageUsersButton => 'Manage users';
 
   @override
+  String get suggestionReviewButton => 'Review suggestions';
+
+  @override
+  String get suggestionReviewTitle => 'Suggestion review';
+
+  @override
+  String get suggestionReviewSubtitle =>
+      'Review proposed route changes from the community.';
+
+  @override
+  String get noPendingSuggestions =>
+      'There are no suggestions waiting for review.';
+
+  @override
+  String get suggestionPendingLabel => 'Pending';
+
+  @override
+  String get suggestionIdLabel => 'Suggestion';
+
+  @override
+  String get suggestionSubmitterLabel => 'Submitted by';
+
+  @override
+  String get suggestionRouteLabel => 'Route';
+
+  @override
+  String get suggestionRevisionLabel => 'Based on revision';
+
+  @override
+  String get suggestionFieldLabel => 'Suggested change';
+
+  @override
+  String get suggestionValueLabel => 'Proposed value';
+
+  @override
+  String get approveSuggestionButton => 'Approve';
+
+  @override
+  String get rejectSuggestionButton => 'Reject';
+
+  @override
+  String get suggestionApprovedMessage => 'Suggestion approved.';
+
+  @override
+  String get suggestionRejectedMessage => 'Suggestion rejected.';
+
+  @override
+  String get rejectSuggestionDialogTitle => 'Reject suggestion';
+
+  @override
+  String get rejectionReasonHint => 'Reason for rejection';
+
+  @override
+  String get rejectionReasonRequired =>
+      'Enter a reason to reject this suggestion.';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
   String get searchByNameOrEmailHint => 'Search by name or email';
 
   @override
