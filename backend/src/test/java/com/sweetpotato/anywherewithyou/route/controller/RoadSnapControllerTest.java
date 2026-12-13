@@ -12,6 +12,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
@@ -48,6 +49,20 @@ class RoadSnapControllerTest {
 
         assertThat(result).hasStatusOk();
         assertThat(result).bodyJson().extractingPath("$.coordinates[0][0]").isEqualTo(31.0);
+        assertThat(result).bodyJson().extractingPath("$.fallback").isEqualTo(true);
         then(roadSnappingService).should().snapToRoads(points);
+    }
+
+    @Test
+    void rejectsControlPointsOutsideCoordinateBounds() {
+        var result = mvc.post().uri("/api/snap")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"points":[{"lat":95.0,"lng":31.0},{"lat":30.1,"lng":31.1}]}
+                        """)
+                .exchange();
+
+        assertThat(result).hasStatus(HttpStatus.BAD_REQUEST);
+        then(roadSnappingService).shouldHaveNoInteractions();
     }
 }

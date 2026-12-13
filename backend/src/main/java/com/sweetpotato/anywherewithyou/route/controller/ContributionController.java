@@ -5,13 +5,20 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
+import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.service.ContributionService;
+import com.sweetpotato.anywherewithyou.route.service.RouteSubmissionService;
 
 // Scoped under /users/contributions to match /users/profile and /users/favorites.
 @RestController
@@ -21,9 +28,13 @@ public class ContributionController {
 			LoggerFactory.getLogger(ContributionController.class);
 
 	private final ContributionService contributionService;
+	private final RouteSubmissionService routeSubmissionService;
 
-	public ContributionController(ContributionService contributionService) {
+	public ContributionController(
+			ContributionService contributionService,
+			RouteSubmissionService routeSubmissionService) {
 		this.contributionService = contributionService;
+		this.routeSubmissionService = routeSubmissionService;
 	}
 
 	@GetMapping
@@ -35,5 +46,14 @@ public class ContributionController {
 		logger.info("Fetching contributions for user {}", userId);
 		return ResponseEntity.ok(
 				contributionService.getMyContributions(userId, pageable));
+	}
+
+	@PostMapping
+	public ResponseEntity<ContributionDTO> submitRoute(
+			Authentication authentication,
+			@Valid @RequestBody RouteSubmissionRequest request) {
+		UUID userId = UUID.fromString(authentication.getName());
+		ContributionDTO contribution = routeSubmissionService.submit(userId, request);
+		return ResponseEntity.status(HttpStatus.CREATED).body(contribution);
 	}
 }

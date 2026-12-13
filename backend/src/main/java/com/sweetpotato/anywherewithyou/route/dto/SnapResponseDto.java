@@ -5,13 +5,14 @@ import java.util.List;
 public record SnapResponseDto(
         List<double[]> coordinates,
         int pathDistance,
-        int durationMinutes) {
+        int durationMinutes,
+        boolean fallback) {
 
     public static SnapResponseDto fromPoints(List<LatLngDto> points) {
         List<double[]> coords = points.stream()
                 .map(p -> new double[] { p.lng(), p.lat() })
                 .toList();
-        return new SnapResponseDto(coords, 0, 0);
+        return new SnapResponseDto(coords, 0, 0, false);
     }
 
 }

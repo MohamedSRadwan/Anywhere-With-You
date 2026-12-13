@@ -43,7 +43,8 @@ public class RoadSnapController {
         }
 
         return ResponseEntity
-                .ok(new SnapResponseDto(coordinates, snapResult.pathDistance(), snapResult.durationMinutes()));
+                .ok(new SnapResponseDto(coordinates, snapResult.pathDistance(),
+                        snapResult.durationMinutes(), snapResult.isFallback()));
     }
 
 }

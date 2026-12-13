@@ -1,4 +1,5 @@
 import 'package:anywhere_with_you/features/contribute/presentation/contribute_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/route_contribution_editor_screen.dart';
 import 'package:anywhere_with_you/features/home/presentation/screens/home_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +45,10 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const ManageUsersScreen(),
     ),
     GoRoute(
+      path: '/contribute/route',
+      builder: (context, state) => const RouteContributionEditorScreen(),
+    ),
+    GoRoute(
           path: journeyRoutePath, // '/journeys'
           builder: journeyRouteBuilder,
         ),
@@ -56,19 +61,6 @@ final GoRouter appRouter = GoRouter(
           },
           builder: (context, state) => const SuggestionPage(),
         ),
-    // GoRoute(
-    //   path: '/contribute/map-form',
-    //   builder: (context, state) {
-    //     final mode = state.extra is ContributeMapMode
-    //         ? state.extra! as ContributeMapMode
-    //         : ContributeMapMode.route;
-    //     return ContributeMapFormScreen(initialMode: mode);
-    //   },
-    // ),
-    // GoRoute(
-    //   path: '/contribute/success',
-    //   builder: (context, state) => const ContributionSuccessScreen(),
-    // ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
