@@ -198,8 +198,22 @@
   "statusUnderReview": "Under review",
   "statusApproved": "Approved",
   "statusRejected": "Rejected",
+  "showContributionGuide": "Contribution guide",
+  "addContributionButton": "Add contribution",
+  "closeContributionGuide": "Close contribution guide",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "noContributionsForStatus": "No contributions yet",
   "daysAgo": "{count} days ago",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "{count}d ago",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -310,6 +324,24 @@
     }
   },
   "manageUsersButton": "Manage users",
+  "suggestionReviewButton": "Review suggestions",
+  "suggestionReviewTitle": "Suggestion review",
+  "suggestionReviewSubtitle": "Review proposed route changes from the community.",
+  "noPendingSuggestions": "There are no suggestions waiting for review.",
+  "suggestionPendingLabel": "Pending",
+  "suggestionIdLabel": "Suggestion",
+  "suggestionSubmitterLabel": "Submitted by",
+  "suggestionRouteLabel": "Route",
+  "suggestionRevisionLabel": "Based on revision",
+  "suggestionFieldLabel": "Suggested change",
+  "suggestionValueLabel": "Proposed value",
+  "approveSuggestionButton": "Approve",
+  "rejectSuggestionButton": "Reject",
+  "suggestionApprovedMessage": "Suggestion approved.",
+  "suggestionRejectedMessage": "Suggestion rejected.",
+  "rejectSuggestionDialogTitle": "Reject suggestion",
+  "rejectionReasonHint": "Reason for rejection",
+  "rejectionReasonRequired": "Enter a reason to reject this suggestion.",
   "searchByNameOrEmailHint": "Search by name or email",
   "filterAll": "All",
   "filterActive": "Active",
@@ -363,5 +395,142 @@
     }
   },
   "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
-  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support."
+  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support.",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{count} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceMeters": "{meters} m",
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKilometers": "{km} km",
+  "@distanceKilometers": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "fareAmount": "{amount} EGP",
+  "@fareAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fareUnknown": "Fare unknown",
+  "journeyOption": "Option {number}",
+  "@journeyOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNoResults": "We couldn't find a way between these two places yet.",
+  "journeyNoResultsHint": "Try different points, or help us by adding a route you know.",
+  "walkLegTitle": "Walk",
+  "rideLegTitle": "Take the {vehicle}",
+  "@rideLegTitle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "waitAbout": "Wait about {time}",
+  "@waitAbout": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rideFor": "Ride for {time}",
+  "@rideFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFollow": "Follow my journey",
+  "journeyStopFollowing": "Stop following",
+  "journeyLocating": "Finding where you are…",
+  "journeyStepOf": "Step {current} of {total}",
+  "@journeyStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRemaining": "{time} left",
+  "@journeyRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyToEndOfStep": "{distance} to the end of this step",
+  "@journeyToEndOfStep": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyOffRoute": "You seem to be off the route.",
+  "journeyArrived": "You've arrived!",
+  "journeyDone": "Done",
+  "journeyNow": "Now",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

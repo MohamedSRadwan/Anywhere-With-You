@@ -516,7 +516,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusRejected => 'مرفوض';
 
   @override
+  String get showContributionGuide => 'دليل المساهمة';
+
+  @override
+  String get addContributionButton => 'إضافة مساهمة';
+
+  @override
+  String get closeContributionGuide => 'إغلاق دليل المساهمة';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
+
+  @override
+  String get noContributionsForStatus => 'لا توجد مساهمات بعد';
+
+  @override
   String daysAgo(int count) {
+    return 'منذ $count يوم';
+  }
+
+  @override
+  String daysAgoShort(int count) {
     return 'منذ $count يوم';
   }
 
@@ -778,6 +801,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String get manageUsersButton => 'إدارة المستخدمين';
 
   @override
+  String get suggestionReviewButton => 'مراجعة المقترحات';
+
+  @override
+  String get suggestionReviewTitle => 'مراجعة المقترحات';
+
+  @override
+  String get suggestionReviewSubtitle =>
+      'راجع تعديلات المسارات المقترحة من المجتمع.';
+
+  @override
+  String get noPendingSuggestions => 'لا توجد مقترحات بانتظار المراجعة.';
+
+  @override
+  String get suggestionPendingLabel => 'قيد المراجعة';
+
+  @override
+  String get suggestionIdLabel => 'المقترح';
+
+  @override
+  String get suggestionSubmitterLabel => 'مُرسل من';
+
+  @override
+  String get suggestionRouteLabel => 'المسار';
+
+  @override
+  String get suggestionRevisionLabel => 'مبني على المراجعة';
+
+  @override
+  String get suggestionFieldLabel => 'التعديل المقترح';
+
+  @override
+  String get suggestionValueLabel => 'القيمة المقترحة';
+
+  @override
+  String get approveSuggestionButton => 'موافقة';
+
+  @override
+  String get rejectSuggestionButton => 'رفض';
+
+  @override
+  String get suggestionApprovedMessage => 'تمت الموافقة على المقترح.';
+
+  @override
+  String get suggestionRejectedMessage => 'تم رفض المقترح.';
+
+  @override
+  String get rejectSuggestionDialogTitle => 'رفض المقترح';
+
+  @override
+  String get rejectionReasonHint => 'سبب الرفض';
+
+  @override
+  String get rejectionReasonRequired => 'أدخل سبباً لرفض هذا المقترح.';
+
+  @override
   String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';
 
   @override
@@ -863,4 +941,108 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours ساعة';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours ساعة و$minutes دقيقة';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters متر';
+  }
+
+  @override
+  String distanceKilometers(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String fareAmount(String amount) {
+    return '$amount جنيه';
+  }
+
+  @override
+  String get fareUnknown => 'الأجرة غير معروفة';
+
+  @override
+  String journeyOption(int number) {
+    return 'الاختيار $number';
+  }
+
+  @override
+  String get journeyNoResults => 'لسه ملقيناش طريق بين المكانين دول.';
+
+  @override
+  String get journeyNoResultsHint =>
+      'جرّب نقاط تانية، أو ساعدنا وضيف خط تعرفه.';
+
+  @override
+  String get walkLegTitle => 'امشي';
+
+  @override
+  String rideLegTitle(String vehicle) {
+    return 'اركب $vehicle';
+  }
+
+  @override
+  String waitAbout(String time) {
+    return 'استنى حوالي $time';
+  }
+
+  @override
+  String rideFor(String time) {
+    return 'هتركب لمدة $time';
+  }
+
+  @override
+  String get journeyFollow => 'تابع مشوارك';
+
+  @override
+  String get journeyStopFollowing => 'أوقف المتابعة';
+
+  @override
+  String get journeyLocating => 'بندوّر على مكانك…';
+
+  @override
+  String journeyStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String journeyRemaining(String time) {
+    return 'فاضل $time';
+  }
+
+  @override
+  String journeyToEndOfStep(String distance) {
+    return 'فاضل $distance على آخر الخطوة دي';
+  }
+
+  @override
+  String get journeyOffRoute => 'شكلك خرجت عن الطريق.';
+
+  @override
+  String get journeyArrived => 'وصلت!';
+
+  @override
+  String get journeyDone => 'تمام';
+
+  @override
+  String get journeyNow => 'دلوقتي';
 }

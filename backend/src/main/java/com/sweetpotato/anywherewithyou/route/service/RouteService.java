@@ -3,7 +3,7 @@ package com.sweetpotato.anywherewithyou.route.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.sweetpotato.anywherewithyou.road.model.TileCoordinate;
-import com.sweetpotato.anywherewithyou.route.repository.RouteRepository;
+import com.sweetpotato.anywherewithyou.routing.repository.RouteRepository;
 
 @Service
 public class RouteService {

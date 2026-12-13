@@ -7,7 +7,12 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 
 final dioProvider = Provider<Dio>((ref) {
-  final dio = Dio();
+  final dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 15),
+    ),
+  );
   ref.onDispose(dio.close);
   return dio;
 });
