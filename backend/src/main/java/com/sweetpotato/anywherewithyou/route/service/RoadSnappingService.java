@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
 
@@ -25,12 +26,14 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class RoadSnappingService {
 
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     private final WebClient.Builder webClientBuilder;
 
     @Value("${ORS_API_KEY}")
     private String orsApiKey;
 
-    @Value("${ors.base-url:https://api.openrouteservice.org}")
+    @Value("${ors.base-url:https://api.heigit.org/openrouteservice}")
     private String orsBaseUrl;
 
     public SnapResult snapToRoads(List<LatLngDto> points) {
@@ -38,6 +41,14 @@ public class RoadSnappingService {
         if (points.size() < 2) {
             return SnapResult.straightLine(points);
         }
+
+        String apiKey = orsApiKey == null ? "" : orsApiKey.trim();
+        if (apiKey.isEmpty()) {
+            log.warn("ORS_API_KEY is blank; returning straight-line fallback");
+            return SnapResult.straightLine(points);
+        }
+
+        String baseUrl = orsBaseUrl.trim().replaceAll("/+$", "");
 
         // ORS wants [[lng, lat], [lng, lat], ...]
         List<double[]> coordinates = points.stream()
@@ -47,17 +58,21 @@ public class RoadSnappingService {
         Map<String, Object> body = Map.of("coordinates", coordinates);
 
         try {
-            JsonNode response = webClientBuilder.build().post()
-                    .uri(orsBaseUrl + "/v2/directions/driving-car/geojson")
-                    .header("Authorization", orsApiKey)
+            String rawResponse = webClientBuilder.build().post()
+                    .uri(baseUrl + "/v2/directions/driving-car/geojson")
+                    .header("Authorization", apiKey)
                     .contentType(MediaType.APPLICATION_JSON)
                     .bodyValue(body)
                     .retrieve()
-                    .bodyToMono(JsonNode.class)
+                    .bodyToMono(String.class)
                     .timeout(Duration.ofSeconds(7))
                     .block();
 
-            if (response == null) return SnapResult.straightLine(points);
+            if (rawResponse == null || rawResponse.isBlank()) {
+                return SnapResult.straightLine(points);
+            }
+
+            JsonNode response = OBJECT_MAPPER.readTree(rawResponse);
 
             JsonNode feature = response.at("/features/0");
             JsonNode coords = feature.at("/geometry/coordinates");
