@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
-import com.sweetpotato.anywherewithyou.route.model.RouteRevision;
+import com.sweetpotato.anywherewithyou.route.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.route.model.RouteRevisionStatus;
 import com.sweetpotato.anywherewithyou.route.repository.RouteRevisionRepository;
 
@@ -20,15 +20,14 @@ public class ContributionService {
 			RouteRevisionStatus.UNDER_REVIEW,
 			RouteRevisionStatus.REJECTED);
 
-	// Currently all contributions come from route_revisions; keeping an explicit
-	// type field lets the frontend render the right icon and leaves room for
-	// future contribution types (e.g. suggestions or reports).
-	private static final String CONTRIBUTION_TYPE_ROUTE = "ROUTE";
-
 	private final RouteRevisionRepository routeRevisionRepository;
+	private final ContributionMapper contributionMapper;
 
-	public ContributionService(RouteRevisionRepository routeRevisionRepository) {
+	public ContributionService(
+			RouteRevisionRepository routeRevisionRepository,
+			ContributionMapper contributionMapper) {
 		this.routeRevisionRepository = routeRevisionRepository;
+		this.contributionMapper = contributionMapper;
 	}
 
 	// Read-only transaction avoids unnecessary Hibernate dirty-checking overhead.
@@ -37,23 +36,6 @@ public class ContributionService {
 		return routeRevisionRepository
 				.findByAuthorIdAndStatusInOrderByCreatedAtDesc(
 						userId, VISIBLE_STATUSES, pageable)
-				.map(this::toDto);
-	}
-
-	private ContributionDTO toDto(RouteRevision revision) {
-		// Guard against leaking a stale rejection reason if a revision is not
-		// currently in the REJECTED state.
-		String rejectionReason = revision.getStatus() == RouteRevisionStatus.REJECTED
-				? revision.getRejectionReason()
-				: null;
-
-		return new ContributionDTO(
-				String.valueOf(revision.getId()),
-				revision.getTitleEn(),
-				revision.getTitleAr(),
-				CONTRIBUTION_TYPE_ROUTE,
-				revision.getStatus(),
-				rejectionReason,
-				revision.getCreatedAt());
+				.map(contributionMapper::toResponse);
 	}
 }

@@ -16,11 +16,12 @@ import 'package:flutter_test/flutter_test.dart';
 class _FakeApiClient extends ApiClient {
   _FakeApiClient() : super(Dio(), storage: AuthStorage());
 
-  Future<Response> Function(String url)? onGet;
+  Future<Response> Function(String url, Map<String, dynamic>? queryParameters)?
+  onGet;
 
   @override
   Future<Response> get(String url, {Map<String, dynamic>? queryParameters}) {
-    return onGet!(url);
+    return onGet!(url, queryParameters);
   }
 }
 
@@ -41,31 +42,37 @@ void main() {
   group('RemoteContributionRepository', () {
     test('fetches and parses contributions including rejectionReason', () async {
       final api = _FakeApiClient()
-        ..onGet = (url) async {
+        ..onGet = (url, queryParameters) async {
           expect(url, '/users/contributions');
+          expect(queryParameters, {'page': 0, 'size': 50});
           return Response(
             requestOptions: RequestOptions(path: url),
             statusCode: 200,
-            data: [
-              {
-                'id': '10',
-                'titleEn': 'Stanley - Misr Station',
-                'titleAr': 'ستانلي - محطة مصر',
-                'type': 'ROUTE',
-                'status': 'APPROVED',
-                'rejectionReason': null,
-                'createdAt': '2026-12-01T10:00:00Z',
-              },
-              {
-                'id': '11',
-                'titleEn': 'Smouha - Mansheya',
-                'titleAr': 'سموحة - المنشية',
-                'type': 'ROUTE',
-                'status': 'REJECTED',
-                'rejectionReason': 'Path does not follow road network',
-                'createdAt': '2026-12-02T10:00:00Z',
-              },
-            ],
+            data: {
+              'content': [
+                {
+                  'id': '10',
+                  'titleEn': 'Stanley - Misr Station',
+                  'titleAr': 'ستانلي - محطة مصر',
+                  'type': 'ROUTE',
+                  'status': 'APPROVED',
+                  'rejectionReason': null,
+                  'createdAt': '2026-12-01T10:00:00Z',
+                },
+                {
+                  'id': '11',
+                  'titleEn': 'Smouha - Mansheya',
+                  'titleAr': 'سموحة - المنشية',
+                  'type': 'ROUTE',
+                  'status': 'REJECTED',
+                  'rejectionReason': 'Path does not follow road network',
+                  'createdAt': '2026-12-02T10:00:00Z',
+                },
+              ],
+              'number': 0,
+              'totalPages': 1,
+              'last': true,
+            },
           );
         };
 
