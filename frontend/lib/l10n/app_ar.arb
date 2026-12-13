@@ -361,6 +361,14 @@
   },
   "cannotEditOwnAccountMessage": "لا يمكنك تعديل دورك أو حالة حسابك",
   "accountDeactivatedError": "تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.",
+  "rejectionReasonLabel": "السبب: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
   "removePhoto": "حذف الصورة",
   "durationMinutes": "{count} دقيقة",
   "@durationMinutes": {
