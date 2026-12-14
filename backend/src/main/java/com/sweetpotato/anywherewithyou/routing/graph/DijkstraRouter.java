@@ -19,6 +19,8 @@ import com.sweetpotato.anywherewithyou.routing.model.Leg;
 
 public final class DijkstraRouter {
 
+    private static final double FLAT_PENALTY_MINUTES = 10.0;
+
     private record State(int nodeId, double score) implements Comparable<State> {
         @Override
         public int compareTo(State other) {
@@ -27,10 +29,13 @@ public final class DijkstraRouter {
     }
 
     public Optional<Journey> findShortest(QueryGraph graph) {
-        return findShortest(graph, Map.of());
+        return findShortest(graph, Map.of(), true);
     }
 
-    Optional<Journey> findShortest(QueryGraph graph, Map<Long, Double> routeBoardMultipliers) {
+    Optional<Journey> findShortest(
+            QueryGraph graph,
+            Map<Long, Double> routeBoardMultipliers,
+            boolean allowDirectWalk) {
         Objects.requireNonNull(graph, "graph must not be null");
         Objects.requireNonNull(routeBoardMultipliers, "routeBoardMultipliers must not be null");
 
@@ -55,12 +60,22 @@ public final class DijkstraRouter {
             if (cur.nodeId() == t) break;                   // sink settled -> optimal path found
 
             for (Edge edge : graph.edgesFrom(cur.nodeId())) {
+                if (!allowDirectWalk
+                        && cur.nodeId() == s
+                        && edge.to() == t
+                        && edge.kind() == EdgeKind.WALK) {
+                    continue;
+                }
+
                 double edgeScore = edge.scoreMinutes();
 
                 if (!routeBoardMultipliers.isEmpty() && edge.kind() == EdgeKind.BOARD) {
                     RideNode rideNode = (RideNode) graph.base().node(edge.to());
                     long revId = graph.base().route(rideNode.routeIndex()).revisionId();
-                    edgeScore *= routeBoardMultipliers.getOrDefault(revId, 1.0);
+                    double mult = routeBoardMultipliers.getOrDefault(revId, 1.0);
+                    if (mult > 1.0) {
+                        edgeScore = edgeScore * mult + FLAT_PENALTY_MINUTES * (mult - 1.0);
+                    }
                 }
 
                 double nextScore = cur.score() + edgeScore;
@@ -130,6 +145,12 @@ public final class DijkstraRouter {
                     i++;
                 }
 
+                if (geometry.size() < 2) {
+                    throw new IllegalStateException(
+                            "Ride leg on revision " + meta.revisionId()
+                                    + " must traverse at least one RIDE edge");
+                }
+
                 GeoPoint alightPoint = geometry.get(geometry.size() - 1);
                 if (i < pathEdges.size() && pathEdges.get(i).kind() == EdgeKind.ALIGHT) {
                     i++; // consume zero-cost ALIGHT edge
@@ -147,7 +168,7 @@ public final class DijkstraRouter {
                     totalFare = totalFare.add(meta.fare());
                 }
             } else {
-                i++; // defensive advance
+                throw new IllegalStateException("Unexpected edge kind in path: " + e.kind());
             }
         }
 

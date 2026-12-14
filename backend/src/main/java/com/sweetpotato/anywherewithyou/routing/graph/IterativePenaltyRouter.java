@@ -1,5 +1,6 @@
 package com.sweetpotato.anywherewithyou.routing.graph;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -15,6 +16,7 @@ import com.sweetpotato.anywherewithyou.routing.model.Leg;
 public final class IterativePenaltyRouter {
 
     private static final double PENALTY_MULTIPLIER = 1.8;
+    private static final BigDecimal UNKNOWN_FARE_SORT_KEY = BigDecimal.valueOf(Double.MAX_VALUE);
 
     private final DijkstraRouter dijkstraRouter;
 
@@ -38,7 +40,9 @@ public final class IterativePenaltyRouter {
 
         int maxAttempts = maxResults * 2;
         for (int attempt = 0; attempt < maxAttempts && results.size() < maxResults; attempt++) {
-            Optional<Journey> candidate = dijkstraRouter.findShortest(graph, routeMultipliers);
+            boolean allowDirectWalk = !seenSignatures.contains(List.of());
+            Optional<Journey> candidate = dijkstraRouter.findShortest(
+                    graph, routeMultipliers, allowDirectWalk);
             if (candidate.isEmpty()) {
                 break; // destination unreachable
             }
@@ -50,9 +54,11 @@ public final class IterativePenaltyRouter {
                 results.add(journey);
             }
 
-            // If it's a pure walk (no rides to penalize), no further re-routing is possible
             if (signature.isEmpty()) {
-                break;
+                if (!allowDirectWalk) {
+                    break; // multi-hop pure walk with no transit routes to penalize
+                }
+                continue; // direct walk captured; keep searching for transit alternatives
             }
 
             // Penalize each distinct route used in this journey so the next iteration explores alternatives
@@ -61,8 +67,9 @@ public final class IterativePenaltyRouter {
             }
         }
 
-        // Re-sort by actual physical travel time before returning
-        results.sort(Comparator.comparingDouble(Journey::totalMinutes));
+        // Re-sort by actual physical travel time, breaking ties deterministically by fare
+        results.sort(Comparator.comparingDouble(Journey::totalMinutes)
+                .thenComparing(j -> j.totalFare() != null ? j.totalFare() : UNKNOWN_FARE_SORT_KEY));
         return List.copyOf(results);
     }
 
