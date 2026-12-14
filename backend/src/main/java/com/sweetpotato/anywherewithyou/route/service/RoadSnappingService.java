@@ -30,7 +30,7 @@ public class RoadSnappingService {
 
     private final WebClient.Builder webClientBuilder;
 
-    @Value("${ORS_API_KEY}")
+    @Value("${ORS_API_KEY:}")
     private String orsApiKey;
 
     @Value("${ors.base-url:https://api.heigit.org/openrouteservice}")

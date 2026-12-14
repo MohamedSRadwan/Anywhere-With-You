@@ -431,6 +431,7 @@ class _RouteContributionEditorScreenState
                       onPressed:
                           _isSubmitting ||
                               _isSnapping ||
+                              _isFallback ||
                               _controlPoints.length < 2
                           ? null
                           : _submit,

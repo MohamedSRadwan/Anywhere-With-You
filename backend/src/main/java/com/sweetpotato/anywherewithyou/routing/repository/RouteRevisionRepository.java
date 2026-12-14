@@ -87,4 +87,6 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 	// submissions appear at the top of each status section.
 	Page<RouteRevision> findByAuthorIdAndStatusInOrderByCreatedAtDesc(
 			UUID authorId, Collection<RevisionStatus> statuses, Pageable pageable);
+
+	List<RouteRevision> findByTitleEnAndDescriptionEnContaining(String titleEn, String descriptionMarker);
 }
