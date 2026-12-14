@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.PriorityQueue;
 import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.Edge;
@@ -25,6 +27,13 @@ public final class DijkstraRouter {
     }
 
     public Optional<Journey> findShortest(QueryGraph graph) {
+        return findShortest(graph, Map.of());
+    }
+
+    Optional<Journey> findShortest(QueryGraph graph, Map<Long, Double> routeBoardMultipliers) {
+        Objects.requireNonNull(graph, "graph must not be null");
+        Objects.requireNonNull(routeBoardMultipliers, "routeBoardMultipliers must not be null");
+
         int n = graph.totalNodes();
         double[] dist = new double[n];
         int[] parent = new int[n];
@@ -46,7 +55,15 @@ public final class DijkstraRouter {
             if (cur.nodeId() == t) break;                   // sink settled -> optimal path found
 
             for (Edge edge : graph.edgesFrom(cur.nodeId())) {
-                double nextScore = cur.score() + edge.scoreMinutes();
+                double edgeScore = edge.scoreMinutes();
+
+                if (!routeBoardMultipliers.isEmpty() && edge.kind() == EdgeKind.BOARD) {
+                    RideNode rideNode = (RideNode) graph.base().node(edge.to());
+                    long revId = graph.base().route(rideNode.routeIndex()).revisionId();
+                    edgeScore *= routeBoardMultipliers.getOrDefault(revId, 1.0);
+                }
+
+                double nextScore = cur.score() + edgeScore;
                 if (nextScore < dist[edge.to()]) {
                     dist[edge.to()] = nextScore;
                     parent[edge.to()] = cur.nodeId();

@@ -1,28 +1,44 @@
 package com.sweetpotato.anywherewithyou.routing.graph;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
-
-import java.util.*;
+import com.sweetpotato.anywherewithyou.routing.model.Leg;
 
 public final class IterativePenaltyRouter {
 
     private static final double PENALTY_MULTIPLIER = 1.8;
 
-    private record State(int nodeId, double score) implements Comparable<State> {
-        @Override
-        public int compareTo(State other) {
-            return Double.compare(this.score, other.score);
-        }
+    private final DijkstraRouter dijkstraRouter;
+
+    public IterativePenaltyRouter() {
+        this(new DijkstraRouter());
+    }
+
+    public IterativePenaltyRouter(DijkstraRouter dijkstraRouter) {
+        this.dijkstraRouter = Objects.requireNonNull(dijkstraRouter, "dijkstraRouter must not be null");
     }
 
     public List<Journey> findJourneys(QueryGraph graph, int maxResults) {
+        Objects.requireNonNull(graph, "graph must not be null");
+        if (maxResults <= 0) {
+            return List.of();
+        }
+
         Map<Long, Double> routeMultipliers = new HashMap<>();
         Set<List<Long>> seenSignatures = new HashSet<>();
         List<Journey> results = new ArrayList<>();
 
         int maxAttempts = maxResults * 2;
         for (int attempt = 0; attempt < maxAttempts && results.size() < maxResults; attempt++) {
-            Optional<Journey> candidate = runSingleDijkstra(graph, routeMultipliers);
+            Optional<Journey> candidate = dijkstraRouter.findShortest(graph, routeMultipliers);
             if (candidate.isEmpty()) {
                 break; // destination unreachable
             }
@@ -39,59 +55,24 @@ public final class IterativePenaltyRouter {
                 break;
             }
 
-            // Penalize every route used in this journey so the next iteration avoids them
-            for (Long revId : signature) {
+            // Penalize each distinct route used in this journey so the next iteration explores alternatives
+            for (Long revId : Set.copyOf(signature)) {
                 routeMultipliers.merge(revId, PENALTY_MULTIPLIER, (oldVal, factor) -> oldVal * factor);
             }
         }
 
-        // Re-sort by actual travel time before returning
+        // Re-sort by actual physical travel time before returning
         results.sort(Comparator.comparingDouble(Journey::totalMinutes));
-        return results;
+        return List.copyOf(results);
     }
 
-    private Optional<Journey> runSingleDijkstra(
-            QueryGraph graph, Map<Long, Double> routeMultipliers) {
-        int n = graph.totalNodes();
-        double[] dist = new double[n];
-        int[] parent = new int[n];
-        Edge[] parentEdge = new Edge[n];
-
-        Arrays.fill(dist, Double.POSITIVE_INFINITY);
-        Arrays.fill(parent, -1);
-
-        int s = graph.sourceId();
-        int t = graph.sinkId();
-        dist[s] = 0.0;
-
-        PriorityQueue<State> pq = new PriorityQueue<>();
-        pq.add(new State(s, 0.0));
-
-        while (!pq.isEmpty()) {
-            State cur = pq.poll();
-            if (cur.score() > dist[cur.nodeId()]) continue;
-            if (cur.nodeId() == t) break;
-
-            for (RoutingGraph.Edge edge : graph.edgesFrom(cur.nodeId())) {
-                double edgeScore = edge.scoreMinutes();
-
-                // Apply penalty only when boarding a previously used route
-                if (edge.kind() == RoutingGraph.EdgeKind.BOARD) {
-                    RoutingGraph.RideNode rideNode = (RoutingGraph.RideNode) graph.base().node(edge.to());
-                    long revId = graph.base().route(rideNode.routeIndex()).revisionId();
-                    edgeScore *= routeMultipliers.getOrDefault(revId, 1.0);
-                }
-
-                double nextScore = cur.score() + edgeScore;
-                if (nextScore < dist[edge.to()]) {
-                    dist[edge.to()] = nextScore;
-                    parent[edge.to()] = cur.nodeId();
-                    parentEdge[edge.to()] = edge;
-                    pq.add(new State(edge.to(), nextScore));
-                }
+    private static List<Long> extractSignature(Journey journey) {
+        List<Long> revisionIds = new ArrayList<>();
+        for (Leg leg : journey.legs()) {
+            if (leg instanceof Leg.Ride ride) {
+                revisionIds.add(ride.revisionId());
             }
         }
-
-        return parent[t] == -1 ? Optional.empty() : Optional.of(buildJourney(graph, parent, parentEdge));
+        return List.copyOf(revisionIds);
     }
 }
