@@ -121,6 +121,43 @@
   "suggestRouteTitle": "Suggest a route",
   "suggestRouteTag": "Draw a line",
   "suggestRouteDesc": "Draw a microbus, minivan, or bus route",
+  "routeContributionTitle": "Suggest a route",
+  "routeSnapAction": "Snap route",
+  "routeSnapAgainAction": "Re-snap route",
+  "routeSnapping": "Snapping route…",
+  "routeFallbackWarning": "Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.",
+  "routeGeometryInvalid": "The snapped route needs at least two coordinates. Edit the points and snap again.",
+  "routeDistanceLabel": "Distance",
+  "routeDurationLabel": "Duration",
+  "routeMinutes": "min",
+  "routeVehicleTypeLabel": "Vehicle type",
+  "routeVehicleTypeHint": "Select a vehicle type",
+  "vehicleTypesLoadFailed": "Vehicle types could not be loaded.",
+  "routeTitleEnglish": "Route title (English)",
+  "routeTitleArabic": "Route title (Arabic)",
+  "routeTitleRequired": "Enter a route title in English or Arabic.",
+  "routeDescriptionEnglish": "Description (English, optional)",
+  "routeDescriptionArabic": "Description (Arabic, optional)",
+  "routeFareLabel": "Fare (EGP)",
+  "routeSubmitAction": "Submit route",
+  "routeSubmitting": "Submitting route…",
+  "routeSubmittedTitle": "Route submitted",
+  "routeSubmittedMessage": "Route #{routeId} was submitted for review.",
+  "@routeSubmittedMessage": {
+    "placeholders": {
+      "routeId": {
+        "type": "String"
+      }
+    }
+  },
+  "routeRemoveControlPoint": "Remove control point {index}",
+  "@routeRemoveControlPoint": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "reportProblemTitle": "Report a problem",
   "reportProblemTag": "Flag an issue",
   "reportProblemDesc": "Wrong route, wrong fare, or closed stop",

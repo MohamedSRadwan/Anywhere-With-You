@@ -5,6 +5,7 @@ import 'package:anywhere_with_you/features/contribute/presentation/widgets/contr
 import 'package:anywhere_with_you/features/contribute/presentation/widgets/contribution_status_section.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ContributeScreen extends ConsumerStatefulWidget {
@@ -35,7 +36,7 @@ class _ContributeScreenState extends ConsumerState<ContributeScreen> {
             children: [
               _buildHeader(context, l10n, colors),
               const SizedBox(height: 16),
-              _buildAddContributionButton(l10n, theme),
+              _buildAddContributionButton(context, l10n),
               const SizedBox(height: 20),
               Expanded(
                 child: contributionsAsync.when(
@@ -107,33 +108,28 @@ class _ContributeScreenState extends ConsumerState<ContributeScreen> {
     );
   }
 
-  Widget _buildAddContributionButton(AppLocalizations l10n, ThemeData theme) {
-    return Semantics(
-      button: true,
-      enabled: false,
-      label: l10n.addContributionButton,
-      child: Container(
-        height: 48,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: theme.colorScheme.primary,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.add_rounded, color: Colors.white, size: 20),
-            const SizedBox(width: 8),
-            Text(
-              l10n.addContributionButton,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
+  Widget _buildAddContributionButton(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
+    return SizedBox(
+      height: 48,
+      width: double.infinity,
+      child: FilledButton.icon(
+        onPressed: () async {
+          final routeId = await context.push<String>('/contribute/route');
+          if (!context.mounted || routeId == null) {
+            return;
+          }
+          ref.invalidate(myContributionsProvider);
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(content: Text(l10n.routeSubmittedMessage(routeId))),
+            );
+        },
+        icon: const Icon(Icons.add_rounded),
+        label: Text(l10n.addContributionButton),
       ),
     );
   }

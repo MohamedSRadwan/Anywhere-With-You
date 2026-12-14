@@ -18,8 +18,11 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
+import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
+import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.route.service.ContributionService;
+import com.sweetpotato.anywherewithyou.route.service.RouteSubmissionService;
 
 @ExtendWith(MockitoExtension.class)
 class ContributionControllerTest {
@@ -28,6 +31,9 @@ class ContributionControllerTest {
 
 	@Mock
 	private ContributionService contributionService;
+
+	@Mock
+	private RouteSubmissionService routeSubmissionService;
 
 	@Mock
 	private Authentication authentication;
@@ -61,5 +67,26 @@ class ContributionControllerTest {
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(response.getBody()).isSameAs(contributions);
 		verify(contributionService).getMyContributions(USER_ID, pageable);
+	}
+
+	@Test
+	void submitsRouteAsAuthenticatedUser() {
+		var request = new RouteSubmissionRequest(
+				"Stanley - Raml", null, null, null, "MICROBUS",
+				new java.math.BigDecimal("5.00"), 20,
+				List.of(
+						new LatLngDto(31.2, 29.9),
+						new LatLngDto(31.3, 30.0)));
+		var contribution = new ContributionDTO(
+				"12", "Stanley - Raml", null, "ROUTE",
+				RevisionStatus.UNDER_REVIEW, null,
+				Instant.parse("2026-12-01T10:00:00Z"));
+		when(routeSubmissionService.submit(USER_ID, request)).thenReturn(contribution);
+
+		var response = controller.submitRoute(authentication, request);
+
+		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+		assertThat(response.getBody()).isEqualTo(contribution);
+		verify(routeSubmissionService).submit(USER_ID, request);
 	}
 }

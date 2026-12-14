@@ -397,6 +397,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestRouteDesc => 'Draw a microbus, minivan, or bus route';
 
   @override
+  String get routeContributionTitle => 'Suggest a route';
+
+  @override
+  String get routeSnapAction => 'Snap route';
+
+  @override
+  String get routeSnapAgainAction => 'Re-snap route';
+
+  @override
+  String get routeSnapping => 'Snapping route…';
+
+  @override
+  String get routeFallbackWarning =>
+      'Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.';
+
+  @override
+  String get routeGeometryInvalid =>
+      'The snapped route needs at least two coordinates. Edit the points and snap again.';
+
+  @override
+  String get routeDistanceLabel => 'Distance';
+
+  @override
+  String get routeDurationLabel => 'Duration';
+
+  @override
+  String get routeMinutes => 'min';
+
+  @override
+  String get routeVehicleTypeLabel => 'Vehicle type';
+
+  @override
+  String get routeVehicleTypeHint => 'Select a vehicle type';
+
+  @override
+  String get vehicleTypesLoadFailed => 'Vehicle types could not be loaded.';
+
+  @override
+  String get routeTitleEnglish => 'Route title (English)';
+
+  @override
+  String get routeTitleArabic => 'Route title (Arabic)';
+
+  @override
+  String get routeTitleRequired => 'Enter a route title in English or Arabic.';
+
+  @override
+  String get routeDescriptionEnglish => 'Description (English, optional)';
+
+  @override
+  String get routeDescriptionArabic => 'Description (Arabic, optional)';
+
+  @override
+  String get routeFareLabel => 'Fare (EGP)';
+
+  @override
+  String get routeSubmitAction => 'Submit route';
+
+  @override
+  String get routeSubmitting => 'Submitting route…';
+
+  @override
+  String get routeSubmittedTitle => 'Route submitted';
+
+  @override
+  String routeSubmittedMessage(String routeId) {
+    return 'Route #$routeId was submitted for review.';
+  }
+
+  @override
+  String routeRemoveControlPoint(int index) {
+    return 'Remove control point $index';
+  }
+
+  @override
   String get reportProblemTitle => 'Report a problem';
 
   @override

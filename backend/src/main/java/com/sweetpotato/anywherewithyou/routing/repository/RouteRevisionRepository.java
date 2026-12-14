@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Long> {
 
@@ -87,4 +88,12 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 	// submissions appear at the top of each status section.
 	Page<RouteRevision> findByAuthorIdAndStatusInOrderByCreatedAtDesc(
 			UUID authorId, Collection<RevisionStatus> statuses, Pageable pageable);
+
+	List<RouteRevision> findByTitleEnAndDescriptionEnContaining(String titleEn, String descriptionMarker);
+
+	boolean existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleEnIgnoreCase(
+			VehicleType vehicleType, Collection<RevisionStatus> statuses, String titleEn);
+
+	boolean existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleAr(
+			VehicleType vehicleType, Collection<RevisionStatus> statuses, String titleAr);
 }

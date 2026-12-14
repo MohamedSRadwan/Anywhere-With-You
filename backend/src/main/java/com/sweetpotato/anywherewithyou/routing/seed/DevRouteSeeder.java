@@ -1,6 +1,7 @@
 package com.sweetpotato.anywherewithyou.routing.seed;
 
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -20,6 +21,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
+import com.sweetpotato.anywherewithyou.route.exception.RoadSnappingUnavailableException;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -29,6 +31,9 @@ import com.sweetpotato.anywherewithyou.routing.repository.RouteRevisionRepositor
 import com.sweetpotato.anywherewithyou.routing.repository.VehicleTypeRepository;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedRoute;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.State;
+import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
+import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
+import com.sweetpotato.anywherewithyou.route.service.RoadSnappingService;
 
 /**
  * Fills the database with real Alexandria lines and a few synthetic test fixtures, so the journey
@@ -65,16 +70,18 @@ public class DevRouteSeeder implements ApplicationRunner {
 	private final VehicleTypeRepository vehicleTypeRepository;
 	private final JdbcTemplate jdbc;
 	private final TransactionTemplate transaction;
+	private final RoadSnappingService roadSnappingService;
 	private final String configuredAuthorId;
 
 	public DevRouteSeeder(RouteRepository routeRepository, RouteRevisionRepository revisionRepository,
 			VehicleTypeRepository vehicleTypeRepository, JdbcTemplate jdbc, TransactionTemplate transaction,
-			@Value("${waslny.seed.author-id:}") String configuredAuthorId) {
+			RoadSnappingService roadSnappingService, @Value("${waslny.seed.author-id:}") String configuredAuthorId) {
 		this.routeRepository = routeRepository;
 		this.revisionRepository = revisionRepository;
 		this.vehicleTypeRepository = vehicleTypeRepository;
 		this.jdbc = jdbc;
 		this.transaction = transaction;
+		this.roadSnappingService = roadSnappingService;
 		this.configuredAuthorId = configuredAuthorId;
 	}
 
@@ -102,9 +109,14 @@ public class DevRouteSeeder implements ApplicationRunner {
 
 		int created = 0;
 		int skipped = 0;
+		int updated = 0;
+		Map<String, LineString> snappedPaths = new HashMap<>();
 
 		for (SeedRoute seed : SeedRoutes.all()) {
 			if (existingTitles.contains(seed.titleEn())) {
+				if (isPlaceRoute(seed)) {
+					updated += updateLegacyPath(seed, snappedPaths);
+				}
 				skipped++;
 				continue;
 			}
@@ -114,11 +126,17 @@ public class DevRouteSeeder implements ApplicationRunner {
 				throw new IllegalStateException("Unknown vehicle code in seed data: " + seed.vehicleCode());
 			}
 
-			insert(seed, author, vehicleType);
+			LineString path = routePath(seed, snappedPaths);
+			if (path == null) {
+				log.warn("Skipping seed route '{}' because ORS road snapping returned a fallback", seed.titleEn());
+				continue;
+			}
+
+			insert(seed, author, vehicleType, path);
 			created++;
 		}
 
-		log.info("Dev route seeding done: {} created, {} already there.", created, skipped);
+		log.info("Dev route seeding done: {} created, {} updated, {} already there.", created, updated, skipped);
 		log.info("Try: GET /journeys?originLat=31.201459&originLon=29.901005&destLat=31.248617&destLon=29.969745"
 				+ "  (Raml Station to Victoria)");
 	}
@@ -147,7 +165,62 @@ public class DevRouteSeeder implements ApplicationRunner {
 		return byCode;
 	}
 
-	private void insert(SeedRoute seed, UUID author, VehicleType vehicleType) {
+	private int updateLegacyPath(SeedRoute seed, Map<String, LineString> snappedPaths) {
+		List<RouteRevision> legacyRevisions = revisionRepository.findByTitleEnAndDescriptionEnContaining(
+				seed.titleEn(), SeedRoutes.LEGACY_STRAIGHT_PATH_MARKER);
+		int updated = 0;
+		for (RouteRevision revision : legacyRevisions) {
+			Route route = revision.getRoute();
+			if (route.getCurrentRevision() == null || !route.getCurrentRevision().getId().equals(revision.getId())) {
+				continue;
+			}
+
+			LineString path = routePath(seed, snappedPaths);
+			if (path == null) {
+				log.warn("Keeping existing geometry for seed route '{}' because ORS road snapping returned a fallback",
+						seed.titleEn());
+				continue;
+			}
+
+			revision.setPath(path);
+			revision.setDescriptionEn(seed.descriptionEn());
+			revision.setDescriptionAr(seed.descriptionAr());
+			revisionRepository.save(revision);
+			updated++;
+		}
+		return updated;
+	}
+
+	private LineString routePath(SeedRoute seed, Map<String, LineString> snappedPaths) {
+		if (!isPlaceRoute(seed)) {
+			return toLineString(seed.waypoints());
+		}
+
+		String key = Arrays.deepToString(seed.waypoints());
+		if (snappedPaths.containsKey(key)) {
+			return snappedPaths.get(key);
+		}
+
+		try {
+			SnapResult result = roadSnappingService.snapToRoads(
+					Arrays.stream(seed.waypoints())
+							.map(point -> new LatLngDto(point[0], point[1]))
+							.toList());
+			LineString path = result.isFallback() ? null : result.path();
+			snappedPaths.put(key, path);
+			return path;
+		} catch (RoadSnappingUnavailableException e) {
+			log.warn("ORS road snapping unavailable for seed route '{}': {}", seed.titleEn(), e.getMessage());
+			snappedPaths.put(key, null);
+			return null;
+		}
+	}
+
+	private boolean isPlaceRoute(SeedRoute seed) {
+		return !seed.titleEn().startsWith(SeedRoutes.TEST_PREFIX);
+	}
+
+	private void insert(SeedRoute seed, UUID author, VehicleType vehicleType, LineString path) {
 		Instant now = Instant.now();
 		boolean underReview = seed.state() == State.UNDER_REVIEW;
 
@@ -159,7 +232,7 @@ public class DevRouteSeeder implements ApplicationRunner {
 		RouteRevision revision = revisionRepository.save(RouteRevision.builder().route(route).revision(1)
 				.authorId(author).titleEn(seed.titleEn()).titleAr(seed.titleAr()).descriptionEn(seed.descriptionEn())
 				.descriptionAr(seed.descriptionAr()).vehicleType(vehicleType).fare(seed.fare())
-				.durationMin(seed.durationMin()).path(toLineString(seed.waypoints()))
+				.durationMin(seed.durationMin()).path(path)
 				.status(underReview ? RevisionStatus.UNDER_REVIEW : RevisionStatus.APPROVED).submittedAt(now)
 				.reviewedAt(underReview ? null : now).reviewerId(underReview ? null : author).build());
 

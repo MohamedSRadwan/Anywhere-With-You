@@ -824,6 +824,144 @@ abstract class AppLocalizations {
   /// **'Draw a microbus, minivan, or bus route'**
   String get suggestRouteDesc;
 
+  /// No description provided for @routeContributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a route'**
+  String get routeContributionTitle;
+
+  /// No description provided for @routeSnapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap route'**
+  String get routeSnapAction;
+
+  /// No description provided for @routeSnapAgainAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-snap route'**
+  String get routeSnapAgainAction;
+
+  /// No description provided for @routeSnapping.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapping route…'**
+  String get routeSnapping;
+
+  /// No description provided for @routeFallbackWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.'**
+  String get routeFallbackWarning;
+
+  /// No description provided for @routeGeometryInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The snapped route needs at least two coordinates. Edit the points and snap again.'**
+  String get routeGeometryInvalid;
+
+  /// No description provided for @routeDistanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get routeDistanceLabel;
+
+  /// No description provided for @routeDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get routeDurationLabel;
+
+  /// No description provided for @routeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get routeMinutes;
+
+  /// No description provided for @routeVehicleTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle type'**
+  String get routeVehicleTypeLabel;
+
+  /// No description provided for @routeVehicleTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a vehicle type'**
+  String get routeVehicleTypeHint;
+
+  /// No description provided for @vehicleTypesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle types could not be loaded.'**
+  String get vehicleTypesLoadFailed;
+
+  /// No description provided for @routeTitleEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Route title (English)'**
+  String get routeTitleEnglish;
+
+  /// No description provided for @routeTitleArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Route title (Arabic)'**
+  String get routeTitleArabic;
+
+  /// No description provided for @routeTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a route title in English or Arabic.'**
+  String get routeTitleRequired;
+
+  /// No description provided for @routeDescriptionEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (English, optional)'**
+  String get routeDescriptionEnglish;
+
+  /// No description provided for @routeDescriptionArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Arabic, optional)'**
+  String get routeDescriptionArabic;
+
+  /// No description provided for @routeFareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare (EGP)'**
+  String get routeFareLabel;
+
+  /// No description provided for @routeSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit route'**
+  String get routeSubmitAction;
+
+  /// No description provided for @routeSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting route…'**
+  String get routeSubmitting;
+
+  /// No description provided for @routeSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route submitted'**
+  String get routeSubmittedTitle;
+
+  /// No description provided for @routeSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Route #{routeId} was submitted for review.'**
+  String routeSubmittedMessage(String routeId);
+
+  /// No description provided for @routeRemoveControlPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove control point {index}'**
+  String routeRemoveControlPoint(int index);
+
   /// No description provided for @reportProblemTitle.
   ///
   /// In en, this message translates to:

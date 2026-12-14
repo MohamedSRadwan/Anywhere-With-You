@@ -24,8 +24,8 @@ import java.util.List;
  * <li>Coordinates are the Wikipedia coordinates of each place. They are centers of
  * neighbourhoods and stations, not exact boarding spots. Sidi Bishr's is the neighbourhood
  * center, so it may sit further east than the Sidi Bishr tram station.</li>
- * <li>A path is straight segments between those places, not the street. Expect it to be off by up
- * to a few hundred metres. Replace it with traced geometry when you have it.</li>
+ * <li>The seeder asks OpenRouteService for road-following geometry through these approximate
+ * waypoints. The places are neighborhood and station centers, not exact boarding spots.</li>
  * <li>{@code durationMin} is an estimate: path length at 20 km/h (25 km/h for Abu Qir - Victoria).
  * Nobody published a real one.</li>
  * <li>Masrawy says "minibus" and "microbus". The minibus is stored as BUS.</li>
@@ -74,8 +74,9 @@ public final class SeedRoutes {
 
 	private static final String SRC_MASRAWY = "Source: Masrawy, 14 Sep 2026 (replacement lines while the Raml tram is closed).";
 	private static final String SRC_TARIFF = "Source: Alexandria Governorate passenger tariff, March 2026.";
-	private static final String CAVEAT = " Path is straight segments between known places, and the duration is an estimate. Dev seed data.";
-	private static final String CAVEAT_AR = " المسار تقريبي والمدة تقديرية. بيانات تجريبية للتطوير.";
+	static final String LEGACY_STRAIGHT_PATH_MARKER = "Path is straight segments between known places";
+	private static final String CAVEAT = " Path snapped to the road network with OpenRouteService. Duration is an estimate. Dev seed data.";
+	private static final String CAVEAT_AR = " تم مطابقة المسار مع شبكة الطرق عبر OpenRouteService، والمدة تقديرية. بيانات تجريبية للتطوير.";
 
 	private SeedRoutes() {
 	}
