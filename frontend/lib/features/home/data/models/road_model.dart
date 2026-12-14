@@ -1,5 +1,5 @@
-import 'package:frontend/features/home/domain/entities/geo_point.dart';
-import 'package:frontend/features/home/domain/entities/road.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/road.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'road_model.freezed.dart';
@@ -7,7 +7,8 @@ part 'road_model.freezed.dart';
 @freezed
 class const RoadModel({
   required final int id,
-  required final String? name,
+  required final String? nameEn,
+  required final String? nameAr,
   required final List<GeoPoint> points,
   required final RoadType type,
 }) with _$RoadModel {
@@ -61,9 +62,14 @@ class const RoadModel({
       throw const FormatException('Missing "properties" object property');
     }
 
-    final name = properties['name'];
-    if (name is! String?) {
-      throw const FormatException('Name must be a string');
+    final nameEn = properties['nameEn'];
+    if (nameEn is! String?) {
+      throw const FormatException('English name must be a string');
+    }
+
+    final nameAr = properties['nameAr'];
+    if (nameAr is! String?) {
+      throw const FormatException('Arabic name must be a string');
     }
 
     final type = properties['type'];
@@ -73,7 +79,8 @@ class const RoadModel({
 
     return RoadModel(
       id: id.toInt(),
-      name: name,
+      nameEn: nameEn,
+      nameAr: nameAr,
       type: _toRoadType(type),
       points: [for (final coordinate in coordinates) _toGeoPoint(coordinate)],
     );
@@ -107,5 +114,6 @@ class const RoadModel({
     );
   }
 
-  Road toEntity() => Road(id: id, name: name, type: type, points: points);
+  Road toEntity() =>
+      Road(id: id, nameEn: nameEn, nameAr: nameAr, type: type, points: points);
 }

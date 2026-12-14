@@ -1,4 +1,4 @@
-import 'package:frontend/features/home/domain/entities/tile_coordinate.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'visible_tiles.freezed.dart';

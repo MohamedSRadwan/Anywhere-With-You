@@ -3,8 +3,8 @@ import 'package:dio/dio.dart';
 import 'dart:developer' as developer;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/API/api_client.dart';
-import 'package:frontend/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/api/api_client.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 
 import 'auth_response.dart';
 
@@ -31,6 +31,12 @@ class AuthRepository {
       await _saveAuthResponse(response);
     } on DioException catch (error) {
       _logRequestFailure('SignIn', error);
+      if (_isDeactivatedError(
+        error.response?.statusCode,
+        error.response?.data,
+      )) {
+        throw const AccountDeactivatedFailure();
+      }
       throw const AuthFailure();
     }
   }
@@ -124,8 +130,21 @@ class AuthRepository {
       error: error,
     );
   }
+
+  bool _isDeactivatedError(int? statusCode, dynamic data) {
+    if (statusCode == 403) return true;
+    if (data is Map) {
+      final code = data['code']?.toString().toUpperCase();
+      if (code == 'ACCOUNT_DEACTIVATED') return true;
+    }
+    return false;
+  }
 }
 
 class AuthFailure implements Exception {
   const AuthFailure();
+}
+
+class AccountDeactivatedFailure extends AuthFailure {
+  const AccountDeactivatedFailure();
 }

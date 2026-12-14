@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:frontend/features/login/model/auth_response.dart';
+import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 
 final authStorageProvider = Provider<AuthStorage>((ref) => AuthStorage());
 
@@ -12,7 +12,7 @@ final storedAuthDataProvider = FutureProvider<StoredAuthData?>((ref) {
 
 class AuthStorage {
   AuthStorage({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   static const _authDataKey = 'auth_data';
   static const _accessTokenKey = 'access_token';
@@ -43,10 +43,7 @@ class AuthStorage {
         role: authResponse.role,
       ),
     );
-    await _storage.write(
-      key: _accessTokenKey,
-      value: authResponse.accessToken,
-    );
+    await _storage.write(key: _accessTokenKey, value: authResponse.accessToken);
     await _storage.write(
       key: _refreshTokenKey,
       value: authResponse.refreshToken,

@@ -1,12 +1,20 @@
-import 'package:frontend/features/home/presentation/screens/home_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/contribute_screen.dart';
+import 'package:anywhere_with_you/features/contribute/presentation/route_contribution_editor_screen.dart';
+import 'package:anywhere_with_you/features/home/presentation/screens/home_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:frontend/core/routing/app_shell.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
-import 'package:frontend/features/profilepage/profile_page.dart';
-import 'package:frontend/features/login/view/login_page.dart';
-import 'package:frontend/features/login/view/signup_page.dart';
-import 'package:frontend/features/settingspage/settings_page.dart';
+import 'package:anywhere_with_you/core/routing/app_shell.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
+import 'package:anywhere_with_you/features/admin/presentation/screens/admin_dashboard_screen.dart';
+import 'package:anywhere_with_you/features/admin/presentation/screens/manage_users_screen.dart';
+import 'package:anywhere_with_you/features/suggestion/suggestion_page.dart';
+import 'package:anywhere_with_you/features/profilepage/profile_page.dart';
+import 'package:anywhere_with_you/features/login/view/login_page.dart';
+import 'package:anywhere_with_you/features/login/view/signup_page.dart';
+import 'package:anywhere_with_you/features/settingspage/settings_page.dart';
+import 'package:anywhere_with_you/features/journey/presentation/journey_route.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/startup',
@@ -18,6 +26,41 @@ final GoRouter appRouter = GoRouter(
       path: '/settings',
       builder: (context, state) => const SettingsPage(),
     ),
+    GoRoute(
+      path: '/admin',
+      redirect: (context, state) {
+        final isStaff = ProviderScope.containerOf(context)
+            .read(isStaffProvider);
+        return isStaff ? null : '/home';
+      },
+      builder: (context, state) => const AdminDashboardScreen(),
+    ),
+    GoRoute(
+      path: '/admin/users',
+      redirect: (context, state) {
+        final isStaff = ProviderScope.containerOf(context)
+            .read(isStaffProvider);
+        return isStaff ? null : '/home';
+      },
+      builder: (context, state) => const ManageUsersScreen(),
+    ),
+    GoRoute(
+      path: '/contribute/route',
+      builder: (context, state) => const RouteContributionEditorScreen(),
+    ),
+    GoRoute(
+          path: journeyRoutePath, // '/journeys'
+          builder: journeyRouteBuilder,
+        ),
+    GoRoute(
+          path: '/admin/suggestions',
+          redirect: (context, state) {
+            final isStaff = ProviderScope.containerOf(context)
+                .read(isStaffProvider);
+            return isStaff ? null : '/home';
+          },
+          builder: (context, state) => const SuggestionPage(),
+        ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return AppShell(navigationShell: navigationShell);
@@ -35,14 +78,11 @@ final GoRouter appRouter = GoRouter(
         ),
 
         // Contribute branch
-        // I feel that we don't need a contribute page, and it can be moved to profile
-        // Maybe a better page would be favourite locations
         StatefulShellBranch(
           routes: [
             GoRoute(
               path: '/contribute',
-              builder: (context, state) =>
-                  const _PlaceholderPage(title: 'Contribute'),
+              builder: (context, state) => const ContributeScreen(),
             ),
           ],
         ),
@@ -60,18 +100,6 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
-
-// Temporary pages until the actual screens are ready.
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text(title)));
-  }
-}
 
 class AppRouterHost extends StatelessWidget {
   const AppRouterHost({super.key});

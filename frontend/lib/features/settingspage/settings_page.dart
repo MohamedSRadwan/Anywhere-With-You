@@ -1,17 +1,26 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'dart:developer' as developer;
+
 import 'widgets/language_card.dart';
 import 'widgets/logout_button.dart';
 import 'widgets/made_in_card.dart';
 import 'widgets/settings_header.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'widgets/settings_options_card.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/themes/theme_provider.dart';
-import 'package:frontend/core/services/app_preferences.dart';
-import 'package:frontend/core/startup/startup_gate.dart';
-import 'package:frontend/features/login/model/auth_repository.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/themes/theme_provider.dart';
+import 'package:anywhere_with_you/core/services/app_preferences.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/startup/startup_gate.dart';
+import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
+import 'package:anywhere_with_you/features/admin/presentation/providers/manage_users_provider.dart';
+import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/features/profilepage/presentation/user_profile_provider.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
@@ -38,9 +47,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   }
 
   void _onDarkModeChanged(bool value) {
-    ref.read(themeModeProvider.notifier).setThemeMode(value
-        ? ThemeMode.dark
-        : ThemeMode.light);
+    ref
+        .read(themeModeProvider.notifier)
+        .setThemeMode(value ? ThemeMode.dark : ThemeMode.light);
   }
 
   void _onNotificationsChanged(bool value) {
@@ -61,6 +70,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       }
     } finally {
       ref.invalidate(startupDestinationProvider);
+      ref.invalidate(storedAuthDataProvider);
+      ref.invalidate(userProfileProvider);
+      ref.invalidate(adminDashboardProvider);
+      ref.invalidate(manageUsersProvider);
       if (mounted) {
         context.go('/login');
       }
@@ -71,7 +84,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final themeMode = ref.watch(themeModeProvider);
-    final locale = ref.watch(localeProvider);
+    final isStaff = ref.watch(isStaffProvider);
+    final locale = ref.watch(localeProvider) ?? Localizations.localeOf(context);
+    final isDarkMode =
+        themeMode == ThemeMode.dark ||
+        (themeMode == ThemeMode.system &&
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark);
 
     return Directionality(
       textDirection: locale.languageCode == 'ar'
@@ -97,11 +115,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 ),
                 const SizedBox(height: 16),
                 SettingsOptionsCard(
-                  isDarkMode: themeMode == ThemeMode.dark,
+                  isDarkMode: isDarkMode,
                   notificationsEnabled: _notificationsEnabled,
                   version: 'v1.0',
                   onDarkModeChanged: _onDarkModeChanged,
                   onNotificationsChanged: _onNotificationsChanged,
+                  showAdminPanel: isStaff,
+                  onAdminPanelTap: () => context.push('/admin'),
                 ),
                 const SizedBox(height: 16),
                 MadeInCard(

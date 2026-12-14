@@ -5,18 +5,19 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/errors/failure.dart';
-import 'package:frontend/core/errors/failure_messages.dart';
-import 'package:frontend/features/home/domain/entities/geo_bounds.dart';
-import 'package:frontend/features/home/domain/errors/location_failure.dart';
-import 'package:frontend/features/home/presentation/location_failure_messages.dart';
-import 'package:frontend/features/home/presentation/providers/location_providers.dart';
-import 'package:frontend/features/home/presentation/providers/roads_providers.dart';
-import 'package:frontend/features/home/presentation/states/map_viewport.dart';
-import 'package:frontend/features/home/presentation/widgets/current_location_layer.dart';
-import 'package:frontend/features/home/presentation/widgets/locate_me_button.dart';
-import 'package:frontend/features/home/presentation/widgets/roads_layer.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/errors/failure.dart';
+import 'package:anywhere_with_you/core/errors/failure_messages.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
+import 'package:anywhere_with_you/features/home/domain/errors/location_failure.dart';
+import 'package:anywhere_with_you/features/home/presentation/location_failure_messages.dart';
+import 'package:anywhere_with_you/features/home/presentation/providers/location_providers.dart';
+import 'package:anywhere_with_you/features/home/presentation/providers/roads_providers.dart';
+import 'package:anywhere_with_you/features/home/presentation/states/map_viewport.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/current_location_layer.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/locate_me_button.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/roads_layer.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/routes_layer.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -167,6 +168,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: Stack(
@@ -190,11 +192,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
               ),
               const RoadsLayer(),
+              const RoutesLayer(),
               const CurrentLocationLayer(),
               RichAttributionWidget(
                 attributions: [
                   TextSourceAttribution(
-                    'OpenStreetMap contributors',
+                    l10n.osmContributors,
                     onTap: () => launchUrl(
                       Uri.parse('https://openstreetmap.org/copyright'),
                     ),

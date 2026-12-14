@@ -3,26 +3,50 @@
   "appTitle": "Anywhere With You",
   "brandName": "Anywhere With You",
   "welcomeBack": "Welcome back",
-  "createYourAccount": "Create your account",
+  "createYourAccount": "Create an account",
   "signInSubtitle": "Sign in to continue your journey",
-  "signUpSubtitle": "Join Anywhere With You and help make journeys easier",
+  "signUpSubtitle": "Sign up to start navigating Alexandria",
   "email": "Email",
+  "emailHint": "name@email.com",
   "createNewAccount": "Create a new account",
+  "dontHaveAccount": "Don't have an account?",
   "alreadyHaveAccount": "Already have an account?",
   "onboardingTitle": "Welcome to Anywhere With You",
   "onboardingPartOne": "Discover easier ways to move around your city.",
   "onboardingPartTwo": "Find useful routes shared by your community.",
   "onboardingPartThree": "Plan your journey with confidence.",
-  "getStarted": "Get started",
+  "skip": "Skip",
+  "whereTo": "Where to?",
+  "microbus": "Microbus",
+  "microbusGesture": "Stand by the road and raise your hand",
+  "minivan": "Minivan",
+  "minivanGesture": "Wave with one finger",
+  "bus": "Bus",
+  "busGesture": "Signal the driver from afar",
+  "egpCurrency": "EGP",
+  "routesAddedBadge": "120+ routes added by users",
+  "onboardingSlide1Title": "Know your way anywhere",
+  "onboardingSlide1Tag": "Find any trip",
+  "onboardingSlide1Body": "Tell us where you're going, and we'll tell you what to take — microbus, minivan, or bus.",
+  "onboardingSlide2Title": "Know the fare & how to flag it",
+  "onboardingSlide2Tag": "Fares & hand signals",
+  "onboardingSlide2Body": "The fare for every ride, plus hand-gesture photos drivers understand.",
+  "onboardingSlide3Title": "Help us build the map",
+  "onboardingSlide3Tag": "Community-powered routes",
+  "onboardingSlide3Body": "Routes are added by people like you. Share a route you know and help others.",
+  "getStarted": "Get Started",
   "next": "Next",
   "retry": "Retry",
-  "signIn": "Sign in",
-  "signUp": "Sign up",
+  "signIn": "Sign In",
+  "signUp": "Sign Up",
   "username": "Username",
+  "usernameHint": "Enter your username",
   "password": "Password",
+  "passwordHint": "••••••••",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
   "forgotPassword": "Forgot password?",
+  "comingSoon": "Coming soon",
   "createAccount": "Create account",
   "or": "or",
   "continueWithGoogle": "Continue with Google",
@@ -39,6 +63,9 @@
   "profile": "Profile",
   "settings": "Settings",
   "language": "Language",
+  "languageAltLabel": "اللغة",
+  "arabicLanguageName": "العربية",
+  "englishLanguageName": "English",
   "darkMode": "Dark mode",
   "notifications": "Notifications",
   "aboutApp": "About the app",
@@ -47,8 +74,22 @@
   "profileTitle": "My profile",
   "favoritePlaces": "Favorite places",
   "addPlace": "Add place",
+  "favoritePlaceName": "Place name",
+  "favoritePlaceNameRequired": "Enter a place name.",
+  "favoritePlaceLatitude": "Latitude",
+  "favoritePlaceLatitudeRequired": "Enter a latitude.",
+  "favoritePlaceLatitudeInvalid": "Enter a latitude between -90 and 90.",
+  "favoritePlaceLongitude": "Longitude",
+  "favoritePlaceLongitudeRequired": "Enter a longitude.",
+  "favoritePlaceLongitudeInvalid": "Enter a longitude between -180 and 180.",
+  "favoritePlaceType": "Place type",
+  "favoritePlaceWork": "Work",
+  "favoritePlaceOther": "Other",
+  "editFavoritePlace": "Edit favorite place",
+  "favoritePlacesLoadFailed": "Couldn't load favorite places.",
+  "favoritePlacesUpdateFailed": "Couldn't update favorite places. Please try again.",
   "madeInAlexandria": "Made in Alexandria by",
-  "csedCredit": "CSED 28 team · Faculty of Engineering",
+  "csedCredit": "A team from CSED 28 · Faculty of Engineering",
   "editProfile": "Edit profile",
   "save": "Save",
   "cancel": "Cancel",
@@ -73,5 +114,423 @@
   "locationTimeout": "Finding your location took too long. Please try again.",
   "locationUnavailable": "Your location could not be found. Please try again.",
   "locationOutsideArea": "You are outside the area covered by the map.",
-  "openSettings": "Settings"
+  "openSettings": "Settings",
+  "osmContributors": "OpenStreetMap contributors",
+  "contributeTitle": "Contribute to the map",
+  "contributeSubtitle": "Every detail you add helps people reach their destination faster.",
+  "suggestRouteTitle": "Suggest a route",
+  "suggestRouteTag": "Draw a line",
+  "suggestRouteDesc": "Draw a microbus, minivan, or bus route",
+  "routeContributionTitle": "Suggest a route",
+  "routeSnapAction": "Snap route",
+  "routeSnapAgainAction": "Re-snap route",
+  "routeSnapping": "Snapping route…",
+  "routeFallbackWarning": "Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.",
+  "routeGeometryInvalid": "The snapped route needs at least two coordinates. Edit the points and snap again.",
+  "routeDistanceLabel": "Distance",
+  "routeDurationLabel": "Duration",
+  "routeMinutes": "min",
+  "routeVehicleTypeLabel": "Vehicle type",
+  "routeVehicleTypeHint": "Select a vehicle type",
+  "vehicleTypesLoadFailed": "Vehicle types could not be loaded.",
+  "routeTitleEnglish": "Route title (English)",
+  "routeTitleArabic": "Route title (Arabic)",
+  "routeTitleRequired": "Enter a route title in English or Arabic.",
+  "routeDescriptionEnglish": "Description (English, optional)",
+  "routeDescriptionArabic": "Description (Arabic, optional)",
+  "routeFareLabel": "Fare (EGP)",
+  "routeSubmitAction": "Submit route",
+  "routeSubmitting": "Submitting route…",
+  "routeSubmittedTitle": "Route submitted",
+  "routeSubmittedMessage": "Route #{routeId} was submitted for review.",
+  "@routeSubmittedMessage": {
+    "placeholders": {
+      "routeId": {
+        "type": "String"
+      }
+    }
+  },
+  "routeRemoveControlPoint": "Remove control point {index}",
+  "@routeRemoveControlPoint": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "reportProblemTitle": "Report a problem",
+  "reportProblemTag": "Flag an issue",
+  "reportProblemDesc": "Wrong route, wrong fare, or closed stop",
+  "suggestFareTitle": "Suggest a fare change",
+  "suggestFareTag": "Update fare",
+  "suggestFareDesc": "Did the fare change? Let us know",
+  "suggestTerminalTitle": "Suggest a terminal",
+  "suggestTerminalTag": "Add a station",
+  "suggestTerminalDesc": "Microbus, minivan, or tuk-tuk terminal",
+  "communityThanksBanner": "Thanks to {count} contributors who helped build the map",
+  "@communityThanksBanner": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "myContributionsTitle": "My Contributions",
+  "contributionsCount": "{count} contributions",
+  "@contributionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pageOfTotal": "Page {current} / {total}",
+  "@pageOfTotal": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statusUnderReview": "Under review",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "showContributionGuide": "Contribution guide",
+  "addContributionButton": "Add contribution",
+  "closeContributionGuide": "Close contribution guide",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "noContributionsForStatus": "No contributions yet",
+  "daysAgo": "{count} days ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "{count}d ago",
+  "@daysAgoShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "justNow": "Just now",
+  "suggestNewRouteTitle": "Suggest a new route",
+  "tabDrawRoute": "Draw route",
+  "tabSuggestTerminal": "Suggest terminal",
+  "stepVehicleType": "1. Vehicle Type",
+  "vehicleMicrobus": "Microbus",
+  "vehicleMinivan": "Minivan",
+  "vehicleBus": "Bus",
+  "stepDrawRouteOnMap": "2. Draw the route on the map",
+  "tapMapToAddPoint": "Tap the map to add a point",
+  "mapPointsLabel": "Points",
+  "mapApproxDistanceLabel": "Approx. distance",
+  "unitKm": "km",
+  "actionUndo": "Undo",
+  "actionReverse": "Reverse",
+  "actionClear": "Clear",
+  "stepRouteDetails": "3. Route Details",
+  "routeNameLabel": "Route name",
+  "routeNameHint": "e.g., Smouha – Mansheya",
+  "mainRoadLabel": "Main road",
+  "mainRoadHint": "e.g., El Horreya Rd",
+  "fareEgpLabel": "Fare (EGP)",
+  "howToFlagLabel": "How do you flag this {vehicle}? (Optional)",
+  "@howToFlagLabel": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "howToFlagHint": "Describe in text or with an emoji",
+  "uploadHandGesturePhoto": "Upload hand-gesture photo",
+  "notesPeakHoursLabel": "Notes / Peak hours (Optional)",
+  "notesPeakHoursHint": "e.g., Available 24 hours",
+  "saveRouteButton": "Save Route",
+  "suggestTerminalHeader": "Suggest a terminal",
+  "stepTerminalType": "1. Terminal Type",
+  "terminalMicrobusStop": "Microbus stop",
+  "terminalMinivanStop": "Minivan stop",
+  "terminalTuktukStop": "Tuk-tuk stop",
+  "stepPinTerminalOnMap": "2. Pin the terminal on the map",
+  "tapMapToPlaceTerminal": "Tap the map to place the terminal",
+  "locationLabel": "Location",
+  "locationNotSelected": "Not selected yet",
+  "stepTerminalDetails": "3. Terminal Details",
+  "terminalNameLabel": "Terminal name",
+  "terminalNameHint": "e.g., Mansheya Terminal / Sidi Gaber",
+  "terminalNotesRoutesLabel": "Notes / Routes (Optional)",
+  "terminalNotesRoutesHint": "e.g., Routes to Agami and Mandara depart here",
+  "saveTerminalButton": "Save Terminal",
+  "chooseReasonLabel": "Choose reason",
+  "reasonWrongRoute": "Wrong route",
+  "reasonWrongFare": "Wrong fare",
+  "reasonClosedTerminal": "Closed terminal",
+  "reasonOther": "Other",
+  "noteLabel": "Note",
+  "problemDetailsHint": "Write problem details...",
+  "submitReportButton": "Submit Report",
+  "routeOrRoadLabel": "Route or road name",
+  "routeOrRoadHint": "e.g., El Horreya Rd – Smouha",
+  "newFareEgpLabel": "New fare (EGP)",
+  "optionalNoteLabel": "Note (Optional)",
+  "optionalNoteHint": "Add any extra details...",
+  "submitFareChangeButton": "Submit Fare Change",
+  "thankYouTitle": "Thank you!",
+  "thankYouTag": "Thanks! Our team will review it.",
+  "thankYouDesc": "Our team will review your contribution soon, and it will appear on the map after approval.",
+  "addAnotherContributionButton": "Add another contribution",
+  "backToHomeButton": "Back to Home",
+  "validationMinRoutePoints": "Draw at least 2 points on the map",
+  "validationPinTerminalRequired": "Pin the terminal location on the map first",
+  "validationRequiredField": "This field is required",
+  "validationValidFare": "Enter a valid fare greater than 0",
+  "validationMinProblemDetails": "Please enter at least 5 characters",
+  "photoAttached": "Photo attached",
+  "removePhoto": "Remove photo",
+  "adminPanelTitle": "Admin panel",
+  "staffBadge": "Staff",
+  "communityOverviewSubtitle": "Community overview",
+  "totalUsersLabel": "Total users",
+  "activePercentageLabel": "{percent}% Active",
+  "@activePercentageLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "statusActive": "Active",
+  "statusDeactivated": "Deactivated",
+  "roleModerators": "Moderators",
+  "reviewQueueTitle": "Review queue",
+  "contributionsPendingReview": "Contributions pending review",
+  "abuseReportsLabel": "Abuse reports",
+  "needsAttentionTitle": "Needs attention",
+  "reportsCountLabel": "{count} reports",
+  "@reportsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageUsersButton": "Manage users",
+  "suggestionReviewButton": "Review suggestions",
+  "suggestionReviewTitle": "Suggestion review",
+  "suggestionReviewSubtitle": "Review proposed route changes from the community.",
+  "noPendingSuggestions": "There are no suggestions waiting for review.",
+  "suggestionPendingLabel": "Pending",
+  "suggestionIdLabel": "Suggestion",
+  "suggestionSubmitterLabel": "Submitted by",
+  "suggestionRouteLabel": "Route",
+  "suggestionRevisionLabel": "Based on revision",
+  "suggestionFieldLabel": "Suggested change",
+  "suggestionValueLabel": "Proposed value",
+  "approveSuggestionButton": "Approve",
+  "rejectSuggestionButton": "Reject",
+  "suggestionApprovedMessage": "Suggestion approved.",
+  "suggestionRejectedMessage": "Suggestion rejected.",
+  "rejectSuggestionDialogTitle": "Reject suggestion",
+  "rejectionReasonHint": "Reason for rejection",
+  "rejectionReasonRequired": "Enter a reason to reject this suggestion.",
+  "searchByNameOrEmailHint": "Search by name or email",
+  "filterAll": "All",
+  "filterActive": "Active",
+  "filterDeactivated": "Deactivated",
+  "filterModerators": "Moderators",
+  "filterAdmins": "Admins",
+  "noUsersFound": "No users found",
+  "roleUser": "User",
+  "roleModerator": "Moderator",
+  "roleAdmin": "Admin",
+  "contributionsLabel": "contributions",
+  "reportsLabel": "reports",
+  "accountActiveLabel": "Account active",
+  "accountActiveSubtitle": "Can log in and contribute",
+  "accountDeactivatedSubtitle": "Blocked from logging in and contributing",
+  "promoteToModeratorButton": "Promote to moderator",
+  "removeModeratorButton": "Remove moderator role",
+  "onlyAdminCanPromoteMessage": "Only the admin can promote users",
+  "activateAccountButton": "Activate account",
+  "deactivateAccountButton": "Deactivate account",
+  "userPromotedSnackbar": "{name} promoted to moderator",
+  "@userPromotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "userDemotedSnackbar": "{name} removed from moderators",
+  "@userDemotedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountActivatedSnackbar": "{name}'s account activated",
+  "@accountActivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeactivatedSnackbar": "{name}'s account deactivated",
+  "@accountDeactivatedSnackbar": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
+  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support.",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{count} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceMeters": "{meters} m",
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKilometers": "{km} km",
+  "@distanceKilometers": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "fareAmount": "{amount} EGP",
+  "@fareAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fareUnknown": "Fare unknown",
+  "journeyOption": "Option {number}",
+  "@journeyOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNoResults": "We couldn't find a way between these two places yet.",
+  "journeyNoResultsHint": "Try different points, or help us by adding a route you know.",
+  "walkLegTitle": "Walk",
+  "rideLegTitle": "Take the {vehicle}",
+  "@rideLegTitle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "waitAbout": "Wait about {time}",
+  "@waitAbout": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rideFor": "Ride for {time}",
+  "@rideFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFollow": "Follow my journey",
+  "journeyStopFollowing": "Stop following",
+  "journeyLocating": "Finding where you are…",
+  "journeyStepOf": "Step {current} of {total}",
+  "@journeyStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRemaining": "{time} left",
+  "@journeyRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyToEndOfStep": "{distance} to the end of this step",
+  "@journeyToEndOfStep": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyOffRoute": "You seem to be off the route.",
+  "journeyArrived": "You've arrived!",
+  "journeyDone": "Done",
+  "journeyNow": "Now",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

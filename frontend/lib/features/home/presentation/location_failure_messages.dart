@@ -1,5 +1,5 @@
-import 'package:frontend/features/home/domain/errors/location_failure.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/features/home/domain/errors/location_failure.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 String locationFailureMessage(LocationFailure failure, AppLocalizations l10n) {
   return switch (failure) {

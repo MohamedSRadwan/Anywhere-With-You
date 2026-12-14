@@ -1,6 +1,5 @@
-import 'package:frontend/core/errors/failure.dart';
-import 'package:frontend/localization/app_localizations.dart';
-
+import 'package:anywhere_with_you/core/errors/failure.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 String failureMessage(Failure failure, AppLocalizations l10n) =>
     switch (failure) {

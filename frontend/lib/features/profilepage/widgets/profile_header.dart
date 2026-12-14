@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
@@ -19,10 +19,8 @@ class ProfileHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontSize: 26,
-            color: colors.primaryText,
-          ),
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(fontSize: 26, color: colors.primaryText),
         ),
         const Spacer(),
         Material(

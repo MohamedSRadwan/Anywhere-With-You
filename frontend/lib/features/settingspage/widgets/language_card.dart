@@ -1,8 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
-import 'package:frontend/localization/app_localizations.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/localization/app_localizations.dart';
+
 import '../../profilepage/widgets/profile_card.dart';
 
 enum AppLanguage { arabic, english }
@@ -41,7 +42,7 @@ class LanguageCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'Language',
+                l10n.languageAltLabel,
                 textAlign: TextAlign.start,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.secondaryText,
@@ -57,23 +58,26 @@ class LanguageCard extends StatelessWidget {
               color: theme.colorScheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _LanguageOption(
-                    label: 'العربية',
-                    isSelected: selected == AppLanguage.arabic,
-                    onTap: () => onChanged(AppLanguage.arabic),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _LanguageOption(
+                      label: l10n.englishLanguageName,
+                      isSelected: selected == AppLanguage.english,
+                      onTap: () => onChanged(AppLanguage.english),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _LanguageOption(
-                    label: 'English',
-                    isSelected: selected == AppLanguage.english,
-                    onTap: () => onChanged(AppLanguage.english),
+                  Expanded(
+                    child: _LanguageOption(
+                      label: l10n.arabicLanguageName,
+                      isSelected: selected == AppLanguage.arabic,
+                      onTap: () => onChanged(AppLanguage.arabic),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],

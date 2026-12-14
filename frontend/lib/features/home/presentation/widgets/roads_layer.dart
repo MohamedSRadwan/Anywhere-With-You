@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/features/home/domain/entities/road.dart';
-import 'package:frontend/features/home/presentation/providers/roads_providers.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/road.dart';
+import 'package:anywhere_with_you/features/home/presentation/providers/roads_providers.dart';
 import 'package:latlong2/latlong.dart';
 
 class RoadsLayer extends ConsumerWidget {

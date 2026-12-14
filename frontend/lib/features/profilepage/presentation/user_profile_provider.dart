@@ -1,6 +1,7 @@
 // lib/features/profilepage/presentation/user_profile_provider.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:frontend/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
+
 import '../data/profile_repository.dart';
 
 /// Server-side profile (username + email). Kept separate from

@@ -19,20 +19,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeBack => 'Welcome back';
 
   @override
-  String get createYourAccount => 'Create your account';
+  String get createYourAccount => 'Create an account';
 
   @override
   String get signInSubtitle => 'Sign in to continue your journey';
 
   @override
-  String get signUpSubtitle =>
-      'Join Anywhere With You and help make journeys easier';
+  String get signUpSubtitle => 'Sign up to start navigating Alexandria';
 
   @override
   String get email => 'Email';
 
   @override
+  String get emailHint => 'name@email.com';
+
+  @override
   String get createNewAccount => 'Create a new account';
+
+  @override
+  String get dontHaveAccount => 'Don\'t have an account?';
 
   @override
   String get alreadyHaveAccount => 'Already have an account?';
@@ -52,7 +57,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPartThree => 'Plan your journey with confidence.';
 
   @override
-  String get getStarted => 'Get started';
+  String get skip => 'Skip';
+
+  @override
+  String get whereTo => 'Where to?';
+
+  @override
+  String get microbus => 'Microbus';
+
+  @override
+  String get microbusGesture => 'Stand by the road and raise your hand';
+
+  @override
+  String get minivan => 'Minivan';
+
+  @override
+  String get minivanGesture => 'Wave with one finger';
+
+  @override
+  String get bus => 'Bus';
+
+  @override
+  String get busGesture => 'Signal the driver from afar';
+
+  @override
+  String get egpCurrency => 'EGP';
+
+  @override
+  String get routesAddedBadge => '120+ routes added by users';
+
+  @override
+  String get onboardingSlide1Title => 'Know your way anywhere';
+
+  @override
+  String get onboardingSlide1Tag => 'Find any trip';
+
+  @override
+  String get onboardingSlide1Body =>
+      'Tell us where you\'re going, and we\'ll tell you what to take — microbus, minivan, or bus.';
+
+  @override
+  String get onboardingSlide2Title => 'Know the fare & how to flag it';
+
+  @override
+  String get onboardingSlide2Tag => 'Fares & hand signals';
+
+  @override
+  String get onboardingSlide2Body =>
+      'The fare for every ride, plus hand-gesture photos drivers understand.';
+
+  @override
+  String get onboardingSlide3Title => 'Help us build the map';
+
+  @override
+  String get onboardingSlide3Tag => 'Community-powered routes';
+
+  @override
+  String get onboardingSlide3Body =>
+      'Routes are added by people like you. Share a route you know and help others.';
+
+  @override
+  String get getStarted => 'Get Started';
 
   @override
   String get next => 'Next';
@@ -61,16 +126,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get signIn => 'Sign in';
+  String get signIn => 'Sign In';
 
   @override
-  String get signUp => 'Sign up';
+  String get signUp => 'Sign Up';
 
   @override
   String get username => 'Username';
 
   @override
+  String get usernameHint => 'Enter your username';
+
+  @override
   String get password => 'Password';
+
+  @override
+  String get passwordHint => '••••••••';
 
   @override
   String get showPassword => 'Show password';
@@ -80,6 +151,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get comingSoon => 'Coming soon';
 
   @override
   String get createAccount => 'Create account';
@@ -132,6 +206,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
+  String get languageAltLabel => 'اللغة';
+
+  @override
+  String get arabicLanguageName => 'العربية';
+
+  @override
+  String get englishLanguageName => 'English';
+
+  @override
   String get darkMode => 'Dark mode';
 
   @override
@@ -156,10 +239,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlace => 'Add place';
 
   @override
+  String get favoritePlaceName => 'Place name';
+
+  @override
+  String get favoritePlaceNameRequired => 'Enter a place name.';
+
+  @override
+  String get favoritePlaceLatitude => 'Latitude';
+
+  @override
+  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+
+  @override
+  String get favoritePlaceLatitudeInvalid =>
+      'Enter a latitude between -90 and 90.';
+
+  @override
+  String get favoritePlaceLongitude => 'Longitude';
+
+  @override
+  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+
+  @override
+  String get favoritePlaceLongitudeInvalid =>
+      'Enter a longitude between -180 and 180.';
+
+  @override
+  String get favoritePlaceType => 'Place type';
+
+  @override
+  String get favoritePlaceWork => 'Work';
+
+  @override
+  String get favoritePlaceOther => 'Other';
+
+  @override
+  String get editFavoritePlace => 'Edit favorite place';
+
+  @override
+  String get favoritePlacesLoadFailed => 'Couldn\'t load favorite places.';
+
+  @override
+  String get favoritePlacesUpdateFailed =>
+      'Couldn\'t update favorite places. Please try again.';
+
+  @override
   String get madeInAlexandria => 'Made in Alexandria by';
 
   @override
-  String get csedCredit => 'CSED 28 team · Faculty of Engineering';
+  String get csedCredit => 'A team from CSED 28 · Faculty of Engineering';
 
   @override
   String get editProfile => 'Edit profile';
@@ -248,4 +376,690 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openSettings => 'Settings';
+
+  @override
+  String get osmContributors => 'OpenStreetMap contributors';
+
+  @override
+  String get contributeTitle => 'Contribute to the map';
+
+  @override
+  String get contributeSubtitle =>
+      'Every detail you add helps people reach their destination faster.';
+
+  @override
+  String get suggestRouteTitle => 'Suggest a route';
+
+  @override
+  String get suggestRouteTag => 'Draw a line';
+
+  @override
+  String get suggestRouteDesc => 'Draw a microbus, minivan, or bus route';
+
+  @override
+  String get routeContributionTitle => 'Suggest a route';
+
+  @override
+  String get routeSnapAction => 'Snap route';
+
+  @override
+  String get routeSnapAgainAction => 'Re-snap route';
+
+  @override
+  String get routeSnapping => 'Snapping route…';
+
+  @override
+  String get routeFallbackWarning =>
+      'Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.';
+
+  @override
+  String get routeGeometryInvalid =>
+      'The snapped route needs at least two coordinates. Edit the points and snap again.';
+
+  @override
+  String get routeDistanceLabel => 'Distance';
+
+  @override
+  String get routeDurationLabel => 'Duration';
+
+  @override
+  String get routeMinutes => 'min';
+
+  @override
+  String get routeVehicleTypeLabel => 'Vehicle type';
+
+  @override
+  String get routeVehicleTypeHint => 'Select a vehicle type';
+
+  @override
+  String get vehicleTypesLoadFailed => 'Vehicle types could not be loaded.';
+
+  @override
+  String get routeTitleEnglish => 'Route title (English)';
+
+  @override
+  String get routeTitleArabic => 'Route title (Arabic)';
+
+  @override
+  String get routeTitleRequired => 'Enter a route title in English or Arabic.';
+
+  @override
+  String get routeDescriptionEnglish => 'Description (English, optional)';
+
+  @override
+  String get routeDescriptionArabic => 'Description (Arabic, optional)';
+
+  @override
+  String get routeFareLabel => 'Fare (EGP)';
+
+  @override
+  String get routeSubmitAction => 'Submit route';
+
+  @override
+  String get routeSubmitting => 'Submitting route…';
+
+  @override
+  String get routeSubmittedTitle => 'Route submitted';
+
+  @override
+  String routeSubmittedMessage(String routeId) {
+    return 'Route #$routeId was submitted for review.';
+  }
+
+  @override
+  String routeRemoveControlPoint(int index) {
+    return 'Remove control point $index';
+  }
+
+  @override
+  String get reportProblemTitle => 'Report a problem';
+
+  @override
+  String get reportProblemTag => 'Flag an issue';
+
+  @override
+  String get reportProblemDesc => 'Wrong route, wrong fare, or closed stop';
+
+  @override
+  String get suggestFareTitle => 'Suggest a fare change';
+
+  @override
+  String get suggestFareTag => 'Update fare';
+
+  @override
+  String get suggestFareDesc => 'Did the fare change? Let us know';
+
+  @override
+  String get suggestTerminalTitle => 'Suggest a terminal';
+
+  @override
+  String get suggestTerminalTag => 'Add a station';
+
+  @override
+  String get suggestTerminalDesc => 'Microbus, minivan, or tuk-tuk terminal';
+
+  @override
+  String communityThanksBanner(String count) {
+    return 'Thanks to $count contributors who helped build the map';
+  }
+
+  @override
+  String get myContributionsTitle => 'My Contributions';
+
+  @override
+  String contributionsCount(int count) {
+    return '$count contributions';
+  }
+
+  @override
+  String pageOfTotal(int current, int total) {
+    return 'Page $current / $total';
+  }
+
+  @override
+  String get statusUnderReview => 'Under review';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get showContributionGuide => 'Contribution guide';
+
+  @override
+  String get addContributionButton => 'Add contribution';
+
+  @override
+  String get closeContributionGuide => 'Close contribution guide';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get noContributionsForStatus => 'No contributions yet';
+
+  @override
+  String daysAgo(int count) {
+    return '$count days ago';
+  }
+
+  @override
+  String daysAgoShort(int count) {
+    return '${count}d ago';
+  }
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String get suggestNewRouteTitle => 'Suggest a new route';
+
+  @override
+  String get tabDrawRoute => 'Draw route';
+
+  @override
+  String get tabSuggestTerminal => 'Suggest terminal';
+
+  @override
+  String get stepVehicleType => '1. Vehicle Type';
+
+  @override
+  String get vehicleMicrobus => 'Microbus';
+
+  @override
+  String get vehicleMinivan => 'Minivan';
+
+  @override
+  String get vehicleBus => 'Bus';
+
+  @override
+  String get stepDrawRouteOnMap => '2. Draw the route on the map';
+
+  @override
+  String get tapMapToAddPoint => 'Tap the map to add a point';
+
+  @override
+  String get mapPointsLabel => 'Points';
+
+  @override
+  String get mapApproxDistanceLabel => 'Approx. distance';
+
+  @override
+  String get unitKm => 'km';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get actionReverse => 'Reverse';
+
+  @override
+  String get actionClear => 'Clear';
+
+  @override
+  String get stepRouteDetails => '3. Route Details';
+
+  @override
+  String get routeNameLabel => 'Route name';
+
+  @override
+  String get routeNameHint => 'e.g., Smouha – Mansheya';
+
+  @override
+  String get mainRoadLabel => 'Main road';
+
+  @override
+  String get mainRoadHint => 'e.g., El Horreya Rd';
+
+  @override
+  String get fareEgpLabel => 'Fare (EGP)';
+
+  @override
+  String howToFlagLabel(String vehicle) {
+    return 'How do you flag this $vehicle? (Optional)';
+  }
+
+  @override
+  String get howToFlagHint => 'Describe in text or with an emoji';
+
+  @override
+  String get uploadHandGesturePhoto => 'Upload hand-gesture photo';
+
+  @override
+  String get notesPeakHoursLabel => 'Notes / Peak hours (Optional)';
+
+  @override
+  String get notesPeakHoursHint => 'e.g., Available 24 hours';
+
+  @override
+  String get saveRouteButton => 'Save Route';
+
+  @override
+  String get suggestTerminalHeader => 'Suggest a terminal';
+
+  @override
+  String get stepTerminalType => '1. Terminal Type';
+
+  @override
+  String get terminalMicrobusStop => 'Microbus stop';
+
+  @override
+  String get terminalMinivanStop => 'Minivan stop';
+
+  @override
+  String get terminalTuktukStop => 'Tuk-tuk stop';
+
+  @override
+  String get stepPinTerminalOnMap => '2. Pin the terminal on the map';
+
+  @override
+  String get tapMapToPlaceTerminal => 'Tap the map to place the terminal';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get locationNotSelected => 'Not selected yet';
+
+  @override
+  String get stepTerminalDetails => '3. Terminal Details';
+
+  @override
+  String get terminalNameLabel => 'Terminal name';
+
+  @override
+  String get terminalNameHint => 'e.g., Mansheya Terminal / Sidi Gaber';
+
+  @override
+  String get terminalNotesRoutesLabel => 'Notes / Routes (Optional)';
+
+  @override
+  String get terminalNotesRoutesHint =>
+      'e.g., Routes to Agami and Mandara depart here';
+
+  @override
+  String get saveTerminalButton => 'Save Terminal';
+
+  @override
+  String get chooseReasonLabel => 'Choose reason';
+
+  @override
+  String get reasonWrongRoute => 'Wrong route';
+
+  @override
+  String get reasonWrongFare => 'Wrong fare';
+
+  @override
+  String get reasonClosedTerminal => 'Closed terminal';
+
+  @override
+  String get reasonOther => 'Other';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get problemDetailsHint => 'Write problem details...';
+
+  @override
+  String get submitReportButton => 'Submit Report';
+
+  @override
+  String get routeOrRoadLabel => 'Route or road name';
+
+  @override
+  String get routeOrRoadHint => 'e.g., El Horreya Rd – Smouha';
+
+  @override
+  String get newFareEgpLabel => 'New fare (EGP)';
+
+  @override
+  String get optionalNoteLabel => 'Note (Optional)';
+
+  @override
+  String get optionalNoteHint => 'Add any extra details...';
+
+  @override
+  String get submitFareChangeButton => 'Submit Fare Change';
+
+  @override
+  String get thankYouTitle => 'Thank you!';
+
+  @override
+  String get thankYouTag => 'Thanks! Our team will review it.';
+
+  @override
+  String get thankYouDesc =>
+      'Our team will review your contribution soon, and it will appear on the map after approval.';
+
+  @override
+  String get addAnotherContributionButton => 'Add another contribution';
+
+  @override
+  String get backToHomeButton => 'Back to Home';
+
+  @override
+  String get validationMinRoutePoints => 'Draw at least 2 points on the map';
+
+  @override
+  String get validationPinTerminalRequired =>
+      'Pin the terminal location on the map first';
+
+  @override
+  String get validationRequiredField => 'This field is required';
+
+  @override
+  String get validationValidFare => 'Enter a valid fare greater than 0';
+
+  @override
+  String get validationMinProblemDetails =>
+      'Please enter at least 5 characters';
+
+  @override
+  String get photoAttached => 'Photo attached';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get adminPanelTitle => 'Admin panel';
+
+  @override
+  String get staffBadge => 'Staff';
+
+  @override
+  String get communityOverviewSubtitle => 'Community overview';
+
+  @override
+  String get totalUsersLabel => 'Total users';
+
+  @override
+  String activePercentageLabel(int percent) {
+    return '$percent% Active';
+  }
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusDeactivated => 'Deactivated';
+
+  @override
+  String get roleModerators => 'Moderators';
+
+  @override
+  String get reviewQueueTitle => 'Review queue';
+
+  @override
+  String get contributionsPendingReview => 'Contributions pending review';
+
+  @override
+  String get abuseReportsLabel => 'Abuse reports';
+
+  @override
+  String get needsAttentionTitle => 'Needs attention';
+
+  @override
+  String reportsCountLabel(int count) {
+    return '$count reports';
+  }
+
+  @override
+  String get manageUsersButton => 'Manage users';
+
+  @override
+  String get suggestionReviewButton => 'Review suggestions';
+
+  @override
+  String get suggestionReviewTitle => 'Suggestion review';
+
+  @override
+  String get suggestionReviewSubtitle =>
+      'Review proposed route changes from the community.';
+
+  @override
+  String get noPendingSuggestions =>
+      'There are no suggestions waiting for review.';
+
+  @override
+  String get suggestionPendingLabel => 'Pending';
+
+  @override
+  String get suggestionIdLabel => 'Suggestion';
+
+  @override
+  String get suggestionSubmitterLabel => 'Submitted by';
+
+  @override
+  String get suggestionRouteLabel => 'Route';
+
+  @override
+  String get suggestionRevisionLabel => 'Based on revision';
+
+  @override
+  String get suggestionFieldLabel => 'Suggested change';
+
+  @override
+  String get suggestionValueLabel => 'Proposed value';
+
+  @override
+  String get approveSuggestionButton => 'Approve';
+
+  @override
+  String get rejectSuggestionButton => 'Reject';
+
+  @override
+  String get suggestionApprovedMessage => 'Suggestion approved.';
+
+  @override
+  String get suggestionRejectedMessage => 'Suggestion rejected.';
+
+  @override
+  String get rejectSuggestionDialogTitle => 'Reject suggestion';
+
+  @override
+  String get rejectionReasonHint => 'Reason for rejection';
+
+  @override
+  String get rejectionReasonRequired =>
+      'Enter a reason to reject this suggestion.';
+
+  @override
+  String get searchByNameOrEmailHint => 'Search by name or email';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterActive => 'Active';
+
+  @override
+  String get filterDeactivated => 'Deactivated';
+
+  @override
+  String get filterModerators => 'Moderators';
+
+  @override
+  String get filterAdmins => 'Admins';
+
+  @override
+  String get noUsersFound => 'No users found';
+
+  @override
+  String get roleUser => 'User';
+
+  @override
+  String get roleModerator => 'Moderator';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get contributionsLabel => 'contributions';
+
+  @override
+  String get reportsLabel => 'reports';
+
+  @override
+  String get accountActiveLabel => 'Account active';
+
+  @override
+  String get accountActiveSubtitle => 'Can log in and contribute';
+
+  @override
+  String get accountDeactivatedSubtitle =>
+      'Blocked from logging in and contributing';
+
+  @override
+  String get promoteToModeratorButton => 'Promote to moderator';
+
+  @override
+  String get removeModeratorButton => 'Remove moderator role';
+
+  @override
+  String get onlyAdminCanPromoteMessage => 'Only the admin can promote users';
+
+  @override
+  String get activateAccountButton => 'Activate account';
+
+  @override
+  String get deactivateAccountButton => 'Deactivate account';
+
+  @override
+  String userPromotedSnackbar(String name) {
+    return '$name promoted to moderator';
+  }
+
+  @override
+  String userDemotedSnackbar(String name) {
+    return '$name removed from moderators';
+  }
+
+  @override
+  String accountActivatedSnackbar(String name) {
+    return '$name\'s account activated';
+  }
+
+  @override
+  String accountDeactivatedSnackbar(String name) {
+    return '$name\'s account deactivated';
+  }
+
+  @override
+  String get cannotEditOwnAccountMessage =>
+      'You cannot modify your own role or account status';
+
+  @override
+  String get accountDeactivatedError =>
+      'Your account has been deactivated due to policy violations. Please contact support.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String distanceKilometers(String km) {
+    return '$km km';
+  }
+
+  @override
+  String fareAmount(String amount) {
+    return '$amount EGP';
+  }
+
+  @override
+  String get fareUnknown => 'Fare unknown';
+
+  @override
+  String journeyOption(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get journeyNoResults =>
+      'We couldn\'t find a way between these two places yet.';
+
+  @override
+  String get journeyNoResultsHint =>
+      'Try different points, or help us by adding a route you know.';
+
+  @override
+  String get walkLegTitle => 'Walk';
+
+  @override
+  String rideLegTitle(String vehicle) {
+    return 'Take the $vehicle';
+  }
+
+  @override
+  String waitAbout(String time) {
+    return 'Wait about $time';
+  }
+
+  @override
+  String rideFor(String time) {
+    return 'Ride for $time';
+  }
+
+  @override
+  String get journeyFollow => 'Follow my journey';
+
+  @override
+  String get journeyStopFollowing => 'Stop following';
+
+  @override
+  String get journeyLocating => 'Finding where you are…';
+
+  @override
+  String journeyStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String journeyRemaining(String time) {
+    return '$time left';
+  }
+
+  @override
+  String journeyToEndOfStep(String distance) {
+    return '$distance to the end of this step';
+  }
+
+  @override
+  String get journeyOffRoute => 'You seem to be off the route.';
+
+  @override
+  String get journeyArrived => 'You\'ve arrived!';
+
+  @override
+  String get journeyDone => 'Done';
+
+  @override
+  String get journeyNow => 'Now';
 }

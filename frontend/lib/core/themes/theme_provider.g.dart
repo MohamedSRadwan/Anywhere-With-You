@@ -65,7 +65,7 @@ abstract class _$ThemeModeNotifier extends $Notifier<ThemeMode> {
 final localeProvider = LocaleNotifierProvider._();
 
 final class LocaleNotifierProvider
-    extends $NotifierProvider<LocaleNotifier, Locale> {
+    extends $NotifierProvider<LocaleNotifier, Locale?> {
   LocaleNotifierProvider._()
     : super(
         from: null,
@@ -85,27 +85,27 @@ final class LocaleNotifierProvider
   LocaleNotifier create() => LocaleNotifier();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(Locale value) {
+  Override overrideWithValue(Locale? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<Locale>(value),
+      providerOverride: $SyncValueProvider<Locale?>(value),
     );
   }
 }
 
-String _$localeNotifierHash() => r'7d4c9e7923f491f0e021673de5bc9dc7eb3708c0';
+String _$localeNotifierHash() => r'56513687c6c7028d5254a31e9184ad456806cf86';
 
-abstract class _$LocaleNotifier extends $Notifier<Locale> {
-  Locale build();
+abstract class _$LocaleNotifier extends $Notifier<Locale?> {
+  Locale? build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<Locale, Locale>;
+    final ref = this.ref as $Ref<Locale?, Locale?>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<Locale, Locale>,
-              Locale,
+              AnyNotifier<Locale?, Locale?>,
+              Locale?,
               Object?,
               Object?
             >;

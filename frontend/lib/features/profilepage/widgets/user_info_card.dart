@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:frontend/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+
 import 'profile_card.dart';
 
 class UserInfoCard extends StatelessWidget {
