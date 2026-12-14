@@ -6,6 +6,8 @@ import org.hibernate.generator.EventType;
 import com.sweetpotato.anywherewithyou.user.model.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -41,10 +43,25 @@ public class Asset {
 	private String contentType;
 
 	@Column(name = "size_bytes", nullable = false)
-	private Integer sizeBytes;
+	private Long sizeBytes;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "status", nullable = false, length = 20)
+	@Builder.Default
+	private AssetStatus status = AssetStatus.PENDING;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "access", nullable = false, length = 10)
+	@Builder.Default
+	private AssetAccess access = AssetAccess.PRIVATE;
 
 	@Generated(event = EventType.INSERT)
 	@Column(name = "created_at", nullable = false, insertable = false,
 			updatable = false)
 	private Instant createdAt;
+
+	@Generated(event = {EventType.INSERT, EventType.UPDATE})
+	@Column(name = "updated_at", nullable = false, insertable = false,
+			updatable = false)
+	private Instant updatedAt;
 }

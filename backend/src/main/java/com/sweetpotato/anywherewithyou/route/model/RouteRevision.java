@@ -8,7 +8,7 @@ import org.hibernate.annotations.OnDeleteAction;
 import org.hibernate.generator.EventType;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.Point;
-import com.sweetpotato.anywherewithyou.asset.model.Asset;
+import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 import com.sweetpotato.anywherewithyou.user.model.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -70,14 +70,13 @@ public class RouteRevision {
 	@Column(name = "description_ar", columnDefinition = "text")
 	private String descriptionAr;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "vehicle_type_id", nullable = false)
+	@Enumerated(EnumType.STRING)
+	@Column(name = "vehicle_type", nullable = false, length = 20)
 	private VehicleType vehicleType;
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "gesture_asset_id")
-	@OnDelete(action = OnDeleteAction.SET_NULL)
-	private Asset gestureAsset;
+	@JoinColumn(name = "gesture_id")
+	private Gesture gesture;
 
 	@Column(name = "fare", nullable = false, precision = 8, scale = 2)
 	private BigDecimal fare;
