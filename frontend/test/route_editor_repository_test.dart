@@ -41,8 +41,8 @@ void main() {
           statusCode: 200,
           data: {
             'coordinates': [
-              [29.91, 31.21],
-              [29.99, 31.29],
+              {'lat': 31.21, 'lon': 29.91},
+              {'lat': 31.29, 'lon': 29.99},
             ],
             'pathDistance': 12000,
             'durationMinutes': 24,

@@ -1,19 +1,20 @@
 package com.sweetpotato.anywherewithyou.route.service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.PrecisionModel;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
+import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
+import com.sweetpotato.anywherewithyou.route.exception.InvalidRouteSubmissionException;
 import com.sweetpotato.anywherewithyou.route.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
@@ -28,6 +29,8 @@ import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundExceptio
 public class RouteSubmissionService {
 	private static final GeometryFactory GEOMETRY =
 			new GeometryFactory(new PrecisionModel(), 4326);
+	private static final List<RevisionStatus> ACTIVE_STATUSES =
+			List.of(RevisionStatus.APPROVED, RevisionStatus.UNDER_REVIEW);
 
 	private final RouteRepository routeRepository;
 	private final RouteRevisionRepository revisionRepository;
@@ -47,25 +50,31 @@ public class RouteSubmissionService {
 
 	@Transactional
 	public ContributionDTO submit(UUID contributorId, RouteSubmissionRequest request) {
-		if (isBlank(request.titleEn()) && isBlank(request.titleAr())) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+		String titleEn = trimToNull(request.titleEn());
+		String titleAr = trimToNull(request.titleAr());
+		if (titleEn == null && titleAr == null) {
+			throw new InvalidRouteSubmissionException(
 					"An English or Arabic route title is required.");
 		}
 
 		VehicleType vehicleType = vehicleTypeRepository.findByCode(request.vehicleCode())
 				.orElseThrow(() -> new ResourceNotFoundException("Vehicle type not found."));
 
+		if (routeAlreadyExists(vehicleType, titleEn, titleAr)) {
+			throw new DuplicateRouteException("A route with this title already exists.");
+		}
+
 		Route route = routeRepository.saveAndFlush(
 				Route.builder().contributorId(contributorId).build());
 		LineString path = GEOMETRY.createLineString(request.path().stream()
-				.map(point -> new Coordinate(point.lng().doubleValue(), point.lat().doubleValue()))
+				.map(point -> new Coordinate(point.lng(), point.lat()))
 				.toArray(Coordinate[]::new));
 		RouteRevision revision = revisionRepository.saveAndFlush(RouteRevision.builder()
 				.route(route)
 				.revision(1)
 				.authorId(contributorId)
-				.titleEn(request.titleEn())
-				.titleAr(request.titleAr())
+				.titleEn(titleEn)
+				.titleAr(titleAr)
 				.descriptionEn(request.descriptionEn())
 				.descriptionAr(request.descriptionAr())
 				.vehicleType(vehicleType)
@@ -79,7 +88,21 @@ public class RouteSubmissionService {
 		return contributionMapper.toResponse(revision);
 	}
 
-	private static boolean isBlank(String value) {
-		return value == null || value.isBlank();
+	private boolean routeAlreadyExists(VehicleType vehicleType, String titleEn, String titleAr) {
+		boolean existsEn = titleEn != null && revisionRepository
+				.existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleEnIgnoreCase(
+						vehicleType, ACTIVE_STATUSES, titleEn);
+		boolean existsAr = titleAr != null && revisionRepository
+				.existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleAr(
+						vehicleType, ACTIVE_STATUSES, titleAr);
+		return existsEn || existsAr;
+	}
+
+	private static String trimToNull(String value) {
+		if (value == null) {
+			return null;
+		}
+		String trimmed = value.trim();
+		return trimmed.isEmpty() ? null : trimmed;
 	}
 }

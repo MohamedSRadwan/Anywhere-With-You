@@ -31,6 +31,7 @@ import org.springframework.transaction.TransactionStatus;
 import org.springframework.transaction.support.TransactionTemplate;
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
+import com.sweetpotato.anywherewithyou.route.exception.RoadSnappingUnavailableException;
 import com.sweetpotato.anywherewithyou.route.service.RoadSnappingService;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -100,9 +101,9 @@ class DevRouteSeederTest {
 	}
 
 	@Test
-	void doesNotInsertPlaceRoutesWhenOrsReturnsFallback() {
-		when(roadSnappingService.snapToRoads(anyList())).thenAnswer(invocation ->
-				SnapResult.straightLine(invocation.getArgument(0)));
+	void doesNotInsertPlaceRoutesWhenOrsIsUnavailable() {
+		when(roadSnappingService.snapToRoads(anyList()))
+				.thenThrow(new RoadSnappingUnavailableException("Road snapping is unavailable"));
 
 		seeder.run(mock(ApplicationArguments.class));
 

@@ -17,6 +17,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
+import com.sweetpotato.anywherewithyou.route.exception.InvalidSnapRequestException;
+import com.sweetpotato.anywherewithyou.route.exception.RoadSnappingUnavailableException;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,14 +40,15 @@ public class RoadSnappingService {
 
     public SnapResult snapToRoads(List<LatLngDto> points) {
 
-        if (points.size() < 2) {
-            return SnapResult.straightLine(points);
+        if (points == null || points.size() < 2) {
+            throw new InvalidSnapRequestException(
+                    "At least 2 points are required for road snapping");
         }
 
         String apiKey = orsApiKey == null ? "" : orsApiKey.trim();
         if (apiKey.isEmpty()) {
-            log.warn("ORS_API_KEY is blank; returning straight-line fallback");
-            return SnapResult.straightLine(points);
+            log.error("ORS_API_KEY is not configured");
+            throw new RoadSnappingUnavailableException("Road snapping is unavailable");
         }
 
         String baseUrl = orsBaseUrl.trim().replaceAll("/+$", "");
@@ -69,7 +72,8 @@ public class RoadSnappingService {
                     .block();
 
             if (rawResponse == null || rawResponse.isBlank()) {
-                return SnapResult.straightLine(points);
+                log.warn("ORS returned an empty response");
+                throw new RoadSnappingUnavailableException("Road snapping is unavailable");
             }
 
             JsonNode response = OBJECT_MAPPER.readTree(rawResponse);
@@ -79,7 +83,8 @@ public class RoadSnappingService {
             JsonNode summary = feature.at("/properties/summary");
 
             if (!coords.isArray() || coords.size() < 2) {
-                return SnapResult.straightLine(points);
+                log.warn("ORS response did not contain a valid route geometry");
+                throw new RoadSnappingUnavailableException("Road snapping is unavailable");
             }
 
             // Build JTS LineString (SRID 4326)
@@ -89,10 +94,12 @@ public class RoadSnappingService {
 
             return new SnapResult(path, (int) distanceMeters,
                     (int) Math.ceil(durationSeconds / 60.0), false);
-            
+
+        } catch (RoadSnappingUnavailableException e) {
+            throw e;
         } catch (Exception e) {
             log.warn("Error occurred while snapping to roads: {}", e.getMessage(), e);
-            return SnapResult.straightLine(points);
+            throw new RoadSnappingUnavailableException("Road snapping is unavailable", e);
         }
 
     }

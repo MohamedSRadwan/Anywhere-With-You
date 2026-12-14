@@ -1,6 +1,7 @@
 package com.sweetpotato.anywherewithyou.route.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -17,6 +18,8 @@ import org.springframework.web.reactive.function.client.WebClient;
 import com.sun.net.httpserver.HttpServer;
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
+import com.sweetpotato.anywherewithyou.route.exception.InvalidSnapRequestException;
+import com.sweetpotato.anywherewithyou.route.exception.RoadSnappingUnavailableException;
 
 class RoadSnappingServiceTest {
 
@@ -81,7 +84,31 @@ class RoadSnappingServiceTest {
     }
 
     @Test
-    void fallsBackToStraightLineOnHttpError() throws IOException {
+    void throwsInvalidSnapRequestWhenFewerThanTwoPoints() {
+        RoadSnappingService service = new RoadSnappingService(WebClient.builder());
+        ReflectionTestUtils.setField(service, "orsApiKey", "test-key");
+
+        List<LatLngDto> singlePoint = List.of(new LatLngDto(31.206, 29.925));
+
+        assertThatThrownBy(() -> service.snapToRoads(singlePoint))
+                .isInstanceOf(InvalidSnapRequestException.class);
+    }
+
+    @Test
+    void throwsServiceUnavailableWhenApiKeyIsBlank() {
+        RoadSnappingService service = new RoadSnappingService(WebClient.builder());
+        ReflectionTestUtils.setField(service, "orsApiKey", "   ");
+
+        List<LatLngDto> points = List.of(
+                new LatLngDto(31.206, 29.925),
+                new LatLngDto(31.216, 29.935));
+
+        assertThatThrownBy(() -> service.snapToRoads(points))
+                .isInstanceOf(RoadSnappingUnavailableException.class);
+    }
+
+    @Test
+    void throwsServiceUnavailableOnHttpError() throws IOException {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/v2/directions/driving-car/geojson", exchange -> {
             exchange.sendResponseHeaders(500, -1);
@@ -96,13 +123,11 @@ class RoadSnappingServiceTest {
                 "orsBaseUrl",
                 "http://127.0.0.1:" + server.getAddress().getPort());
 
-        SnapResult result = service.snapToRoads(List.of(
+        List<LatLngDto> points = List.of(
                 new LatLngDto(31.206, 29.925),
-                new LatLngDto(31.216, 29.935)));
+                new LatLngDto(31.216, 29.935));
 
-        assertThat(result.isFallback()).isTrue();
-        assertThat(result.pathDistance()).isZero();
-        assertThat(result.durationMinutes()).isZero();
-        assertThat(result.path().getNumPoints()).isEqualTo(2);
+        assertThatThrownBy(() -> service.snapToRoads(points))
+                .isInstanceOf(RoadSnappingUnavailableException.class);
     }
 }

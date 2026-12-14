@@ -20,5 +20,5 @@ public record RouteSubmissionRequest(
 		@NotBlank @Size(max = 30) String vehicleCode,
 		@NotNull @DecimalMin("0.00") @Digits(integer = 6, fraction = 2) BigDecimal fare,
 		@NotNull @Positive Integer durationMin,
-		@NotEmpty @Size(min = 2, max = 10000) List<@Valid RoutePathPointDto> path) {
+		@NotEmpty @Size(min = 2, max = 10000) List<@Valid LatLngDto> path) {
 }

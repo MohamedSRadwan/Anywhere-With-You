@@ -1,9 +1,8 @@
 package com.sweetpotato.anywherewithyou.route.controller;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
-import org.locationtech.jts.geom.Coordinate;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,6 +13,7 @@ import com.sweetpotato.anywherewithyou.route.dto.SnapRequestDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResponseDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
 import com.sweetpotato.anywherewithyou.route.service.RoadSnappingService;
+import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 
 import jakarta.validation.Valid;
 
@@ -29,18 +29,11 @@ public class RoadSnapController {
 
     @PostMapping
     public ResponseEntity<SnapResponseDto> snap(@RequestBody @Valid SnapRequestDto request) {
-        if (request.points().size() < 2) {
-            return ResponseEntity.ok(
-                    SnapResponseDto.fromPoints(request.points()));
-        }
-
         SnapResult snapResult = roadSnappingService.snapToRoads(request.points());
 
-        // Convert JTS LineString back to [[lng,lat],...] for Flutter
-        List<double[]> coordinates = new ArrayList<>();
-        for (Coordinate c : snapResult.path().getCoordinates()) {
-            coordinates.add(new double[] { c.x, c.y });
-        }
+        List<GeoPoint> coordinates = Arrays.stream(snapResult.path().getCoordinates())
+                .map(c -> new GeoPoint(c.y, c.x))
+                .toList();
 
         return ResponseEntity
                 .ok(new SnapResponseDto(coordinates, snapResult.pathDistance(),

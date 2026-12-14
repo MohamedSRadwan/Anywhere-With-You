@@ -1,8 +1,13 @@
 package com.sweetpotato.anywherewithyou.route.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyCollection;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
@@ -19,8 +24,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
-import com.sweetpotato.anywherewithyou.route.dto.RoutePathPointDto;
+import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
+import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
+import com.sweetpotato.anywherewithyou.route.exception.InvalidRouteSubmissionException;
 import com.sweetpotato.anywherewithyou.route.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
@@ -58,8 +65,8 @@ class RouteSubmissionServiceTest {
 				"Stanley - Raml", null, null, null, "MICROBUS",
 				new BigDecimal("5.00"), 20,
 				List.of(
-						new RoutePathPointDto(new BigDecimal("31.2"), new BigDecimal("29.9")),
-						new RoutePathPointDto(new BigDecimal("31.3"), new BigDecimal("30.0"))));
+						new LatLngDto(31.2, 29.9),
+						new LatLngDto(31.3, 30.0)));
 		var expected = new ContributionDTO(
 				"12", "Stanley - Raml", null, "ROUTE",
 				RevisionStatus.UNDER_REVIEW, null,
@@ -84,5 +91,64 @@ class RouteSubmissionServiceTest {
 		assertThat(revision.getPath().getCoordinateN(0).x).isEqualTo(29.9);
 		assertThat(revision.getPath().getCoordinateN(0).y).isEqualTo(31.2);
 		assertThat(revision.getSubmittedAt()).isNotNull();
+	}
+
+	@Test
+	void rejectsMissingTitlesWithoutSaving() {
+		var request = new RouteSubmissionRequest(
+				"   ", null, null, null, "MICROBUS",
+				new BigDecimal("5.00"), 20,
+				List.of(
+						new LatLngDto(31.2, 29.9),
+						new LatLngDto(31.3, 30.0)));
+
+		assertThatThrownBy(() -> service.submit(USER_ID, request))
+				.isInstanceOf(InvalidRouteSubmissionException.class);
+
+		verifyNoInteractions(vehicleTypeRepository, routeRepository, revisionRepository);
+	}
+
+	@Test
+	void rejectsDuplicateEnglishTitleWithoutSaving() {
+		var vehicle = VehicleType.builder().id((short) 1).code("MICROBUS").build();
+		var request = new RouteSubmissionRequest(
+				" Stanley - Raml ", null, null, null, "MICROBUS",
+				new BigDecimal("5.00"), 20,
+				List.of(
+						new LatLngDto(31.2, 29.9),
+						new LatLngDto(31.3, 30.0)));
+		when(vehicleTypeRepository.findByCode("MICROBUS")).thenReturn(Optional.of(vehicle));
+		when(revisionRepository
+				.existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleEnIgnoreCase(
+						eq(vehicle), anyCollection(), eq("Stanley - Raml")))
+				.thenReturn(true);
+
+		assertThatThrownBy(() -> service.submit(USER_ID, request))
+				.isInstanceOf(DuplicateRouteException.class);
+
+		verifyNoInteractions(routeRepository);
+		verify(revisionRepository, never()).saveAndFlush(any());
+	}
+
+	@Test
+	void rejectsDuplicateArabicTitleWithoutSaving() {
+		var vehicle = VehicleType.builder().id((short) 1).code("MICROBUS").build();
+		var request = new RouteSubmissionRequest(
+				null, " ستانلي - الرمل ", null, null, "MICROBUS",
+				new BigDecimal("5.00"), 20,
+				List.of(
+						new LatLngDto(31.2, 29.9),
+						new LatLngDto(31.3, 30.0)));
+		when(vehicleTypeRepository.findByCode("MICROBUS")).thenReturn(Optional.of(vehicle));
+		when(revisionRepository
+				.existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleAr(
+						eq(vehicle), anyCollection(), eq("ستانلي - الرمل")))
+				.thenReturn(true);
+
+		assertThatThrownBy(() -> service.submit(USER_ID, request))
+				.isInstanceOf(DuplicateRouteException.class);
+
+		verifyNoInteractions(routeRepository);
+		verify(revisionRepository, never()).saveAndFlush(any());
 	}
 }

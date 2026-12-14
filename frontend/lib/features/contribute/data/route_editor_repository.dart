@@ -34,16 +34,15 @@ class RouteEditorRepository {
 
     final snappedPoints = <LatLng>[];
     for (final coordinate in coordinates) {
-      if (coordinate is! List ||
-          coordinate.length < 2 ||
-          coordinate[0] is! num ||
-          coordinate[1] is! num) {
+      if (coordinate is! Map ||
+          coordinate['lat'] is! num ||
+          coordinate['lon'] is! num) {
         throw const FormatException('Invalid snapped route coordinate.');
       }
       snappedPoints.add(
         LatLng(
-          (coordinate[1] as num).toDouble(),
-          (coordinate[0] as num).toDouble(),
+          (coordinate['lat'] as num).toDouble(),
+          (coordinate['lon'] as num).toDouble(),
         ),
       );
     }

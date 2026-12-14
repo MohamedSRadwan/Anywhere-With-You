@@ -18,7 +18,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
-import com.sweetpotato.anywherewithyou.route.dto.RoutePathPointDto;
+import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.route.service.ContributionService;
@@ -75,12 +75,8 @@ class ContributionControllerTest {
 				"Stanley - Raml", null, null, null, "MICROBUS",
 				new java.math.BigDecimal("5.00"), 20,
 				List.of(
-						new RoutePathPointDto(
-								new java.math.BigDecimal("31.2"),
-								new java.math.BigDecimal("29.9")),
-						new RoutePathPointDto(
-								new java.math.BigDecimal("31.3"),
-								new java.math.BigDecimal("30.0"))));
+						new LatLngDto(31.2, 29.9),
+						new LatLngDto(31.3, 30.0)));
 		var contribution = new ContributionDTO(
 				"12", "Stanley - Raml", null, "ROUTE",
 				RevisionStatus.UNDER_REVIEW, null,

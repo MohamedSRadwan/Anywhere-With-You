@@ -21,6 +21,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
+import com.sweetpotato.anywherewithyou.route.exception.RoadSnappingUnavailableException;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -109,7 +110,7 @@ public class DevRouteSeeder implements ApplicationRunner {
 		int created = 0;
 		int skipped = 0;
 		int updated = 0;
-		Map<String, SnapResult> snappedPaths = new HashMap<>();
+		Map<String, LineString> snappedPaths = new HashMap<>();
 
 		for (SeedRoute seed : SeedRoutes.all()) {
 			if (existingTitles.contains(seed.titleEn())) {
@@ -164,7 +165,7 @@ public class DevRouteSeeder implements ApplicationRunner {
 		return byCode;
 	}
 
-	private int updateLegacyPath(SeedRoute seed, Map<String, SnapResult> snappedPaths) {
+	private int updateLegacyPath(SeedRoute seed, Map<String, LineString> snappedPaths) {
 		List<RouteRevision> legacyRevisions = revisionRepository.findByTitleEnAndDescriptionEnContaining(
 				seed.titleEn(), SeedRoutes.LEGACY_STRAIGHT_PATH_MARKER);
 		int updated = 0;
@@ -190,17 +191,29 @@ public class DevRouteSeeder implements ApplicationRunner {
 		return updated;
 	}
 
-	private LineString routePath(SeedRoute seed, Map<String, SnapResult> snappedPaths) {
+	private LineString routePath(SeedRoute seed, Map<String, LineString> snappedPaths) {
 		if (!isPlaceRoute(seed)) {
 			return toLineString(seed.waypoints());
 		}
 
 		String key = Arrays.deepToString(seed.waypoints());
-		SnapResult result = snappedPaths.computeIfAbsent(key, ignored -> roadSnappingService.snapToRoads(
-				Arrays.stream(seed.waypoints())
-						.map(point -> new LatLngDto(point[0], point[1]))
-						.toList()));
-		return result.isFallback() ? null : result.path();
+		if (snappedPaths.containsKey(key)) {
+			return snappedPaths.get(key);
+		}
+
+		try {
+			SnapResult result = roadSnappingService.snapToRoads(
+					Arrays.stream(seed.waypoints())
+							.map(point -> new LatLngDto(point[0], point[1]))
+							.toList());
+			LineString path = result.isFallback() ? null : result.path();
+			snappedPaths.put(key, path);
+			return path;
+		} catch (RoadSnappingUnavailableException e) {
+			log.warn("ORS road snapping unavailable for seed route '{}': {}", seed.titleEn(), e.getMessage());
+			snappedPaths.put(key, null);
+			return null;
+		}
 	}
 
 	private boolean isPlaceRoute(SeedRoute seed) {
