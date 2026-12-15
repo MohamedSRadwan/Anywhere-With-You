@@ -26,7 +26,7 @@ public class RoutingGraphProvider implements ApplicationRunner {
         reload();
     }
 
-    public void reload() {
+    public synchronized void reload() {
         RoutingGraph rebuilt = builder.build();
         current.set(rebuilt);
         log.info("RoutingGraph loaded: {} nodes", rebuilt.nodeCount());

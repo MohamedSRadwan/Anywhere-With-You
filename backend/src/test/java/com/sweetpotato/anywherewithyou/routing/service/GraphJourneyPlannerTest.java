@@ -6,6 +6,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
 import com.sweetpotato.anywherewithyou.routing.graph.GraphProperties;
@@ -34,7 +35,7 @@ class GraphJourneyPlannerTest {
         GraphJourneyPlanner planner = new GraphJourneyPlanner(
                 provider,
                 new CostProperties(500, 5, 80, 1.3),
-                new GraphProperties(0.5, 3.0, 1.5, 1000.0, 10),
+                new GraphProperties(0.5, 3.0, 1.5, 1000.0, 10, 30, 10),
                 directFallback);
 
         List<Journey> result = planner.plan(origin, dest);

@@ -6,6 +6,10 @@ import java.util.List;
 import java.util.Map;
 
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Component;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository.JunctionRow;
@@ -26,6 +30,7 @@ public class RoutingGraphBuilder {
 
     private static final double MAX_STEP_METERS = 100.0;
     private static final long CUT_POINT_DB_ID = -1L;
+    private static final Logger logger = LoggerFactory.getLogger(RoutingGraphBuilder.class);
 
     /**
      * A road segment after subdivision: its length and its street node ids, in road direction.
@@ -76,6 +81,7 @@ public class RoutingGraphBuilder {
     /**
      * Loads the data from the database and builds the graph.
      */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public RoutingGraph build() {
         return build(repository.loadRoads(), repository.loadRides());
     }
@@ -176,7 +182,7 @@ public class RoutingGraphBuilder {
             Map<Long, SegmentChain> chains) {
         int routeIndex = draft.routes.size();
         double waitMin = costProps.waitMinutes();
-        double fareVal = rev.fare() != null ? rev.fare().doubleValue() : 0.0;
+        double fareVal = rev.fare() != null ? rev.fare().doubleValue() : graphProps.defaultFare();
         double boardScore = waitMin
                 + graphProps.fareToMinutesAlpha() * fareVal
                 + graphProps.boardingPenaltyBeta();
@@ -201,7 +207,12 @@ public class RoutingGraphBuilder {
         for (RevisionSegmentRow segment : segments) {
             SegmentChain chain = chains.get(segment.segmentId());
             if (chain == null || chain.nodeIds().size() < 2) {
-                continue;
+                logger.warn(
+                        "Dropping route revision {} ({}): missing or invalid segment {}",
+                        rev.id(),
+                        rev.titleEn(),
+                        segment.segmentId());
+                return;
             }
 
             List<Integer> chainInRouteDirection =
