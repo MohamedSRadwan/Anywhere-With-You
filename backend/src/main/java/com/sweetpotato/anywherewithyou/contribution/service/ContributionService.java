@@ -15,9 +15,6 @@ import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.contribution.exception.ContributionAlreadyReviewedException;
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
-import com.sweetpotato.anywherewithyou.road.model.Road;
-import com.sweetpotato.anywherewithyou.road.model.RoadType;
-import com.sweetpotato.anywherewithyou.road.repository.RoadRepository;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -43,7 +40,6 @@ public class ContributionService {
 
 	private final RouteRevisionRepository routeRevisionRepository;
 	private final RouteRepository routeRepository;
-	private final RoadRepository roadRepository;
 	private final UserRepository userRepository;
 	private final ContributionMapper contributionMapper;
 
@@ -73,7 +69,7 @@ public class ContributionService {
 
 	/**
 	 * Approves a contribution: the reviewed revision becomes the current,
-	 * APPROVED revision of its route and its traced path is persisted as a road.
+	 * APPROVED revision of its route so it can be served by route map tiles.
 	 */
 	@Transactional
 	public ContributionDisplayDTO applyContribution(UUID reviewerId, Long revisionId) {
@@ -89,8 +85,6 @@ public class ContributionService {
 		Route route = approved.getRoute();
 		route.setCurrentRevision(approved);
 		routeRepository.save(route);
-
-		saveRoad(approved);
 
 		return contributionMapper.toDisplay(approved, usernameOf(approved.getAuthorId()));
 	}
@@ -122,25 +116,6 @@ public class ContributionService {
 					"This contribution has already been reviewed.");
 		}
 		return revision;
-	}
-
-	// Persist the approved path as a road so it can be rendered by the road tiles.
-	// Contributed roads have no OSM id, so a stable synthetic negative id is used.
-	private void saveRoad(RouteRevision revision) {
-		if (revision.getPath() == null) {
-			return;
-		}
-		long osmId = -revision.getId();
-		if (roadRepository.existsById(osmId)) {
-			return;
-		}
-		roadRepository.save(Road.builder()
-				.osmId(osmId)
-				.nameEn(revision.getTitleEn())
-				.nameAr(revision.getTitleAr())
-				.type(RoadType.OTHER)
-				.geom(revision.getPath())
-				.build());
 	}
 
 	private Map<UUID, String> usernamesByAuthorId(List<RouteRevision> revisions) {

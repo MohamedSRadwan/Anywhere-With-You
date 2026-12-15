@@ -14,7 +14,6 @@ import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
@@ -27,8 +26,6 @@ import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.contribution.exception.ContributionAlreadyReviewedException;
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
-import com.sweetpotato.anywherewithyou.road.model.Road;
-import com.sweetpotato.anywherewithyou.road.repository.RoadRepository;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -51,9 +48,6 @@ class ContributionServiceTest {
 
 	@Mock
 	private RouteRepository routeRepository;
-
-	@Mock
-	private RoadRepository roadRepository;
 
 	@Mock
 	private UserRepository userRepository;
@@ -153,7 +147,7 @@ class ContributionServiceTest {
 	}
 
 	@Test
-	void applyApprovesRevisionMakesItCurrentAndPersistsRoad() {
+	void applyApprovesRevisionAndMakesItCurrent() {
 		var path = new org.locationtech.jts.geom.GeometryFactory().createLineString(
 				new org.locationtech.jts.geom.Coordinate[] {
 						new org.locationtech.jts.geom.Coordinate(29.9, 31.2),
@@ -171,7 +165,6 @@ class ContributionServiceTest {
 				.build();
 		when(routeRevisionRepository.findById(21L)).thenReturn(Optional.of(revision));
 		when(routeRevisionRepository.save(revision)).thenReturn(revision);
-		when(roadRepository.existsById(-21L)).thenReturn(false);
 		when(userRepository.findById(USER_ID))
 				.thenReturn(Optional.of(User.builder().id(USER_ID).name("Mona Khaled").build()));
 
@@ -183,11 +176,6 @@ class ContributionServiceTest {
 		assertThat(route.getCurrentRevision()).isSameAs(revision);
 		assertThat(result.status()).isEqualTo(RevisionStatus.APPROVED);
 		verify(routeRepository).save(route);
-
-		ArgumentCaptor<Road> roadCaptor = ArgumentCaptor.forClass(Road.class);
-		verify(roadRepository).save(roadCaptor.capture());
-		assertThat(roadCaptor.getValue().getOsmId()).isEqualTo(-21L);
-		assertThat(roadCaptor.getValue().getGeom()).isSameAs(path);
 	}
 
 	@Test
@@ -215,7 +203,6 @@ class ContributionServiceTest {
 		assertThat(route.getCurrentRevision()).isNull();
 		assertThat(result.rejectionReason()).isEqualTo("Path is not accurate");
 		verify(routeRepository, never()).save(any());
-		verify(roadRepository, never()).save(any());
 	}
 
 	@Test
