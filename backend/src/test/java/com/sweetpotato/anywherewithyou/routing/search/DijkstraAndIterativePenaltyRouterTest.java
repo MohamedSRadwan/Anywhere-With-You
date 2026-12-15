@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 import org.junit.jupiter.api.Test;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
 import com.sweetpotato.anywherewithyou.routing.graph.Edge;
@@ -28,6 +29,8 @@ class DijkstraAndIterativePenaltyRouterTest {
     private static final GeoPoint RAML = new GeoPoint(31.2015, 29.9010);
     private static final GeoPoint VICTORIA = new GeoPoint(31.2486, 29.9697);
     private static final GeoPoint ABU_QIR = new GeoPoint(31.3167, 30.0667);
+
+    private static final int MAX_WALKING_MIN = 20;
 
     /**
      * Builds a synthetic graph:
@@ -96,7 +99,7 @@ class DijkstraAndIterativePenaltyRouterTest {
         RoutingGraph base = buildTransferGraph(new BigDecimal("8.50"));
         QueryGraph qg = new QueryGraph(base, RAML, ABU_QIR, 500.0, 1.5, COST);
 
-        Optional<Journey> result = new DijkstraRouter().findShortest(qg);
+        Optional<Journey> result = new DijkstraRouter().findTransit(qg);
         assertThat(result).isPresent();
 
         Journey journey = result.get();
@@ -117,7 +120,7 @@ class DijkstraAndIterativePenaltyRouterTest {
         RoutingGraph base = buildTransferGraph(null);
         QueryGraph qg = new QueryGraph(base, RAML, ABU_QIR, 500.0, 1.5, COST);
 
-        Journey journey = new DijkstraRouter().findShortest(qg).orElseThrow();
+        Journey journey = new DijkstraRouter().findTransit(qg).orElseThrow();
         assertThat(journey.totalFare()).isNull();
     }
 
@@ -126,7 +129,7 @@ class DijkstraAndIterativePenaltyRouterTest {
         RoutingGraph base = buildTransferGraph(new BigDecimal("8.50"));
         QueryGraph qg = new QueryGraph(base, RAML, ABU_QIR, 500.0, 1.5, COST);
 
-        List<Journey> journeys = new IterativePenaltyRouter().findJourneys(qg, 5);
+        List<Journey> journeys = new IterativePenaltyRouter().findJourneys(qg, 5,MAX_WALKING_MIN);
 
         // Expect [10, 20] (55 min) and [11, 20] (59 min)
         List<List<Long>> signatures = journeys.stream()
@@ -145,6 +148,49 @@ class DijkstraAndIterativePenaltyRouterTest {
         RoutingGraph base = buildTransferGraph(new BigDecimal("8.50"));
         QueryGraph qg = new QueryGraph(base, RAML, VICTORIA, 500.0, 1.5, COST);
 
-        assertThat(new IterativePenaltyRouter().findJourneys(qg, 0)).isEmpty();
+        assertThat(new IterativePenaltyRouter().findJourneys(qg, 0,MAX_WALKING_MIN)).isEmpty();
+    }
+
+    /**
+     * Two stops about 1.2 km apart, joined by a 1.4 km street and by one bus line.
+     */
+    private RoutingGraph buildWalkAndBusGraph(GeoPoint from, GeoPoint to, double rideMin, String fare) {
+        List<Node> nodes = new ArrayList<>();
+        List<List<Edge>> adj = new ArrayList<>();
+        List<RouteMeta> routes = new ArrayList<>();
+        addStreet(nodes, adj, 100L, from);
+        addStreet(nodes, adj, 101L, to);
+        double walkMin = 1400.0 / 80.0;
+        adj.get(0).add(new Edge.Walk(1, walkMin * 1.5, walkMin));
+        addLine(nodes, adj, routes, 30L, "Bus", BUS, new BigDecimal(fare), 5.0, 0, 1, rideMin);
+        return new RoutingGraph(nodes, adj, routes);
+    }
+
+    @Test
+    void walkingDoesNotHideAFasterButPricierBus() {
+        GeoPoint from = new GeoPoint(31.2000, 29.9000);
+        GeoPoint to = new GeoPoint(31.2111, 29.9000);
+        // walk: 17.5 min, score 26.25; bus: 13 min, score 36
+        RoutingGraph base = buildWalkAndBusGraph(from, to, 8.0, "40.00");
+        QueryGraph qg = new QueryGraph(base, from, to, 500.0, 1.5, COST);
+
+        List<Journey> journeys = new IterativePenaltyRouter().findJourneys(qg, 5,MAX_WALKING_MIN);
+
+        assertThat(journeys).hasSize(2);
+        assertThat(journeys.get(0).totalMinutes()).isCloseTo(13.0, within(0.01));
+        assertThat(journeys.get(1).totalMinutes()).isCloseTo(17.5, within(0.01));
+    }
+
+    @Test
+    void busSlowerThanWalkingIsNotSuggested() {
+        GeoPoint from = new GeoPoint(31.2000, 29.9000);
+        GeoPoint to = new GeoPoint(31.2111, 29.9000);
+        RoutingGraph base = buildWalkAndBusGraph(from, to, 20.0, "5.00");
+        QueryGraph qg = new QueryGraph(base, from, to, 500.0, 1.5, COST);
+
+        List<Journey> journeys = new IterativePenaltyRouter().findJourneys(qg, 5,MAX_WALKING_MIN);
+
+        assertThat(journeys).hasSize(1);
+        assertThat(journeys.get(0).totalMinutes()).isCloseTo(17.5, within(0.01));
     }
 }

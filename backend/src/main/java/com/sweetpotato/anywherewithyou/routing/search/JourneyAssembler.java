@@ -2,7 +2,6 @@ package com.sweetpotato.anywherewithyou.routing.search;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import com.sweetpotato.anywherewithyou.routing.graph.Edge;
 import com.sweetpotato.anywherewithyou.routing.graph.QueryGraph;
@@ -11,12 +10,10 @@ import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
 
-/** Turns a finished shortest-path tree into the legs of a journey. */
+/** Turns a source-to-sink edge path into the legs of a journey. */
 final class JourneyAssembler {
 
-    Journey assemble(QueryGraph graph, int[] parent, Edge[] parentEdge) {
-        List<Edge> path = backtrack(graph, parent, parentEdge);
-
+    Journey assemble(QueryGraph graph, List<Edge> path) {
         List<Leg> legs = new ArrayList<>();
         double totalMinutes = 0.0;
         BigDecimal totalFare = BigDecimal.ZERO;
@@ -26,7 +23,7 @@ final class JourneyAssembler {
         int i = 0;
         while (i < path.size()) {
             switch (path.get(i)) {
-                case Edge.Walk first -> {
+                case Edge.Walk _ -> {
                     GeoPoint from = graph.pointOf(tail);
                     double minutes = 0.0;
                     while (i < path.size() && path.get(i) instanceof Edge.Walk walk) {
@@ -38,7 +35,7 @@ final class JourneyAssembler {
                     totalMinutes += minutes;
                 }
                 case Edge.Board board -> {
-                    RouteMeta meta = graph.base().route(board.routeIndex());
+                    RouteMeta meta = graph.route(board.routeIndex());
                     List<GeoPoint> geometry = new ArrayList<>();
                     geometry.add(graph.pointOf(board.to()));
                     double rideMinutes = 0.0;
@@ -74,21 +71,11 @@ final class JourneyAssembler {
                         totalFare = totalFare.add(meta.fare());
                     }
                 }
-                case Edge.Ride ride -> throw new IllegalStateException("Ride edge without boarding");
-                case Edge.Alight alight -> throw new IllegalStateException("Alight edge without boarding");
+                case Edge.Ride _ -> throw new IllegalStateException("Ride edge without boarding");
+                case Edge.Alight _ -> throw new IllegalStateException("Alight edge without boarding");
             }
         }
 
         return new Journey(List.copyOf(legs), totalMinutes, hasUnknownFare ? null : totalFare);
-    }
-
-    /** The edges from source to sink, in travel order. */
-    private static List<Edge> backtrack(QueryGraph graph, int[] parent, Edge[] parentEdge) {
-        List<Edge> path = new ArrayList<>();
-        for (int v = graph.sinkId(); v != graph.sourceId(); v = parent[v]) {
-            path.add(parentEdge[v]);
-        }
-        Collections.reverse(path);
-        return path;
     }
 }

@@ -60,6 +60,6 @@ public class GraphJourneyPlanner implements JourneyPlanner {
             RoutingGraph base, GeoPoint origin, GeoPoint destination, double radius) {
         QueryGraph queryGraph = new QueryGraph(
                 base, origin, destination, radius, graphProps.walkPenaltyGamma(), costProps);
-        return router.findJourneys(queryGraph, graphProps.maxResults());
+        return router.findJourneys(queryGraph, graphProps.maxResults(), graphProps.maxWalkMinutes());
     }
 }

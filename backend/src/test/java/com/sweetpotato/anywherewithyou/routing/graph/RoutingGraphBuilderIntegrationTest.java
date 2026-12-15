@@ -65,6 +65,9 @@ class RoutingGraphBuilderIntegrationTest {
     @Autowired
     private UserRepository userRepository;
 
+
+    private static final int MAX_WALKING_MIN = 20;
+
     @BeforeEach
     void cleanDatabase() {
         jdbc.execute("""
@@ -154,7 +157,7 @@ class RoutingGraphBuilderIntegrationTest {
                 graphProps.walkPenaltyGamma(),
                 costProps);
 
-        List<Journey> journeys = new IterativePenaltyRouter().findJourneys(qg, 5);
+        List<Journey> journeys = new IterativePenaltyRouter().findJourneys(qg, 5, MAX_WALKING_MIN);
         assertThat(journeys).isNotEmpty();
 
         List<Leg.Ride> rides = journeys.stream()
