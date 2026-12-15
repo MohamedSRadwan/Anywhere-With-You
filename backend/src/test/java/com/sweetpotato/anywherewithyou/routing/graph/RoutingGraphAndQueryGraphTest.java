@@ -5,10 +5,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.Edge;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.EdgeKind;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.Node;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.StreetNode;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 
 class RoutingGraphAndQueryGraphTest {
@@ -22,13 +18,13 @@ class RoutingGraphAndQueryGraphTest {
         GeoPoint victoria = new GeoPoint(31.248617, 29.969745);  // ~8.4 km away
 
         List<Node> nodes = List.of(
-                new StreetNode(0, 100L, raml),
-                new StreetNode(1, 101L, nearRaml),
-                new StreetNode(2, 102L, victoria));
+                new Node.Street(0, 100L, raml),
+                new Node.Street(1, 101L, nearRaml),
+                new Node.Street(2, 102L, victoria));
         RoutingGraph graph = new RoutingGraph(nodes, List.of(List.of(), List.of(), List.of()), List.of());
 
-        List<StreetNode> found = graph.findStreetNodesWithin(raml, 500.0);
-        assertThat(found).extracting(StreetNode::id).containsExactlyInAnyOrder(0, 1);
+        List<Node.Street> found = graph.findStreetNodesWithin(raml, 500.0);
+        assertThat(found).extracting(Node.Street::id).containsExactlyInAnyOrder(0, 1);
     }
 
     @Test
@@ -37,8 +33,8 @@ class RoutingGraphAndQueryGraphTest {
         GeoPoint p1 = new GeoPoint(31.2100, 29.9000);
 
         List<Node> nodes = List.of(
-                new StreetNode(0, 1L, p0),
-                new StreetNode(1, 2L, p1));
+                new Node.Street(0, 1L, p0),
+                new Node.Street(1, 2L, p1));
         RoutingGraph base = new RoutingGraph(nodes, List.of(List.of(), List.of()), List.of());
 
         QueryGraph qg = new QueryGraph(base, p0, p1, 500.0, 1.5, COST);
@@ -49,10 +45,9 @@ class RoutingGraphAndQueryGraphTest {
 
         // Source connects to node 0 + direct walk to sink (3)
         assertThat(qg.edgesFrom(qg.sourceId()))
-                .extracting(Edge::to, Edge::kind)
-                .containsExactlyInAnyOrder(
-                        org.assertj.core.groups.Tuple.tuple(0, EdgeKind.WALK),
-                        org.assertj.core.groups.Tuple.tuple(3, EdgeKind.WALK));
+                .allSatisfy(edge -> assertThat(edge).isInstanceOf(Edge.Walk.class))
+                .extracting(Edge::to)
+                .containsExactlyInAnyOrder(0, 3);
 
         // Node 1 gets an extra edge to sink, while base graph remains untouched
         assertThat(qg.edgesFrom(1)).hasSize(1);

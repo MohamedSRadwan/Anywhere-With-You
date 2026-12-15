@@ -3,9 +3,6 @@ package com.sweetpotato.anywherewithyou.routing.graph;
 import java.util.ArrayList;
 import java.util.List;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.Edge;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.EdgeKind;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph.StreetNode;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 
 public final class QueryGraph {
@@ -34,23 +31,23 @@ public final class QueryGraph {
         this.destination = destination;
 
         // 1. Connect virtual source s -> nearby street nodes
-        List<StreetNode> startNodes = base.findStreetNodesWithin(origin, radiusMeters);
+        List<Node.Street> startNodes = base.findStreetNodesWithin(origin, radiusMeters);
         this.sourceEdges = new ArrayList<>(startNodes.size() + 1);
-        for (StreetNode sn : startNodes) {
+        for (Node.Street sn : startNodes) {
             double walkMin = walkMinutes(origin, sn.point(), costProps);
-            sourceEdges.add(new Edge(sn.id(), EdgeKind.WALK, walkMin * walkPenaltyGamma, walkMin));
+            sourceEdges.add(new Edge.Walk(sn.id(), walkMin * walkPenaltyGamma, walkMin));
         }
 
         // 2. Direct s -> t walk edge (in case walking the whole way is faster than riding)
         double directWalkMin = walkMinutes(origin, destination, costProps);
-        sourceEdges.add(new Edge(sinkId, EdgeKind.WALK, directWalkMin * walkPenaltyGamma, directWalkMin));
+        sourceEdges.add(new Edge.Walk(sinkId, directWalkMin * walkPenaltyGamma, directWalkMin));
 
         // 3. Connect nearby street nodes -> virtual sink t
         this.extraToSink = new List[base.nodeCount()];
-        for (StreetNode sn : base.findStreetNodesWithin(destination, radiusMeters)) {
+        for (Node.Street sn : base.findStreetNodesWithin(destination, radiusMeters)) {
             double walkMin = walkMinutes(sn.point(), destination, costProps);
             extraToSink[sn.id()] = List.of(
-                    new Edge(sinkId, EdgeKind.WALK, walkMin * walkPenaltyGamma, walkMin));
+                    new Edge.Walk(sinkId, walkMin * walkPenaltyGamma, walkMin));
         }
     }
 

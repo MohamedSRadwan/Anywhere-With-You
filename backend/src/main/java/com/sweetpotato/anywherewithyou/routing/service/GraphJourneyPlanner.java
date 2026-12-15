@@ -1,14 +1,11 @@
 package com.sweetpotato.anywherewithyou.routing.service;
 
 import java.util.List;
+
+import com.sweetpotato.anywherewithyou.routing.graph.*;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
-import com.sweetpotato.anywherewithyou.routing.graph.GraphProperties;
-import com.sweetpotato.anywherewithyou.routing.graph.IterativePenaltyRouter;
-import com.sweetpotato.anywherewithyou.routing.graph.QueryGraph;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph;
-import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraphHolder;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 
