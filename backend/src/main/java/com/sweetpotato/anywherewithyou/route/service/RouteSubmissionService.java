@@ -11,11 +11,11 @@ import org.locationtech.jts.geom.PrecisionModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
 import com.sweetpotato.anywherewithyou.route.exception.InvalidRouteSubmissionException;
-import com.sweetpotato.anywherewithyou.route.mapper.ContributionMapper;
+import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -49,7 +49,7 @@ public class RouteSubmissionService {
 	}
 
 	@Transactional
-	public ContributionDTO submit(UUID contributorId, RouteSubmissionRequest request) {
+	public ContributionRequestDTO submit(UUID contributorId, RouteSubmissionRequest request) {
 		String titleEn = trimToNull(request.titleEn());
 		String titleAr = trimToNull(request.titleAr());
 		if (titleEn == null && titleAr == null) {
@@ -85,7 +85,7 @@ public class RouteSubmissionService {
 				.submittedAt(Instant.now())
 				.build());
 
-		return contributionMapper.toResponse(revision);
+		return contributionMapper.toRequest(revision);
 	}
 
 	private boolean routeAlreadyExists(VehicleType vehicleType, String titleEn, String titleAr) {

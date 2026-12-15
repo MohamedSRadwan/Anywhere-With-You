@@ -8,7 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import com.sweetpotato.anywherewithyou.route.controller.ContributionController;
+import com.sweetpotato.anywherewithyou.contribution.controller.ContributionController;
 import com.sweetpotato.anywherewithyou.route.controller.RoadSnapController;
 import com.sweetpotato.anywherewithyou.route.controller.RouteController;
 

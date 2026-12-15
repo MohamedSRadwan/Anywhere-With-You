@@ -1,6 +1,7 @@
 package com.sweetpotato.anywherewithyou.suggestion.dto;
 
 import com.sweetpotato.anywherewithyou.suggestion.model.SuggestionStatus;
+import java.time.Instant;
 import java.util.UUID;
 
 import lombok.AllArgsConstructor;
@@ -17,4 +18,5 @@ public class SuggestionDTO {
     private String fieldName;
     private String proposedValue; // Store JSON as String
     private SuggestionStatus status;
+    private Instant createdAt;
 }
