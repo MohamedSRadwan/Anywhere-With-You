@@ -1,6 +1,7 @@
-package com.sweetpotato.anywherewithyou.route.controller;
+package com.sweetpotato.anywherewithyou.contribution.controller;
 
 import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -14,11 +15,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid;
-import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
+import com.sweetpotato.anywherewithyou.contribution.service.ContributionService;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
-import com.sweetpotato.anywherewithyou.route.service.ContributionService;
 import com.sweetpotato.anywherewithyou.route.service.RouteSubmissionService;
+
+import jakarta.validation.Valid;
 
 // Scoped under /users/contributions to match /users/profile and /users/favorites.
 @RestController
@@ -38,7 +40,7 @@ public class ContributionController {
 	}
 
 	@GetMapping
-	public ResponseEntity<Page<ContributionDTO>> getMyContributions(
+	public ResponseEntity<Page<ContributionRequestDTO>> getMyContributions(
 			Authentication authentication, Pageable pageable) {
 		// Always derive the user ID from the verified JWT principal rather than a
 		// request parameter so users can only ever view their own contributions.
@@ -49,11 +51,11 @@ public class ContributionController {
 	}
 
 	@PostMapping
-	public ResponseEntity<ContributionDTO> submitRoute(
+	public ResponseEntity<ContributionRequestDTO> submitRoute(
 			Authentication authentication,
 			@Valid @RequestBody RouteSubmissionRequest request) {
 		UUID userId = UUID.fromString(authentication.getName());
-		ContributionDTO contribution = routeSubmissionService.submit(userId, request);
+		ContributionRequestDTO contribution = routeSubmissionService.submit(userId, request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(contribution);
 	}
 }
