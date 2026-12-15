@@ -1,6 +1,7 @@
 package com.sweetpotato.anywherewithyou.routing.graph;
 
 import java.util.List;
+
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.index.strtree.STRtree;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
@@ -30,10 +31,25 @@ public final class RoutingGraph {
         this.streetIndex = tree;
     }
 
-    public int nodeCount() { return nodes.size(); }
-    public Node node(int id) { return nodes.get(id); }
-    public List<Edge> edgesFrom(int id) { return adjacency.get(id); }
-    public RouteMeta route(int routeIndex) { return routes.get(routeIndex); }
+    public int nodeCount() {
+        return nodes.size();
+    }
+
+    public Node node(int id) {
+        return nodes.get(id);
+    }
+
+    public List<Edge> edgesFrom(int id) {
+        return adjacency.get(id);
+    }
+
+    public RouteMeta route(int routeIndex) {
+        return routes.get(routeIndex);
+    }
+
+    public int routeCount() {
+        return routes.size();
+    }
 
     @SuppressWarnings("unchecked")
     public List<Node.Street> findStreetNodesWithin(GeoPoint center, double radiusMeters) {

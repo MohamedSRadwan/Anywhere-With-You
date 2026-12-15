@@ -10,7 +10,6 @@ import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
-import com.sweetpotato.anywherewithyou.user.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -194,7 +193,7 @@ class RoutingGraphBuilderIntegrationTest {
     }
 
     private Long insertMatchedRoute(
-            UUID userId, Short vtId, String title, double fare, int durationMin,
+            UUID userId, Short vtId, String title, Double fare, int durationMin,
             boolean archived, boolean matched,
             double lon1, double lat1, double lon2, double lat2) {
         Long routeId = jdbc.queryForObject("""
@@ -220,5 +219,132 @@ class RoutingGraphBuilderIntegrationTest {
 
         jdbc.update("UPDATE routes SET current_revision_id = ? WHERE id = ?", revId, routeId);
         return revId;
+    }
+
+    @Test
+    void build_dropsRevisionWithZeroLengthSegmentWithoutShiftingSubsequentRoutes() {
+        UUID userId = userRepository.save(User.builder()
+                .email("broken-seg@example.com")
+                .name("Tester")
+                .passwordHash("hash")
+                .role(UserRole.USER)
+                .status(UserStatus.ACTIVATED)
+                .authenticationProvider(AuthenticationProvider.LOCAL)
+                .build()).getId();
+
+        Short vtId = jdbc.queryForObject("""
+                INSERT INTO vehicle_types (code, name_en, name_ar, color)
+                VALUES ('BUS', 'Bus', 'أتوبيس', '#4285F4')
+                RETURNING id
+                """, Short.class);
+
+        Long n1 = insertRoadNode(2001L, 29.9000, 31.2000);
+        Long n2 = insertRoadNode(2002L, 29.9000, 31.2100);
+
+        Long roadId = jdbc.queryForObject("""
+                INSERT INTO roads (osm_id, name_en, name_ar, type, geom)
+                VALUES (6001, 'Broken Seg Road', 'طريق', 'PRIMARY',
+                        ST_SetSRID(ST_MakeLine(ARRAY[
+                            ST_MakePoint(29.9000, 31.2000),
+                            ST_MakePoint(29.9000, 31.2100)
+                        ]), 4326))
+                RETURNING id
+                """, Long.class);
+
+        // Degenerate zero-length segment (skipped by addStreetLayer -> missing from chains)
+        Long zeroSeg = insertRoadSegment(roadId, 0, n1, n1, 29.9000, 31.2000, 29.9000, 31.2000);
+        Long validSeg = insertRoadSegment(roadId, 1, n1, n2, 29.9000, 31.2000, 29.9000, 31.2100);
+
+        // First revision references validSeg then zeroSeg -> must be dropped completely
+        Long brokenRev = insertMatchedRoute(userId, vtId, "Broken Line", 5.00, 5, false, true,
+                29.9000, 31.2000, 29.9000, 31.2100);
+        jdbc.update("""
+                INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
+                VALUES (?, 0, ?, false, 0.0, 1.0),
+                       (?, 1, ?, false, 0.0, 1.0)
+                """, brokenRev, validSeg, brokenRev, zeroSeg);
+
+        // Second revision is valid -> must become routeIndex 0 cleanly
+        Long validRev = insertMatchedRoute(userId, vtId, "Valid Line", 5.00, 5, false, true,
+                29.9000, 31.2000, 29.9000, 31.2100);
+        jdbc.update("""
+                INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
+                VALUES (?, 0, ?, false, 0.0, 1.0)
+                """, validRev, validSeg);
+
+        RoutingGraph graph = builder.build();
+
+        assertThat(graph.routeCount()).isEqualTo(1);
+        assertThat(graph.route(0).revisionId()).isEqualTo(validRev);
+    }
+
+    @Test
+    void build_scoresUnknownFareWithDefaultFareWhilePreservingNullFare() {
+        UUID userId = userRepository.save(User.builder()
+                .email("unknown-fare@example.com")
+                .name("Tester")
+                .passwordHash("hash")
+                .role(UserRole.USER)
+                .status(UserStatus.ACTIVATED)
+                .authenticationProvider(AuthenticationProvider.LOCAL)
+                .build()).getId();
+
+        Short vtId = jdbc.queryForObject("""
+                INSERT INTO vehicle_types (code, name_en, name_ar, color)
+                VALUES ('TRAM', 'Tram', 'ترام', '#0F9D58')
+                RETURNING id
+                """, Short.class);
+
+        Long n1 = insertRoadNode(3001L, 29.9000, 31.2000);
+        Long n2 = insertRoadNode(3002L, 29.9000, 31.2100);
+
+        Long roadId = jdbc.queryForObject("""
+                INSERT INTO roads (osm_id, name_en, name_ar, type, geom)
+                VALUES (7001, 'Fare Test Road', 'طريق', 'PRIMARY',
+                        ST_SetSRID(ST_MakeLine(ARRAY[
+                            ST_MakePoint(29.9000, 31.2000),
+                            ST_MakePoint(29.9000, 31.2100)
+                        ]), 4326))
+                RETURNING id
+                """, Long.class);
+
+        Long seg = insertRoadSegment(roadId, 0, n1, n2, 29.9000, 31.2000, 29.9000, 31.2100);
+
+        // Route with unknown fare (scored using defaultFare = 10.0, but RouteMeta.fare stays null)
+        Long unknownFareRev = insertMatchedRoute(userId, vtId, "Unknown Fare Line", null, 5, false, true,
+                29.9000, 31.2000, 29.9000, 31.2100);
+        jdbc.update("""
+                INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
+                VALUES (?, 0, ?, false, 0.0, 1.0)
+                """, unknownFareRev, seg);
+
+        // Route with identical 5-min duration and known 3.00 EGP fare (< defaultFare 10.0)
+        Long cheapKnownRev = insertMatchedRoute(userId, vtId, "Cheap Known Line", 3.00, 5, false, true,
+                29.9000, 31.2000, 29.9000, 31.2100);
+        jdbc.update("""
+                INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
+                VALUES (?, 0, ?, false, 0.0, 1.0)
+                """, cheapKnownRev, seg);
+
+        RoutingGraph graph = builder.build();
+        QueryGraph qg = new QueryGraph(
+                graph,
+                new GeoPoint(31.2000, 29.9000),
+                new GeoPoint(31.2100, 29.9000),
+                costProps.radiusMeters(),
+                graphProps.walkPenaltyGamma(),
+                costProps);
+
+        // Best route must be the 3.00 EGP line (not the unknown-fare line)
+        Journey best = new com.sweetpotato.anywherewithyou.routing.search.DijkstraRouter()
+                .findTransit(qg)
+                .orElseThrow();
+        Leg.Ride bestRide = best.legs().stream()
+                .filter(l -> l instanceof Leg.Ride)
+                .map(l -> (Leg.Ride) l)
+                .findFirst()
+                .orElseThrow();
+        assertThat(bestRide.revisionId()).isEqualTo(cheapKnownRev);
+        assertThat(best.totalFare()).isEqualByComparingTo("3.00");
     }
 }
