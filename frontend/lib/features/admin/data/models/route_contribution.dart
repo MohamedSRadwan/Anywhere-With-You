@@ -1,27 +1,32 @@
-/// A route contribution submitted by a community member and awaiting review.
-class RouteContribution {
-  const RouteContribution({
-    required this.id,
-    required this.username,
-    required this.type,
-    required this.status,
-    required this.createdAt,
-    this.titleEn,
-    this.titleAr,
-    this.rejectionReason,
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  final String id;
-  final String username;
-  final String type;
-  final RouteContributionStatus status;
-  final DateTime createdAt;
-  final String? titleEn;
-  final String? titleAr;
-  final String? rejectionReason;
+part 'route_contribution.freezed.dart';
+part 'route_contribution.g.dart';
 
-  /// Picks the title for the active locale, falling back to the other language
-  /// so the review card is never blank.
+@freezed
+abstract class RouteContribution with _$RouteContribution {
+  const RouteContribution._();
+
+  const factory RouteContribution({
+    @JsonKey(fromJson: _idFromJson) required String id,
+    @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')
+    required String username,
+    @Default('ROUTE') String type,
+    @JsonKey(
+      unknownEnumValue: RouteContributionStatus.underReview,
+      defaultValue: RouteContributionStatus.underReview,
+    )
+    required RouteContributionStatus status,
+    @JsonKey(name: 'createdAt') required DateTime createdAt,
+    @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? titleEn,
+    @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,
+    @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)
+    String? rejectionReason,
+  }) = _RouteContribution;
+
+  factory RouteContribution.fromJson(Map<String, dynamic> json) =>
+      _$RouteContributionFromJson(json);
+
   String localizedTitle(String languageCode) {
     if (languageCode == 'ar' && (titleAr?.isNotEmpty ?? false)) {
       return titleAr!;
@@ -31,88 +36,98 @@ class RouteContribution {
     }
     return titleAr ?? '';
   }
-
-  factory RouteContribution.fromJson(Map<String, dynamic> json) {
-    final id = json['id']?.toString();
-    final createdAt = json['createdAt'];
-    if (id == null || createdAt is! String) {
-      throw const FormatException('Invalid route contribution payload.');
-    }
-
-    final username = (json['username'] as String?)?.trim();
-    return RouteContribution(
-      id: id,
-      username: username == null || username.isEmpty ? '—' : username,
-      type: (json['type'] as String?) ?? 'ROUTE',
-      status: RouteContributionStatus.fromApi(json['status'] as String?),
-      createdAt: DateTime.parse(createdAt),
-      titleEn: (json['titleEn'] as String?)?.trim(),
-      titleAr: (json['titleAr'] as String?)?.trim(),
-      rejectionReason: (json['rejectionReason'] as String?)?.trim(),
-    );
-  }
 }
 
 enum RouteContributionStatus {
+  @JsonValue('UNDER_REVIEW')
   underReview,
+  @JsonValue('APPROVED')
   approved,
-  rejected;
-
-  static RouteContributionStatus fromApi(String? raw) {
-    return switch (raw?.toUpperCase()) {
-      'APPROVED' => RouteContributionStatus.approved,
-      'REJECTED' => RouteContributionStatus.rejected,
-      _ => RouteContributionStatus.underReview,
-    };
-  }
+  @JsonValue('REJECTED')
+  rejected,
 }
 
-/// Supported frontend-only orderings for the contribution review queue.
 enum RouteContributionSort { newest, oldest, type }
 
-class RouteContributionPageData {
-  const RouteContributionPageData({
-    required this.contributions,
-    required this.pageIndex,
-    required this.totalPages,
-    required this.totalElements,
-  });
+@freezed
+abstract class RouteContributionPageData with _$RouteContributionPageData {
+  const factory RouteContributionPageData({
+    @JsonKey(name: 'content') required List<RouteContribution> contributions,
+    @JsonKey(name: 'pageIndex') required int pageIndex,
+    @JsonKey(name: 'totalPages') required int totalPages,
+    @JsonKey(name: 'totalElements') required int totalElements,
+  }) = _RouteContributionPageData;
 
-  final List<RouteContribution> contributions;
-  final int pageIndex;
-  final int totalPages;
-  final int totalElements;
+  factory RouteContributionPageData.fromJson(Map<String, dynamic> json) {
+    final rawPage = json['page'];
+    final page = rawPage is Map ? Map<String, dynamic>.from(rawPage) : json;
+    final contentLength = json['content'] is List
+        ? (json['content'] as List).length
+        : 1;
+    final pageSize =
+        _intFromJson(page['size']) ??
+        _intFromJson(json['size']) ??
+        contentLength;
 
-  factory RouteContributionPageData.fromJson(
+    return RouteContributionPageData.fromResponse(
+      json,
+      requestedPage: _intFromJson(page['number']) ?? 0,
+      pageSize: pageSize == 0 ? 1 : pageSize,
+    );
+  }
+
+  static RouteContributionPageData fromResponse(
     Map<String, dynamic> json, {
     required int requestedPage,
     required int pageSize,
   }) {
-    final content = json['content'];
-    if (content is! List) {
-      throw const FormatException('Contribution page content must be a list.');
-    }
-
-    final contributions = content.map((item) {
-      if (item is! Map) {
-        throw const FormatException('Contribution item must be an object.');
-      }
-      return RouteContribution.fromJson(Map<String, dynamic>.from(item));
-    }).toList(growable: false);
-
     final rawPage = json['page'];
-    final pageData = rawPage is Map ? Map<String, dynamic>.from(rawPage) : json;
+    final page = rawPage is Map ? Map<String, dynamic>.from(rawPage) : json;
     final totalElements =
-        (pageData['totalElements'] as num?)?.toInt() ?? contributions.length;
+        _intFromJson(page['totalElements']) ??
+        (json['content'] is List ? (json['content'] as List).length : 0);
     final totalPages =
-        (pageData['totalPages'] as num?)?.toInt() ??
+        _intFromJson(page['totalPages']) ??
         (totalElements == 0 ? 0 : (totalElements / pageSize).ceil());
 
-    return RouteContributionPageData(
-      contributions: contributions,
-      pageIndex: (pageData['number'] as num?)?.toInt() ?? requestedPage,
-      totalPages: totalPages,
-      totalElements: totalElements,
-    );
+    return _$RouteContributionPageDataFromJson({
+      'content': json['content'],
+      'pageIndex': _intFromJson(page['number']) ?? requestedPage,
+      'totalPages': totalPages,
+      'totalElements': totalElements,
+    });
   }
+}
+
+String _usernameFromJson(Object? value) {
+  if (value == null) {
+    return '—';
+  }
+  if (value is! String) {
+    throw const FormatException('Contribution username must be a string.');
+  }
+  final username = value.trim();
+  return username.isEmpty ? '—' : username;
+}
+
+String? _trimmedStringFromJson(Object? value) {
+  if (value == null) {
+    return null;
+  }
+  if (value is! String) {
+    throw const FormatException('Contribution text fields must be strings.');
+  }
+  return value.trim();
+}
+
+int? _intFromJson(Object? value) => value is num ? value.toInt() : null;
+
+String _idFromJson(Object? value) {
+  if (value is String && value.isNotEmpty) {
+    return value;
+  }
+  if (value is num) {
+    return value.toString();
+  }
+  throw const FormatException('Invalid route contribution id.');
 }

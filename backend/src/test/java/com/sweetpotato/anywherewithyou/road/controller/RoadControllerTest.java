@@ -17,9 +17,9 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import com.sweetpotato.anywherewithyou.authentication.config.SecurityConfig;
 import com.sweetpotato.anywherewithyou.authentication.service.JwtAuthFilter;
-import com.sweetpotato.anywherewithyou.road.exception.InvalidTileCoordinateException;
-import com.sweetpotato.anywherewithyou.road.model.TileCoordinate;
 import com.sweetpotato.anywherewithyou.road.service.RoadService;
+import com.sweetpotato.anywherewithyou.shared.exception.InvalidTileCoordinateException;
+import com.sweetpotato.anywherewithyou.shared.spatial.TileCoordinate;
 
 @WebMvcTest(controllers = RoadController.class,
 		excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,

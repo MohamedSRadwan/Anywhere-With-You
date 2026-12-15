@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/admin/data/models/route_contribution.dart';
 import 'package:anywhere_with_you/features/admin/data/repositories/remote_route_contribution_repository.dart';
 import 'package:anywhere_with_you/features/admin/data/repositories/route_contribution_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
+
+part 'route_contribution_provider.freezed.dart';
 
 final routeContributionRepositoryProvider =
     Provider<RouteContributionRepository>(
@@ -12,46 +15,24 @@ final routeContributionRepositoryProvider =
       ),
     );
 
-final routeContributionReviewProvider = AsyncNotifierProvider<
-  RouteContributionReviewNotifier,
-  RouteContributionReviewState
->(RouteContributionReviewNotifier.new);
-
-class RouteContributionReviewState {
-  const RouteContributionReviewState({
-    required this.contributions,
-    required this.pageIndex,
-    required this.totalPages,
-    required this.totalElements,
-    this.sort = RouteContributionSort.newest,
-    this.processingIds = const {},
-  });
-
-  final List<RouteContribution> contributions;
-  final int pageIndex;
-  final int totalPages;
-  final int totalElements;
-  final RouteContributionSort sort;
-  final Set<String> processingIds;
-
-  RouteContributionReviewState copyWith({
-    List<RouteContribution>? contributions,
-    int? pageIndex,
-    int? totalPages,
-    int? totalElements,
-    RouteContributionSort? sort,
-    Set<String>? processingIds,
-  }) {
-    return RouteContributionReviewState(
-      contributions: contributions ?? this.contributions,
-      pageIndex: pageIndex ?? this.pageIndex,
-      totalPages: totalPages ?? this.totalPages,
-      totalElements: totalElements ?? this.totalElements,
-      sort: sort ?? this.sort,
-      processingIds: processingIds ?? this.processingIds,
-    );
-  }
+@freezed
+abstract class RouteContributionReviewState
+    with _$RouteContributionReviewState {
+  const factory RouteContributionReviewState({
+    required List<RouteContribution> contributions,
+    required int pageIndex,
+    required int totalPages,
+    required int totalElements,
+    @Default(RouteContributionSort.newest) RouteContributionSort sort,
+    @Default(<String>{}) Set<String> processingIds,
+  }) = _RouteContributionReviewState;
 }
+
+final routeContributionReviewProvider =
+    AsyncNotifierProvider<
+      RouteContributionReviewNotifier,
+      RouteContributionReviewState
+    >(RouteContributionReviewNotifier.new);
 
 class RouteContributionReviewNotifier
     extends AsyncNotifier<RouteContributionReviewState> {

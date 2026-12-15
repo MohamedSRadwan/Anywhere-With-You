@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:json_annotation/json_annotation.dart';
 import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/core/errors/dio_failure_mapper.dart';
 import 'package:anywhere_with_you/core/errors/failure.dart';
@@ -28,7 +29,7 @@ class RemoteRouteContributionRepository implements RouteContributionRepository {
       if (response.data is! Map) {
         throw const SerializationFailure();
       }
-      return RouteContributionPageData.fromJson(
+      return RouteContributionPageData.fromResponse(
         Map<String, dynamic>.from(response.data as Map),
         requestedPage: page,
         pageSize: pageSize,
@@ -36,6 +37,8 @@ class RemoteRouteContributionRepository implements RouteContributionRepository {
     } on DioException catch (error, stackTrace) {
       throw mapDioExceptionToFailure(error, stackTrace);
     } on FormatException catch (error, stackTrace) {
+      throw SerializationFailure(cause: error, stackTrace: stackTrace);
+    } on CheckedFromJsonException catch (error, stackTrace) {
       throw SerializationFailure(cause: error, stackTrace: stackTrace);
     } on TypeError catch (error, stackTrace) {
       throw SerializationFailure(cause: error, stackTrace: stackTrace);

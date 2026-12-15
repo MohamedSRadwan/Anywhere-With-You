@@ -1,6 +1,6 @@
-package com.sweetpotato.anywherewithyou.road.model;
+package com.sweetpotato.anywherewithyou.shared.spatial;
 
-import com.sweetpotato.anywherewithyou.road.exception.InvalidTileCoordinateException;
+import com.sweetpotato.anywherewithyou.shared.exception.InvalidTileCoordinateException;
 import lombok.Data;
 
 @Data
