@@ -554,41 +554,53 @@ abstract class AppLocalizations {
   /// **'Enter a place name.'**
   String get favoritePlaceNameRequired;
 
-  /// No description provided for @favoritePlaceLatitude.
+  /// No description provided for @favoritePlaceLocation.
   ///
   /// In en, this message translates to:
-  /// **'Latitude'**
-  String get favoritePlaceLatitude;
+  /// **'Location'**
+  String get favoritePlaceLocation;
 
-  /// No description provided for @favoritePlaceLatitudeRequired.
+  /// No description provided for @favoritePlaceLocationRequired.
   ///
   /// In en, this message translates to:
-  /// **'Enter a latitude.'**
-  String get favoritePlaceLatitudeRequired;
+  /// **'Pick a location on the map.'**
+  String get favoritePlaceLocationRequired;
 
-  /// No description provided for @favoritePlaceLatitudeInvalid.
+  /// No description provided for @favoritePlaceNoLocationSelected.
   ///
   /// In en, this message translates to:
-  /// **'Enter a latitude between -90 and 90.'**
-  String get favoritePlaceLatitudeInvalid;
+  /// **'No location selected yet'**
+  String get favoritePlaceNoLocationSelected;
 
-  /// No description provided for @favoritePlaceLongitude.
+  /// No description provided for @favoritePlacePickOnMap.
   ///
   /// In en, this message translates to:
-  /// **'Longitude'**
-  String get favoritePlaceLongitude;
+  /// **'Pick on map'**
+  String get favoritePlacePickOnMap;
 
-  /// No description provided for @favoritePlaceLongitudeRequired.
+  /// No description provided for @favoritePlaceChangeLocation.
   ///
   /// In en, this message translates to:
-  /// **'Enter a longitude.'**
-  String get favoritePlaceLongitudeRequired;
+  /// **'Change location'**
+  String get favoritePlaceChangeLocation;
 
-  /// No description provided for @favoritePlaceLongitudeInvalid.
+  /// No description provided for @favoritePlaceMapPickerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter a longitude between -180 and 180.'**
-  String get favoritePlaceLongitudeInvalid;
+  /// **'Pin the location'**
+  String get favoritePlaceMapPickerTitle;
+
+  /// No description provided for @favoritePlaceMapPickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place the pin.'**
+  String get favoritePlaceMapPickerHint;
+
+  /// No description provided for @favoritePlaceMapPickerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get favoritePlaceMapPickerConfirm;
 
   /// No description provided for @favoritePlaceType.
   ///
