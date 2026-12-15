@@ -801,14 +801,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get manageUsersButton => 'إدارة المستخدمين';
 
   @override
-  String get suggestionReviewButton => 'مراجعة المقترحات';
+  String get suggestionReviewButton => 'مراجعة المساهمات';
 
   @override
-  String get suggestionReviewTitle => 'مراجعة المقترحات';
+  String get suggestionReviewTitle => 'مراجعة المساهمات';
 
   @override
   String get suggestionReviewSubtitle =>
-      'راجع تعديلات المسارات المقترحة من المجتمع.';
+      'راجع مساهمات المسارات والمقترحات من المجتمع.';
+
+  @override
+  String get noPendingReviewItems => 'لا توجد مساهمات بانتظار المراجعة.';
 
   @override
   String get noPendingSuggestions => 'لا توجد مقترحات بانتظار المراجعة.';
@@ -854,6 +857,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rejectionReasonRequired => 'أدخل سبباً لرفض هذا المقترح.';
+
+  @override
+  String get routeContributionsSectionTitle => 'مساهمات المسارات';
+
+  @override
+  String get noPendingRouteContributions =>
+      'لا توجد مساهمات مسارات بانتظار المراجعة.';
+
+  @override
+  String get routeContributionTag => 'مسار';
+
+  @override
+  String get applyContributionButton => 'تطبيق';
+
+  @override
+  String get routeContributionAppliedMessage =>
+      'تم تطبيق المساهمة. المسار أصبح ظاهراً الآن.';
+
+  @override
+  String get routeContributionRejectedMessage => 'تم رفض المساهمة.';
+
+  @override
+  String get rejectContributionDialogTitle => 'رفض المساهمة';
+
+  @override
+  String get sortByLabel => 'ترتيب حسب';
+
+  @override
+  String get sortNewest => 'الأحدث أولاً';
+
+  @override
+  String get sortOldest => 'الأقدم أولاً';
+
+  @override
+  String get sortByType => 'النوع';
+
+  @override
+  String get untitledRoute => 'مسار بدون اسم';
 
   @override
   String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';

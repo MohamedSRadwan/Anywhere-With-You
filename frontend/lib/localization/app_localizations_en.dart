@@ -813,14 +813,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageUsersButton => 'Manage users';
 
   @override
-  String get suggestionReviewButton => 'Review suggestions';
+  String get suggestionReviewButton => 'Review contributions';
 
   @override
-  String get suggestionReviewTitle => 'Suggestion review';
+  String get suggestionReviewTitle => 'Contribution review';
 
   @override
   String get suggestionReviewSubtitle =>
-      'Review proposed route changes from the community.';
+      'Review route contributions and suggestions from the community.';
+
+  @override
+  String get noPendingReviewItems =>
+      'There are no contributions waiting for review.';
 
   @override
   String get noPendingSuggestions =>
@@ -868,6 +872,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rejectionReasonRequired =>
       'Enter a reason to reject this suggestion.';
+
+  @override
+  String get routeContributionsSectionTitle => 'Route contributions';
+
+  @override
+  String get noPendingRouteContributions =>
+      'There are no route contributions waiting for review.';
+
+  @override
+  String get routeContributionTag => 'Route';
+
+  @override
+  String get applyContributionButton => 'Apply';
+
+  @override
+  String get routeContributionAppliedMessage =>
+      'Contribution applied. The route is now live.';
+
+  @override
+  String get routeContributionRejectedMessage => 'Contribution rejected.';
+
+  @override
+  String get rejectContributionDialogTitle => 'Reject contribution';
+
+  @override
+  String get sortByLabel => 'Sort by';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortOldest => 'Oldest first';
+
+  @override
+  String get sortByType => 'Type';
+
+  @override
+  String get untitledRoute => 'Untitled route';
 
   @override
   String get searchByNameOrEmailHint => 'Search by name or email';

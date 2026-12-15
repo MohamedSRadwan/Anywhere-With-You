@@ -1,7 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/themes/light_theme.dart';
+import 'package:anywhere_with_you/features/admin/data/models/route_contribution.dart';
+import 'package:anywhere_with_you/features/admin/data/repositories/route_contribution_repository.dart';
+import 'package:anywhere_with_you/features/admin/presentation/providers/route_contribution_provider.dart';
 import 'package:anywhere_with_you/features/suggestion/data/models/suggestion.dart';
 import 'package:anywhere_with_you/features/suggestion/data/repository/suggestion_repository.dart';
 import 'package:anywhere_with_you/features/suggestion/presentation/suggestion_view_model.dart';
@@ -53,9 +57,45 @@ const _sampleSuggestion = Suggestion(
   status: SuggestionStatus.pending,
 );
 
+class _EmptyRouteContributionRepository
+    implements RouteContributionRepository {
+  const _EmptyRouteContributionRepository();
+
+  @override
+  Future<RouteContributionPageData> getPendingContributions({
+    required int page,
+    required int pageSize,
+  }) async {
+    return RouteContributionPageData(
+      contributions: const [],
+      pageIndex: page,
+      totalPages: 0,
+      totalElements: 0,
+    );
+  }
+
+  @override
+  Future<void> applyContribution(String contributionId) async {}
+
+  @override
+  Future<void> rejectContribution(String contributionId, String reason) async {}
+}
+
 Widget _wrapWithApp(_MemorySuggestionRepository repository) {
   return ProviderScope(
-    overrides: [suggestionRepositoryProvider.overrideWithValue(repository)],
+    overrides: [
+      storedAuthDataProvider.overrideWith(
+        (ref) async => const StoredAuthData(
+          username: 'admin',
+          email: 'admin@awy.local',
+          role: 'ADMIN',
+        ),
+      ),
+      suggestionRepositoryProvider.overrideWithValue(repository),
+      routeContributionRepositoryProvider.overrideWithValue(
+        const _EmptyRouteContributionRepository(),
+      ),
+    ],
     child: MaterialApp(
       locale: const Locale('en'),
       supportedLocales: AppLocalizations.supportedLocales,
@@ -77,7 +117,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.text('There are no suggestions waiting for review.'),
+      find.text('There are no contributions waiting for review.'),
       findsOneWidget,
     );
     expect(
@@ -102,7 +142,7 @@ void main() {
 
     expect(repository.approvedIds, [12]);
     expect(
-      find.text('There are no suggestions waiting for review.'),
+      find.text('There are no contributions waiting for review.'),
       findsOneWidget,
     );
   });
@@ -128,7 +168,7 @@ void main() {
 
     expect(repository.rejectedSuggestions, [(12, 'Incorrect fare')]);
     expect(
-      find.text('There are no suggestions waiting for review.'),
+      find.text('There are no contributions waiting for review.'),
       findsOneWidget,
     );
   });

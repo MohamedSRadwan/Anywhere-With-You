@@ -7,6 +7,7 @@ class Suggestion {
     this.suggesterId,
     this.routeId,
     this.baseRevisionId,
+    this.createdAt,
   });
 
   final int id;
@@ -16,6 +17,7 @@ class Suggestion {
   final String fieldName;
   final String proposedValue;
   final SuggestionStatus status;
+  final DateTime? createdAt;
 
   factory Suggestion.fromJson(Map<String, dynamic> json) {
     final id = json['id'];
@@ -36,6 +38,7 @@ class Suggestion {
       fieldName: _requiredString(json['fieldName'], 'fieldName'),
       proposedValue: _requiredString(json['proposedValue'], 'proposedValue'),
       status: SuggestionStatus.fromApi(status),
+      createdAt: _optionalDateTime(json['createdAt']),
     );
   }
 }
@@ -108,6 +111,11 @@ class SuggestionPageData {
 
 int? _optionalInt(Object? value) {
   return value is num ? value.toInt() : null;
+}
+
+DateTime? _optionalDateTime(Object? value) {
+  if (value is! String) return null;
+  return DateTime.tryParse(value);
 }
 
 String _requiredString(Object? value, String fieldName) {
