@@ -11,7 +11,10 @@ import java.util.List;
 public sealed interface Leg {
     double minutes();
 
-    record Walk(GeoPoint from, GeoPoint to, double minutes) implements Leg {
+    record Walk(GeoPoint from, GeoPoint to, double minutes,List<GeoPoint> geometry) implements Leg {
+        public Walk(GeoPoint from, GeoPoint to, double minutes) {
+            this(from, to, minutes, List.of(from, to));
+        }
     }
 
     /**

@@ -25,13 +25,16 @@ final class JourneyAssembler {
             switch (path.get(i)) {
                 case Edge.Walk _ -> {
                     GeoPoint from = graph.pointOf(tail);
+                    List<GeoPoint> geometry = new ArrayList<>();
+                    geometry.add(from);
                     double minutes = 0.0;
                     while (i < path.size() && path.get(i) instanceof Edge.Walk walk) {
                         minutes += walk.actualMinutes();
                         tail = walk.to();
+                        geometry.add(graph.pointOf(tail));
                         i++;
                     }
-                    legs.add(new Leg.Walk(from, graph.pointOf(tail), minutes));
+                    legs.add(new Leg.Walk(from, graph.pointOf(tail), minutes, List.copyOf(geometry)));
                     totalMinutes += minutes;
                 }
                 case Edge.Board board -> {
