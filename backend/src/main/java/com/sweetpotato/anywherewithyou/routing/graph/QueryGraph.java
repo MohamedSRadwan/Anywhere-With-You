@@ -2,6 +2,7 @@ package com.sweetpotato.anywherewithyou.routing.graph;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 
@@ -51,10 +52,22 @@ public final class QueryGraph {
         }
     }
 
-    public int totalNodes() { return base.nodeCount() + 2; }
-    public int sourceId() { return sourceId; }
-    public int sinkId() { return sinkId; }
-    public RoutingGraph base() { return base; }
+    public int totalNodes() {
+        return base.nodeCount() + 2;
+    }
+
+    public int sourceId() {
+        return sourceId;
+    }
+
+    public int sinkId() {
+        return sinkId;
+    }
+
+    public RouteMeta route(int routeIndex) {
+        return base.route(routeIndex);
+    }
+
 
     public GeoPoint pointOf(int nodeId) {
         if (nodeId == sourceId) return origin;

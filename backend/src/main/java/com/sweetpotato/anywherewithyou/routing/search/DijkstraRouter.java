@@ -64,7 +64,7 @@ public final class DijkstraRouter {
                 double edgeScore = edge.scoreMinutes();
 
                 if (!routeBoardMultipliers.isEmpty() && edge instanceof Edge.Board board) {
-                    long revId = graph.base().route(board.routeIndex()).revisionId();
+                    long revId = graph.route(board.routeIndex()).revisionId();
                     double mult = routeBoardMultipliers.getOrDefault(revId, 1.0);
                     if (mult > 1.0) {
                         edgeScore = edgeScore * mult + FLAT_PENALTY_MINUTES * (mult - 1.0);
