@@ -20,7 +20,7 @@ import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
  *       {@link RevisionStatus#REJECTED}.</li>
  * </ul>
  */
-public record ContributionRequestDTO(
+public record ContributionDTO(
 		String id,
 		UUID contributorId,
 		String titleEn,

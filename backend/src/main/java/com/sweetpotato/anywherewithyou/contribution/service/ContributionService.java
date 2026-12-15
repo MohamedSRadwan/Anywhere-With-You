@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
-import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.contribution.exception.ContributionAlreadyReviewedException;
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.road.model.Road;
@@ -27,6 +27,9 @@ import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundExceptio
 import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
 @Service
 public class ContributionService {
 	// Only submitted/reviewed revisions belong on the contributions feedback page;
@@ -44,22 +47,9 @@ public class ContributionService {
 	private final UserRepository userRepository;
 	private final ContributionMapper contributionMapper;
 
-	public ContributionService(
-			RouteRevisionRepository routeRevisionRepository,
-			RouteRepository routeRepository,
-			RoadRepository roadRepository,
-			UserRepository userRepository,
-			ContributionMapper contributionMapper) {
-		this.routeRevisionRepository = routeRevisionRepository;
-		this.routeRepository = routeRepository;
-		this.roadRepository = roadRepository;
-		this.userRepository = userRepository;
-		this.contributionMapper = contributionMapper;
-	}
-
 	// Read-only transaction avoids unnecessary Hibernate dirty-checking overhead.
 	@Transactional(readOnly = true)
-	public Page<ContributionRequestDTO> getMyContributions(UUID userId, Pageable pageable) {
+	public Page<ContributionDTO> getMyContributions(UUID userId, Pageable pageable) {
 		return routeRevisionRepository
 				.findByAuthorIdAndStatusInOrderByCreatedAtDesc(
 						userId, VISIBLE_STATUSES, pageable)
@@ -87,6 +77,7 @@ public class ContributionService {
 	 */
 	@Transactional
 	public ContributionDisplayDTO applyContribution(UUID reviewerId, Long revisionId) {
+	    // prevent applying a non-pending contribution
 		RouteRevision revision = requirePendingRevision(revisionId);
 
 		revision.setStatus(RevisionStatus.APPROVED);
@@ -111,6 +102,7 @@ public class ContributionService {
 	@Transactional
 	public ContributionDisplayDTO rejectContribution(
 			UUID reviewerId, Long revisionId, String reason) {
+		// prevent rejecting a non-pending contribution
 		RouteRevision revision = requirePendingRevision(revisionId);
 
 		revision.setStatus(RevisionStatus.REJECTED);

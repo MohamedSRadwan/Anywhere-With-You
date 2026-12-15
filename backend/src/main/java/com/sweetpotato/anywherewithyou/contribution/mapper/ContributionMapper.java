@@ -3,7 +3,7 @@ package com.sweetpotato.anywherewithyou.contribution.mapper;
 import org.mapstruct.Mapper;
 
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
-import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 
@@ -14,8 +14,8 @@ public interface ContributionMapper {
 	// future contribution types (e.g. suggestions or reports).
 	String CONTRIBUTION_TYPE_ROUTE = "ROUTE";
 
-	default ContributionRequestDTO toRequest(RouteRevision revision) {
-		return new ContributionRequestDTO(
+	default ContributionDTO toRequest(RouteRevision revision) {
+		return new ContributionDTO(
 				String.valueOf(revision.getId()),
 				revision.getAuthorId(),
 				revision.getTitleEn(),

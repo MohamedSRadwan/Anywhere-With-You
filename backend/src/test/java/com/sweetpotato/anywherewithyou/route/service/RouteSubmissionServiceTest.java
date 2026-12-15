@@ -23,7 +23,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
@@ -67,7 +67,7 @@ class RouteSubmissionServiceTest {
 				List.of(
 						new LatLngDto(31.2, 29.9),
 						new LatLngDto(31.3, 30.0)));
-		var expected = new ContributionRequestDTO(
+		var expected = new ContributionDTO(
 				"12", USER_ID, "Stanley - Raml", null, "ROUTE",
 				RevisionStatus.UNDER_REVIEW, null,
 				Instant.parse("2026-12-01T10:00:00Z"));

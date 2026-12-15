@@ -8,7 +8,7 @@ import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
  * Contribution payload shown to admins and moderators in the review queue.
  *
  * <p>
- * Unlike {@link ContributionRequestDTO}, this exposes the contributor's
+ * Unlike {@link ContributionDTO}, this exposes the contributor's
  * username instead of their internal id so reviewers never deal with raw
  * account identifiers.
  * </p>

@@ -24,7 +24,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
-import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.contribution.exception.ContributionAlreadyReviewedException;
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.road.model.Road;
@@ -96,11 +96,11 @@ class ContributionServiceTest {
 				USER_ID, ContributionService.VISIBLE_STATUSES, pageable))
 				.thenReturn(page);
 
-		Page<ContributionRequestDTO> result = service.getMyContributions(USER_ID, pageable);
+		Page<ContributionDTO> result = service.getMyContributions(USER_ID, pageable);
 
 		assertThat(result.getTotalElements()).isEqualTo(2);
 		assertThat(result.getContent()).containsExactly(
-				new ContributionRequestDTO(
+				new ContributionDTO(
 						"11",
 						USER_ID,
 						"Smouha - Mansheya",
@@ -109,7 +109,7 @@ class ContributionServiceTest {
 						RevisionStatus.REJECTED,
 						"Path does not follow road network",
 						rejectedTime),
-				new ContributionRequestDTO(
+				new ContributionDTO(
 						"10",
 						USER_ID,
 						"Stanley - Misr Station",

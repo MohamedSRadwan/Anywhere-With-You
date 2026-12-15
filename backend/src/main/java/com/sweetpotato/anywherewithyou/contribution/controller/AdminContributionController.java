@@ -23,6 +23,7 @@ import com.sweetpotato.anywherewithyou.contribution.service.ContributionService;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Admin/moderator review endpoints for route contributions. Pending
@@ -31,16 +32,13 @@ import jakarta.validation.Valid;
  */
 @RestController
 @RequestMapping("/admin/contributions")
+@RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN') or hasRole('MODERATOR')")
 public class AdminContributionController {
 	private static final Logger logger =
 			LoggerFactory.getLogger(AdminContributionController.class);
 
 	private final ContributionService contributionService;
-
-	public AdminContributionController(ContributionService contributionService) {
-		this.contributionService = contributionService;
-	}
 
 	@GetMapping
 	public ResponseEntity<Page<ContributionDisplayDTO>> getContributions(

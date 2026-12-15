@@ -11,7 +11,7 @@ import org.locationtech.jts.geom.PrecisionModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.sweetpotato.anywherewithyou.contribution.dto.ContributionRequestDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
 import com.sweetpotato.anywherewithyou.route.exception.InvalidRouteSubmissionException;
@@ -49,7 +49,7 @@ public class RouteSubmissionService {
 	}
 
 	@Transactional
-	public ContributionRequestDTO submit(UUID contributorId, RouteSubmissionRequest request) {
+	public ContributionDTO submit(UUID contributorId, RouteSubmissionRequest request) {
 		String titleEn = trimToNull(request.titleEn());
 		String titleAr = trimToNull(request.titleAr());
 		if (titleEn == null && titleAr == null) {
