@@ -1,4 +1,4 @@
-package com.sweetpotato.anywherewithyou.road.exception;
+package com.sweetpotato.anywherewithyou.shared.exception;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -8,8 +8,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
-class RoadExceptionHandlerTest {
-	private final RoadExceptionHandler handler = new RoadExceptionHandler();
+class TileExceptionHandlerTest {
+	private final TileExceptionHandler handler = new TileExceptionHandler();
 
 	@Test
 	@DisplayName("maps InvalidTileCoordinateException to a 400 ProblemDetail")

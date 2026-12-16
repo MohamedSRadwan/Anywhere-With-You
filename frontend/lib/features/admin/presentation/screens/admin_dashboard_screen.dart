@@ -162,7 +162,8 @@ class AdminDashboardScreen extends ConsumerWidget {
                               iconBackground: colors.warningContainer,
                               count: stats.pendingContributions,
                               label: l10n.contributionsPendingReview,
-                              onTap: () => _showComingSoon(context),
+                              onTap: () =>
+                                  context.push('/admin/suggestions'),
                             ),
                           ),
                           const SizedBox(width: 14),

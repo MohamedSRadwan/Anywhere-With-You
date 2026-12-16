@@ -1,4 +1,4 @@
-package com.sweetpotato.anywherewithyou.route.controller;
+package com.sweetpotato.anywherewithyou.contribution.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
@@ -17,11 +17,11 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
-import com.sweetpotato.anywherewithyou.route.dto.ContributionDTO;
+import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
-import com.sweetpotato.anywherewithyou.route.service.ContributionService;
+import com.sweetpotato.anywherewithyou.contribution.service.ContributionService;
 import com.sweetpotato.anywherewithyou.route.service.RouteSubmissionService;
 
 @ExtendWith(MockitoExtension.class)
@@ -52,6 +52,7 @@ class ContributionControllerTest {
 		Page<ContributionDTO> contributions = new PageImpl<>(
 				List.of(new ContributionDTO(
 						"1",
+						USER_ID,
 						"Stanley - Misr Station",
 						"ستانلي - محطة مصر",
 						"ROUTE",
@@ -78,7 +79,7 @@ class ContributionControllerTest {
 						new LatLngDto(31.2, 29.9),
 						new LatLngDto(31.3, 30.0)));
 		var contribution = new ContributionDTO(
-				"12", "Stanley - Raml", null, "ROUTE",
+				"12", USER_ID, "Stanley - Raml", null, "ROUTE",
 				RevisionStatus.UNDER_REVIEW, null,
 				Instant.parse("2026-12-01T10:00:00Z"));
 		when(routeSubmissionService.submit(USER_ID, request)).thenReturn(contribution);

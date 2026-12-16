@@ -1607,20 +1607,26 @@ abstract class AppLocalizations {
   /// No description provided for @suggestionReviewButton.
   ///
   /// In en, this message translates to:
-  /// **'Review suggestions'**
+  /// **'Review contributions'**
   String get suggestionReviewButton;
 
   /// No description provided for @suggestionReviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'Suggestion review'**
+  /// **'Contribution review'**
   String get suggestionReviewTitle;
 
   /// No description provided for @suggestionReviewSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Review proposed route changes from the community.'**
+  /// **'Review route contributions and suggestions from the community.'**
   String get suggestionReviewSubtitle;
+
+  /// No description provided for @noPendingReviewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no contributions waiting for review.'**
+  String get noPendingReviewItems;
 
   /// No description provided for @noPendingSuggestions.
   ///
@@ -1711,6 +1717,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a reason to reject this suggestion.'**
   String get rejectionReasonRequired;
+
+  /// No description provided for @routeContributionsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route contributions'**
+  String get routeContributionsSectionTitle;
+
+  /// No description provided for @noPendingRouteContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no route contributions waiting for review.'**
+  String get noPendingRouteContributions;
+
+  /// No description provided for @routeContributionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get routeContributionTag;
+
+  /// No description provided for @applyContributionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyContributionButton;
+
+  /// No description provided for @routeContributionAppliedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution applied. The route is now live.'**
+  String get routeContributionAppliedMessage;
+
+  /// No description provided for @routeContributionRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution rejected.'**
+  String get routeContributionRejectedMessage;
+
+  /// No description provided for @rejectContributionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject contribution'**
+  String get rejectContributionDialogTitle;
+
+  /// No description provided for @sortByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortByLabel;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get sortOldest;
+
+  /// No description provided for @sortByType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get sortByType;
+
+  /// No description provided for @untitledRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled route'**
+  String get untitledRoute;
 
   /// No description provided for @searchByNameOrEmailHint.
   ///

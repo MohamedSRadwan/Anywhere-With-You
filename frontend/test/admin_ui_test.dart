@@ -36,7 +36,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Manage users'), findsOneWidget);
-      expect(find.text('Review suggestions'), findsOneWidget);
+      expect(find.text('Review contributions'), findsOneWidget);
       expect(find.byType(FilledButton), findsNWidgets(2));
     },
   );

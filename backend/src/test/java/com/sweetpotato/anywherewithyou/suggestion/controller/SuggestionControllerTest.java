@@ -119,6 +119,7 @@ class SuggestionControllerTest {
 
     private SuggestionDTO dto(SuggestionStatus status) {
         return new SuggestionDTO(
-                SUGGESTION_ID, USER_ID, 10L, 3L, "name", "\"New name\"", status);
+                SUGGESTION_ID, USER_ID, 10L, 3L, "name", "\"New name\"", status,
+                java.time.Instant.parse("2026-12-01T10:00:00Z"));
     }
 }

@@ -1,4 +1,4 @@
-package com.sweetpotato.anywherewithyou.road.exception;
+package com.sweetpotato.anywherewithyou.shared.exception;
 
 public class InvalidTileCoordinateException extends RuntimeException {
 	public InvalidTileCoordinateException(String message) {

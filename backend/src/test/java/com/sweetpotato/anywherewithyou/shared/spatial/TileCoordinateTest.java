@@ -1,4 +1,4 @@
-package com.sweetpotato.anywherewithyou.road.model;
+package com.sweetpotato.anywherewithyou.shared.spatial;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import com.sweetpotato.anywherewithyou.road.exception.InvalidTileCoordinateException;
+import com.sweetpotato.anywherewithyou.shared.exception.InvalidTileCoordinateException;
 
 class TileCoordinateTest {
 	@Test

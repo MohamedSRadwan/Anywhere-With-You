@@ -1,4 +1,4 @@
-package com.sweetpotato.anywherewithyou.road.exception;
+package com.sweetpotato.anywherewithyou.shared.exception;
 
 import java.net.URI;
 import java.time.Instant;
@@ -13,7 +13,7 @@ import com.sweetpotato.anywherewithyou.road.controller.RoadController;
 
 @RestControllerAdvice(assignableTypes = {RoadController.class, RouteController.class})
 @Order(Ordered.HIGHEST_PRECEDENCE)
-class RoadExceptionHandler {
+class TileExceptionHandler {
 	@ExceptionHandler(InvalidTileCoordinateException.class)
 	ProblemDetail handleInvalidTileCoordinate(
 			InvalidTileCoordinateException exception) {

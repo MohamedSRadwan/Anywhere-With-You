@@ -89,6 +89,10 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 	Page<RouteRevision> findByAuthorIdAndStatusInOrderByCreatedAtDesc(
 			UUID authorId, Collection<RevisionStatus> statuses, Pageable pageable);
 
+	// Review queue: revisions in a given moderation state, newest first.
+	Page<RouteRevision> findByStatusOrderByCreatedAtDesc(
+			RevisionStatus status, Pageable pageable);
+
 	List<RouteRevision> findByTitleEnAndDescriptionEnContaining(String titleEn, String descriptionMarker);
 
 	boolean existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleEnIgnoreCase(
