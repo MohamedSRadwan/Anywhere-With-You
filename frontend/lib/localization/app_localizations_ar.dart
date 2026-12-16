@@ -244,22 +244,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
 
   @override
-  String get favoritePlaceLatitude => 'خط العرض';
+  String get favoritePlaceLocation => 'الموقع';
 
   @override
-  String get favoritePlaceLatitudeRequired => 'أدخل خط العرض.';
+  String get favoritePlaceLocationRequired => 'اختر موقعًا من الخريطة.';
 
   @override
-  String get favoritePlaceLatitudeInvalid => 'أدخل خط عرض بين -90 و90.';
+  String get favoritePlaceNoLocationSelected => 'لم يتم اختيار موقع بعد';
 
   @override
-  String get favoritePlaceLongitude => 'خط الطول';
+  String get favoritePlacePickOnMap => 'اختر من الخريطة';
 
   @override
-  String get favoritePlaceLongitudeRequired => 'أدخل خط الطول.';
+  String get favoritePlaceChangeLocation => 'تغيير الموقع';
 
   @override
-  String get favoritePlaceLongitudeInvalid => 'أدخل خط طول بين -180 و180.';
+  String get favoritePlaceMapPickerTitle => 'حدد الموقع';
+
+  @override
+  String get favoritePlaceMapPickerHint => 'اضغط على الخريطة لتحديد الدبوس.';
+
+  @override
+  String get favoritePlaceMapPickerConfirm => 'استخدم هذا الموقع';
+
+  @override
+  String get favoritePlaceSuggestedLocationTitle => 'موقع مقترح';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'الدبوس لسه على الموقع الافتراضي المقترح، وده مش مكان اخترته. اضغط في مكان تاني على الخريطة عشان تستخدم موقعك، أو خلي الاقتراح ده.';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'اختر من الخريطة';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'احتفظ بالاقتراح';
 
   @override
   String get favoritePlaceType => 'نوع المكان';

@@ -245,24 +245,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritePlaceNameRequired => 'Enter a place name.';
 
   @override
-  String get favoritePlaceLatitude => 'Latitude';
+  String get favoritePlaceLocation => 'Location';
 
   @override
-  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+  String get favoritePlaceLocationRequired => 'Pick a location on the map.';
 
   @override
-  String get favoritePlaceLatitudeInvalid =>
-      'Enter a latitude between -90 and 90.';
+  String get favoritePlaceNoLocationSelected => 'No location selected yet';
 
   @override
-  String get favoritePlaceLongitude => 'Longitude';
+  String get favoritePlacePickOnMap => 'Pick on map';
 
   @override
-  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+  String get favoritePlaceChangeLocation => 'Change location';
 
   @override
-  String get favoritePlaceLongitudeInvalid =>
-      'Enter a longitude between -180 and 180.';
+  String get favoritePlaceMapPickerTitle => 'Pin the location';
+
+  @override
+  String get favoritePlaceMapPickerHint => 'Tap the map to place the pin.';
+
+  @override
+  String get favoritePlaceMapPickerConfirm => 'Use this location';
+
+  @override
+  String get favoritePlaceSuggestedLocationTitle => 'Suggested location';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'Pick on map';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'Keep suggestion';
 
   @override
   String get favoritePlaceType => 'Place type';
