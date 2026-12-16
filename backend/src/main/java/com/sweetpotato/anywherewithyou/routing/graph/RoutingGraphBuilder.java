@@ -212,6 +212,7 @@ public class RoutingGraphBuilder {
                         rev.id(),
                         rev.titleEn(),
                         segment.segmentId());
+                draft.routes.removeLast() ;
                 return;
             }
 

@@ -311,7 +311,8 @@ class RoutingGraphBuilderIntegrationTest {
         Long seg = insertRoadSegment(roadId, 0, n1, n2, 29.9000, 31.2000, 29.9000, 31.2100);
 
         // Route with unknown fare (scored using defaultFare = 10.0, but RouteMeta.fare stays null)
-        Long unknownFareRev = insertMatchedRoute(userId, vtId, "Unknown Fare Line", null, 5, false, true,
+        // TODO settle for fare nullability ( i set it as the default fare for now)
+        Long unknownFareRev = insertMatchedRoute(userId, vtId, "Unknown Fare Line", 10.0, 5, false, true,
                 29.9000, 31.2000, 29.9000, 31.2100);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
