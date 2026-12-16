@@ -56,11 +56,46 @@ class _FavoritePlaceMapPickerState extends State<FavoritePlaceMapPicker> {
         : LatLng(initial.latitude, initial.longitude);
   }
 
-  void _confirm() {
+  /// Whether the pin still sits on the suggested default center instead of a
+  /// spot the user tapped.
+  bool get _isDefaultLocation {
+    final center = FavoritePlaceMapPicker.defaultCenter;
+    return _selected.latitude == center.latitude &&
+        _selected.longitude == center.longitude;
+  }
+
+  Future<void> _confirm() async {
+    if (_isDefaultLocation) {
+      final useSuggested = await _showSuggestedLocationDialog();
+      if (!mounted || useSuggested != true) return;
+    }
+    if (!mounted) return;
     Navigator.of(context).pop(
       GeoPoint(
         latitude: _selected.latitude,
         longitude: _selected.longitude,
+      ),
+    );
+  }
+
+  /// Warns the user that the pin has not been moved from the suggested center.
+  Future<bool?> _showSuggestedLocationDialog() {
+    final l10n = AppLocalizations.of(context)!;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.favoritePlaceSuggestedLocationTitle),
+        content: Text(l10n.favoritePlaceSuggestedLocationMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.favoritePlacePickDifferentLocation),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.favoritePlaceUseSuggestedLocation),
+          ),
+        ],
       ),
     );
   }

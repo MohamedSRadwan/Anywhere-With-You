@@ -602,6 +602,30 @@ abstract class AppLocalizations {
   /// **'Use this location'**
   String get favoritePlaceMapPickerConfirm;
 
+  /// No description provided for @favoritePlaceSuggestedLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested location'**
+  String get favoritePlaceSuggestedLocationTitle;
+
+  /// No description provided for @favoritePlaceSuggestedLocationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.'**
+  String get favoritePlaceSuggestedLocationMessage;
+
+  /// No description provided for @favoritePlacePickDifferentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get favoritePlacePickDifferentLocation;
+
+  /// No description provided for @favoritePlaceUseSuggestedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep suggestion'**
+  String get favoritePlaceUseSuggestedLocation;
+
   /// No description provided for @favoritePlaceType.
   ///
   /// In en, this message translates to:

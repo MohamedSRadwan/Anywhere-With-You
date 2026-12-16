@@ -268,6 +268,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favoritePlaceMapPickerConfirm => 'استخدم هذا الموقع';
 
   @override
+  String get favoritePlaceSuggestedLocationTitle => 'موقع مقترح';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'الدبوس لسه على الموقع الافتراضي المقترح، وده مش مكان اخترته. اضغط في مكان تاني على الخريطة عشان تستخدم موقعك، أو خلي الاقتراح ده.';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'اختر من الخريطة';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'احتفظ بالاقتراح';
+
+  @override
   String get favoritePlaceType => 'نوع المكان';
 
   @override
