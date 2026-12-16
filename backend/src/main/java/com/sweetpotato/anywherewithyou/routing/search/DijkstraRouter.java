@@ -78,7 +78,7 @@ public final class DijkstraRouter {
             for (Edge edge : graph.edgesFrom(node)) {
                 if (!transit && edge instanceof Edge.Board) continue;
 
-                double score = edge.scoreMinutes();
+                double score = edge.score();
                 if (edge instanceof Edge.Board board) {
                     score = penalized(graph, board, routeBoardMultipliers);
                 }
@@ -110,8 +110,8 @@ public final class DijkstraRouter {
         long revisionId = graph.route(board.routeIndex()).revisionId();
         double multiplier = routeBoardMultipliers.getOrDefault(revisionId, 1.0);
         if (multiplier <= 1.0) {
-            return board.scoreMinutes();
+            return board.score();
         }
-        return board.scoreMinutes() * multiplier + FLAT_PENALTY_MINUTES * (multiplier - 1.0);
+        return board.score() * multiplier + FLAT_PENALTY_MINUTES * (multiplier - 1.0);
     }
 }
