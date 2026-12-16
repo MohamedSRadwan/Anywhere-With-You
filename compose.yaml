@@ -30,7 +30,7 @@ services:
     command: mini -dir=/data -admin.password=${STORAGE_ADMIN_PASSWORD:?Set STORAGE_ADMIN_PASSWORD in .env}
     restart: unless-stopped
     environment:
-      AWS_DEFAULT_REGION: ${STORAGE_REGION?Set STORAGE_REGION in .env}
+      AWS_DEFAULT_REGION: ${STORAGE_REGION:?Set STORAGE_REGION in .env}
       AWS_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY:?Set STORAGE_ACCESS_KEY in .env}
       AWS_SECRET_ACCESS_KEY: ${STORAGE_SECRET_KEY:?Set STORAGE_SECRET_KEY in .env}
       AWS_REQUEST_CHECKSUM_CALCULATION: when_required

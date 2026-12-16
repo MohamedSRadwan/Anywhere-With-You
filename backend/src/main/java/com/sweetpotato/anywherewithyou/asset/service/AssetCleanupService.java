@@ -51,6 +51,7 @@ public class AssetCleanupService {
 		storageService.delete(AssetAccess.PUBLIC, asset.getStorageKey());
 		try {
 			assetRepository.deleteById(asset.getId());
+			assetRepository.flush();
 		} catch (DataIntegrityViolationException stillReferenced) {
 			assetRepository.markDeleted(asset.getId());
 		}
