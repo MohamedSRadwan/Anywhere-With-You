@@ -367,6 +367,16 @@ class DevRouteSeederTest {
             return new ArrayList<>();
         }
 
+        /**
+         * The no-argument overload the seeder calls (title lookup, author lookup). Spring's version
+         * does not delegate to the varargs one, so without this the call reaches the real
+         * JdbcTemplate and fails with "No DataSource set".
+         */
+        @Override
+        public <T> List<T> queryForList(String sql, Class<T> elementType) {
+            return queryForList(sql, elementType, new Object[0]);
+        }
+
         @Override
         @SuppressWarnings("unchecked")
         public <T> List<T> queryForList(String sql, Class<T> elementType, Object... args) {
