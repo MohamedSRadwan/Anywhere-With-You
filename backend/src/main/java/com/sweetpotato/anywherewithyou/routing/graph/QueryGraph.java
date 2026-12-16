@@ -15,9 +15,8 @@ public final class QueryGraph {
     private final GeoPoint destination;
 
     private final List<Edge> sourceEdges;
-    private final List<Edge>[] extraToSink; // indexed by base node ID; null unless near destination
+    private final Edge[] walkToSink; // indexed by base node ID; null unless near destination
 
-    @SuppressWarnings("unchecked")
     public QueryGraph(
             RoutingGraph base,
             GeoPoint origin,
@@ -44,11 +43,10 @@ public final class QueryGraph {
         sourceEdges.add(new Edge.Walk(sinkId, directWalkMin * walkPenaltyGamma, directWalkMin));
 
         // 3. Connect nearby street nodes -> virtual sink t
-        this.extraToSink = new List[base.nodeCount()];
+        this.walkToSink = new Edge[base.nodeCount()];
         for (Node.Street sn : base.findStreetNodesWithin(destination, radiusMeters)) {
             double walkMin = walkMinutes(sn.point(), destination, costProps);
-            extraToSink[sn.id()] = List.of(
-                    new Edge.Walk(sinkId, walkMin * walkPenaltyGamma, walkMin));
+            walkToSink[sn.id()] = new Edge.Walk(sinkId, walkMin * walkPenaltyGamma, walkMin);
         }
     }
 
@@ -80,13 +78,13 @@ public final class QueryGraph {
         if (nodeId == sinkId) return List.of();
 
         List<Edge> baseEdges = base.edgesFrom(nodeId);
-        List<Edge> sinkEdges = extraToSink[nodeId];
-        if (sinkEdges == null) return baseEdges;
+        Edge sinkEdge = walkToSink[nodeId];
+        if (sinkEdge == null) return baseEdges;
 
         // Only allocate a combined list for the few nodes within radius of destination
         List<Edge> combined = new ArrayList<>(baseEdges.size() + 1);
         combined.addAll(baseEdges);
-        combined.addAll(sinkEdges);
+        combined.add(sinkEdge);
         return combined;
     }
 
