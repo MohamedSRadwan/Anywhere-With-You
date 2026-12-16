@@ -1,9 +1,6 @@
 package com.sweetpotato.anywherewithyou.routing.graph;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository;
 import org.slf4j.Logger;
@@ -35,7 +32,14 @@ public class RoutingGraphBuilder {
     /**
      * A road segment after subdivision: its length and its street node ids, in road direction.
      */
-    private record SegmentChain(int lengthM, List<Integer> nodeIds) {
+    private record SegmentChain(int lengthM, List<Integer> nodeIds, List<Double> fractions) {
+        int nearestIndex(double f) {   // nearest node
+            int best = 0;
+            for (int i = 1; i < fractions.size(); i++) {
+                if (Math.abs(fractions.get(i) - f) < Math.abs(fractions.get(best) - f)) best = i;
+            }
+            return best;
+        }
     }
 
     /**
@@ -91,7 +95,8 @@ public class RoutingGraphBuilder {
      */
     public RoutingGraph build(RoadData roads, RideData rides) {
         Draft draft = new Draft();
-        Map<Long, SegmentChain> chains = addStreetLayer(draft, roads);
+        var cuts = collectCuts(rides);
+        Map<Long, SegmentChain> chains = addStreetLayer(draft, roads, cuts);
         addRideLayer(draft, rides, chains);
         return new RoutingGraph(draft.nodes, draft.adjacency, draft.routes);
     }
@@ -99,7 +104,7 @@ public class RoutingGraphBuilder {
     /**
      * Street nodes (segments cut into steps of at most 100 m) and two-way walk edges.
      */
-    private Map<Long, SegmentChain> addStreetLayer(Draft draft, RoadData roads) {
+    private Map<Long, SegmentChain> addStreetLayer(Draft draft, RoadData roads, Map<Long, List<Double>> cuts) {
         Map<Long, Integer> graphIdByDbId = addJunctionNodes(draft, roads.junctions());
         Map<Long, SegmentChain> chains = new HashMap<>();
 
@@ -120,9 +125,8 @@ public class RoutingGraphBuilder {
                         draft.nodes.get(toNodeId).point());
             }
 
-            List<Integer> nodeIds =
-                    subdivideSegment(draft, fromNodeId, toNodeId, lengthM, polyline);
-            chains.put(segment.id(), new SegmentChain(lengthM, nodeIds));
+            SegmentChain chain = subdivideSegment(draft, fromNodeId, toNodeId, lengthM, polyline, cuts.getOrDefault(segment.id(), List.of()));
+            chains.put(segment.id(), chain);
         }
 
         return chains;
@@ -140,27 +144,37 @@ public class RoutingGraphBuilder {
         return graphIdByDbId;
     }
 
-    private List<Integer> subdivideSegment(
-            Draft draft, int startId, int endId, int lengthM, List<GeoPoint> polyline) {
+    private SegmentChain subdivideSegment(Draft draft, int startId, int endId, int lengthM, List<GeoPoint> polyline, List<Double> cuts) {
+        double tol = 1.0 / lengthM;
         int stepCount = Math.max(1, (int) Math.ceil(lengthM / MAX_STEP_METERS));
-        double walkMin = (double) lengthM / stepCount / costProps.walkMetersPerMinute();
-        double walkScore = walkMin * graphProps.walkPenaltyGamma();
 
-        List<Integer> nodeChain = new ArrayList<>(stepCount + 1);
+        List<Double> candidates = new ArrayList<>(cuts);
+        for (int k = 1; k < stepCount; k++) candidates.add((double) k / stepCount);
+        Collections.sort(candidates);
+
+        List<Double> fractions = new ArrayList<>(List.of(0.0));
+        List<Integer> nodeChain = new ArrayList<>();
         nodeChain.add(startId);
-        for (int k = 1; k < stepCount; k++) {
-            GeoPoint point = GeoMath.interpolateAlongPolyline(polyline, (double) k / stepCount);
-            nodeChain.add(draft.addStreetNode(CUT_POINT_DB_ID, point));
+        for (double candidate : candidates) {
+            if (candidate - fractions.getLast() > tol && 1 - candidate > tol) {
+                fractions.add(candidate);
+                nodeChain.add(draft.addStreetNode(CUT_POINT_DB_ID, GeoMath.interpolateAlongPolyline(polyline, candidate)));
+            }
         }
+        fractions.add(1.0);
         nodeChain.add(endId);
 
         for (int i = 0; i < nodeChain.size() - 1; i++) {
             int u = nodeChain.get(i);
             int v = nodeChain.get(i + 1);
+            double meters = (fractions.get(i + 1) - fractions.get(i)) * lengthM;
+            double walkMin = meters / costProps.walkMetersPerMinute();
+            double walkScore = walkMin * graphProps.walkPenaltyGamma();
             draft.addEdge(u, new Edge.Walk(v, walkScore, walkMin));
             draft.addEdge(v, new Edge.Walk(u, walkScore, walkMin));
         }
-        return List.copyOf(nodeChain);
+
+        return new SegmentChain(lengthM, List.copyOf(nodeChain), List.copyOf(fractions));
     }
 
     /**
@@ -212,23 +226,30 @@ public class RoutingGraphBuilder {
                         rev.id(),
                         rev.titleEn(),
                         segment.segmentId());
-                draft.routes.removeLast() ;
+                draft.routes.removeLast();
                 return;
             }
+        }
+        for (RevisionSegmentRow segment : segments) {
+            SegmentChain chain = chains.get(segment.segmentId());
 
-            List<Integer> chainInRouteDirection =
-                    segment.reversed() ? chain.nodeIds().reversed() : chain.nodeIds();
+            // positions in road order (a <= b)
+            Interval interval = inRoadDirection(segment);
+            int a = chain.nearestIndex(interval.from());
+            int b = chain.nearestIndex(interval.to());
 
-            int lastIdx = chainInRouteDirection.size() - 1;
-            int fromNodeIdx = Math.min((int) Math.round(segment.fromFraction() * lastIdx), lastIdx - 1);
-            int toNodeIdx = Math.max(fromNodeIdx + 1, Math.min(lastIdx, (int) Math.round(segment.toFraction() * lastIdx)));
+            // travel a -> b, or b -> a if the route runs against the road
+            int start = segment.reversed() ? b : a;
+            int end = segment.reversed() ? a : b;
+            int step = segment.reversed() ? -1 : 1;
 
-            double usedMeters = chain.lengthM() * (segment.toFraction() - segment.fromFraction());
-            double stepRideMin = usedMeters / (toNodeIdx - fromNodeIdx) / metersPerMin;
+            for (int i = start; i != end; i += step) {
+                int fromStreetNodeId = chain.nodeIds().get(i);
+                int toStreetNodeId = chain.nodeIds().get(i + step);
 
-            for (int i = fromNodeIdx; i < toNodeIdx; i++) {
-                int fromStreetNodeId = chainInRouteDirection.get(i);
-                int toStreetNodeId = chainInRouteDirection.get(i + 1);
+                double meters = chain.lengthM()
+                        * Math.abs(chain.fractions().get(i + step) - chain.fractions().get(i));
+                double stepRideMin = meters / metersPerMin;
 
                 int fromRideNodeId = prevRideNodeId != null && prevStreetNodeId == fromStreetNodeId
                         ? prevRideNodeId
@@ -252,4 +273,29 @@ public class RoutingGraphBuilder {
         draft.addEdge(rideId, new Edge.Alight(streetNodeId));
         return rideId;
     }
+
+    private record Interval(double from, double to) {
+    }
+
+
+    // Stored fractions are in route direction (from < to); cuts are in road direction.
+    private static Interval inRoadDirection(RevisionSegmentRow s) {
+        return s.reversed()
+                ? new Interval(1 - s.toFraction(), 1 - s.fromFraction())
+                : new Interval(s.fromFraction(), s.toFraction());
+    }
+
+    private static Map<Long, List<Double>> collectCuts(RideData rides) {
+        Map<Long, List<Double>> cuts = new HashMap<>();
+        for (var segments : rides.segmentsByRevision().values()) {
+            for (var segment : segments) {
+                Interval interval = inRoadDirection(segment);
+                List<Double> list = cuts.computeIfAbsent(segment.segmentId(), _ -> new ArrayList<>());
+                list.add(interval.from());
+                list.add(interval.to());
+            }
+        }
+        return cuts;
+    }
+
 }
