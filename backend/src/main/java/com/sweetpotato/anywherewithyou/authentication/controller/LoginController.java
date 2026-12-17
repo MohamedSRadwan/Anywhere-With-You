@@ -1,14 +1,18 @@
 package com.sweetpotato.anywherewithyou.authentication.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
+import jakarta.validation.Valid;
+
+import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignInDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDto;
 import com.sweetpotato.anywherewithyou.authentication.service.AuthService;
 
 @RestController
@@ -21,27 +25,27 @@ public class LoginController {
     }
 
     @PostMapping("/signin")
-    public ResponseEntity<?> signIn(@RequestBody SignInDTO request) {
-        return authService.handleSignIn(request);
+    public ResponseEntity<AuthResponseDto> signIn(@RequestBody @Valid SignInDto request) {
+        return ResponseEntity.ok(authService.handleSignIn(request));
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> signUp(@RequestBody SignUpDTO request) {
-        return authService.handleSignUp(request);
+    public ResponseEntity<AuthResponseDto> signUp(@RequestBody @Valid SignUpDto request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.handleSignUp(request));
     }
 
     @PostMapping("/google")
-    public ResponseEntity<?> googleSignIn(@RequestBody GoogleAuthDTO request) {
-        return authService.handleGoogleAuth(request);
+    public ResponseEntity<AuthResponseDto> googleSignIn(@RequestBody @Valid GoogleAuthDto request) {
+        return ResponseEntity.ok(authService.handleGoogleAuth(request));
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<?> refresh(@RequestBody RefreshTokenDTO request) {
-        return authService.handleRefresh(request);
+    public ResponseEntity<AuthResponseDto> refresh(@RequestBody @Valid RefreshTokenDto request) {
+        return ResponseEntity.ok(authService.handleRefresh(request));
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout(@RequestBody RefreshTokenDTO request) {
-        return authService.handleLogout(request);
+    public ResponseEntity<?> logout(@RequestBody @Valid RefreshTokenDto request) {
+        return authService.handleLogout(request); // this one already returns ResponseEntity
     }
 }

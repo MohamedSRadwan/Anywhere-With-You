@@ -1,8 +1,6 @@
 package com.sweetpotato.anywherewithyou.shared.config;
 
 import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -13,11 +11,12 @@ import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Component
 @Profile({"dev", "default"})
 public class DatabaseSeeder implements CommandLineRunner {
-	private static final Logger log =
-			LoggerFactory.getLogger(DatabaseSeeder.class);
 	private final String DEV_PASSWORD = "Password123";
 
 	private final UserRepository userRepository;

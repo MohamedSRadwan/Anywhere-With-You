@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/services/onboarding_storage.dart';
 import 'package:anywhere_with_you/core/splash-screen/on_boarding_screen.dart';
@@ -16,10 +17,15 @@ final startupDestinationProvider = FutureProvider<StartupDestination>((
   if (!await onboardingStorage.hasCompletedOnboarding()) {
     return StartupDestination.onboarding;
   }
-  if (await ref.read(authStorageProvider).hasAuthData()) {
+  final authStorage = ref.read(authStorageProvider);
+  if (!await authStorage.hasAuthData()) {
+    return StartupDestination.login;
+  }
+  if (!await authStorage.isAccessTokenExpired()) {
     return StartupDestination.home;
   }
-  return StartupDestination.login;
+  final refreshed = await ref.read(apiClientProvider).refreshAccessToken();
+  return refreshed ? StartupDestination.home : StartupDestination.login;
 });
 
 class StartupGate extends ConsumerWidget {

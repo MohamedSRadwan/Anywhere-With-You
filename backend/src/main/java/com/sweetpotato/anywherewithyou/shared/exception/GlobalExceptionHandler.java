@@ -3,8 +3,9 @@ package com.sweetpotato.anywherewithyou.shared.exception;
 import java.time.Instant;
 
 import com.sweetpotato.anywherewithyou.routing.exception.InvalidJourneyRequestException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
@@ -19,11 +20,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+@Slf4j
 @RestControllerAdvice
 @Order(Ordered.LOWEST_PRECEDENCE)
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
-	private static final Logger log =
-			LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
 	// Catches custom ResourceNotFoundException -> 404 Not Found
 	@ExceptionHandler(ResourceNotFoundException.class)

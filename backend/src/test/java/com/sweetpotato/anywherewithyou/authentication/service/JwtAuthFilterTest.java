@@ -6,7 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.sweetpotato.anywherewithyou.user.model.AuthenticationProvider;
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.UserRole;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
+import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 import io.jsonwebtoken.Claims;
+import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -22,6 +28,9 @@ import jakarta.servlet.http.HttpServletResponse;
 class JwtAuthFilterTest {
     @Mock
     private AccessTokenService jwtService;
+
+    @Mock
+    private UserRepository userRepository;
 
     @Mock
     private HttpServletRequest request;
@@ -40,24 +49,29 @@ class JwtAuthFilterTest {
         SecurityContextHolder.clearContext();
     }
 
+    private JwtAuthFilter filter() {
+        return new JwtAuthFilter(jwtService, userRepository);
+    }
+
+    private static User user(UUID id, UserStatus status) {
+        return new User(id, "user@example.com", "test_user", "hashed-password",
+                AuthenticationProvider.LOCAL, UserRole.USER, status, null, null);
+    }
+
     @Test
     void filterAlwaysContinuesTheRequest() throws Exception {
-        JwtAuthFilter filter = new JwtAuthFilter(jwtService);
-
-        filter.doFilter(request, response, filterChain);
+        filter().doFilter(request, response, filterChain);
 
         verify(filterChain).doFilter(request, response);
     }
 
     @Test
     void filterRejectsNonUuidSubjectAndLeavesContextUnauthenticated() throws Exception {
-        JwtAuthFilter filter = new JwtAuthFilter(jwtService);
         when(request.getHeader("Authorization")).thenReturn("Bearer legacy-email-token");
         when(jwtService.validateToken("legacy-email-token")).thenReturn(claims);
         when(claims.getSubject()).thenReturn("user@example.com");
-        when(claims.get("role", String.class)).thenReturn("USER");
 
-        filter.doFilter(request, response, filterChain);
+        filter().doFilter(request, response, filterChain);
 
         assertNull(SecurityContextHolder.getContext().getAuthentication());
         verify(filterChain).doFilter(request, response);
@@ -65,18 +79,47 @@ class JwtAuthFilterTest {
 
     @Test
     void filterAuthenticatesValidUuidSubject() throws Exception {
-        JwtAuthFilter filter = new JwtAuthFilter(jwtService);
-        String userId = UUID.randomUUID().toString();
+        UUID userId = UUID.randomUUID();
         when(request.getHeader("Authorization")).thenReturn("Bearer valid-uuid-token");
         when(jwtService.validateToken("valid-uuid-token")).thenReturn(claims);
-        when(claims.getSubject()).thenReturn(userId);
-        when(claims.get("role", String.class)).thenReturn("ADMIN");
+        when(claims.getSubject()).thenReturn(userId.toString());
+        when(userRepository.findById(userId))
+                .thenReturn(Optional.of(user(userId, UserStatus.ACTIVATED)));
 
-        filter.doFilter(request, response, filterChain);
+        filter().doFilter(request, response, filterChain);
 
         var auth = SecurityContextHolder.getContext().getAuthentication();
         assertNotNull(auth);
-        assertEquals(userId, auth.getName());
+        assertEquals(userId.toString(), auth.getName());
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void filterRejectsDeactivatedUser() throws Exception {
+        UUID userId = UUID.randomUUID();
+        when(request.getHeader("Authorization")).thenReturn("Bearer valid-uuid-token");
+        when(jwtService.validateToken("valid-uuid-token")).thenReturn(claims);
+        when(claims.getSubject()).thenReturn(userId.toString());
+        when(userRepository.findById(userId))
+                .thenReturn(Optional.of(user(userId, UserStatus.DEACTIVATED)));
+
+        filter().doFilter(request, response, filterChain);
+
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
+        verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void filterRejectsUnknownUser() throws Exception {
+        UUID userId = UUID.randomUUID();
+        when(request.getHeader("Authorization")).thenReturn("Bearer valid-uuid-token");
+        when(jwtService.validateToken("valid-uuid-token")).thenReturn(claims);
+        when(claims.getSubject()).thenReturn(userId.toString());
+        when(userRepository.findById(userId)).thenReturn(Optional.empty());
+
+        filter().doFilter(request, response, filterChain);
+
+        assertNull(SecurityContextHolder.getContext().getAuthentication());
         verify(filterChain).doFilter(request, response);
     }
 }

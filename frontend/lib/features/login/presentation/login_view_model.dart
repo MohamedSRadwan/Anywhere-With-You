@@ -20,8 +20,12 @@ class LoginViewModel extends Notifier<AuthState> {
       _fail(AuthError.invalidEmail);
       return false;
     }
-    if (password.length < 6) {
-      _fail(AuthError.passwordTooShort);
+    if (!isValidEmail(normalizedEmail)) {
+      _fail(AuthError.invalidEmailFormat);
+      return false;
+    }
+    if (password.isEmpty) {
+      _fail(AuthError.passwordRequired);
       return false;
     }
 
