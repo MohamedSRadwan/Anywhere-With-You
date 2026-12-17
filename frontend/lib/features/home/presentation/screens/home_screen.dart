@@ -8,17 +8,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/errors/failure.dart';
 import 'package:anywhere_with_you/core/errors/failure_messages.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/journey_endpoint.dart';
 import 'package:anywhere_with_you/features/home/domain/errors/location_failure.dart';
 import 'package:anywhere_with_you/features/home/presentation/location_failure_messages.dart';
 import 'package:anywhere_with_you/features/home/presentation/providers/location_providers.dart';
 import 'package:anywhere_with_you/features/home/presentation/providers/roads_providers.dart';
 import 'package:anywhere_with_you/features/home/presentation/states/map_viewport.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/current_location_layer.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/district_picker_sheet.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/journey_endpoints_layer.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/journey_planner_card.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/locate_me_button.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/roads_layer.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/routes_layer.dart';
+import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
+import 'package:anywhere_with_you/features/journey/presentation/journey_route.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -68,6 +76,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   final _controller = MapController();
   Timer? _debounceTimer;
+
+  JourneyEndpoint? _origin;
+  JourneyEndpoint? _destination;
+  ActiveEndpointField _activeField = ActiveEndpointField.origin;
+  bool _pickingFromMap = false;
+  bool _locatingForEndpoint = false;
 
   @override
   void dispose() {
@@ -165,6 +179,135 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
   }
 
+  /// Sets the currently active endpoint (origin or destination) and advances
+  /// focus to the other field if it is still empty.
+  void _setActiveEndpoint(JourneyEndpoint endpoint) {
+    setState(() {
+      if (_activeField == ActiveEndpointField.origin) {
+        _origin = endpoint;
+        if (_destination == null) {
+          _activeField = ActiveEndpointField.destination;
+        } else {
+          _pickingFromMap = false;
+        }
+      } else {
+        _destination = endpoint;
+        if (_origin == null) {
+          _activeField = ActiveEndpointField.origin;
+        } else {
+          _pickingFromMap = false;
+        }
+      }
+    });
+  }
+
+  /// SCRUM-81: Uses device GPS to populate the active endpoint after validating
+  /// that the returned coordinates lie within the Alexandria service area.
+  Future<void> _useGpsForActiveField() async {
+    if (_locatingForEndpoint) return;
+    final notifier = ref.read(currentLocationProvider.notifier);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    setState(() => _locatingForEndpoint = true);
+    try {
+      final point = await notifier.locate();
+      if (!mounted) return;
+
+      final target = LatLng(point.latitude, point.longitude);
+      if (!_alexandriaBounds.contains(target)) {
+        notifier.clear();
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.locationOutsideArea)));
+        return;
+      }
+
+      _setActiveEndpoint(
+        JourneyEndpoint(
+          point: point,
+          label: 'Current location (GPS)',
+          source: EndpointSource.gps,
+        ),
+      );
+      _controller.move(target, max(_controller.camera.zoom, _locateZoom));
+    } on Failure catch (failure) {
+      if (!mounted) return;
+      _showLocationFailure(failure, l10n);
+    } finally {
+      if (mounted) {
+        setState(() => _locatingForEndpoint = false);
+      }
+    }
+  }
+
+  /// SCRUM-82: Handles map taps when "Tap map" mode is active, setting the
+  /// active endpoint to the tapped coordinates.
+  void _onMapTap(TapPosition _, LatLng latLng) {
+    if (!_pickingFromMap) return;
+    if (!_alexandriaBounds.contains(latLng)) {
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.locationOutsideArea)));
+      return;
+    }
+
+    final label =
+        '${latLng.latitude.toStringAsFixed(4)}, ${latLng.longitude.toStringAsFixed(4)}';
+    _setActiveEndpoint(
+      JourneyEndpoint(
+        point: GeoPoint(latitude: latLng.latitude, longitude: latLng.longitude),
+        label: label,
+        source: EndpointSource.mapTap,
+      ),
+    );
+  }
+
+  /// SCRUM-83: Opens [DistrictPickerSheet] and populates the active endpoint
+  /// with the chosen district's name and coordinates.
+  Future<void> _pickDistrictForActiveField() async {
+    final title = _activeField == ActiveEndpointField.origin
+        ? 'Choose origin district'
+        : 'Choose destination district';
+    final district = await DistrictPickerSheet.show(context, title: title);
+    if (district == null || !mounted) return;
+
+    final languageCode = Localizations.localeOf(context).languageCode;
+    _setActiveEndpoint(
+      JourneyEndpoint(
+        point: district.point,
+        label: district.localizedName(languageCode),
+        source: EndpointSource.district,
+      ),
+    );
+    _controller.move(
+      LatLng(district.point.latitude, district.point.longitude),
+      max(_controller.camera.zoom, _initialZoom),
+    );
+  }
+
+  void _swapEndpoints() {
+    setState(() {
+      final previousOrigin = _origin;
+      _origin = _destination;
+      _destination = previousOrigin;
+    });
+  }
+
+  /// Navigates to `/journeys` once both origin and destination are chosen.
+  void _searchJourney() {
+    final origin = _origin;
+    final destination = _destination;
+    if (origin == null || destination == null) return;
+
+    context.push(
+      journeyLocation(
+        JourneyQuery(origin: origin.point, destination: destination.point),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
@@ -182,6 +325,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 bounds: _alexandriaBounds,
               ),
               minZoom: 9,
+              onTap: _onMapTap,
               onMapReady: () => _updateViewport(_controller.camera),
               onPositionChanged: (camera, hasGesture) =>
                   _scheduleViewportUpdate(camera),
@@ -191,9 +335,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
               ),
-              const RoadsLayer(),
-              const RoutesLayer(),
+              if (!_pickingFromMap && _origin == null && _destination == null) ...[
+                const RoadsLayer(),
+                const RoutesLayer(),
+              ],
               const CurrentLocationLayer(),
+              JourneyEndpointsLayer(
+                origin: _origin,
+                destination: _destination,
+              ),
               RichAttributionWidget(
                 attributions: [
                   TextSourceAttribution(
@@ -215,6 +365,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
             ],
+          ),
+          Positioned(
+            top: padding.top + 12,
+            left: 12,
+            right: 12,
+            child: JourneyPlannerCard(
+              origin: _origin,
+              destination: _destination,
+              activeField: _activeField,
+              pickingFromMap: _pickingFromMap,
+              locatingGps: _locatingForEndpoint,
+              onSelectField: (field) => setState(() => _activeField = field),
+              onClearOrigin: () => setState(() {
+                _origin = null;
+                _activeField = ActiveEndpointField.origin;
+              }),
+              onClearDestination: () => setState(() {
+                _destination = null;
+                _activeField = ActiveEndpointField.destination;
+              }),
+              onSwap: _swapEndpoints,
+              onUseGps: _useGpsForActiveField,
+              onToggleMapTap: () =>
+                  setState(() => _pickingFromMap = !_pickingFromMap),
+              onPickDistrict: _pickDistrictForActiveField,
+              onSearch: _searchJourney,
+            ),
           ),
           PositionedDirectional(
             end: 16,
