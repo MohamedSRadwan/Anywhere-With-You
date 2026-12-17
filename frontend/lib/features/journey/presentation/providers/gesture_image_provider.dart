@@ -10,8 +10,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// A failed download is not retried automatically: the picture is an extra, and the
 /// step list works without it.
+
+// TODO: replace with the real route once the backend gesture endpoint exists.
+String gestureAssetPath(int assetId) =>
+    throw UnimplementedError('Gesture asset endpoint is not available yet');
+
 final gestureImageProvider = FutureProvider.family<Uint8List, int>(
   (ref, assetId) =>
       ref.watch(apiClientProvider).getBytes(gestureAssetPath(assetId)),
   retry: (retryCount, error) => null,
 );
+
+
