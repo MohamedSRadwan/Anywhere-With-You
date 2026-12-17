@@ -70,7 +70,6 @@ class JwtAuthFilterTest {
         when(request.getHeader("Authorization")).thenReturn("Bearer legacy-email-token");
         when(jwtService.validateToken("legacy-email-token")).thenReturn(claims);
         when(claims.getSubject()).thenReturn("user@example.com");
-        when(claims.get("role", String.class)).thenReturn("USER");
 
         filter().doFilter(request, response, filterChain);
 
@@ -84,7 +83,6 @@ class JwtAuthFilterTest {
         when(request.getHeader("Authorization")).thenReturn("Bearer valid-uuid-token");
         when(jwtService.validateToken("valid-uuid-token")).thenReturn(claims);
         when(claims.getSubject()).thenReturn(userId.toString());
-        when(claims.get("role", String.class)).thenReturn("ADMIN");
         when(userRepository.findById(userId))
                 .thenReturn(Optional.of(user(userId, UserStatus.ACTIVATED)));
 
@@ -102,7 +100,6 @@ class JwtAuthFilterTest {
         when(request.getHeader("Authorization")).thenReturn("Bearer valid-uuid-token");
         when(jwtService.validateToken("valid-uuid-token")).thenReturn(claims);
         when(claims.getSubject()).thenReturn(userId.toString());
-        when(claims.get("role", String.class)).thenReturn("USER");
         when(userRepository.findById(userId))
                 .thenReturn(Optional.of(user(userId, UserStatus.DEACTIVATED)));
 
@@ -118,7 +115,6 @@ class JwtAuthFilterTest {
         when(request.getHeader("Authorization")).thenReturn("Bearer valid-uuid-token");
         when(jwtService.validateToken("valid-uuid-token")).thenReturn(claims);
         when(claims.getSubject()).thenReturn(userId.toString());
-        when(claims.get("role", String.class)).thenReturn("USER");
         when(userRepository.findById(userId)).thenReturn(Optional.empty());
 
         filter().doFilter(request, response, filterChain);

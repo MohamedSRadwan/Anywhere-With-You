@@ -69,6 +69,8 @@ class RefreshTokenServiceTest {
 	void validateRotatesValidTokenAndReturnsOwner() {
 		RefreshToken stored = new RefreshToken(null, user(), "hash", Instant.now(),
 				Instant.now().plusSeconds(60), null);
+		when(refreshTokenRepository.consume(any(String.class), any(Instant.class)))
+				.thenReturn(1);
 		when(refreshTokenRepository.findByTokenHash(any(String.class)))
 				.thenReturn(Optional.of(stored));
 		RefreshTokenService service = service();
@@ -76,8 +78,7 @@ class RefreshTokenServiceTest {
 		String owner = service.validate("raw-token");
 
 		assertEquals("user@example.com", owner);
-		assertEquals(true, stored.isRevoked());
-		verify(refreshTokenRepository).save(stored);
+		verify(refreshTokenRepository).consume(any(String.class), any(Instant.class));
 	}
 
 	@Test
