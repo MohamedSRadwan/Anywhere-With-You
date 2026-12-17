@@ -1,22 +1,24 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-/// A selectable city district returned by `GET /districts` (SCRUM-84).
-class District {
-  const District({
-    required this.id,
-    required this.code,
-    required this.nameEn,
-    required this.nameAr,
-    required this.latitude,
-    required this.longitude,
-  });
+part 'district.freezed.dart';
+part 'district.g.dart';
 
-  final int id;
-  final String code;
-  final String nameEn;
-  final String nameAr;
-  final double latitude;
-  final double longitude;
+@freezed
+abstract class District with _$District {
+  const District._();
+
+  const factory District({
+    @JsonKey(fromJson: _districtIdFromJson) required int id,
+    required String code,
+    @JsonKey(name: 'nameEn') required String nameEn,
+    @JsonKey(name: 'nameAr') required String nameAr,
+    required double latitude,
+    required double longitude,
+  }) = _District;
+
+  factory District.fromJson(Map<String, dynamic> json) =>
+      _$DistrictFromJson(json);
 
   GeoPoint get point => GeoPoint(latitude: latitude, longitude: longitude);
 
@@ -26,31 +28,11 @@ class District {
     }
     return nameEn;
   }
+}
 
-  factory District.fromJson(Map<String, dynamic> json) {
-    final id = json['id'];
-    final code = json['code'];
-    final nameEn = json['nameEn'];
-    final nameAr = json['nameAr'];
-    final lat = json['latitude'];
-    final lon = json['longitude'];
-
-    if (id is! num ||
-        code is! String ||
-        nameEn is! String ||
-        nameAr is! String ||
-        lat is! num ||
-        lon is! num) {
-      throw const FormatException('Invalid district JSON.');
-    }
-
-    return District(
-      id: id.toInt(),
-      code: code,
-      nameEn: nameEn,
-      nameAr: nameAr,
-      latitude: lat.toDouble(),
-      longitude: lon.toDouble(),
-    );
+int _districtIdFromJson(Object? value) {
+  if (value is num) {
+    return value.toInt();
   }
+  throw const FormatException('Invalid district JSON.');
 }

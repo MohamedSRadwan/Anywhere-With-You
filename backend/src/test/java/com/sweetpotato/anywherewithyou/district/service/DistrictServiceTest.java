@@ -5,6 +5,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.sweetpotato.anywherewithyou.district.dto.DistrictDTO;
+import com.sweetpotato.anywherewithyou.district.mapper.DistrictMapper;
 import com.sweetpotato.anywherewithyou.district.model.District;
 import com.sweetpotato.anywherewithyou.district.repository.DistrictRepository;
 import java.util.List;
@@ -18,6 +19,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class DistrictServiceTest {
     @Mock
     private DistrictRepository districtRepository;
+
+    @Mock
+    private DistrictMapper districtMapper;
 
     @InjectMocks
     private DistrictService service;
@@ -42,13 +46,18 @@ class DistrictServiceTest {
                 .build();
         when(districtRepository.findAllByOrderByNameEnAsc())
                 .thenReturn(List.of(smouha, stanley));
+        DistrictDTO smouhaDTO = new DistrictDTO(
+                1L, "smouha", "Smouha", "سموحة", 31.2156, 29.9465);
+        DistrictDTO stanleyDTO = new DistrictDTO(
+                2L, "stanley", "Stanley", "ستانلي", 31.2345, 29.9499);
+        when(districtMapper.toDTO(smouha)).thenReturn(smouhaDTO);
+        when(districtMapper.toDTO(stanley)).thenReturn(stanleyDTO);
 
         List<DistrictDTO> result = service.getAllDistricts();
 
-        assertThat(result).containsExactly(
-                new DistrictDTO(1L, "smouha", "Smouha", "سموحة", 31.2156, 29.9465),
-                new DistrictDTO(2L, "stanley", "Stanley", "ستانلي", 31.2345, 29.9499)
-        );
+        assertThat(result).containsExactly(smouhaDTO, stanleyDTO);
         verify(districtRepository).findAllByOrderByNameEnAsc();
+        verify(districtMapper).toDTO(smouha);
+        verify(districtMapper).toDTO(stanley);
     }
 }

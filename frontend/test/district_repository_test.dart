@@ -58,6 +58,17 @@ void main() {
     expect(districts.first.localizedName('ar'), 'سموحة');
     expect(districts.first.point.latitude, 31.2156);
     expect(districts.first.point.longitude, 29.9465);
+    expect(
+      districts.first.copyWith(nameEn: 'Smouha District'),
+      const District(
+        id: 1,
+        code: 'smouha',
+        nameEn: 'Smouha District',
+        nameAr: 'سموحة',
+        latitude: 31.2156,
+        longitude: 29.9465,
+      ),
+    );
   });
 
   test('throws SerializationFailure on invalid response shape', () async {

@@ -1,7 +1,7 @@
 package com.sweetpotato.anywherewithyou.district.service;
 
 import com.sweetpotato.anywherewithyou.district.dto.DistrictDTO;
-import com.sweetpotato.anywherewithyou.district.model.District;
+import com.sweetpotato.anywherewithyou.district.mapper.DistrictMapper;
 import com.sweetpotato.anywherewithyou.district.repository.DistrictRepository;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -15,22 +15,12 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DistrictService {
     private final DistrictRepository districtRepository;
+    private final DistrictMapper districtMapper;
 
     @Transactional(readOnly = true)
     public List<DistrictDTO> getAllDistricts() {
         return districtRepository.findAllByOrderByNameEnAsc().stream()
-                .map(this::toDTO)
+                .map(districtMapper::toDTO)
                 .toList();
-    }
-
-    private DistrictDTO toDTO(District district) {
-        return new DistrictDTO(
-                district.getId(),
-                district.getCode(),
-                district.getNameEn(),
-                district.getNameAr(),
-                district.getLatitude(),
-                district.getLongitude()
-        );
     }
 }
