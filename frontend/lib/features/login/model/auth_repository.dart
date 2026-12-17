@@ -9,11 +9,10 @@ import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'auth_response.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  final storage = ref.read(authStorageProvider);
-  final apiClient = ref.watch(apiClientProvider);
-  final repository = AuthRepository(apiClient: apiClient, storage: storage);
-  apiClient.onRefreshAccessToken = repository.refresh;
-  return repository;
+  return AuthRepository(
+    apiClient: ref.watch(apiClientProvider),
+    storage: ref.read(authStorageProvider),
+  );
 });
 
 class AuthRepository {
@@ -54,40 +53,19 @@ class AuthRepository {
       await _saveAuthResponse(response);
     } on DioException catch (error) {
       _logRequestFailure('SignUp', error);
+      if (error.response?.statusCode == 409) {
+        throw const EmailAlreadyInUseFailure();
+      }
       throw const AuthFailure();
     }
   }
 
-  Future<bool> refresh() async {
-    final refreshToken = await storage.getRefreshToken();
-    if (refreshToken == null || refreshToken.isEmpty) {
-      return false;
-    }
-
-    try {
-      final response = await apiClient.post(
-        '/auth/refresh',
-        data: {'refreshToken': refreshToken},
-      );
-      await _saveAuthResponse(response);
-      return true;
-    } on DioException catch (error) {
-      _logRequestFailure('Refresh', error);
-      developer.log(
-        'Access-token refresh failed; clearing auth data',
-        name: 'auth',
-        error: error,
-      );
-      await storage.clearAuthData();
-      return false;
-    }
-  }
+  Future<bool> refresh() => apiClient.refreshAccessToken();
 
   Future<void> logout() async {
     final refreshToken = await storage.getRefreshToken();
 
-    if (refreshToken == null || refreshToken.isEmpty) {
-    } else {
+    if (refreshToken != null && refreshToken.isNotEmpty) {
       try {
         await apiClient.post(
           '/auth/logout',
@@ -107,13 +85,13 @@ class AuthRepository {
         Map<String, dynamic>.from(response.data as Map),
       );
       await storage.saveAuthData(authResponse);
-    } on TypeError catch (error) {
+    } catch (error) {
       developer.log(
         'Authentication response parsing failed',
         name: 'auth',
         error: error,
       );
-      rethrow;
+      throw const AuthFailure();
     }
   }
 
@@ -147,4 +125,8 @@ class AuthFailure implements Exception {
 
 class AccountDeactivatedFailure extends AuthFailure {
   const AccountDeactivatedFailure();
+}
+
+class EmailAlreadyInUseFailure extends AuthFailure {
+  const EmailAlreadyInUseFailure();
 }

@@ -2,6 +2,7 @@ package com.sweetpotato.anywherewithyou.authentication.config;
 
 import com.sweetpotato.anywherewithyou.authentication.service.AccessTokenService;
 import com.sweetpotato.anywherewithyou.authentication.service.JwtAuthFilter;
+import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -73,7 +74,8 @@ class SecurityConfigTest {
     static class JwtFilterTestConfiguration {
         @Bean
         JwtAuthFilter jwtAuthFilter() {
-            return new JwtAuthFilter(mock(AccessTokenService.class));
+            return new JwtAuthFilter(mock(AccessTokenService.class),
+                    mock(UserRepository.class));
         }
     }
 }

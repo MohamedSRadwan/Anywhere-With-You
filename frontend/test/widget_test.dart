@@ -51,9 +51,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Enter your email.'), findsOneWidget);
-    expect(
-      find.text('Password must be at least 6 characters.'),
-      findsOneWidget,
-    );
+    expect(find.text('Enter your password.'), findsOneWidget);
   });
 }

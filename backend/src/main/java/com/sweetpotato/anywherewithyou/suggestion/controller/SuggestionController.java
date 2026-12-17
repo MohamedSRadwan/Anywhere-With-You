@@ -12,33 +12,32 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequestMapping("/suggestions")
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN') or hasRole('MODERATOR')")
 public class SuggestionController {
-    private static final Logger logger = LoggerFactory.getLogger(SuggestionController.class);
     private final SuggestionService suggestionService;
 
     @GetMapping("/all")
     public ResponseEntity<Page<SuggestionDTO>> getAllSuggestions(Pageable pageable) {
-        logger.info("Fetching all suggestions");
+        log.info("Fetching all suggestions");
         return ResponseEntity.ok(suggestionService.getPendingSuggestions(pageable));
     }
 
     @PostMapping("/{suggestionId}/approve")
     public ResponseEntity<SuggestionDTO> approveSuggestion(Authentication authentication, @PathVariable Long suggestionId) {
-        logger.info("Approving suggestion with ID: {}", suggestionId);
+        log.info("Approving suggestion with ID: {}", suggestionId);
         return ResponseEntity.ok(suggestionService.approveSuggestion(
             getUserIdFromAuthentication(authentication), suggestionId));
     }
 
     @PostMapping("/{suggestionId}/reject")
     public ResponseEntity<SuggestionDTO> rejectSuggestion(Authentication authentication, @PathVariable Long suggestionId, @Valid @RequestBody String rejectionReason) {
-        logger.info("Rejecting suggestion with ID: {}", suggestionId);
+        log.info("Rejecting suggestion with ID: {}", suggestionId);
         return ResponseEntity.ok(suggestionService.rejectSuggestion(
             getUserIdFromAuthentication(authentication), suggestionId, rejectionReason));
     }

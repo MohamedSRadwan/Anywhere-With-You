@@ -2,236 +2,249 @@ package com.sweetpotato.anywherewithyou.authentication.service;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
-import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
-import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignInDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDto;
+import com.sweetpotato.anywherewithyou.user.model.AuthenticationProvider;
 import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Service
 public class AuthService {
-	private static final Logger logger =
-			LoggerFactory.getLogger(AuthService.class);
+	private static final int MAX_NAME_LENGTH = 100;
 
 	private final UserService userDetailsService;
 	private final AccessTokenService accessTokenService;
 	private final RefreshTokenService refreshTokenService;
 	private final PasswordEncoder passwordEncoder;
 	private final String googleClientId;
+	private final String dummyPasswordHash;
 
-	public AuthService(RefreshTokenService refreshTokenService,
-			UserService userDetailsService, AccessTokenService accessTokenService,
+	public AuthService(
+			RefreshTokenService refreshTokenService,
+			UserService userDetailsService,
+			AccessTokenService accessTokenService,
 			PasswordEncoder passwordEncoder,
 			@Value("${google.client-id}") String googleClientId) {
-		this.userDetailsService = userDetailsService;
 		this.refreshTokenService = refreshTokenService;
+		this.userDetailsService = userDetailsService;
 		this.accessTokenService = accessTokenService;
 		this.passwordEncoder = passwordEncoder;
 		this.googleClientId = googleClientId;
+		// A valid hash used to equalize timing when the user does not exist.
+		this.dummyPasswordHash = passwordEncoder.encode(UUID.randomUUID().toString());
 	}
 
-	public ResponseEntity<?> handleSignIn(SignInDTO request) {
-		logger.info("HTTP POST /auth/signin received");
-		if (request == null || request.getEmail() == null
-				|| request.getPassword() == null) {
-			logger.warn(
-					"Password sign-in rejected: request body or required fields are missing");
-			return ResponseEntity.badRequest()
-					.body(Map.of("error", "Email and password are required"));
+	public AuthResponseDto handleSignIn(SignInDto request) {
+		if (request == null || isBlank(request.getEmail())
+				|| isBlank(request.getPassword())) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Email and password are required");
+		}
+		log.info("Processing sign-in for: {}", request.getEmail());
+
+		Optional<User> userOpt = userDetailsService.findByEmail(request.getEmail());
+		User user = userOpt.orElse(null);
+
+		boolean passwordMatches;
+		if (user != null
+				&& user.getAuthenticationProvider() == AuthenticationProvider.LOCAL) {
+			passwordMatches = passwordEncoder.matches(request.getPassword(),
+					user.getPasswordHash());
+		} else {
+			// Dummy hash keeps the timing identical to a real check.
+			passwordEncoder.matches(request.getPassword(), dummyPasswordHash);
+			passwordMatches = false;
 		}
 
-		Optional<User> user = userDetailsService.findByEmail(request.getEmail());
-		if (user.isEmpty() || !passwordEncoder.matches(request.getPassword(),
-				user.get().getPasswordHash())) {
-			logger.warn("Password sign-in rejected: invalid credentials");
-			return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-					.body(Map.of("error", "Invalid credentials"));
+		if (user == null || !passwordMatches) {
+			log.warn("Sign-in rejected: invalid credentials for email {}",
+					request.getEmail());
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid credentials");
 		}
-		if (user.get().getStatus() == UserStatus.DEACTIVATED) {
-            logger.warn("Password sign-in rejected: account is deactivated");
-            return deactivatedAccountResponse();
-        }
 
-		ResponseEntity<?> response = ResponseEntity.ok(issueTokens(user.get()));
-		logCompletion("/auth/signin", response);
-		return response;
+		if (user.getStatus() == UserStatus.DEACTIVATED) {
+			log.warn("Sign-in rejected: account is deactivated for email {}",
+					request.getEmail());
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+					"Account deactivated");
+		}
+
+		log.info("Sign-in successful for: {}", request.getEmail());
+		return issueTokens(user);
 	}
 
-	public ResponseEntity<?> handleSignUp(SignUpDTO request) {
-		logger.info("HTTP POST /auth/signup received");
-		if (request == null || request.getEmail() == null
-				|| request.getUsername() == null || request.getPassword() == null) {
-			logger.warn(
-					"Account registration rejected: request body or required fields are missing");
-			return ResponseEntity.badRequest()
-					.body(Map.of("error", "Email, username, and password are required"));
+	public AuthResponseDto handleSignUp(SignUpDto request) {
+		if (request == null || isBlank(request.getEmail())
+				|| isBlank(request.getUsername()) || isBlank(request.getPassword())) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Email, username, and password are required");
 		}
+		log.info("Processing sign-up for: {}", request.getEmail());
+
 		if (userDetailsService.existsByEmail(request.getEmail())) {
-			logger.warn("Account registration rejected: email already exists");
-			return ResponseEntity.status(HttpStatus.CONFLICT)
-					.body(Map.of("error", "User already exists"));
+			log.warn("Sign-up rejected: email already exists");
+			throw new ResponseStatusException(HttpStatus.CONFLICT,
+					"User already exists");
 		}
 
-		User user =
-				userDetailsService.createUser(request.getEmail(), request.getUsername(),
-						passwordEncoder.encode(request.getPassword()), UserRole.USER);
-		ResponseEntity<?> response =
-				ResponseEntity.status(HttpStatus.CREATED).body(issueTokens(user));
-		logCompletion("/auth/signup", response);
-		return response;
+		User user = userDetailsService.createUser(
+				request.getEmail(),
+				request.getUsername(),
+				passwordEncoder.encode(request.getPassword()),
+				UserRole.USER);
+
+		log.info("Sign-up successful, issuing tokens for: {}", request.getEmail());
+		return issueTokens(user);
 	}
 
-	public ResponseEntity<?> handleGoogleAuth(GoogleAuthDTO request) {
-		logger.info("HTTP POST /auth/google received");
-		if (request == null || request.getIdToken() == null
-				|| request.getIdToken().isBlank()) {
-			logger.warn("Google sign-in rejected: missing ID token");
-			return ResponseEntity.badRequest()
-					.body(Map.of("error", "Google ID token is required"));
+	public AuthResponseDto handleGoogleAuth(GoogleAuthDto request) {
+		if (request == null || isBlank(request.getIdToken())) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Google ID token is required");
 		}
+		log.info("Processing Google sign-in");
 
 		GoogleIdToken verifiedToken;
 		try {
 			verifiedToken = verifyGoogleToken(request.getIdToken());
 		} catch (GeneralSecurityException | IOException exception) {
-			logger.error("Google sign-in failed while verifying ID token", exception);
-			ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-					HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
-			problem.setTitle("Internal Server Error");
-			problem.setProperty("timestamp", Instant.now());
-			return ResponseEntity.internalServerError().body(problem);
+			log.error("Google sign-in failed while verifying ID token", exception);
+			throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+					"An unexpected error occurred");
+		} catch (IllegalArgumentException exception) {
+			log.warn("Google sign-in rejected: malformed ID token");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid Google token");
 		}
+
 		if (verifiedToken == null) {
-			logger.warn("Google sign-in rejected: invalid Google token");
-			return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-					.body(Map.of("error", "Invalid Google token"));
+			log.warn("Google sign-in rejected: invalid Google token");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid Google token");
 		}
 
 		User user = findOrCreateGoogleUser(verifiedToken.getPayload());
+
 		if (user.getStatus() == UserStatus.DEACTIVATED) {
-            logger.warn("Google sign-in rejected: account is deactivated");
-            return deactivatedAccountResponse();
-        }
-		ResponseEntity<?> response = ResponseEntity.ok(issueTokens(user));
-        logCompletion("/auth/google", response);
-        return response;
-    }
-
-	public ResponseEntity<?> handleRefresh(RefreshTokenDTO request) {
-		logger.info("HTTP POST /auth/refresh received");
-		if (request == null || request.getRefreshToken() == null
-				|| request.getRefreshToken().isBlank()) {
-			logger.warn("Refresh-token request rejected: refresh token is missing");
-			return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-					.body(Map.of("error", "Invalid refresh token"));
-		}
-
-		try {
-			ResponseEntity<?> response =
-					ResponseEntity.ok(refresh(request.getRefreshToken()));
-			logCompletion("/auth/refresh", response);
-			return response;
-		} catch (ResponseStatusException exception) {
-			logger.warn("HTTP POST /auth/refresh failed: {}",
-					exception.getStatusCode());
-			if (exception.getStatusCode() == HttpStatus.FORBIDDEN) {
-				return deactivatedAccountResponse();
-			}
-			return ResponseEntity.status(exception.getStatusCode())
-					.body(Map.of("error", "Invalid refresh token"));
-		}
-	}
-
-	public ResponseEntity<?> handleLogout(RefreshTokenDTO request) {
-		logger.info("HTTP POST /auth/logout received");
-		if (request == null || request.getRefreshToken() == null
-				|| request.getRefreshToken().isBlank()) {
-			logger.warn("Logout rejected: refresh token is missing");
-			return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-					.body(Map.of("error", "Invalid refresh token"));
-		}
-		String raw = request.getRefreshToken();
-		refreshTokenService.revoke(raw);
-		logger.info("Logout succeeded");
-		return ResponseEntity.noContent().build();
-	}
-
-	private AuthResponseDTO issueTokens(User user) {
-		logger.debug("Issuing access and refresh tokens");
-		return new AuthResponseDTO(accessTokenService.generateToken(user),
-				refreshTokenService.create(user.getEmail()), user.getName(),
-				user.getEmail(), user.getRole().name());
-	}
-
-	private AuthResponseDTO refresh(String raw) {
-		logger.debug("Validating refresh token");
-		String email = refreshTokenService.validate(raw);
-		User user = userDetailsService.findByEmail(email).orElseThrow(() -> {
-			logger.warn("Refresh rejected: token owner no longer exists");
-			return new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-		});
-		if (user.getStatus() == UserStatus.DEACTIVATED) {
-			logger.warn("Refresh rejected: account is deactivated");
+			log.warn("Google sign-in rejected: account is deactivated");
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
 					"Account deactivated");
 		}
-		logger.info("Refresh-token validation succeeded");
+
+		log.info("Google sign-in successful for: {}", user.getEmail());
 		return issueTokens(user);
+	}
+
+	@Transactional
+	public AuthResponseDto handleRefresh(RefreshTokenDto request) {
+		if (request == null || isBlank(request.getRefreshToken())) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid refresh token");
+		}
+		log.info("Processing token refresh");
+
+		String email = refreshTokenService.validate(request.getRefreshToken());
+		User user = userDetailsService.findByEmail(email).orElseThrow(() -> {
+			log.warn("Refresh rejected: token owner no longer exists");
+			return new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid refresh token");
+		});
+
+		if (user.getStatus() == UserStatus.DEACTIVATED) {
+			log.warn("Refresh rejected: account is deactivated");
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+					"Account deactivated");
+		}
+
+		log.info("Refresh successful for: {}", email);
+		return issueTokens(user);
+	}
+
+	public ResponseEntity<Void> handleLogout(RefreshTokenDto request) {
+		if (request == null || isBlank(request.getRefreshToken())) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Invalid refresh token");
+		}
+		log.info("Processing logout");
+		refreshTokenService.revoke(request.getRefreshToken());
+		log.info("Logout succeeded");
+		return ResponseEntity.noContent().build();
+	}
+
+	private AuthResponseDto issueTokens(User user) {
+		log.debug("Issuing access and refresh tokens for: {}", user.getEmail());
+		return new AuthResponseDto(
+				accessTokenService.generateToken(user),
+				refreshTokenService.create(user.getEmail()),
+				user.getName(),
+				user.getEmail(),
+				user.getRole().name());
 	}
 
 	private GoogleIdToken verifyGoogleToken(String idToken)
 			throws GeneralSecurityException, IOException {
-		GoogleIdTokenVerifier verifier =
-				new GoogleIdTokenVerifier.Builder(new NetHttpTransport(),
-						GsonFactory.getDefaultInstance())
-								.setAudience(List.of(googleClientId)).build();
+		GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
+				new NetHttpTransport(), GsonFactory.getDefaultInstance())
+						.setAudience(List.of(googleClientId))
+						.build();
 		return verifier.verify(idToken);
-	}
-	private ResponseEntity<Map<String, String>> deactivatedAccountResponse() {
-		return ResponseEntity.status(HttpStatus.FORBIDDEN)
-				.body(Map.of("error", "Account deactivated",
-						"code", "ACCOUNT_DEACTIVATED"));
 	}
 
 	private User findOrCreateGoogleUser(GoogleIdToken.Payload payload) {
 		String email = payload.getEmail();
+
+		Boolean emailVerified = payload.getEmailVerified();
+		if (emailVerified == null || !emailVerified) {
+			log.warn("Google sign-in rejected: email is not verified by Google");
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+					"Google email is not verified");
+		}
+
 		Optional<User> user = userDetailsService.findByEmail(email);
 		if (user.isPresent()) {
 			return user.get();
 		}
 
 		String username = (String) payload.get("name");
-		// FIX: this creates a user with authentication provider LOCAL
-		// which is incorrect since the user is signing in with Google
-		return userDetailsService.createUser(email,
-				username != null ? username : email,
-				passwordEncoder.encode(UUID.randomUUID().toString()), UserRole.USER);
+		if (isBlank(username)) {
+			username = email;
+		}
+		if (username.length() > MAX_NAME_LENGTH) {
+			username = username.substring(0, MAX_NAME_LENGTH);
+		}
+
+		return userDetailsService.createUser(
+				email,
+				username,
+				null,
+				UserRole.USER,
+				AuthenticationProvider.GOOGLE);
 	}
 
-	private void logCompletion(String endpoint, ResponseEntity<?> response) {
-		logger.info("HTTP POST {} completed with status {}", endpoint,
-				response.getStatusCode().value());
+	private static boolean isBlank(String value) {
+		return value == null || value.isBlank();
 	}
 }
