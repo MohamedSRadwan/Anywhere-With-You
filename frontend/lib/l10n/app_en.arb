@@ -544,15 +544,6 @@
   "journeyArrived": "You've arrived!",
   "journeyDone": "Done",
   "journeyNow": "Now",
-  "rejectionReasonLabel": "Reason: {reason}",
-  "@rejectionReasonLabel": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  }
-},
   "rideBoardAt": "Board near {place}",
   "@rideBoardAt": {
     "description": "Where to board a ride: the name of a nearby landmark",
@@ -566,4 +557,5 @@
   "rideGestureLabel": "Hand signal to stop this vehicle",
   "@rideGestureLabel": {
     "description": "Accessibility label for the picture of the hand signal for a ride"
-  },
+  }
+}

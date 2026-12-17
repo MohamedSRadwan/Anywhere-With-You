@@ -273,7 +273,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favoritePlaceSuggestedLocationMessage =>
-      'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.';
+      'This pin is still at the suggested spot.';
 
   @override
   String get favoritePlacePickDifferentLocation => 'Pick on map';
@@ -1121,4 +1121,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyNow => 'Now';
+
+  @override
+  String rideBoardAt(String place) {
+    return 'Board near $place';
+  }
+
+  @override
+  String rideAlightAt(String place) {
+    return 'Get off near $place';
+  }
+
+  @override
+  String get rideGestureLabel => 'Hand signal to stop this vehicle';
 }

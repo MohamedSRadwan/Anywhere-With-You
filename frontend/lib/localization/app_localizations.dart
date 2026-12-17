@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// No description provided for @favoritePlaceSuggestedLocationMessage.
   ///
   /// In en, this message translates to:
-  /// **'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.'**
+  /// **'This pin is still at the suggested spot.'**
   String get favoritePlaceSuggestedLocationMessage;
 
   /// No description provided for @favoritePlacePickDifferentLocation.
@@ -2131,6 +2131,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now'**
   String get journeyNow;
+
+  /// Where to board a ride: the name of a nearby landmark
+  ///
+  /// In en, this message translates to:
+  /// **'Board near {place}'**
+  String rideBoardAt(String place);
+
+  /// Where to get off a ride: the name of a nearby landmark
+  ///
+  /// In en, this message translates to:
+  /// **'Get off near {place}'**
+  String rideAlightAt(String place);
+
+  /// Accessibility label for the picture of the hand signal for a ride
+  ///
+  /// In en, this message translates to:
+  /// **'Hand signal to stop this vehicle'**
+  String get rideGestureLabel;
 }
 
 class _AppLocalizationsDelegate
