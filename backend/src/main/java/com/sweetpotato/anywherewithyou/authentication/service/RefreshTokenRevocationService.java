@@ -2,12 +2,12 @@ package com.sweetpotato.anywherewithyou.authentication.service;
 
 import java.time.Instant;
 import java.util.UUID;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import com.sweetpotato.anywherewithyou.authentication.repository.RefreshTokenRepository;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Revokes refresh tokens in a transaction of their own.
@@ -17,10 +17,9 @@ import com.sweetpotato.anywherewithyou.authentication.repository.RefreshTokenRep
  * This is to ensure that the revocation is committed before the caller rolls back.
  * Running the revocation with {@code REQUIRES_NEW} commits it before the caller rolls back.
  */
+@Slf4j
 @Service
 public class RefreshTokenRevocationService {
-	private static final Logger logger =
-			LoggerFactory.getLogger(RefreshTokenRevocationService.class);
 
 	private final RefreshTokenRepository refreshTokenRepository;
 
@@ -33,7 +32,7 @@ public class RefreshTokenRevocationService {
 	public void revokeAllForUser(UUID userId) {
 		refreshTokenRepository.findAllByUserIdAndRevokedAtIsNull(userId)
 				.forEach(token -> token.setRevokedAt(Instant.now()));
-		logger.warn("All refresh tokens revoked for user {} due to reuse detection",
+		log.warn("All refresh tokens revoked for user {} due to reuse detection",
 				userId);
 	}
 }

@@ -12,8 +12,6 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.PrecisionModel;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -31,6 +29,9 @@ import com.sweetpotato.anywherewithyou.routing.repository.RouteRevisionRepositor
 import com.sweetpotato.anywherewithyou.routing.repository.VehicleTypeRepository;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedRoute;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.State;
+
+import lombok.extern.slf4j.Slf4j;
+
 import com.sweetpotato.anywherewithyou.route.dto.LatLngDto;
 import com.sweetpotato.anywherewithyou.route.dto.SnapResult;
 import com.sweetpotato.anywherewithyou.route.service.RoadSnappingService;
@@ -49,11 +50,10 @@ import com.sweetpotato.anywherewithyou.route.service.RoadSnappingService;
  * With no user at all, nothing is seeded and a warning is logged.
  *
  */
+@Slf4j
 @Component
 @Profile("dev")
 public class DevRouteSeeder implements ApplicationRunner {
-
-	private static final Logger log = LoggerFactory.getLogger(DevRouteSeeder.class);
 
 	private static final GeometryFactory GEOMETRY = new GeometryFactory(new PrecisionModel(), 4326);
 

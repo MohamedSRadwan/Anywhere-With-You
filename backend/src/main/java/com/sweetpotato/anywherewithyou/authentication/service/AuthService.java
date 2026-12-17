@@ -5,8 +5,6 @@ import java.security.GeneralSecurityException;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,9 +27,11 @@ import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Service
 public class AuthService {
-	private static final Logger logger = LoggerFactory.getLogger(AuthService.class);
 	private static final int MAX_NAME_LENGTH = 100;
 
 	private final UserService userDetailsService;
@@ -62,7 +62,7 @@ public class AuthService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 					"Email and password are required");
 		}
-		logger.info("Processing sign-in for: {}", request.getEmail());
+		log.info("Processing sign-in for: {}", request.getEmail());
 
 		Optional<User> userOpt = userDetailsService.findByEmail(request.getEmail());
 		User user = userOpt.orElse(null);
@@ -79,20 +79,20 @@ public class AuthService {
 		}
 
 		if (user == null || !passwordMatches) {
-			logger.warn("Sign-in rejected: invalid credentials for email {}",
+			log.warn("Sign-in rejected: invalid credentials for email {}",
 					request.getEmail());
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Invalid credentials");
 		}
 
 		if (user.getStatus() == UserStatus.DEACTIVATED) {
-			logger.warn("Sign-in rejected: account is deactivated for email {}",
+			log.warn("Sign-in rejected: account is deactivated for email {}",
 					request.getEmail());
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
 					"Account deactivated");
 		}
 
-		logger.info("Sign-in successful for: {}", request.getEmail());
+		log.info("Sign-in successful for: {}", request.getEmail());
 		return issueTokens(user);
 	}
 
@@ -102,10 +102,10 @@ public class AuthService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 					"Email, username, and password are required");
 		}
-		logger.info("Processing sign-up for: {}", request.getEmail());
+		log.info("Processing sign-up for: {}", request.getEmail());
 
 		if (userDetailsService.existsByEmail(request.getEmail())) {
-			logger.warn("Sign-up rejected: email already exists");
+			log.warn("Sign-up rejected: email already exists");
 			throw new ResponseStatusException(HttpStatus.CONFLICT,
 					"User already exists");
 		}
@@ -116,7 +116,7 @@ public class AuthService {
 				passwordEncoder.encode(request.getPassword()),
 				UserRole.USER);
 
-		logger.info("Sign-up successful, issuing tokens for: {}", request.getEmail());
+		log.info("Sign-up successful, issuing tokens for: {}", request.getEmail());
 		return issueTokens(user);
 	}
 
@@ -125,23 +125,23 @@ public class AuthService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 					"Google ID token is required");
 		}
-		logger.info("Processing Google sign-in");
+		log.info("Processing Google sign-in");
 
 		GoogleIdToken verifiedToken;
 		try {
 			verifiedToken = verifyGoogleToken(request.getIdToken());
 		} catch (GeneralSecurityException | IOException exception) {
-			logger.error("Google sign-in failed while verifying ID token", exception);
+			log.error("Google sign-in failed while verifying ID token", exception);
 			throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
 					"An unexpected error occurred");
 		} catch (IllegalArgumentException exception) {
-			logger.warn("Google sign-in rejected: malformed ID token");
+			log.warn("Google sign-in rejected: malformed ID token");
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Invalid Google token");
 		}
 
 		if (verifiedToken == null) {
-			logger.warn("Google sign-in rejected: invalid Google token");
+			log.warn("Google sign-in rejected: invalid Google token");
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Invalid Google token");
 		}
@@ -149,12 +149,12 @@ public class AuthService {
 		User user = findOrCreateGoogleUser(verifiedToken.getPayload());
 
 		if (user.getStatus() == UserStatus.DEACTIVATED) {
-			logger.warn("Google sign-in rejected: account is deactivated");
+			log.warn("Google sign-in rejected: account is deactivated");
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
 					"Account deactivated");
 		}
 
-		logger.info("Google sign-in successful for: {}", user.getEmail());
+		log.info("Google sign-in successful for: {}", user.getEmail());
 		return issueTokens(user);
 	}
 
@@ -164,22 +164,22 @@ public class AuthService {
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Invalid refresh token");
 		}
-		logger.info("Processing token refresh");
+		log.info("Processing token refresh");
 
 		String email = refreshTokenService.validate(request.getRefreshToken());
 		User user = userDetailsService.findByEmail(email).orElseThrow(() -> {
-			logger.warn("Refresh rejected: token owner no longer exists");
+			log.warn("Refresh rejected: token owner no longer exists");
 			return new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Invalid refresh token");
 		});
 
 		if (user.getStatus() == UserStatus.DEACTIVATED) {
-			logger.warn("Refresh rejected: account is deactivated");
+			log.warn("Refresh rejected: account is deactivated");
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
 					"Account deactivated");
 		}
 
-		logger.info("Refresh successful for: {}", email);
+		log.info("Refresh successful for: {}", email);
 		return issueTokens(user);
 	}
 
@@ -188,14 +188,14 @@ public class AuthService {
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Invalid refresh token");
 		}
-		logger.info("Processing logout");
+		log.info("Processing logout");
 		refreshTokenService.revoke(request.getRefreshToken());
-		logger.info("Logout succeeded");
+		log.info("Logout succeeded");
 		return ResponseEntity.noContent().build();
 	}
 
 	private AuthResponseDto issueTokens(User user) {
-		logger.debug("Issuing access and refresh tokens for: {}", user.getEmail());
+		log.debug("Issuing access and refresh tokens for: {}", user.getEmail());
 		return new AuthResponseDto(
 				accessTokenService.generateToken(user),
 				refreshTokenService.create(user.getEmail()),
@@ -218,7 +218,7 @@ public class AuthService {
 
 		Boolean emailVerified = payload.getEmailVerified();
 		if (emailVerified == null || !emailVerified) {
-			logger.warn("Google sign-in rejected: email is not verified by Google");
+			log.warn("Google sign-in rejected: email is not verified by Google");
 			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
 					"Google email is not verified");
 		}

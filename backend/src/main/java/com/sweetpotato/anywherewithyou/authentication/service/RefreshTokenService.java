@@ -4,8 +4,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 import org.apache.commons.codec.digest.DigestUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -16,9 +14,11 @@ import com.sweetpotato.anywherewithyou.authentication.repository.RefreshTokenRep
 import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.service.UserService;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Service
 public class RefreshTokenService {
-	private static final Logger logger = LoggerFactory.getLogger(RefreshTokenService.class);
 
 	private final RefreshTokenRepository refreshTokenRepository;
 	private final UserService userService;
@@ -36,7 +36,7 @@ public class RefreshTokenService {
 	}
 
 	public String create(String email) {
-		logger.debug("Creating refresh token");
+		log.debug("Creating refresh token");
 		String raw = UUID.randomUUID().toString();
 		User user = userService.findByEmail(email)
 				.orElseThrow(() -> new IllegalArgumentException("User not found"));
@@ -63,7 +63,7 @@ public class RefreshTokenService {
 		// Revoke the whole family in a separate transaction so the throw below
 		// cannot roll the revocation back.
 		if (token.isRevoked()) {
-			logger.warn("SECURITY ALERT: refresh token reuse detected for user {}",
+			log.warn("SECURITY ALERT: refresh token reuse detected for user {}",
 					token.getUser().getId());
 			revocationService.revokeAllForUser(token.getUser().getId());
 			throw unauthorized();
@@ -76,7 +76,7 @@ public class RefreshTokenService {
 		// Rotate: mark the presented token as used.
 		token.setRevokedAt(Instant.now());
 		refreshTokenRepository.save(token);
-		logger.debug("Refresh token rotated successfully");
+		log.debug("Refresh token rotated successfully");
 		return token.getUser().getEmail();
 	}
 
@@ -88,7 +88,7 @@ public class RefreshTokenService {
 		refreshTokenRepository.findByTokenHash(hash(raw)).ifPresent(token -> {
 			token.setRevokedAt(Instant.now());
 			refreshTokenRepository.save(token);
-			logger.debug("Refresh token revoked");
+			log.debug("Refresh token revoked");
 		});
 	}
 

@@ -5,11 +5,11 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -21,11 +21,11 @@ import java.util.UUID;
 
 import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.model.UserStatus;
-import com.sweetpotato.anywherewithyou.user.repository.UserRepository; // NEW IMPORT
+import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 
+@Slf4j
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
-    private static final Logger logger = LoggerFactory.getLogger(JwtAuthFilter.class);
     /*
     Inherits from OncePerRequestFilter. 
     Intercepts every request, 
@@ -53,15 +53,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String requestPath = request.getMethod() + " " + request.getRequestURI();
 
         if (header == null || header.isBlank()) {
-            logger.debug("JWT authentication skipped for {}: Authorization header missing", requestPath);
+            log.debug("JWT authentication skipped for {}: Authorization header missing", requestPath);
         } else if (!header.startsWith("Bearer ")) {
-            logger.warn("JWT authentication rejected for {}: Authorization scheme is not Bearer", requestPath);
+            log.warn("JWT authentication rejected for {}: Authorization scheme is not Bearer", requestPath);
         } else if (SecurityContextHolder.getContext().getAuthentication() != null) {
-            logger.debug("JWT authentication skipped for {}: security context already authenticated", requestPath);
+            log.debug("JWT authentication skipped for {}: security context already authenticated", requestPath);
         } else {
             String token = header.substring("Bearer ".length()).trim();
             if (token.isEmpty()) {
-                logger.warn("JWT authentication rejected for {}: Bearer token is empty", requestPath);
+                log.warn("JWT authentication rejected for {}: Bearer token is empty", requestPath);
             } else {
                 try {
                     Claims claims = accessTokenService.validateToken(token);
@@ -75,7 +75,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                         Optional<User> userOpt = userRepository.findById(userId);
                         
                         if (userOpt.isEmpty() || userOpt.get().getStatus() == UserStatus.DEACTIVATED) {
-                            logger.warn("JWT authentication rejected for {}: user not found or deactivated", requestPath);
+                            log.warn("JWT authentication rejected for {}: user not found or deactivated", requestPath);
                             SecurityContextHolder.clearContext();
                         } else {
                             User user = userOpt.get();
@@ -85,13 +85,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                                             null,
                                             List.of(new SimpleGrantedAuthority("ROLE_" + role)));
                             SecurityContextHolder.getContext().setAuthentication(authentication);
-                            logger.debug("JWT authentication succeeded for {} with role {}", requestPath, role);
+                            log.debug("JWT authentication succeeded for {} with role {}", requestPath, role);
                         }
                     } else {
-                        logger.warn("JWT authentication rejected for {}: required claims are missing", requestPath);
+                        log.warn("JWT authentication rejected for {}: required claims are missing", requestPath);
                     }
                 } catch (JwtException | IllegalArgumentException exception) {
-                    logger.warn("JWT authentication rejected for {}: {}", requestPath, exception.getClass().getSimpleName());
+                    log.warn("JWT authentication rejected for {}: {}", requestPath, exception.getClass().getSimpleName());
                     SecurityContextHolder.clearContext();
                 }
             }
