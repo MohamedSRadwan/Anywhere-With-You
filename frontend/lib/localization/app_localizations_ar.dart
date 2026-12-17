@@ -173,14 +173,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterEmail => 'أدخل بريدك الإلكتروني.';
 
   @override
+  String get invalidEmailFormat => 'أدخل بريدًا إلكترونيًا صالحًا.';
+
+  @override
   String get enterUsername => 'أدخل اسم المستخدم.';
 
   @override
+  String get enterPassword => 'أدخل كلمة السر.';
+
+  @override
   String get passwordTooShort =>
-      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.';
+      'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.';
 
   @override
   String get authRequestFailed => 'فشلت المصادقة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get emailAlreadyInUse => 'يوجد حساب بهذا البريد الإلكتروني بالفعل.';
 
   @override
   String get signInRequestReceived =>

@@ -416,16 +416,28 @@ abstract class AppLocalizations {
   /// **'Enter your email.'**
   String get enterEmail;
 
+  /// No description provided for @invalidEmailFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get invalidEmailFormat;
+
   /// No description provided for @enterUsername.
   ///
   /// In en, this message translates to:
   /// **'Enter a username.'**
   String get enterUsername;
 
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get enterPassword;
+
   /// No description provided for @passwordTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Password must be at least 6 characters.'**
+  /// **'Password must be at least 8 characters.'**
   String get passwordTooShort;
 
   /// No description provided for @authRequestFailed.
@@ -433,6 +445,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication failed. Please try again.'**
   String get authRequestFailed;
+
+  /// No description provided for @emailAlreadyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get emailAlreadyInUse;
 
   /// No description provided for @signInRequestReceived.
   ///

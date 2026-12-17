@@ -2,8 +2,6 @@ package com.sweetpotato.anywherewithyou.contribution.controller;
 
 import java.util.UUID;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -21,13 +19,13 @@ import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.service.RouteSubmissionService;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 
 // Scoped under /users/contributions to match /users/profile and /users/favorites.
+@Slf4j
 @RestController
 @RequestMapping("/users/contributions")
 public class ContributionController {
-	private static final Logger logger =
-			LoggerFactory.getLogger(ContributionController.class);
 
 	private final ContributionService contributionService;
 	private final RouteSubmissionService routeSubmissionService;
@@ -45,7 +43,7 @@ public class ContributionController {
 		// Always derive the user ID from the verified JWT principal rather than a
 		// request parameter so users can only ever view their own contributions.
 		UUID userId = UUID.fromString(authentication.getName());
-		logger.info("Fetching contributions for user {}", userId);
+		log.info("Fetching contributions for user {}", userId);
 		return ResponseEntity.ok(
 				contributionService.getMyContributions(userId, pageable));
 	}
