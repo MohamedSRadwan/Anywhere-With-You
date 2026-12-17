@@ -13,14 +13,12 @@ abstract class District with _$District {
     required String code,
     @JsonKey(name: 'nameEn') required String nameEn,
     @JsonKey(name: 'nameAr') required String nameAr,
-    required double latitude,
-    required double longitude,
+    @JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson)
+    required GeoPoint point,
   }) = _District;
 
   factory District.fromJson(Map<String, dynamic> json) =>
       _$DistrictFromJson(json);
-
-  GeoPoint get point => GeoPoint(latitude: latitude, longitude: longitude);
 
   String localizedName(String languageCode) {
     if (languageCode == 'ar' && nameAr.trim().isNotEmpty) {
@@ -29,6 +27,30 @@ abstract class District with _$District {
     return nameEn;
   }
 }
+
+GeoPoint _districtPointFromJson(Object? value) {
+  if (value is! Map || value['x'] is! num || value['y'] is! num) {
+    throw const FormatException('Invalid district point.');
+  }
+
+  final longitude = (value['x'] as num).toDouble();
+  final latitude = (value['y'] as num).toDouble();
+  if (!longitude.isFinite ||
+      longitude < -180 ||
+      longitude > 180 ||
+      !latitude.isFinite ||
+      latitude < -90 ||
+      latitude > 90) {
+    throw const FormatException('Invalid district point coordinates.');
+  }
+
+  return GeoPoint(latitude: latitude, longitude: longitude);
+}
+
+Map<String, double> _districtPointToJson(GeoPoint point) => {
+  'x': point.longitude,
+  'y': point.latitude,
+};
 
 int _districtIdFromJson(Object? value) {
   if (value is num) {

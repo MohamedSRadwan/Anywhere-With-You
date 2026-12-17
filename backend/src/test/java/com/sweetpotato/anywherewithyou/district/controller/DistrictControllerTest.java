@@ -9,6 +9,7 @@ import com.sweetpotato.anywherewithyou.district.service.DistrictService;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.locationtech.jts.geom.Coordinate;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -32,7 +33,9 @@ class DistrictControllerTest {
     @Test
     void returnsDistrictListFromService() {
         List<DistrictDTO> districts = List.of(
-                new DistrictDTO(1L, "smouha", "Smouha", "سموحة", 31.2156, 29.9465)
+                new DistrictDTO(
+                        1L, "smouha", "Smouha", "سموحة",
+                        new Coordinate(29.9465, 31.2156))
         );
         when(districtService.getAllDistricts()).thenReturn(districts);
 

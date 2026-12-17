@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$District {
 
-@JsonKey(fromJson: _districtIdFromJson) int get id; String get code;@JsonKey(name: 'nameEn') String get nameEn;@JsonKey(name: 'nameAr') String get nameAr; double get latitude; double get longitude;
+@JsonKey(fromJson: _districtIdFromJson) int get id; String get code;@JsonKey(name: 'nameEn') String get nameEn;@JsonKey(name: 'nameAr') String get nameAr;@JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson) GeoPoint get point;
 /// Create a copy of District
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $DistrictCopyWith<District> get copyWith => _$DistrictCopyWithImpl<District>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as District;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is District&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is District&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.nameEn, _this.nameEn) || other.nameEn == _this.nameEn)&&(identical(other.nameAr, _this.nameAr) || other.nameAr == _this.nameAr)&&(identical(other.point, _this.point) || other.point == _this.point));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as District;
-  return Object.hash(runtimeType,_this.id,_this.code,_this.nameEn,_this.nameAr,_this.latitude,_this.longitude);
+  return Object.hash(runtimeType,_this.id,_this.code,_this.nameEn,_this.nameAr,_this.point);
 }
 
 @override
 String toString() {
   final _this = this as District;
-  return 'District(id: ${_this.id}, code: ${_this.code}, nameEn: ${_this.nameEn}, nameAr: ${_this.nameAr}, latitude: ${_this.latitude}, longitude: ${_this.longitude})';
+  return 'District(id: ${_this.id}, code: ${_this.code}, nameEn: ${_this.nameEn}, nameAr: ${_this.nameAr}, point: ${_this.point})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $DistrictCopyWith<$Res>  {
   factory $DistrictCopyWith(District value, $Res Function(District) _then) = _$DistrictCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(fromJson: _districtIdFromJson) int id, String code,@JsonKey(name: 'nameEn') String nameEn,@JsonKey(name: 'nameAr') String nameAr, double latitude, double longitude
+@JsonKey(fromJson: _districtIdFromJson) int id, String code,@JsonKey(name: 'nameEn') String nameEn,@JsonKey(name: 'nameAr') String nameAr,@JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson) GeoPoint point
 });
 
 
-
+$GeoPointCopyWith<$Res> get point;
 
 }
 /// @nodoc
@@ -71,18 +71,26 @@ class _$DistrictCopyWithImpl<$Res>
 
 /// Create a copy of District
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? nameEn = null,Object? nameAr = null,Object? latitude = null,Object? longitude = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? nameEn = null,Object? nameAr = null,Object? point = null,}) {
   return _then(District(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullable_to_non_nullable
 as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullable_to_non_nullable
-as String,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
-as double,
+as String,point: null == point ? _self.point : point // ignore: cast_nullable_to_non_nullable
+as GeoPoint,
   ));
 }
+/// Create a copy of District
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GeoPointCopyWith<$Res> get point {
 
+  return $GeoPointCopyWith<$Res>(_self.point, (value) {
+    return _then(_self.copyWith(point: value));
+  });
+}
 }
 
 
@@ -164,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _districtIdFromJson)  int id,  String code, @JsonKey(name: 'nameEn')  String nameEn, @JsonKey(name: 'nameAr')  String nameAr,  double latitude,  double longitude)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _districtIdFromJson)  int id,  String code, @JsonKey(name: 'nameEn')  String nameEn, @JsonKey(name: 'nameAr')  String nameAr, @JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson)  GeoPoint point)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _District() when $default != null:
-return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.latitude,_that.longitude);case _:
+return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.point);case _:
   return orElse();
 
 }
@@ -185,10 +193,10 @@ return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.latitude,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _districtIdFromJson)  int id,  String code, @JsonKey(name: 'nameEn')  String nameEn, @JsonKey(name: 'nameAr')  String nameAr,  double latitude,  double longitude)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _districtIdFromJson)  int id,  String code, @JsonKey(name: 'nameEn')  String nameEn, @JsonKey(name: 'nameAr')  String nameAr, @JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson)  GeoPoint point)  $default,) {final _that = this;
 switch (_that) {
 case _District():
-return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.latitude,_that.longitude);case _:
+return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.point);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +213,10 @@ return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.latitude,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _districtIdFromJson)  int id,  String code, @JsonKey(name: 'nameEn')  String nameEn, @JsonKey(name: 'nameAr')  String nameAr,  double latitude,  double longitude)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _districtIdFromJson)  int id,  String code, @JsonKey(name: 'nameEn')  String nameEn, @JsonKey(name: 'nameAr')  String nameAr, @JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson)  GeoPoint point)?  $default,) {final _that = this;
 switch (_that) {
 case _District() when $default != null:
-return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.latitude,_that.longitude);case _:
+return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.point);case _:
   return null;
 
 }
@@ -220,15 +228,14 @@ return $default(_that.id,_that.code,_that.nameEn,_that.nameAr,_that.latitude,_th
 @JsonSerializable()
 
 class _District extends District {
-  const _District({@JsonKey(fromJson: _districtIdFromJson) required this.id, required this.code, @JsonKey(name: 'nameEn') required this.nameEn, @JsonKey(name: 'nameAr') required this.nameAr, required this.latitude, required this.longitude}): super._();
+  const _District({@JsonKey(fromJson: _districtIdFromJson) required this.id, required this.code, @JsonKey(name: 'nameEn') required this.nameEn, @JsonKey(name: 'nameAr') required this.nameAr, @JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson) required this.point}): super._();
   factory _District.fromJson(Map<String, dynamic> json) => _$DistrictFromJson(json);
 
 @override@JsonKey(fromJson: _districtIdFromJson) final  int id;
 @override final  String code;
 @override@JsonKey(name: 'nameEn') final  String nameEn;
 @override@JsonKey(name: 'nameAr') final  String nameAr;
-@override final  double latitude;
-@override final  double longitude;
+@override@JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson) final  GeoPoint point;
 
 /// Create a copy of District
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +250,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _District&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _District&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.nameEn, nameEn) || other.nameEn == nameEn)&&(identical(other.nameAr, nameAr) || other.nameAr == nameAr)&&(identical(other.point, point) || other.point == point));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,code,nameEn,nameAr,latitude,longitude);
+    return Object.hash(runtimeType,id,code,nameEn,nameAr,point);
 }
 
 @override
 String toString() {
-    return 'District(id: $id, code: $code, nameEn: $nameEn, nameAr: $nameAr, latitude: $latitude, longitude: $longitude)';
+    return 'District(id: $id, code: $code, nameEn: $nameEn, nameAr: $nameAr, point: $point)';
 }
 
 
@@ -265,11 +272,11 @@ abstract mixin class _$DistrictCopyWith<$Res> implements $DistrictCopyWith<$Res>
   factory _$DistrictCopyWith(_District value, $Res Function(_District) _then) = __$DistrictCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(fromJson: _districtIdFromJson) int id, String code,@JsonKey(name: 'nameEn') String nameEn,@JsonKey(name: 'nameAr') String nameAr, double latitude, double longitude
+@JsonKey(fromJson: _districtIdFromJson) int id, String code,@JsonKey(name: 'nameEn') String nameEn,@JsonKey(name: 'nameAr') String nameAr,@JsonKey(fromJson: _districtPointFromJson, toJson: _districtPointToJson) GeoPoint point
 });
 
 
-
+@override $GeoPointCopyWith<$Res> get point;
 
 }
 /// @nodoc
@@ -282,19 +289,27 @@ class __$DistrictCopyWithImpl<$Res>
 
 /// Create a copy of District
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? nameEn = null,Object? nameAr = null,Object? latitude = null,Object? longitude = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? nameEn = null,Object? nameAr = null,Object? point = null,}) {
   return _then(_District(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,nameEn: null == nameEn ? _self.nameEn : nameEn // ignore: cast_nullable_to_non_nullable
 as String,nameAr: null == nameAr ? _self.nameAr : nameAr // ignore: cast_nullable_to_non_nullable
-as String,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
-as double,
+as String,point: null == point ? _self.point : point // ignore: cast_nullable_to_non_nullable
+as GeoPoint,
   ));
 }
 
+/// Create a copy of District
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GeoPointCopyWith<$Res> get point {
 
+  return $GeoPointCopyWith<$Res>(_self.point, (value) {
+    return _then(_self.copyWith(point: value));
+  });
+}
 }
 
 // dart format on

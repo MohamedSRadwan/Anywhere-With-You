@@ -282,7 +282,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
     _controller.move(
-      LatLng(district.latitude, district.longitude),
+      LatLng(district.point.latitude, district.point.longitude),
       max(_controller.camera.zoom, _initialZoom),
     );
   }

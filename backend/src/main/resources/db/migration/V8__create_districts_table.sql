@@ -4,36 +4,37 @@ CREATE TABLE districts (
     code      varchar(60)      NOT NULL UNIQUE,
     name_en   varchar(120)     NOT NULL,
     name_ar   varchar(120)     NOT NULL,
-    latitude  double precision NOT NULL,
-    longitude double precision NOT NULL,
-    CONSTRAINT ck_districts_lat CHECK (latitude BETWEEN -90 AND 90),
-    CONSTRAINT ck_districts_lon CHECK (longitude BETWEEN -180 AND 180)
+    point     geometry(Point, 4326) NOT NULL,
+    CONSTRAINT ck_districts_point_coordinates CHECK (
+        ST_X(point) BETWEEN -180 AND 180
+        AND ST_Y(point) BETWEEN -90 AND 90
+    )
 );
 
 CREATE INDEX idx_districts_name_en ON districts (name_en);
 
-INSERT INTO districts (code, name_en, name_ar, latitude, longitude) VALUES
-    ('mansheya',     'Mansheya',      'المنشية',       31.1994, 29.8944),
-    ('raml_station', 'Raml Station',  'محطة الرمل',    31.2010, 29.9001),
-    ('shatby',       'Shatby',        'الشاطبي',       31.2096, 29.9142),
-    ('camp_caesar',  'Camp Caesar',   'كامب شيزار',    31.2133, 29.9204),
-    ('sporting',     'Sporting',      'سبورتنج',       31.2175, 29.9286),
-    ('cleopatra',    'Cleopatra',     'كليوباترا',     31.2215, 29.9365),
-    ('sidi_gaber',   'Sidi Gaber',    'سيدي جابر',     31.2244, 29.9422),
-    ('smouha',       'Smouha',        'سموحة',         31.2156, 29.9465),
-    ('roushdy',      'Roushdy',       'رشدي',          31.2301, 29.9502),
-    ('kafr_abdo',    'Kafr Abdo',     'كفر عبده',      31.2269, 29.9554),
-    ('stanley',      'Stanley',       'ستانلي',        31.2345, 29.9499),
-    ('gleem',        'Gleem',         'جليم',          31.2407, 29.9585),
-    ('san_stefano',  'San Stefano',   'سان ستيفانو',   31.2456, 29.9668),
-    ('louran',       'Louran',        'لوران',         31.2484, 29.9721),
-    ('victoria',     'Victoria',      'فيكتوريا',      31.2487, 29.9834),
-    ('sidi_bishr',   'Sidi Bishr',    'سيدي بشر',      31.2623, 29.9912),
-    ('miami',        'Miami',         'ميامي',         31.2678, 29.9958),
-    ('mandara',      'Mandara',       'المندرة',       31.2768, 30.0085),
-    ('montaza',      'Montaza',       'المنتزه',       31.2885, 30.0169),
-    ('maamoura',     'Maamoura',      'المعمورة',      31.2870, 30.0256),
-    ('moharam_bek',  'Moharam Bek',   'محرم بك',       31.1904, 29.9149),
-    ('bahary',       'Bahary',        'بحري',          31.2089, 29.8825),
-    ('agami',        'Agami',         'العجمي',        31.0955, 29.7586),
-    ('borg_el_arab', 'Borg El Arab',  'برج العرب',     30.9167, 29.5467);
+INSERT INTO districts (code, name_en, name_ar, point) VALUES
+    ('mansheya',     'Mansheya',      'المنشية',       ST_SetSRID(ST_MakePoint(29.8944, 31.1994), 4326)),
+    ('raml_station', 'Raml Station',  'محطة الرمل',    ST_SetSRID(ST_MakePoint(29.9001, 31.2010), 4326)),
+    ('shatby',       'Shatby',        'الشاطبي',       ST_SetSRID(ST_MakePoint(29.9142, 31.2096), 4326)),
+    ('camp_caesar',  'Camp Caesar',   'كامب شيزار',    ST_SetSRID(ST_MakePoint(29.9204, 31.2133), 4326)),
+    ('sporting',     'Sporting',      'سبورتنج',       ST_SetSRID(ST_MakePoint(29.9286, 31.2175), 4326)),
+    ('cleopatra',    'Cleopatra',     'كليوباترا',     ST_SetSRID(ST_MakePoint(29.9365, 31.2215), 4326)),
+    ('sidi_gaber',   'Sidi Gaber',    'سيدي جابر',     ST_SetSRID(ST_MakePoint(29.9422, 31.2244), 4326)),
+    ('smouha',       'Smouha',        'سموحة',         ST_SetSRID(ST_MakePoint(29.9465, 31.2156), 4326)),
+    ('roushdy',      'Roushdy',       'رشدي',          ST_SetSRID(ST_MakePoint(29.9502, 31.2301), 4326)),
+    ('kafr_abdo',    'Kafr Abdo',     'كفر عبده',      ST_SetSRID(ST_MakePoint(29.9554, 31.2269), 4326)),
+    ('stanley',      'Stanley',       'ستانلي',        ST_SetSRID(ST_MakePoint(29.9499, 31.2345), 4326)),
+    ('gleem',        'Gleem',         'جليم',          ST_SetSRID(ST_MakePoint(29.9585, 31.2407), 4326)),
+    ('san_stefano',  'San Stefano',   'سان ستيفانو',   ST_SetSRID(ST_MakePoint(29.9668, 31.2456), 4326)),
+    ('louran',       'Louran',        'لوران',          ST_SetSRID(ST_MakePoint(29.9721, 31.2484), 4326)),
+    ('victoria',     'Victoria',      'فيكتوريا',       ST_SetSRID(ST_MakePoint(29.9834, 31.2487), 4326)),
+    ('sidi_bishr',   'Sidi Bishr',    'سيدي بشر',      ST_SetSRID(ST_MakePoint(29.9912, 31.2623), 4326)),
+    ('miami',        'Miami',         'ميامي',          ST_SetSRID(ST_MakePoint(29.9958, 31.2678), 4326)),
+    ('mandara',      'Mandara',       'المندرة',        ST_SetSRID(ST_MakePoint(30.0085, 31.2768), 4326)),
+    ('montaza',      'Montaza',       'المنتزه',        ST_SetSRID(ST_MakePoint(30.0169, 31.2885), 4326)),
+    ('maamoura',     'Maamoura',      'المعمورة',       ST_SetSRID(ST_MakePoint(30.0256, 31.2870), 4326)),
+    ('moharam_bek',  'Moharam Bek',   'محرم بك',       ST_SetSRID(ST_MakePoint(29.9149, 31.1904), 4326)),
+    ('bahary',       'Bahary',        'بحري',           ST_SetSRID(ST_MakePoint(29.8825, 31.2089), 4326)),
+    ('agami',        'Agami',         'العجمي',         ST_SetSRID(ST_MakePoint(29.7586, 31.0955), 4326)),
+    ('borg_el_arab', 'Borg El Arab',  'برج العرب',     ST_SetSRID(ST_MakePoint(29.5467, 30.9167), 4326));

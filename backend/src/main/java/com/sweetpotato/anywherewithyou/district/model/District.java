@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.locationtech.jts.geom.Point;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,7 +16,7 @@ import lombok.Setter;
 
 /**
  * JPA entity representing a selectable city district with localized names
- * and representative coordinates for journey origin/destination picking.
+ * and a representative point for journey origin/destination picking.
  */
 @Entity
 @Table(name = "districts")
@@ -38,9 +39,6 @@ public class District {
     @Column(name = "name_ar", nullable = false, length = 120)
     private String nameAr;
 
-    @Column(nullable = false)
-    private double latitude;
-
-    @Column(nullable = false)
-    private double longitude;
+    @Column(nullable = false, columnDefinition = "geometry(Point,4326)")
+    private Point point;
 }

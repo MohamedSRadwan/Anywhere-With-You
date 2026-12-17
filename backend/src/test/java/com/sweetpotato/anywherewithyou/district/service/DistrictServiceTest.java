@@ -11,6 +11,7 @@ import com.sweetpotato.anywherewithyou.district.repository.DistrictRepository;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.locationtech.jts.geom.Coordinate;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -33,23 +34,21 @@ class DistrictServiceTest {
                 .code("smouha")
                 .nameEn("Smouha")
                 .nameAr("سموحة")
-                .latitude(31.2156)
-                .longitude(29.9465)
                 .build();
         District stanley = District.builder()
                 .id(2L)
                 .code("stanley")
                 .nameEn("Stanley")
                 .nameAr("ستانلي")
-                .latitude(31.2345)
-                .longitude(29.9499)
                 .build();
         when(districtRepository.findAllByOrderByNameEnAsc())
                 .thenReturn(List.of(smouha, stanley));
         DistrictDTO smouhaDTO = new DistrictDTO(
-                1L, "smouha", "Smouha", "سموحة", 31.2156, 29.9465);
+                1L, "smouha", "Smouha", "سموحة",
+                new Coordinate(29.9465, 31.2156));
         DistrictDTO stanleyDTO = new DistrictDTO(
-                2L, "stanley", "Stanley", "ستانلي", 31.2345, 29.9499);
+                2L, "stanley", "Stanley", "ستانلي",
+                new Coordinate(29.9499, 31.2345));
         when(districtMapper.toDTO(smouha)).thenReturn(smouhaDTO);
         when(districtMapper.toDTO(stanley)).thenReturn(stanleyDTO);
 

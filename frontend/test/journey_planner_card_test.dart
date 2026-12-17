@@ -108,16 +108,14 @@ void main() {
         code: 'smouha',
         nameEn: 'Smouha',
         nameAr: 'سموحة',
-        latitude: 31.2156,
-        longitude: 29.9465,
+        point: GeoPoint(latitude: 31.2156, longitude: 29.9465),
       ),
       District(
         id: 2,
         code: 'stanley',
         nameEn: 'Stanley',
         nameAr: 'ستانلي',
-        latitude: 31.2345,
-        longitude: 29.9499,
+        point: GeoPoint(latitude: 31.2345, longitude: 29.9499),
       ),
     ];
 

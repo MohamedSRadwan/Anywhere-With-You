@@ -3,6 +3,7 @@ import 'package:anywhere_with_you/core/errors/failure.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/home/data/repositories/remote_district_repository.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/district.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,16 +37,14 @@ void main() {
               'code': 'smouha',
               'nameEn': 'Smouha',
               'nameAr': 'سموحة',
-              'latitude': 31.2156,
-              'longitude': 29.9465,
+              'point': {'x': 29.9465, 'y': 31.2156},
             },
             {
               'id': 2,
               'code': 'stanley',
               'nameEn': 'Stanley',
               'nameAr': 'ستانلي',
-              'latitude': 31.2345,
-              'longitude': 29.9499,
+              'point': {'x': 29.9499, 'y': 31.2345},
             },
           ],
         );
@@ -59,6 +58,7 @@ void main() {
     expect(districts.first.localizedName('ar'), 'سموحة');
     expect(districts.first.point.latitude, 31.2156);
     expect(districts.first.point.longitude, 29.9465);
+    expect(districts.first.toJson()['point'], {'x': 29.9465, 'y': 31.2156});
     expect(
       districts.first.copyWith(nameEn: 'Smouha District'),
       const District(
@@ -66,8 +66,7 @@ void main() {
         code: 'smouha',
         nameEn: 'Smouha District',
         nameAr: 'سموحة',
-        latitude: 31.2156,
-        longitude: 29.9465,
+        point: GeoPoint(latitude: 31.2156, longitude: 29.9465),
       ),
     );
   });
