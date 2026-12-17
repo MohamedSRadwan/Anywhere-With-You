@@ -33,8 +33,6 @@ import com.sweetpotato.anywherewithyou.asset.service.AssetPolicy;
 import com.sweetpotato.anywherewithyou.asset.service.AssetService;
 import com.sweetpotato.anywherewithyou.gesture.config.GestureProperties;
 import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
-import com.sweetpotato.anywherewithyou.gesture.exception.GestureInUseException;
-import com.sweetpotato.anywherewithyou.gesture.exception.UploadQuotaExceededException;
 import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 import com.sweetpotato.anywherewithyou.gesture.repository.GestureRepository;
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
@@ -89,7 +87,6 @@ class GestureServiceTest {
 	void uploadStoresAPrivateGestureAndReturnsAPreviewUrl() {
 		Asset pending = asset(7, AssetStatus.PENDING);
 		when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
-		when(gestureRepository.countUnattachedByUploader(USER_ID)).thenReturn(2L);
 		when(assetService.storePrivate(eq(user), any(AssetPolicy.class), eq(file)))
 				.thenReturn(pending);
 		when(gestureRepository.save(any(Gesture.class))).thenAnswer(invocation -> {
@@ -112,7 +109,6 @@ class GestureServiceTest {
 	void uploadPassesTheGesturePolicyToThePipeline() {
 		Asset pending = asset(7, AssetStatus.PENDING);
 		when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
-		when(gestureRepository.countUnattachedByUploader(USER_ID)).thenReturn(0L);
 		when(assetService.storePrivate(eq(user), any(AssetPolicy.class), eq(file)))
 				.thenAnswer(invocation -> {
 					AssetPolicy policy = invocation.getArgument(1);
@@ -132,17 +128,6 @@ class GestureServiceTest {
 	}
 
 	@Test
-	void uploadIsRefusedOnceTheUserHasTooManyUnusedUploads() {
-		when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
-		when(gestureRepository.countUnattachedByUploader(USER_ID)).thenReturn(3L);
-
-		assertThrows(UploadQuotaExceededException.class,
-				() -> service.upload(USER_ID, file));
-
-		verifyNoInteractions(assetService);
-	}
-
-	@Test
 	void uploadFailsForAnUnknownUser() {
 		when(userRepository.findById(USER_ID)).thenReturn(Optional.empty());
 
@@ -156,7 +141,6 @@ class GestureServiceTest {
 	void uploadDiscardsTheAssetWhenTheGestureCannotBeSaved() {
 		Asset pending = asset(7, AssetStatus.PENDING);
 		when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
-		when(gestureRepository.countUnattachedByUploader(USER_ID)).thenReturn(0L);
 		when(assetService.storePrivate(eq(user), any(AssetPolicy.class), eq(file)))
 				.thenReturn(pending);
 		when(gestureRepository.save(any(Gesture.class)))
@@ -172,7 +156,6 @@ class GestureServiceTest {
 	void uploadDiscardsTheAssetWhenItExpiredBeforeBeingMarkedReady() {
 		Asset pending = asset(7, AssetStatus.PENDING);
 		when(userRepository.findById(USER_ID)).thenReturn(Optional.of(user));
-		when(gestureRepository.countUnattachedByUploader(USER_ID)).thenReturn(0L);
 		when(assetService.storePrivate(eq(user), any(AssetPolicy.class), eq(file)))
 				.thenReturn(pending);
 		doThrow(new InvalidAssetException("expired")).when(assetService)
@@ -182,6 +165,7 @@ class GestureServiceTest {
 				() -> service.upload(USER_ID, file));
 
 		verify(assetService).discard(pending);
+
 		verify(gestureRepository, never()).save(any());
 	}
 
@@ -306,43 +290,6 @@ class GestureServiceTest {
 		when(gestureRepository.deleteIfUnattached(1L)).thenReturn(0);
 
 		assertThat(service.deleteIfUnattached(gesture)).isFalse();
-
-		verifyNoInteractions(assetService);
-	}
-
-	@Test
-	void usersCanDeleteTheirOwnUnusedUploads() {
-		Gesture gesture = gesture(1, asset(9, AssetStatus.READY));
-		when(gestureRepository.findByIdAndRemovedAtIsNullAndAsset_Uploader_Id(1L,
-				USER_ID)).thenReturn(Optional.of(gesture));
-		when(gestureRepository.deleteIfUnattached(1L)).thenReturn(1);
-
-		service.deleteOwnUnattached(1L, USER_ID);
-
-		verify(assetService).markDeleting(9L);
-	}
-
-	@Test
-	void usersCannotDeleteOthersUploadsOrRemovedGestures() {
-		when(gestureRepository.findByIdAndRemovedAtIsNullAndAsset_Uploader_Id(1L,
-				USER_ID)).thenReturn(Optional.empty());
-
-		assertThrows(ResourceNotFoundException.class,
-				() -> service.deleteOwnUnattached(1L, USER_ID));
-
-		verify(gestureRepository, never()).deleteIfUnattached(any());
-		verifyNoInteractions(assetService);
-	}
-
-	@Test
-	void usersCannotDeleteAGestureThatARevisionUses() {
-		Gesture gesture = gesture(1, asset(9, AssetStatus.READY));
-		when(gestureRepository.findByIdAndRemovedAtIsNullAndAsset_Uploader_Id(1L,
-				USER_ID)).thenReturn(Optional.of(gesture));
-		when(gestureRepository.deleteIfUnattached(1L)).thenReturn(0);
-
-		assertThrows(GestureInUseException.class,
-				() -> service.deleteOwnUnattached(1L, USER_ID));
 
 		verifyNoInteractions(assetService);
 	}

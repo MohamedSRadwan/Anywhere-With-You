@@ -31,14 +31,4 @@ public class GestureController {
 
 		return ResponseEntity.status(HttpStatus.CREATED).body(gesture);
 	}
-
-	@DeleteMapping("/{gestureId}")
-	public ResponseEntity<Void> delete(Authentication authentication,
-			@PathVariable Long gestureId) {
-		UUID uploaderId = UUID.fromString(authentication.getName());
-
-		gestureService.deleteOwnUnattached(gestureId, uploaderId);
-
-		return ResponseEntity.noContent().build();
-	}
 }

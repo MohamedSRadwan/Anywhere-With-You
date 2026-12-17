@@ -19,14 +19,6 @@ public interface GestureRepository extends JpaRepository<Gesture, Long> {
 			UUID uploaderId);
 
 	@Query("""
-			select count(g) from Gesture g
-			where g.asset.uploader.id = :uploaderId
-			  and g.removedAt is null
-			  and not exists (select 1 from RouteRevision r where r.gesture = g)
-			""")
-	long countUnattachedByUploader(@Param("uploaderId") UUID uploaderId);
-
-	@Query("""
 			select g from Gesture g join fetch g.asset
 			where g.removedAt is null
 			  and g.createdAt < :cutoff

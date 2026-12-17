@@ -55,17 +55,6 @@ class GestureRepositoryIntegrationTest extends DatabaseFixtures {
 	}
 
 	@Test
-	void countsOnlyTheUsersActiveUnattachedGestures() {
-		gestureOf(alice, 0);
-		attachedGestureOf(alice, 0);
-		newRemovedGesture(newAsset(alice, "DELETING", "PRIVATE", 0), 0);
-		gestureOf(bob, 0);
-
-		assertThat(gestureRepository.countUnattachedByUploader(alice)).isEqualTo(1);
-		assertThat(gestureRepository.countUnattachedByUploader(bob)).isEqualTo(1);
-	}
-
-	@Test
 	void findsOnlyOldActiveUnattachedGesturesWithTheirAssetLoaded() {
 		long first = gestureOf(alice, 3);
 		gestureOf(alice, 0); // too recent

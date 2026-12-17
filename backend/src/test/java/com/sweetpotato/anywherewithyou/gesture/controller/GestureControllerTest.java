@@ -30,7 +30,8 @@ class GestureControllerTest {
 
 	@Test
 	void uploadsOnBehalfOfTheAuthenticatedUser() {
-		var file = new MockMultipartFile("file", "x.png", "image/png", new byte[] {1});
+		var file =
+				new MockMultipartFile("file", "x.png", "image/png", new byte[] {1});
 		var dto = new GestureDTO(1L, "https://signed", "image/png", 1);
 		when(gestureService.upload(USER_ID, file)).thenReturn(dto);
 
@@ -38,14 +39,6 @@ class GestureControllerTest {
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CREATED);
 		assertThat(response.getBody()).isSameAs(dto);
-	}
-
-	@Test
-	void deletesAnUploadOnBehalfOfTheAuthenticatedUser() {
-		var response = controller.delete(auth(), 5L);
-
-		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
-		verify(gestureService).deleteOwnUnattached(5L, USER_ID);
 	}
 
 	private static UsernamePasswordAuthenticationToken auth() {

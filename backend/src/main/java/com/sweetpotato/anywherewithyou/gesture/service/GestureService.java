@@ -15,8 +15,6 @@ import com.sweetpotato.anywherewithyou.asset.service.AssetPolicy;
 import com.sweetpotato.anywherewithyou.asset.service.AssetService;
 import com.sweetpotato.anywherewithyou.gesture.config.GestureProperties;
 import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
-import com.sweetpotato.anywherewithyou.gesture.exception.GestureInUseException;
-import com.sweetpotato.anywherewithyou.gesture.exception.UploadQuotaExceededException;
 import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 import com.sweetpotato.anywherewithyou.gesture.repository.GestureRepository;
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
@@ -41,14 +39,6 @@ public class GestureService {
 		User uploader = userRepository.findById(uploaderId)
 				.orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-		long unattached = gestureRepository.countUnattachedByUploader(uploaderId);
-		if (unattached >= properties.maximumUnattached()) {
-			throw new UploadQuotaExceededException("You have "
-					+ properties.maximumUnattached() + " uploads that are not used by "
-					+ "any route revision yet. Use or wait for them to expire "
-					+ "before uploading more.");
-		}
-
 		AssetPolicy policy = new AssetPolicy(ALLOWED_CONTENT_TYPES,
 				properties.maximumSize().toBytes());
 
@@ -69,19 +59,6 @@ public class GestureService {
 		asset.setStatus(AssetStatus.READY);
 
 		return toDto(gesture, true);
-	}
-
-	@Transactional
-	public void deleteOwnUnattached(Long gestureId, UUID uploaderId) {
-		Gesture gesture = gestureRepository
-				.findByIdAndRemovedAtIsNullAndAsset_Uploader_Id(gestureId, uploaderId)
-				.orElseThrow(() -> new ResourceNotFoundException(
-						"Gesture not found: " + gestureId));
-
-		if (!deleteIfUnattached(gesture)) {
-			throw new GestureInUseException("This gesture is used by a route "
-					+ "revision and cannot be deleted.");
-		}
 	}
 
 	@Transactional
