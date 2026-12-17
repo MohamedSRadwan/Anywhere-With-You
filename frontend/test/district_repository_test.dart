@@ -2,6 +2,7 @@ import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/core/errors/failure.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/home/data/repositories/remote_district_repository.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/district.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
