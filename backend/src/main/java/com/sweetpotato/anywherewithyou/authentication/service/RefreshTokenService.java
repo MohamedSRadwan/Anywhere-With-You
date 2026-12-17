@@ -52,32 +52,28 @@ public class RefreshTokenService {
 
 	@Transactional
 	public String validate(String raw) {
-		if (raw == null || raw.isBlank()) {
+		if (raw == null || raw.isBlank())
 			throw unauthorized();
+
+		String hash = hash(raw);
+		Instant now = Instant.now();
+
+		if (refreshTokenRepository.consume(hash, now) == 1) {
+			// I won the race: token was valid and is now consumed
+			return refreshTokenRepository.findByTokenHash(hash)
+					.orElseThrow(this::unauthorized)
+					.getUser().getEmail();
 		}
 
-		RefreshToken token = refreshTokenRepository.findByTokenHash(hash(raw))
+		// 0 rows updated: missing, expired, or already used
+		RefreshToken token = refreshTokenRepository.findByTokenHash(hash)
 				.orElseThrow(this::unauthorized);
 
-		// Reuse detection: a revoked token means the token was already used.
-		// Revoke the whole family in a separate transaction so the throw below
-		// cannot roll the revocation back.
 		if (token.isRevoked()) {
-			log.warn("SECURITY ALERT: refresh token reuse detected for user {}",
-					token.getUser().getId());
+			log.warn("SECURITY ALERT: refresh token reuse detected for user {}", token.getUser().getId());
 			revocationService.revokeAllForUser(token.getUser().getId());
-			throw unauthorized();
 		}
-
-		if (!token.getExpiresAt().isAfter(Instant.now())) {
-			throw unauthorized();
-		}
-
-		// Rotate: mark the presented token as used.
-		token.setRevokedAt(Instant.now());
-		refreshTokenRepository.save(token);
-		log.debug("Refresh token rotated successfully");
-		return token.getUser().getEmail();
+		throw unauthorized();
 	}
 
 	@Transactional

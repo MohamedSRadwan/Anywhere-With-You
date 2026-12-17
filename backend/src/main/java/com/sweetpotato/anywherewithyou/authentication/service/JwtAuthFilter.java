@@ -27,14 +27,16 @@ import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
     /*
-    Inherits from OncePerRequestFilter. 
-    Intercepts every request, 
-    reads the Authorization: Bearer <token> header from the request, 
-    extracts the token and calls JwtService for validation. 
-    Upon successful validation, it sets the user authentication information into SecurityContextHolder. 
-    If there is no token or validation fails, it does nothing and lets the request continue through the filter chain 
-    (whether it can ultimately be accessed is determined by SecurityConfig).
-    */
+     * Inherits from OncePerRequestFilter.
+     * Intercepts every request,
+     * reads the Authorization: Bearer <token> header from the request,
+     * extracts the token and calls JwtService for validation.
+     * Upon successful validation, it sets the user authentication information into
+     * SecurityContextHolder.
+     * If there is no token or validation fails, it does nothing and lets the
+     * request continue through the filter chain
+     * (whether it can ultimately be accessed is determined by SecurityConfig).
+     */
     private final AccessTokenService accessTokenService;
     private final UserRepository userRepository;
 
@@ -66,32 +68,32 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 try {
                     Claims claims = accessTokenService.validateToken(token);
                     String subject = claims.getSubject();
-                    String role = claims.get("role", String.class);
-                    
-                    if (subject != null && role != null) {
+
+                    if (subject != null) {
                         UUID userId = UUID.fromString(subject);
-                        
+
                         // Fetch the user to check their status and use them as the "Principal"
                         Optional<User> userOpt = userRepository.findById(userId);
-                        
+
                         if (userOpt.isEmpty() || userOpt.get().getStatus() == UserStatus.DEACTIVATED) {
                             log.warn("JWT authentication rejected for {}: user not found or deactivated", requestPath);
                             SecurityContextHolder.clearContext();
                         } else {
                             User user = userOpt.get();
-                            UsernamePasswordAuthenticationToken authentication =
-                                    new UsernamePasswordAuthenticationToken(
-                                            userId.toString(), // principal = user id (controllers use getName())
-                                            null,
-                                            List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+                            String currentRole = user.getRole().name();
+                            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                                    userId.toString(), // principal = user id (controllers use getName())
+                                    null,
+                                    List.of(new SimpleGrantedAuthority("ROLE_" + currentRole)));
                             SecurityContextHolder.getContext().setAuthentication(authentication);
-                            log.debug("JWT authentication succeeded for {} with role {}", requestPath, role);
+                            log.debug("JWT authentication succeeded for {} with role {}", requestPath, currentRole);
                         }
                     } else {
                         log.warn("JWT authentication rejected for {}: required claims are missing", requestPath);
                     }
                 } catch (JwtException | IllegalArgumentException exception) {
-                    log.warn("JWT authentication rejected for {}: {}", requestPath, exception.getClass().getSimpleName());
+                    log.warn("JWT authentication rejected for {}: {}", requestPath,
+                            exception.getClass().getSimpleName());
                     SecurityContextHolder.clearContext();
                 }
             }

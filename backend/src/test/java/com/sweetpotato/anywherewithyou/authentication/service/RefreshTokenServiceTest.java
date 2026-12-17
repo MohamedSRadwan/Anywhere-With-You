@@ -18,7 +18,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,8 +54,7 @@ class RefreshTokenServiceTest {
 
 		String rawToken = service.create("user@example.com");
 
-		ArgumentCaptor<RefreshToken> captor =
-				ArgumentCaptor.forClass(RefreshToken.class);
+		ArgumentCaptor<RefreshToken> captor = ArgumentCaptor.forClass(RefreshToken.class);
 		verify(refreshTokenRepository).save(captor.capture());
 		RefreshToken stored = captor.getValue();
 		assertEquals(64, stored.getTokenHash().length());
