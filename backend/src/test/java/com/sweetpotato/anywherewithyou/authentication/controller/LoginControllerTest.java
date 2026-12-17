@@ -1,9 +1,10 @@
 package com.sweetpotato.anywherewithyou.authentication.controller;
 
-import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.SignInDTO;
-import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDTO;
+import com.sweetpotato.anywherewithyou.authentication.dto.AuthResponseDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.GoogleAuthDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.RefreshTokenDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignInDto;
+import com.sweetpotato.anywherewithyou.authentication.dto.SignUpDto;
 import com.sweetpotato.anywherewithyou.authentication.service.AuthService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,12 +13,16 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class LoginControllerTest {
+
+    private static final AuthResponseDto AUTH_RESPONSE = new AuthResponseDto(
+            "access-token", "refresh-token", "user", "user@example.com", "USER");
 
     @Mock
     private AuthService authService;
@@ -28,54 +33,54 @@ class LoginControllerTest {
 
     @Test
     void signInDelegatesToAuthService() {
-        SignInDTO request = new SignInDTO("user@example.com", "password");
-        ResponseEntity<?> expected = ResponseEntity.ok().build();
-        doReturn(expected).when(authService).handleSignIn(request);
+        SignInDto request = new SignInDto("user@example.com", "password");
+        when(authService.handleSignIn(request)).thenReturn(AUTH_RESPONSE);
 
-        assertSame(expected, controller().signIn(request));
+        assertEquals(ResponseEntity.ok(AUTH_RESPONSE),
+                controller().signIn(request));
 
         verify(authService).handleSignIn(request);
     }
 
     @Test
     void signUpDelegatesToAuthService() {
-        SignUpDTO request = new SignUpDTO("user@example.com", "user", "password");
-        ResponseEntity<?> expected =
-                ResponseEntity.status(HttpStatus.CREATED).build();
-        doReturn(expected).when(authService).handleSignUp(request);
+        SignUpDto request = new SignUpDto("user@example.com", "user",
+                "password123");
+        when(authService.handleSignUp(request)).thenReturn(AUTH_RESPONSE);
 
-        assertSame(expected, controller().signUp(request));
+        assertEquals(ResponseEntity.status(HttpStatus.CREATED).body(AUTH_RESPONSE),
+                controller().signUp(request));
 
         verify(authService).handleSignUp(request);
     }
 
     @Test
     void googleSignInDelegatesToAuthService() {
-        GoogleAuthDTO request = new GoogleAuthDTO("id-token");
-        ResponseEntity<?> expected = ResponseEntity.ok().build();
-        doReturn(expected).when(authService).handleGoogleAuth(request);
+        GoogleAuthDto request = new GoogleAuthDto("id-token");
+        when(authService.handleGoogleAuth(request)).thenReturn(AUTH_RESPONSE);
 
-        assertSame(expected, controller().googleSignIn(request));
+        assertEquals(ResponseEntity.ok(AUTH_RESPONSE),
+                controller().googleSignIn(request));
 
         verify(authService).handleGoogleAuth(request);
     }
 
     @Test
     void refreshDelegatesToAuthService() {
-        RefreshTokenDTO request = new RefreshTokenDTO("refresh-token");
-        ResponseEntity<?> expected = ResponseEntity.ok().build();
-        doReturn(expected).when(authService).handleRefresh(request);
+        RefreshTokenDto request = new RefreshTokenDto("refresh-token");
+        when(authService.handleRefresh(request)).thenReturn(AUTH_RESPONSE);
 
-        assertSame(expected, controller().refresh(request));
+        assertEquals(ResponseEntity.ok(AUTH_RESPONSE),
+                controller().refresh(request));
 
         verify(authService).handleRefresh(request);
     }
 
     @Test
     void logoutDelegatesToAuthService() {
-        RefreshTokenDTO request = new RefreshTokenDTO("refresh-token");
-        ResponseEntity<?> expected = ResponseEntity.noContent().build();
-        doReturn(expected).when(authService).handleLogout(request);
+        RefreshTokenDto request = new RefreshTokenDto("refresh-token");
+        ResponseEntity<Void> expected = ResponseEntity.noContent().build();
+        when(authService.handleLogout(request)).thenReturn(expected);
 
         assertSame(expected, controller().logout(request));
 

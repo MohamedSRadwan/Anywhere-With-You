@@ -16,7 +16,12 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import io.jsonwebtoken.Claims;
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+
+import com.sweetpotato.anywherewithyou.user.model.User;
+import com.sweetpotato.anywherewithyou.user.model.UserStatus;
+import com.sweetpotato.anywherewithyou.user.repository.UserRepository; // NEW IMPORT
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -31,9 +36,11 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     (whether it can ultimately be accessed is determined by SecurityConfig).
     */
     private final AccessTokenService accessTokenService;
+    private final UserRepository userRepository;
 
-    public JwtAuthFilter(AccessTokenService accessTokenService) {
+    public JwtAuthFilter(AccessTokenService accessTokenService, UserRepository userRepository) {
         this.accessTokenService = accessTokenService;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -42,7 +49,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
-        // Authorization: Bearer <accessToken>
         String header = request.getHeader("Authorization");
         String requestPath = request.getMethod() + " " + request.getRequestURI();
 
@@ -56,31 +62,38 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             String token = header.substring("Bearer ".length()).trim();
             if (token.isEmpty()) {
                 logger.warn("JWT authentication rejected for {}: Bearer token is empty", requestPath);
-                filterChain.doFilter(request, response);
-                return;
-            }
-            try {
-                Claims claims = accessTokenService.validateToken(token);
-                String subject = claims.getSubject();
-                String role = claims.get("role", String.class);
-                if (subject != null && role != null) {
-                    UUID userId = UUID.fromString(subject); // validate uuid (for old stored tokens) can be remved later
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(
-                                    subject,
-                                    null,
-                                    List.of(new SimpleGrantedAuthority("ROLE_" + role)));
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                    logger.debug("JWT authentication succeeded for {} with role {}", requestPath, role);
-                } else {
-                    logger.warn("JWT authentication rejected for {}: required claims are missing", requestPath);
+            } else {
+                try {
+                    Claims claims = accessTokenService.validateToken(token);
+                    String subject = claims.getSubject();
+                    String role = claims.get("role", String.class);
+                    
+                    if (subject != null && role != null) {
+                        UUID userId = UUID.fromString(subject);
+                        
+                        // Fetch the user to check their status and use them as the "Principal"
+                        Optional<User> userOpt = userRepository.findById(userId);
+                        
+                        if (userOpt.isEmpty() || userOpt.get().getStatus() == UserStatus.DEACTIVATED) {
+                            logger.warn("JWT authentication rejected for {}: user not found or deactivated", requestPath);
+                            SecurityContextHolder.clearContext();
+                        } else {
+                            User user = userOpt.get();
+                            UsernamePasswordAuthenticationToken authentication =
+                                    new UsernamePasswordAuthenticationToken(
+                                            userId.toString(), // principal = user id (controllers use getName())
+                                            null,
+                                            List.of(new SimpleGrantedAuthority("ROLE_" + role)));
+                            SecurityContextHolder.getContext().setAuthentication(authentication);
+                            logger.debug("JWT authentication succeeded for {} with role {}", requestPath, role);
+                        }
+                    } else {
+                        logger.warn("JWT authentication rejected for {}: required claims are missing", requestPath);
+                    }
+                } catch (JwtException | IllegalArgumentException exception) {
+                    logger.warn("JWT authentication rejected for {}: {}", requestPath, exception.getClass().getSimpleName());
+                    SecurityContextHolder.clearContext();
                 }
-            } catch (JwtException | IllegalArgumentException exception) {
-                logger.warn(
-                        "JWT authentication rejected for {}: {}",
-                        requestPath,
-                        exception.getClass().getSimpleName());
-                SecurityContextHolder.clearContext();
             }
         }
 

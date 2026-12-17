@@ -5,6 +5,8 @@ import 'dart:developer' as developer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/services/session_events.dart';
+import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
@@ -18,10 +20,12 @@ final dioProvider = Provider<Dio>((ref) {
 });
 
 final apiClientProvider = Provider<ApiClient>((ref) {
-  return ApiClient(
+  final client = ApiClient(
     ref.watch(dioProvider),
     storage: ref.watch(authStorageProvider),
   );
+  client.onRefreshAccessToken = client.refreshAccessToken;
+  return client;
 });
 
 typedef RefreshAccessToken = Future<bool> Function();
@@ -33,9 +37,13 @@ class ApiClient {
   Future<bool>? _refreshFuture;
   RefreshAccessToken? onRefreshAccessToken;
 
-  ApiClient(Dio dio, {required this.storage, this.onRefreshAccessToken})
-    : _dio = dio,
-      baseUrl = _readBaseUrl();
+  ApiClient(
+    Dio dio, {
+    required this.storage,
+    this.onRefreshAccessToken,
+    String? baseUrl,
+  }) : _dio = dio,
+       baseUrl = baseUrl ?? _readBaseUrl();
 
   static String _readBaseUrl() {
     final configuredBaseUrl = dotenv.env['BACKEND_API']?.trim();
@@ -45,6 +53,55 @@ class ApiClient {
       );
     }
     return configuredBaseUrl;
+  }
+
+  /// Refreshes the access token using the stored refresh token. Concurrent
+  /// callers share one in-flight request so a rotated refresh token is never
+  /// submitted twice. Clears the session and notifies listeners on failure.
+  Future<bool> refreshAccessToken() {
+    final inFlight = _refreshFuture;
+    if (inFlight != null) return inFlight;
+    final future = _performRefresh();
+    _refreshFuture = future;
+    future.whenComplete(() {
+      if (identical(_refreshFuture, future)) {
+        _refreshFuture = null;
+      }
+    });
+    return future;
+  }
+
+  Future<bool> _performRefresh() async {
+    final refreshToken = await storage.getRefreshToken();
+    if (refreshToken == null || refreshToken.isEmpty) {
+      await _expireSession();
+      return false;
+    }
+
+    try {
+      final response = await _dio.post(
+        '$baseUrl/auth/refresh',
+        data: {'refreshToken': refreshToken},
+      );
+      final authResponse = AuthResponse.fromJson(
+        Map<String, dynamic>.from(response.data as Map),
+      );
+      await storage.saveAuthData(authResponse);
+      return true;
+    } catch (error) {
+      developer.log(
+        'Access-token refresh failed; clearing auth data',
+        name: 'auth',
+        error: error,
+      );
+      await _expireSession();
+      return false;
+    }
+  }
+
+  Future<void> _expireSession() async {
+    await storage.clearAuthData();
+    notifySessionExpired();
   }
 
   Future<Response> get(
@@ -107,14 +164,7 @@ class ApiClient {
       }
 
       final refreshFuture = _refreshFuture ??= onRefreshAccessToken!();
-      late final bool refreshed;
-      try {
-        refreshed = await refreshFuture;
-      } finally {
-        if (identical(_refreshFuture, refreshFuture)) {
-          _refreshFuture = null;
-        }
-      }
+      final refreshed = await refreshFuture;
       if (!refreshed) {
         rethrow;
       }

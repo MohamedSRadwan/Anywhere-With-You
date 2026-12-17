@@ -6,6 +6,7 @@ import com.sweetpotato.anywherewithyou.user.model.UserRole;
 import com.sweetpotato.anywherewithyou.user.model.UserStatus;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
+import java.time.Duration;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +16,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class AccessTokenServiceTest {
 
 	private final AccessTokenService jwtService =
-			new AccessTokenService("test-only-jwt-secret-at-least-32-characters");
+			new AccessTokenService("test-only-jwt-secret-at-least-32-characters",
+					Duration.ofMinutes(15));
 
     private static User user() {
 		return new User(UUID.randomUUID(), "user@example.com", "test_user",

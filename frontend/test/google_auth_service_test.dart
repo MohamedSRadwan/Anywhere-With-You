@@ -1,31 +1,62 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:anywhere_with_you/core/api/api_client.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/google_auth_service.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
+
+class _MockAdapter implements HttpClientAdapter {
+  _MockAdapter(this.handler);
+
+  final Future<ResponseBody> Function(RequestOptions options) handler;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) {
+    return handler(options);
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+ApiClient _apiClientReturning(Map<String, dynamic> body, int statusCode) {
+  final dio = Dio();
+  dio.httpClientAdapter = _MockAdapter((options) async {
+    expect(options.uri.toString(), 'http://localhost:8080/auth/google');
+    expect(options.data, {'idToken': 'google-id-token'});
+    return ResponseBody.fromString(
+      jsonEncode(body),
+      statusCode,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  });
+  return ApiClient(
+    dio,
+    storage: AuthStorage(),
+    baseUrl: 'http://localhost:8080',
+  );
+}
 
 void main() {
   test('exchangeIdToken accepts a 201 Created response', () async {
-    final client = MockClient((request) async {
-      expect(request.url.toString(), 'http://localhost:8080/auth/google');
-      expect(jsonDecode(request.body), {'idToken': 'google-id-token'});
-      return http.Response(
-        jsonEncode({
-          'accessToken': 'app-access-token',
-          'refreshToken': 'app-refresh-token',
-          'username': 'testuser',
-          'email': 'test@example.com',
-          'role': 'USER',
-        }),
-        201,
-      );
-    });
     final service = GoogleAuthService(
-      baseUrl: 'http://localhost:8080',
-      client: client,
+      apiClient: _apiClientReturning({
+        'accessToken': 'app-access-token',
+        'refreshToken': 'app-refresh-token',
+        'username': 'testuser',
+        'email': 'test@example.com',
+        'role': 'USER',
+      }, 201),
     );
 
     final result = await service.exchangeIdToken('google-id-token');
@@ -36,47 +67,30 @@ void main() {
     expect(result?.username, 'testuser');
     expect(result?.email, 'test@example.com');
     expect(result?.role, 'USER');
-
-    service.dispose();
   });
 
   test('exchangeIdToken rejects a non-2xx response', () async {
-    final client = MockClient(
-      (request) async => http.Response(jsonEncode({'error': 'bad'}), 401),
-    );
     final service = GoogleAuthService(
-      baseUrl: 'http://localhost:8080',
-      client: client,
+      apiClient: _apiClientReturning({'error': 'bad'}, 401),
     );
 
     expect(await service.exchangeIdToken('google-id-token'), isNull);
-
-    service.dispose();
   });
 
   test(
     'exchangeIdToken throws AccountDeactivatedFailure on 403 response',
     () async {
-      final client = MockClient(
-        (request) async => http.Response(
-          jsonEncode({
-            'error': 'Account deactivated',
-            'code': 'ACCOUNT_DEACTIVATED',
-          }),
-          403,
-        ),
-      );
       final service = GoogleAuthService(
-        baseUrl: 'http://localhost:8080',
-        client: client,
+        apiClient: _apiClientReturning({
+          'error': 'Account deactivated',
+          'code': 'ACCOUNT_DEACTIVATED',
+        }, 403),
       );
 
       await expectLater(
         service.exchangeIdToken('google-id-token'),
         throwsA(isA<AccountDeactivatedFailure>()),
       );
-
-      service.dispose();
     },
   );
 }

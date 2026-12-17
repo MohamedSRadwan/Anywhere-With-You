@@ -1,8 +1,10 @@
 package com.sweetpotato.anywherewithyou.authentication.service;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
+import java.util.Date;
+
 import javax.crypto.SecretKey;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,16 +17,15 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class AccessTokenService {
-    private static final Logger logger =
-            LoggerFactory.getLogger(AccessTokenService.class);
+    private static final Logger logger = LoggerFactory.getLogger(AccessTokenService.class);
 
     private final SecretKey secretKey;
+    private final Duration jwtExpiration;
 
-    private static final long JWT_MINUTES = 15;
-
-    public AccessTokenService(@Value("${awy.jwt.secret}") String jwtSecret) {
-        this.secretKey =
-                Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+    public AccessTokenService(@Value("${awy.jwt.secret}") String jwtSecret,
+            @Value("${awy.jwt.expiration:15m}") Duration jwtExpiration) {
+        this.secretKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+        this.jwtExpiration = jwtExpiration;
     }
 
     /**
@@ -38,9 +39,8 @@ public class AccessTokenService {
         return Jwts.builder()
                 .claim("role", user.getRole().name())
                 .subject(user.getId().toString())
-                .issuedAt(java.util.Date.from(Instant.now()))
-                .expiration(java.util.Date.from(
-                        Instant.now().plus(JWT_MINUTES, ChronoUnit.MINUTES)))
+                .issuedAt(Date.from(Instant.now()))
+                .expiration(Date.from(Instant.now().plus(jwtExpiration)))
                 .signWith(secretKey).compact();
     }
 
@@ -57,10 +57,8 @@ public class AccessTokenService {
                     .parseSignedClaims(token).getPayload();
             logger.debug("Access token validation succeeded");
             return claims;
-        } catch (io.jsonwebtoken.JwtException
-                | IllegalArgumentException exception) {
-            logger.warn("Access token validation failed: {}",
-                    exception.getClass().getSimpleName());
+        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException exception) {
+            logger.warn("Access token validation failed: {}", exception.getClass().getSimpleName());
             throw exception;
         }
     }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
@@ -43,6 +45,43 @@ void main() {
     expect(await storage.hasAuthData(), isFalse);
     expect(await storage.getAccessToken(), isNull);
     expect(await storage.getRefreshToken(), isNull);
+  });
+
+  test('hasAuthData requires auth_data and both tokens', () async {
+    FlutterSecureStorage.setMockInitialValues({
+      'auth_data': 'sara|sara@awy.local|MODERATOR',
+    });
+
+    expect(await AuthStorage().hasAuthData(), isFalse);
+  });
+
+  test('detects expired and active JWT access tokens', () async {
+    String token(int expSeconds) {
+      String encode(Map<String, dynamic> value) {
+        final raw = base64Url.encode(utf8.encode(jsonEncode(value)));
+        return raw.replaceAll('=', '');
+      }
+
+      return '${encode({'alg': 'HS256'})}.${encode({'exp': expSeconds})}.sig';
+    }
+
+    FlutterSecureStorage.setMockInitialValues({
+      'access_token': token(
+        DateTime.now().add(const Duration(hours: 1)).millisecondsSinceEpoch ~/
+            1000,
+      ),
+    });
+    expect(await AuthStorage().isAccessTokenExpired(), isFalse);
+
+    FlutterSecureStorage.setMockInitialValues({
+      'access_token': token(
+        DateTime.now()
+                .subtract(const Duration(minutes: 1))
+                .millisecondsSinceEpoch ~/
+            1000,
+      ),
+    });
+    expect(await AuthStorage().isAccessTokenExpired(), isTrue);
   });
 
   test('decodes legacy pipe-delimited auth_data format', () async {
