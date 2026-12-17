@@ -2,19 +2,21 @@ package com.sweetpotato.anywherewithyou.routing.model;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.Generated;
-import org.hibernate.generator.EventType;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.Point;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+import org.locationtech.jts.geom.LineString;
+import org.locationtech.jts.geom.Point;
 
 @Entity
 @Table(
@@ -87,6 +89,14 @@ public class RouteRevision {
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
 	@Column(name = "length_m", insertable = false, updatable = false)
 	private Integer lengthM;
+
+	@Column(name = "segments_matched_at")
+	private Instant segmentsMatchedAt;
+
+	@Builder.Default
+	@OneToMany(mappedBy = "revision", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OrderBy("seq ASC")
+	private List<RouteRevisionSegment> segments = new ArrayList<>();
 
 	@Builder.Default
 	@Enumerated(EnumType.STRING)
