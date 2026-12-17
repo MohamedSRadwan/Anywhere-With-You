@@ -15,6 +15,7 @@ import com.sweetpotato.anywherewithyou.asset.service.AssetPolicy;
 import com.sweetpotato.anywherewithyou.asset.service.AssetService;
 import com.sweetpotato.anywherewithyou.gesture.config.GestureProperties;
 import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
+import com.sweetpotato.anywherewithyou.gesture.mapper.GestureMapper;
 import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 import com.sweetpotato.anywherewithyou.gesture.repository.GestureRepository;
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
@@ -31,6 +32,7 @@ public class GestureService {
 	private final GestureRepository gestureRepository;
 	private final UserRepository userRepository;
 	private final AssetService assetService;
+	private final GestureMapper gestureMapper;
 	private final GestureProperties properties;
 	private final TransactionTemplate transactionTemplate;
 	private final Clock clock;
@@ -58,7 +60,7 @@ public class GestureService {
 
 		asset.setStatus(AssetStatus.READY);
 
-		return toDto(gesture, true);
+		return gestureMapper.toDto(gesture, true);
 	}
 
 	@Transactional
@@ -71,7 +73,6 @@ public class GestureService {
 
 		return true;
 	}
-
 
 	@Transactional(readOnly = true)
 	public Gesture requireOwnedGesture(Long gestureId, UUID uploaderId) {
@@ -108,15 +109,5 @@ public class GestureService {
 		gesture.setRemovedAt(Instant.now(clock));
 		gesture.setRemover(moderator);
 		assetService.markDeleting(gesture.getAsset().getId());
-	}
-
-	public GestureDTO toDto(Gesture gesture, boolean canAccessPrivate) {
-		Asset asset = gesture.getAsset();
-
-		String url = gesture.isRemoved() ? null
-				: assetService.urlFor(asset, canAccessPrivate).orElse(null);
-
-		return new GestureDTO(gesture.getId(), url, asset.getContentType(),
-				asset.getSizeBytes());
 	}
 }

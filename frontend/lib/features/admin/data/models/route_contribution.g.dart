@@ -19,6 +19,7 @@ _RouteContribution _$RouteContributionFromJson(Map<String, dynamic> json) =>
           'titleEn',
           'titleAr',
           'rejectionReason',
+          'gesture',
         ],
       );
       final val = _RouteContribution(
@@ -48,6 +49,10 @@ _RouteContribution _$RouteContributionFromJson(Map<String, dynamic> json) =>
           'rejectionReason',
           (v) => _trimmedStringFromJson(v),
         ),
+        gesture: $checkedConvert(
+          'gesture',
+          (v) => v == null ? null : Gesture.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     });
@@ -62,6 +67,7 @@ Map<String, dynamic> _$RouteContributionToJson(_RouteContribution instance) =>
       'titleEn': ?instance.titleEn,
       'titleAr': ?instance.titleAr,
       'rejectionReason': ?instance.rejectionReason,
+      'gesture': ?instance.gesture?.toJson(),
     };
 
 const _$RouteContributionStatusEnumMap = {
@@ -70,32 +76,24 @@ const _$RouteContributionStatusEnumMap = {
   RouteContributionStatus.rejected: 'REJECTED',
 };
 
-_RouteContributionPageData _$RouteContributionPageDataFromJson(
-  Map<String, dynamic> json,
-) => $checkedCreate('_RouteContributionPageData', json, ($checkedConvert) {
-  $checkKeys(
-    json,
-    allowedKeys: const ['content', 'pageIndex', 'totalPages', 'totalElements'],
-  );
-  final val = _RouteContributionPageData(
-    contributions: $checkedConvert(
-      'content',
-      (v) => (v as List<dynamic>)
-          .map((e) => RouteContribution.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    ),
-    pageIndex: $checkedConvert('pageIndex', (v) => (v as num).toInt()),
-    totalPages: $checkedConvert('totalPages', (v) => (v as num).toInt()),
-    totalElements: $checkedConvert('totalElements', (v) => (v as num).toInt()),
-  );
-  return val;
-}, fieldKeyMap: const {'contributions': 'content'});
+_Gesture _$GestureFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('_Gesture', json, ($checkedConvert) {
+      $checkKeys(
+        json,
+        allowedKeys: const ['id', 'url', 'contentType', 'sizeBytes'],
+      );
+      final val = _Gesture(
+        id: $checkedConvert('id', (v) => (v as num).toInt()),
+        url: $checkedConvert('url', (v) => v as String?),
+        contentType: $checkedConvert('contentType', (v) => v as String?),
+        sizeBytes: $checkedConvert('sizeBytes', (v) => (v as num?)?.toInt()),
+      );
+      return val;
+    });
 
-Map<String, dynamic> _$RouteContributionPageDataToJson(
-  _RouteContributionPageData instance,
-) => <String, dynamic>{
-  'content': instance.contributions.map((e) => e.toJson()).toList(),
-  'pageIndex': instance.pageIndex,
-  'totalPages': instance.totalPages,
-  'totalElements': instance.totalElements,
+Map<String, dynamic> _$GestureToJson(_Gesture instance) => <String, dynamic>{
+  'id': instance.id,
+  'url': ?instance.url,
+  'contentType': ?instance.contentType,
+  'sizeBytes': ?instance.sizeBytes,
 };

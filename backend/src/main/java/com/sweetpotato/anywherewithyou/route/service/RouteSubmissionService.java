@@ -16,6 +16,7 @@ import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
 import com.sweetpotato.anywherewithyou.route.exception.InvalidRouteSubmissionException;
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
+import com.sweetpotato.anywherewithyou.gesture.service.GestureService;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -33,14 +34,17 @@ public class RouteSubmissionService {
 	private final RouteRepository routeRepository;
 	private final RouteRevisionRepository revisionRepository;
 	private final ContributionMapper contributionMapper;
+	private final GestureService gestureService;
 
 	public RouteSubmissionService(
 			RouteRepository routeRepository,
 			RouteRevisionRepository revisionRepository,
-			ContributionMapper contributionMapper) {
+			ContributionMapper contributionMapper,
+			GestureService gestureService) {
 		this.routeRepository = routeRepository;
 		this.revisionRepository = revisionRepository;
 		this.contributionMapper = contributionMapper;
+		this.gestureService = gestureService;
 	}
 
 	@Transactional
@@ -57,6 +61,8 @@ public class RouteSubmissionService {
 		if (routeAlreadyExists(vehicleType, titleEn, titleAr)) {
 			throw new DuplicateRouteException("A route with this title already exists.");
 		}
+		var gesture = request.gestureId() == null ? null
+				: gestureService.requireOwnedGesture(request.gestureId(), contributorId);
 
 		Route route = routeRepository.saveAndFlush(
 				Route.builder().contributorId(contributorId).build());
@@ -72,6 +78,7 @@ public class RouteSubmissionService {
 				.descriptionEn(request.descriptionEn())
 				.descriptionAr(request.descriptionAr())
 				.vehicleType(vehicleType)
+				.gesture(gesture)
 				.fare(request.fare())
 				.durationMin(request.durationMin())
 				.path(path)

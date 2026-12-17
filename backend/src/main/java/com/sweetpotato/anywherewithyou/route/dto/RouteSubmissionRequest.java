@@ -21,5 +21,6 @@ public record RouteSubmissionRequest(
 		@NotNull VehicleType vehicleType,
 		@NotNull @DecimalMin("0.00") @Digits(integer = 6, fraction = 2) BigDecimal fare,
 		@NotNull @Positive Integer durationMin,
+		Long gestureId,
 		@NotEmpty @Size(min = 2, max = 10000) List<@Valid LatLngDto> path) {
 }

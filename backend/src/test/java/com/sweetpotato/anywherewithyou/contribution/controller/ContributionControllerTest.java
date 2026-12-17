@@ -75,7 +75,7 @@ class ContributionControllerTest {
 	void submitsRouteAsAuthenticatedUser() {
 		var request = new RouteSubmissionRequest(
 				"Stanley - Raml", null, null, null, VehicleType.MICROBUS,
-				new java.math.BigDecimal("5.00"), 20,
+				new java.math.BigDecimal("5.00"), 20, null,
 				List.of(
 						new LatLngDto(31.2, 29.9),
 						new LatLngDto(31.3, 30.0)));

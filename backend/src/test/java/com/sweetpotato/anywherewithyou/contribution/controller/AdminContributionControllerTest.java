@@ -97,6 +97,7 @@ class AdminContributionControllerTest {
 				"ROUTE",
 				status,
 				rejectionReason,
-				Instant.parse("2026-12-01T10:00:00Z"));
+				Instant.parse("2026-12-01T10:00:00Z"),
+				null);
 	}
 }

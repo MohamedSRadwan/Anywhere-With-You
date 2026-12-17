@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:anywhere_with_you/features/contribute/data/route_editor_repository.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
@@ -7,6 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -32,6 +34,8 @@ class _RouteContributionEditorScreenState
   final _fareController = TextEditingController();
   final _durationController = TextEditingController(text: '20');
   final _controlPoints = <LatLng>[];
+  XFile? _gestureImage;
+  Uint8List? _gestureImageBytes;
 
   List<LatLng> _previewPoints = const [];
   VehicleType _vehicleType = VehicleType.microbus;
@@ -154,6 +158,7 @@ class _RouteContributionEditorScreenState
             fare: double.parse(_fareController.text.trim()),
             durationMinutes: int.parse(_durationController.text.trim()),
             path: _previewPoints,
+            gestureImage: _gestureImage,
           );
       if (mounted) {
         context.pop(routeId);
@@ -167,6 +172,28 @@ class _RouteContributionEditorScreenState
         setState(() => _isSubmitting = false);
       }
     }
+  }
+
+  Future<void> _pickGestureImage() async {
+    final image = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (image == null) {
+      return;
+    }
+    final bytes = await image.readAsBytes();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _gestureImage = image;
+      _gestureImageBytes = bytes;
+    });
+  }
+
+  void _clearGestureImage() {
+    setState(() {
+      _gestureImage = null;
+      _gestureImageBytes = null;
+    });
   }
 
   String? _optionalText(TextEditingController controller) {
@@ -383,6 +410,32 @@ class _RouteContributionEditorScreenState
                         labelText: l10n.routeDescriptionArabic,
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: _isSubmitting ? null : _pickGestureImage,
+                      icon: const Icon(Icons.add_photo_alternate_outlined),
+                      label: Text(l10n.uploadHandGesturePhoto),
+                    ),
+                    if (_gestureImageBytes != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Image.memory(
+                              _gestureImageBytes!,
+                              height: 144,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: l10n.actionClear,
+                            onPressed: _isSubmitting ? null : _clearGestureImage,
+                            icon: const Icon(Icons.close),
+                          ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     TextFormField(
                       controller: _fareController,

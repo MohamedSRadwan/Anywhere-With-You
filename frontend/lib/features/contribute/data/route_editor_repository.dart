@@ -1,7 +1,9 @@
 import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 
 final routeEditorRepositoryProvider = Provider<RouteEditorRepository>((ref) {
@@ -65,7 +67,11 @@ class RouteEditorRepository {
     required double fare,
     required int durationMinutes,
     required List<LatLng> path,
+    XFile? gestureImage,
   }) async {
+    final gestureId = gestureImage == null
+        ? null
+        : await _uploadGesture(gestureImage);
     final response = await _apiClient.post(
       '/users/contributions',
       data: {
@@ -76,6 +82,7 @@ class RouteEditorRepository {
         'vehicleType': vehicleType.api,
         'fare': fare,
         'durationMin': durationMinutes,
+        'gestureId': gestureId,
         'path': [
           for (final point in path)
             {'lat': point.latitude, 'lng': point.longitude},
@@ -87,6 +94,23 @@ class RouteEditorRepository {
       throw const FormatException('Expected a submitted contribution ID.');
     }
     return data['id'] as String;
+  }
+
+  Future<int> _uploadGesture(XFile image) async {
+    final response = await _apiClient.post(
+      '/gestures',
+      data: FormData.fromMap({
+        'file': MultipartFile.fromBytes(
+          await image.readAsBytes(),
+          filename: image.name,
+        ),
+      }),
+    );
+    final data = response.data;
+    if (data is! Map || data['id'] is! num) {
+      throw const FormatException('Expected an uploaded gesture ID.');
+    }
+    return (data['id'] as num).toInt();
   }
 }
 

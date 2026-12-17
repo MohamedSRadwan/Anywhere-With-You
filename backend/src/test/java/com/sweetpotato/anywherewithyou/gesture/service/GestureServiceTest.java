@@ -33,6 +33,7 @@ import com.sweetpotato.anywherewithyou.asset.service.AssetPolicy;
 import com.sweetpotato.anywherewithyou.asset.service.AssetService;
 import com.sweetpotato.anywherewithyou.gesture.config.GestureProperties;
 import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
+import com.sweetpotato.anywherewithyou.gesture.mapper.GestureMapper;
 import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 import com.sweetpotato.anywherewithyou.gesture.repository.GestureRepository;
 import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
@@ -65,9 +66,9 @@ class GestureServiceTest {
 	void setUp() {
 		GestureProperties properties = new GestureProperties(
 				DataSize.ofMegabytes(5), 3, Duration.ofHours(24), 100);
-		service =
-				new GestureService(gestureRepository, userRepository, assetService,
-						properties, transactionTemplate, Clock.fixed(NOW, ZoneOffset.UTC));
+		service = new GestureService(gestureRepository, userRepository,
+				assetService, new GestureMapper(assetService), properties,
+				transactionTemplate, Clock.fixed(NOW, ZoneOffset.UTC));
 		lenient().when(transactionTemplate.execute(any())).thenAnswer(
 				invocation -> ((TransactionCallback<?>) invocation.getArgument(0))
 						.doInTransaction(null));
@@ -262,19 +263,6 @@ class GestureServiceTest {
 	}
 
 	@Test
-	void toDtoShowsTheUrlTheAssetServiceAllows() {
-		Asset asset = asset(9, AssetStatus.READY);
-		when(assetService.urlFor(asset, false)).thenReturn(Optional.empty());
-		when(assetService.urlFor(asset, true))
-				.thenReturn(Optional.of("https://signed"));
-		Gesture gesture = gesture(1, asset);
-
-		assertThat(service.toDto(gesture, false).url()).isNull();
-		assertThat(service.toDto(gesture, true))
-				.isEqualTo(new GestureDTO(1L, "https://signed", "image/png", 2048));
-	}
-
-	@Test
 	void deleteIfUnattachedDeletesTheGestureAndSchedulesItsAssetForDeletion() {
 		Gesture gesture = gesture(1, asset(9, AssetStatus.READY));
 		when(gestureRepository.deleteIfUnattached(1L)).thenReturn(1);
@@ -290,16 +278,6 @@ class GestureServiceTest {
 		when(gestureRepository.deleteIfUnattached(1L)).thenReturn(0);
 
 		assertThat(service.deleteIfUnattached(gesture)).isFalse();
-
-		verifyNoInteractions(assetService);
-	}
-
-	@Test
-	void toDtoNeverShowsARemovedGesture() {
-		Gesture gesture = gesture(1, asset(9, AssetStatus.DELETED));
-		gesture.setRemovedAt(NOW);
-
-		assertThat(service.toDto(gesture, true).url()).isNull();
 
 		verifyNoInteractions(assetService);
 	}

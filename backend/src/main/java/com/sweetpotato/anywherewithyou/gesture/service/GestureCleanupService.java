@@ -3,20 +3,18 @@ package com.sweetpotato.anywherewithyou.gesture.service;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import com.sweetpotato.anywherewithyou.gesture.config.GestureProperties;
 import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 import com.sweetpotato.anywherewithyou.gesture.repository.GestureRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class GestureCleanupService {
-	private static final Logger log =
-			LoggerFactory.getLogger(GestureCleanupService.class);
 	private static final int MAXIMUM_ROUNDS = 50;
 
 	private final GestureRepository gestureRepository;

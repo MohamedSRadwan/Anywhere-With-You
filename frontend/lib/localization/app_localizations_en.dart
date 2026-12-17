@@ -273,7 +273,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favoritePlaceSuggestedLocationMessage =>
-      'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.';
+      'This pin is still at the suggested spot.';
 
   @override
   String get favoritePlacePickDifferentLocation => 'Pick on map';

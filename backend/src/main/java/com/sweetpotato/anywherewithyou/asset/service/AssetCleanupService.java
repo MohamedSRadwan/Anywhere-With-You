@@ -4,8 +4,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import java.util.function.Consumer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -16,13 +14,12 @@ import com.sweetpotato.anywherewithyou.asset.model.AssetStatus;
 import com.sweetpotato.anywherewithyou.asset.repository.AssetRepository;
 import com.sweetpotato.anywherewithyou.asset.storage.StorageService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class AssetCleanupService {
-	private static final Logger log =
-			LoggerFactory.getLogger(AssetCleanupService.class);
-
 	private static final int MAXIMUM_ROUNDS = 50;
 
 	private final AssetRepository assetRepository;

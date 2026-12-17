@@ -2,6 +2,7 @@ package com.sweetpotato.anywherewithyou.contribution.dto;
 
 import java.time.Instant;
 
+	import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 
 /**
@@ -21,5 +22,6 @@ public record ContributionDisplayDTO(
 		String type,
 		RevisionStatus status,
 		String rejectionReason,
-		Instant createdAt) {
+		Instant createdAt,
+		GestureDTO gesture) {
 }

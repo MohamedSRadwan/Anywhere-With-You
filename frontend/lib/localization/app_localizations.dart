@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// No description provided for @favoritePlaceSuggestedLocationMessage.
   ///
   /// In en, this message translates to:
-  /// **'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.'**
+  /// **'This pin is still at the suggested spot.'**
   String get favoritePlaceSuggestedLocationMessage;
 
   /// No description provided for @favoritePlacePickDifferentLocation.

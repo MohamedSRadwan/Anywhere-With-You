@@ -272,7 +272,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get favoritePlaceSuggestedLocationMessage =>
-      'الدبوس لسه على الموقع الافتراضي المقترح، وده مش مكان اخترته. اضغط في مكان تاني على الخريطة عشان تستخدم موقعك، أو خلي الاقتراح ده.';
+      'الدبوس لسه على الموقع الافتراضي المقترح';
 
   @override
   String get favoritePlacePickDifferentLocation => 'اختر من الخريطة';

@@ -22,6 +22,7 @@ abstract class RouteContribution with _$RouteContribution {
     @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,
     @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)
     String? rejectionReason,
+    Gesture? gesture,
   }) = _RouteContribution;
 
   factory RouteContribution.fromJson(Map<String, dynamic> json) =>
@@ -36,6 +37,19 @@ abstract class RouteContribution with _$RouteContribution {
     }
     return titleAr ?? '';
   }
+}
+
+@freezed
+abstract class Gesture with _$Gesture {
+  const factory Gesture({
+    required int id,
+    String? url,
+    @JsonKey(name: 'contentType') String? contentType,
+    @JsonKey(name: 'sizeBytes') int? sizeBytes,
+    }) = _Gesture;
+
+    factory Gesture.fromJson(Map<String, dynamic> json) =>
+      _$GestureFromJson(json);
 }
 
 enum RouteContributionStatus {
@@ -90,12 +104,20 @@ abstract class RouteContributionPageData with _$RouteContributionPageData {
         _intFromJson(page['totalPages']) ??
         (totalElements == 0 ? 0 : (totalElements / pageSize).ceil());
 
-    return _$RouteContributionPageDataFromJson({
-      'content': json['content'],
-      'pageIndex': _intFromJson(page['number']) ?? requestedPage,
-      'totalPages': totalPages,
-      'totalElements': totalElements,
-    });
+    final content = json['content'];
+    if (content is! List) {
+      throw const FormatException('Expected a list in contributions page content.');
+    }
+    return RouteContributionPageData(
+      contributions: content
+          .map((item) => RouteContribution.fromJson(
+                Map<String, dynamic>.from(item as Map),
+              ))
+          .toList(),
+      pageIndex: _intFromJson(page['number']) ?? requestedPage,
+      totalPages: totalPages,
+      totalElements: totalElements,
+    );
   }
 }
 
