@@ -2,7 +2,7 @@ package com.sweetpotato.anywherewithyou.routing.osm;
 
 import static com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SEED_ID_BASE;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
