@@ -552,4 +552,13 @@
       }
     }
   }
-}
+},
+  "rideBoardAt": "اركب قرب {place}",
+  "@rideBoardAt": {
+    "placeholders": { "place": { "type": "String" } }
+  },
+  "rideAlightAt": "انزل قرب {place}",
+  "@rideAlightAt": {
+    "placeholders": { "place": { "type": "String" } }
+  },
+  "rideGestureLabel": "إشارة الإيد عشان توقف العربية دي",

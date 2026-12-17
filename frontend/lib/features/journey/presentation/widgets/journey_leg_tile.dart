@@ -2,6 +2,7 @@ import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart'
 import 'package:anywhere_with_you/features/journey/domain/services/geo_math.dart';
 import 'package:anywhere_with_you/features/journey/presentation/journey_format.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:material_ui/material_ui.dart';
 
 enum LegStatus { upcoming, current, done }
@@ -43,6 +44,19 @@ class JourneyLegTile extends StatelessWidget {
 
     final routeTitle = switch (leg) {
       RideLeg ride => localizedText(ride.titleEn, ride.titleAr, locale),
+      WalkLeg() => null,
+    };
+
+    final boardName = switch (leg) {
+      RideLeg ride => landmarkName(ride.boardLandmark, locale),
+      WalkLeg() => null,
+    };
+    final alightName = switch (leg) {
+      RideLeg ride => landmarkName(ride.alightLandmark, locale),
+      WalkLeg() => null,
+    };
+    final gestureAssetId = switch (leg) {
+      RideLeg ride => ride.gestureAssetId,
       WalkLeg() => null,
     };
 
@@ -99,6 +113,16 @@ class JourneyLegTile extends StatelessWidget {
                   ),
                   if (routeTitle != null)
                     Text(routeTitle, style: theme.textTheme.bodyMedium),
+                  if (boardName != null)
+                    Text(
+                      l10n.rideBoardAt(boardName),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  if (alightName != null)
+                    Text(
+                      l10n.rideAlightAt(alightName),
+                      style: theme.textTheme.bodyMedium,
+                    ),
                   const SizedBox(height: 2),
                   Text(
                     details.join(' · '),
@@ -109,8 +133,40 @@ class JourneyLegTile extends StatelessWidget {
                 ],
               ),
             ),
+            if (gestureAssetId != null) ...[
+              const SizedBox(width: 12),
+              _GestureImage(assetId: gestureAssetId),
+            ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The hand signal for a ride. If the picture cannot be loaded it takes no space,
+/// so a missing or broken asset never breaks the step list.
+class _GestureImage extends StatelessWidget {
+  const _GestureImage({required this.assetId});
+
+  final int assetId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: Image.network(
+        gestureImageUrl(assetId),
+        width: 64,
+        height: 64,
+        fit: BoxFit.cover,
+        semanticLabel: l10n.rideGestureLabel,
+        errorBuilder: (context, error, stackTrace) {
+          debugPrint('Could not load gesture asset $assetId: $error');
+          return const SizedBox.shrink();
+        },
       ),
     );
   }

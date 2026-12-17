@@ -53,6 +53,18 @@ String? localizedText(String? en, String? ar, Locale locale) {
   return null;
 }
 
+/// The landmark's name in the current language, or null when there is no landmark.
+String? landmarkName(Landmark? landmark, Locale locale) =>
+    landmark == null ? null : localizedText(landmark.nameEn, landmark.nameAr, locale);
+
+/// Where the picture of a ride's hand signal can be loaded from.
+///
+/// Set `API_BASE_URL` with `--dart-define`. The `/assets/{id}` path is an
+/// assumption about the backend's asset endpoint: change it here, in one place,
+/// if the endpoint is different.
+String gestureImageUrl(int assetId) =>
+    '${const String.fromEnvironment('API_BASE_URL')}/assets/$assetId';
+
 String vehicleName(Vehicle vehicle, Locale locale) =>
     localizedText(vehicle.nameEn, vehicle.nameAr, locale) ?? vehicle.code;
 
