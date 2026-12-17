@@ -3,6 +3,7 @@ package com.sweetpotato.anywherewithyou.routing.service;
 import com.sweetpotato.anywherewithyou.routing.exception.InvalidJourneyRequestException;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,8 +29,12 @@ class JourneyServiceTest {
     @Mock
     private JourneyPlanner planner;
 
-    @InjectMocks
     private JourneyService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new JourneyService(planner);
+    }
 
     @Nested
     class CoordinateValidation {
