@@ -1,4 +1,29 @@
 {
     "java.configuration.updateBuildConfiguration": "automatic",
-    "java.compile.nullAnalysis.mode": "automatic"
+    "java.compile.nullAnalysis.mode": "automatic",
+    "cSpell.words": [
+        "Agami",
+        "armeabi",
+        "COVEREDRATIO",
+        "csed",
+        "CSED",
+        "Gaber",
+        "Horreya",
+        "jjwt",
+        "jsonwebtoken",
+        "Mandara",
+        "Mansheya",
+        "mapstruct",
+        "osrm",
+        "projectlombok",
+        "Sidi",
+        "Smouha",
+        "SRID",
+        "subosito",
+        "temurin",
+        "Tuktuk",
+        "xcworkspace",
+        "العربية",
+        "اللغة"
+    ]
 }

@@ -244,22 +244,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
 
   @override
-  String get favoritePlaceLatitude => 'خط العرض';
+  String get favoritePlaceLocation => 'الموقع';
 
   @override
-  String get favoritePlaceLatitudeRequired => 'أدخل خط العرض.';
+  String get favoritePlaceLocationRequired => 'اختر موقعًا من الخريطة.';
 
   @override
-  String get favoritePlaceLatitudeInvalid => 'أدخل خط عرض بين -90 و90.';
+  String get favoritePlaceNoLocationSelected => 'لم يتم اختيار موقع بعد';
 
   @override
-  String get favoritePlaceLongitude => 'خط الطول';
+  String get favoritePlacePickOnMap => 'اختر من الخريطة';
 
   @override
-  String get favoritePlaceLongitudeRequired => 'أدخل خط الطول.';
+  String get favoritePlaceChangeLocation => 'تغيير الموقع';
 
   @override
-  String get favoritePlaceLongitudeInvalid => 'أدخل خط طول بين -180 و180.';
+  String get favoritePlaceMapPickerTitle => 'حدد الموقع';
+
+  @override
+  String get favoritePlaceMapPickerHint => 'اضغط على الخريطة لتحديد الدبوس.';
+
+  @override
+  String get favoritePlaceMapPickerConfirm => 'استخدم هذا الموقع';
+
+  @override
+  String get favoritePlaceSuggestedLocationTitle => 'موقع مقترح';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'الدبوس لسه على الموقع الافتراضي المقترح، وده مش مكان اخترته. اضغط في مكان تاني على الخريطة عشان تستخدم موقعك، أو خلي الاقتراح ده.';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'اختر من الخريطة';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'احتفظ بالاقتراح';
 
   @override
   String get favoritePlaceType => 'نوع المكان';
@@ -387,6 +406,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get suggestRouteDesc => 'ارسم مسار مشروع أو تونايه أو اتوبيس';
 
   @override
+  String get routeContributionTitle => 'اقترح خط';
+
+  @override
+  String get routeSnapAction => 'طابق المسار مع الطرق';
+
+  @override
+  String get routeSnapAgainAction => 'أعد مطابقة المسار';
+
+  @override
+  String get routeSnapping => 'جارٍ مطابقة المسار…';
+
+  @override
+  String get routeFallbackWarning =>
+      'تعذّرت مطابقة المسار مع الطرق. هذا مسار بخط مستقيم؛ عدّل النقاط أو أعد المحاولة قبل الإرسال.';
+
+  @override
+  String get routeGeometryInvalid =>
+      'يجب أن يحتوي المسار المطابق على نقطتين على الأقل. عدّل النقاط وأعد المطابقة.';
+
+  @override
+  String get routeDistanceLabel => 'المسافة';
+
+  @override
+  String get routeDurationLabel => 'المدة';
+
+  @override
+  String get routeMinutes => 'دقيقة';
+
+  @override
+  String get routeVehicleTypeLabel => 'نوع المركبة';
+
+  @override
+  String get routeVehicleTypeHint => 'اختر نوع المركبة';
+
+  @override
+  String get vehicleTypesLoadFailed => 'تعذّر تحميل أنواع المركبات.';
+
+  @override
+  String get routeTitleEnglish => 'اسم الخط بالإنجليزية';
+
+  @override
+  String get routeTitleArabic => 'اسم الخط بالعربية';
+
+  @override
+  String get routeTitleRequired => 'أدخل اسم الخط بالعربية أو الإنجليزية.';
+
+  @override
+  String get routeDescriptionEnglish => 'الوصف بالإنجليزية (اختياري)';
+
+  @override
+  String get routeDescriptionArabic => 'الوصف بالعربية (اختياري)';
+
+  @override
+  String get routeFareLabel => 'الأجرة (جنيه)';
+
+  @override
+  String get routeSubmitAction => 'إرسال الخط';
+
+  @override
+  String get routeSubmitting => 'جارٍ إرسال الخط…';
+
+  @override
+  String get routeSubmittedTitle => 'تم إرسال الخط';
+
+  @override
+  String routeSubmittedMessage(String routeId) {
+    return 'تم إرسال الخط رقم $routeId للمراجعة.';
+  }
+
+  @override
+  String routeRemoveControlPoint(int index) {
+    return 'إزالة نقطة التحكم $index';
+  }
+
+  @override
   String get reportProblemTitle => 'بلّغ عن مشكلة';
 
   @override
@@ -441,7 +535,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusRejected => 'مرفوض';
 
   @override
+  String get showContributionGuide => 'دليل المساهمة';
+
+  @override
+  String get addContributionButton => 'إضافة مساهمة';
+
+  @override
+  String get closeContributionGuide => 'إغلاق دليل المساهمة';
+
+  @override
+  String get previousPage => 'الصفحة السابقة';
+
+  @override
+  String get nextPage => 'الصفحة التالية';
+
+  @override
+  String get noContributionsForStatus => 'لا توجد مساهمات بعد';
+
+  @override
   String daysAgo(int count) {
+    return 'منذ $count يوم';
+  }
+
+  @override
+  String daysAgoShort(int count) {
     return 'منذ $count يوم';
   }
 
@@ -703,6 +820,102 @@ class AppLocalizationsAr extends AppLocalizations {
   String get manageUsersButton => 'إدارة المستخدمين';
 
   @override
+  String get suggestionReviewButton => 'مراجعة المساهمات';
+
+  @override
+  String get suggestionReviewTitle => 'مراجعة المساهمات';
+
+  @override
+  String get suggestionReviewSubtitle =>
+      'راجع مساهمات المسارات والمقترحات من المجتمع.';
+
+  @override
+  String get noPendingReviewItems => 'لا توجد مساهمات بانتظار المراجعة.';
+
+  @override
+  String get noPendingSuggestions => 'لا توجد مقترحات بانتظار المراجعة.';
+
+  @override
+  String get suggestionPendingLabel => 'قيد المراجعة';
+
+  @override
+  String get suggestionIdLabel => 'المقترح';
+
+  @override
+  String get suggestionSubmitterLabel => 'مُرسل من';
+
+  @override
+  String get suggestionRouteLabel => 'المسار';
+
+  @override
+  String get suggestionRevisionLabel => 'مبني على المراجعة';
+
+  @override
+  String get suggestionFieldLabel => 'التعديل المقترح';
+
+  @override
+  String get suggestionValueLabel => 'القيمة المقترحة';
+
+  @override
+  String get approveSuggestionButton => 'موافقة';
+
+  @override
+  String get rejectSuggestionButton => 'رفض';
+
+  @override
+  String get suggestionApprovedMessage => 'تمت الموافقة على المقترح.';
+
+  @override
+  String get suggestionRejectedMessage => 'تم رفض المقترح.';
+
+  @override
+  String get rejectSuggestionDialogTitle => 'رفض المقترح';
+
+  @override
+  String get rejectionReasonHint => 'سبب الرفض';
+
+  @override
+  String get rejectionReasonRequired => 'أدخل سبباً لرفض هذا المقترح.';
+
+  @override
+  String get routeContributionsSectionTitle => 'مساهمات المسارات';
+
+  @override
+  String get noPendingRouteContributions =>
+      'لا توجد مساهمات مسارات بانتظار المراجعة.';
+
+  @override
+  String get routeContributionTag => 'مسار';
+
+  @override
+  String get applyContributionButton => 'تطبيق';
+
+  @override
+  String get routeContributionAppliedMessage =>
+      'تم تطبيق المساهمة. المسار أصبح ظاهراً الآن.';
+
+  @override
+  String get routeContributionRejectedMessage => 'تم رفض المساهمة.';
+
+  @override
+  String get rejectContributionDialogTitle => 'رفض المساهمة';
+
+  @override
+  String get sortByLabel => 'ترتيب حسب';
+
+  @override
+  String get sortNewest => 'الأحدث أولاً';
+
+  @override
+  String get sortOldest => 'الأقدم أولاً';
+
+  @override
+  String get sortByType => 'النوع';
+
+  @override
+  String get untitledRoute => 'مسار بدون اسم';
+
+  @override
   String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';
 
   @override
@@ -788,4 +1001,108 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours ساعة';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours ساعة و$minutes دقيقة';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters متر';
+  }
+
+  @override
+  String distanceKilometers(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String fareAmount(String amount) {
+    return '$amount جنيه';
+  }
+
+  @override
+  String get fareUnknown => 'الأجرة غير معروفة';
+
+  @override
+  String journeyOption(int number) {
+    return 'الاختيار $number';
+  }
+
+  @override
+  String get journeyNoResults => 'لسه ملقيناش طريق بين المكانين دول.';
+
+  @override
+  String get journeyNoResultsHint =>
+      'جرّب نقاط تانية، أو ساعدنا وضيف خط تعرفه.';
+
+  @override
+  String get walkLegTitle => 'امشي';
+
+  @override
+  String rideLegTitle(String vehicle) {
+    return 'اركب $vehicle';
+  }
+
+  @override
+  String waitAbout(String time) {
+    return 'استنى حوالي $time';
+  }
+
+  @override
+  String rideFor(String time) {
+    return 'هتركب لمدة $time';
+  }
+
+  @override
+  String get journeyFollow => 'تابع مشوارك';
+
+  @override
+  String get journeyStopFollowing => 'أوقف المتابعة';
+
+  @override
+  String get journeyLocating => 'بندوّر على مكانك…';
+
+  @override
+  String journeyStepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String journeyRemaining(String time) {
+    return 'فاضل $time';
+  }
+
+  @override
+  String journeyToEndOfStep(String distance) {
+    return 'فاضل $distance على آخر الخطوة دي';
+  }
+
+  @override
+  String get journeyOffRoute => 'شكلك خرجت عن الطريق.';
+
+  @override
+  String get journeyArrived => 'وصلت!';
+
+  @override
+  String get journeyDone => 'تمام';
+
+  @override
+  String get journeyNow => 'دلوقتي';
 }

@@ -554,41 +554,77 @@ abstract class AppLocalizations {
   /// **'Enter a place name.'**
   String get favoritePlaceNameRequired;
 
-  /// No description provided for @favoritePlaceLatitude.
+  /// No description provided for @favoritePlaceLocation.
   ///
   /// In en, this message translates to:
-  /// **'Latitude'**
-  String get favoritePlaceLatitude;
+  /// **'Location'**
+  String get favoritePlaceLocation;
 
-  /// No description provided for @favoritePlaceLatitudeRequired.
+  /// No description provided for @favoritePlaceLocationRequired.
   ///
   /// In en, this message translates to:
-  /// **'Enter a latitude.'**
-  String get favoritePlaceLatitudeRequired;
+  /// **'Pick a location on the map.'**
+  String get favoritePlaceLocationRequired;
 
-  /// No description provided for @favoritePlaceLatitudeInvalid.
+  /// No description provided for @favoritePlaceNoLocationSelected.
   ///
   /// In en, this message translates to:
-  /// **'Enter a latitude between -90 and 90.'**
-  String get favoritePlaceLatitudeInvalid;
+  /// **'No location selected yet'**
+  String get favoritePlaceNoLocationSelected;
 
-  /// No description provided for @favoritePlaceLongitude.
+  /// No description provided for @favoritePlacePickOnMap.
   ///
   /// In en, this message translates to:
-  /// **'Longitude'**
-  String get favoritePlaceLongitude;
+  /// **'Pick on map'**
+  String get favoritePlacePickOnMap;
 
-  /// No description provided for @favoritePlaceLongitudeRequired.
+  /// No description provided for @favoritePlaceChangeLocation.
   ///
   /// In en, this message translates to:
-  /// **'Enter a longitude.'**
-  String get favoritePlaceLongitudeRequired;
+  /// **'Change location'**
+  String get favoritePlaceChangeLocation;
 
-  /// No description provided for @favoritePlaceLongitudeInvalid.
+  /// No description provided for @favoritePlaceMapPickerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter a longitude between -180 and 180.'**
-  String get favoritePlaceLongitudeInvalid;
+  /// **'Pin the location'**
+  String get favoritePlaceMapPickerTitle;
+
+  /// No description provided for @favoritePlaceMapPickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place the pin.'**
+  String get favoritePlaceMapPickerHint;
+
+  /// No description provided for @favoritePlaceMapPickerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get favoritePlaceMapPickerConfirm;
+
+  /// No description provided for @favoritePlaceSuggestedLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested location'**
+  String get favoritePlaceSuggestedLocationTitle;
+
+  /// No description provided for @favoritePlaceSuggestedLocationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.'**
+  String get favoritePlaceSuggestedLocationMessage;
+
+  /// No description provided for @favoritePlacePickDifferentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get favoritePlacePickDifferentLocation;
+
+  /// No description provided for @favoritePlaceUseSuggestedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep suggestion'**
+  String get favoritePlaceUseSuggestedLocation;
 
   /// No description provided for @favoritePlaceType.
   ///
@@ -824,6 +860,144 @@ abstract class AppLocalizations {
   /// **'Draw a microbus, minivan, or bus route'**
   String get suggestRouteDesc;
 
+  /// No description provided for @routeContributionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a route'**
+  String get routeContributionTitle;
+
+  /// No description provided for @routeSnapAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap route'**
+  String get routeSnapAction;
+
+  /// No description provided for @routeSnapAgainAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-snap route'**
+  String get routeSnapAgainAction;
+
+  /// No description provided for @routeSnapping.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapping route…'**
+  String get routeSnapping;
+
+  /// No description provided for @routeFallbackWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.'**
+  String get routeFallbackWarning;
+
+  /// No description provided for @routeGeometryInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The snapped route needs at least two coordinates. Edit the points and snap again.'**
+  String get routeGeometryInvalid;
+
+  /// No description provided for @routeDistanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get routeDistanceLabel;
+
+  /// No description provided for @routeDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get routeDurationLabel;
+
+  /// No description provided for @routeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get routeMinutes;
+
+  /// No description provided for @routeVehicleTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle type'**
+  String get routeVehicleTypeLabel;
+
+  /// No description provided for @routeVehicleTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a vehicle type'**
+  String get routeVehicleTypeHint;
+
+  /// No description provided for @vehicleTypesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle types could not be loaded.'**
+  String get vehicleTypesLoadFailed;
+
+  /// No description provided for @routeTitleEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Route title (English)'**
+  String get routeTitleEnglish;
+
+  /// No description provided for @routeTitleArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Route title (Arabic)'**
+  String get routeTitleArabic;
+
+  /// No description provided for @routeTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a route title in English or Arabic.'**
+  String get routeTitleRequired;
+
+  /// No description provided for @routeDescriptionEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (English, optional)'**
+  String get routeDescriptionEnglish;
+
+  /// No description provided for @routeDescriptionArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Arabic, optional)'**
+  String get routeDescriptionArabic;
+
+  /// No description provided for @routeFareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare (EGP)'**
+  String get routeFareLabel;
+
+  /// No description provided for @routeSubmitAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit route'**
+  String get routeSubmitAction;
+
+  /// No description provided for @routeSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting route…'**
+  String get routeSubmitting;
+
+  /// No description provided for @routeSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route submitted'**
+  String get routeSubmittedTitle;
+
+  /// No description provided for @routeSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Route #{routeId} was submitted for review.'**
+  String routeSubmittedMessage(String routeId);
+
+  /// No description provided for @routeRemoveControlPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove control point {index}'**
+  String routeRemoveControlPoint(int index);
+
   /// No description provided for @reportProblemTitle.
   ///
   /// In en, this message translates to:
@@ -920,11 +1094,53 @@ abstract class AppLocalizations {
   /// **'Rejected'**
   String get statusRejected;
 
+  /// No description provided for @showContributionGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution guide'**
+  String get showContributionGuide;
+
+  /// No description provided for @addContributionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contribution'**
+  String get addContributionButton;
+
+  /// No description provided for @closeContributionGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Close contribution guide'**
+  String get closeContributionGuide;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPage;
+
+  /// No description provided for @noContributionsForStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'No contributions yet'**
+  String get noContributionsForStatus;
+
   /// No description provided for @daysAgo.
   ///
   /// In en, this message translates to:
   /// **'{count} days ago'**
   String daysAgo(int count);
+
+  /// No description provided for @daysAgoShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d ago'**
+  String daysAgoShort(int count);
 
   /// No description provided for @justNow.
   ///
@@ -1424,6 +1640,192 @@ abstract class AppLocalizations {
   /// **'Manage users'**
   String get manageUsersButton;
 
+  /// No description provided for @suggestionReviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review contributions'**
+  String get suggestionReviewButton;
+
+  /// No description provided for @suggestionReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution review'**
+  String get suggestionReviewTitle;
+
+  /// No description provided for @suggestionReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review route contributions and suggestions from the community.'**
+  String get suggestionReviewSubtitle;
+
+  /// No description provided for @noPendingReviewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no contributions waiting for review.'**
+  String get noPendingReviewItems;
+
+  /// No description provided for @noPendingSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no suggestions waiting for review.'**
+  String get noPendingSuggestions;
+
+  /// No description provided for @suggestionPendingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get suggestionPendingLabel;
+
+  /// No description provided for @suggestionIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion'**
+  String get suggestionIdLabel;
+
+  /// No description provided for @suggestionSubmitterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by'**
+  String get suggestionSubmitterLabel;
+
+  /// No description provided for @suggestionRouteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get suggestionRouteLabel;
+
+  /// No description provided for @suggestionRevisionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on revision'**
+  String get suggestionRevisionLabel;
+
+  /// No description provided for @suggestionFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested change'**
+  String get suggestionFieldLabel;
+
+  /// No description provided for @suggestionValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed value'**
+  String get suggestionValueLabel;
+
+  /// No description provided for @approveSuggestionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approveSuggestionButton;
+
+  /// No description provided for @rejectSuggestionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get rejectSuggestionButton;
+
+  /// No description provided for @suggestionApprovedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion approved.'**
+  String get suggestionApprovedMessage;
+
+  /// No description provided for @suggestionRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion rejected.'**
+  String get suggestionRejectedMessage;
+
+  /// No description provided for @rejectSuggestionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject suggestion'**
+  String get rejectSuggestionDialogTitle;
+
+  /// No description provided for @rejectionReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for rejection'**
+  String get rejectionReasonHint;
+
+  /// No description provided for @rejectionReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a reason to reject this suggestion.'**
+  String get rejectionReasonRequired;
+
+  /// No description provided for @routeContributionsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route contributions'**
+  String get routeContributionsSectionTitle;
+
+  /// No description provided for @noPendingRouteContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no route contributions waiting for review.'**
+  String get noPendingRouteContributions;
+
+  /// No description provided for @routeContributionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get routeContributionTag;
+
+  /// No description provided for @applyContributionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyContributionButton;
+
+  /// No description provided for @routeContributionAppliedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution applied. The route is now live.'**
+  String get routeContributionAppliedMessage;
+
+  /// No description provided for @routeContributionRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution rejected.'**
+  String get routeContributionRejectedMessage;
+
+  /// No description provided for @rejectContributionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject contribution'**
+  String get rejectContributionDialogTitle;
+
+  /// No description provided for @sortByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortByLabel;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get sortOldest;
+
+  /// No description provided for @sortByType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get sortByType;
+
+  /// No description provided for @untitledRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled route'**
+  String get untitledRoute;
+
   /// No description provided for @searchByNameOrEmailHint.
   ///
   /// In en, this message translates to:
@@ -1579,6 +1981,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deactivated due to policy violations. Please contact support.'**
   String get accountDeactivatedError;
+
+  /// No description provided for @rejectionReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String rejectionReasonLabel(String reason);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String durationMinutes(int count);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String durationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m'**
+  String distanceMeters(int meters);
+
+  /// No description provided for @distanceKilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String distanceKilometers(String km);
+
+  /// No description provided for @fareAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} EGP'**
+  String fareAmount(String amount);
+
+  /// No description provided for @fareUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare unknown'**
+  String get fareUnknown;
+
+  /// No description provided for @journeyOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {number}'**
+  String journeyOption(int number);
+
+  /// No description provided for @journeyNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find a way between these two places yet.'**
+  String get journeyNoResults;
+
+  /// No description provided for @journeyNoResultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try different points, or help us by adding a route you know.'**
+  String get journeyNoResultsHint;
+
+  /// No description provided for @walkLegTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get walkLegTitle;
+
+  /// No description provided for @rideLegTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the {vehicle}'**
+  String rideLegTitle(String vehicle);
+
+  /// No description provided for @waitAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait about {time}'**
+  String waitAbout(String time);
+
+  /// No description provided for @rideFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride for {time}'**
+  String rideFor(String time);
+
+  /// No description provided for @journeyFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow my journey'**
+  String get journeyFollow;
+
+  /// No description provided for @journeyStopFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop following'**
+  String get journeyStopFollowing;
+
+  /// No description provided for @journeyLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding where you are…'**
+  String get journeyLocating;
+
+  /// No description provided for @journeyStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String journeyStepOf(int current, int total);
+
+  /// No description provided for @journeyRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String journeyRemaining(String time);
+
+  /// No description provided for @journeyToEndOfStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} to the end of this step'**
+  String journeyToEndOfStep(String distance);
+
+  /// No description provided for @journeyOffRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be off the route.'**
+  String get journeyOffRoute;
+
+  /// No description provided for @journeyArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve arrived!'**
+  String get journeyArrived;
+
+  /// No description provided for @journeyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get journeyDone;
+
+  /// No description provided for @journeyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get journeyNow;
 }
 
 class _AppLocalizationsDelegate

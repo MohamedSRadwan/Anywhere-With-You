@@ -245,24 +245,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritePlaceNameRequired => 'Enter a place name.';
 
   @override
-  String get favoritePlaceLatitude => 'Latitude';
+  String get favoritePlaceLocation => 'Location';
 
   @override
-  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+  String get favoritePlaceLocationRequired => 'Pick a location on the map.';
 
   @override
-  String get favoritePlaceLatitudeInvalid =>
-      'Enter a latitude between -90 and 90.';
+  String get favoritePlaceNoLocationSelected => 'No location selected yet';
 
   @override
-  String get favoritePlaceLongitude => 'Longitude';
+  String get favoritePlacePickOnMap => 'Pick on map';
 
   @override
-  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+  String get favoritePlaceChangeLocation => 'Change location';
 
   @override
-  String get favoritePlaceLongitudeInvalid =>
-      'Enter a longitude between -180 and 180.';
+  String get favoritePlaceMapPickerTitle => 'Pin the location';
+
+  @override
+  String get favoritePlaceMapPickerHint => 'Tap the map to place the pin.';
+
+  @override
+  String get favoritePlaceMapPickerConfirm => 'Use this location';
+
+  @override
+  String get favoritePlaceSuggestedLocationTitle => 'Suggested location';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'This pin is still at the suggested default spot, not a place you chose. Tap somewhere else on the map to use your own location, or keep this suggestion.';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'Pick on map';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'Keep suggestion';
 
   @override
   String get favoritePlaceType => 'Place type';
@@ -397,6 +414,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get suggestRouteDesc => 'Draw a microbus, minivan, or bus route';
 
   @override
+  String get routeContributionTitle => 'Suggest a route';
+
+  @override
+  String get routeSnapAction => 'Snap route';
+
+  @override
+  String get routeSnapAgainAction => 'Re-snap route';
+
+  @override
+  String get routeSnapping => 'Snapping route…';
+
+  @override
+  String get routeFallbackWarning =>
+      'Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.';
+
+  @override
+  String get routeGeometryInvalid =>
+      'The snapped route needs at least two coordinates. Edit the points and snap again.';
+
+  @override
+  String get routeDistanceLabel => 'Distance';
+
+  @override
+  String get routeDurationLabel => 'Duration';
+
+  @override
+  String get routeMinutes => 'min';
+
+  @override
+  String get routeVehicleTypeLabel => 'Vehicle type';
+
+  @override
+  String get routeVehicleTypeHint => 'Select a vehicle type';
+
+  @override
+  String get vehicleTypesLoadFailed => 'Vehicle types could not be loaded.';
+
+  @override
+  String get routeTitleEnglish => 'Route title (English)';
+
+  @override
+  String get routeTitleArabic => 'Route title (Arabic)';
+
+  @override
+  String get routeTitleRequired => 'Enter a route title in English or Arabic.';
+
+  @override
+  String get routeDescriptionEnglish => 'Description (English, optional)';
+
+  @override
+  String get routeDescriptionArabic => 'Description (Arabic, optional)';
+
+  @override
+  String get routeFareLabel => 'Fare (EGP)';
+
+  @override
+  String get routeSubmitAction => 'Submit route';
+
+  @override
+  String get routeSubmitting => 'Submitting route…';
+
+  @override
+  String get routeSubmittedTitle => 'Route submitted';
+
+  @override
+  String routeSubmittedMessage(String routeId) {
+    return 'Route #$routeId was submitted for review.';
+  }
+
+  @override
+  String routeRemoveControlPoint(int index) {
+    return 'Remove control point $index';
+  }
+
+  @override
   String get reportProblemTitle => 'Report a problem';
 
   @override
@@ -451,8 +543,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusRejected => 'Rejected';
 
   @override
+  String get showContributionGuide => 'Contribution guide';
+
+  @override
+  String get addContributionButton => 'Add contribution';
+
+  @override
+  String get closeContributionGuide => 'Close contribution guide';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String get noContributionsForStatus => 'No contributions yet';
+
+  @override
   String daysAgo(int count) {
     return '$count days ago';
+  }
+
+  @override
+  String daysAgoShort(int count) {
+    return '${count}d ago';
   }
 
   @override
@@ -715,6 +830,105 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageUsersButton => 'Manage users';
 
   @override
+  String get suggestionReviewButton => 'Review contributions';
+
+  @override
+  String get suggestionReviewTitle => 'Contribution review';
+
+  @override
+  String get suggestionReviewSubtitle =>
+      'Review route contributions and suggestions from the community.';
+
+  @override
+  String get noPendingReviewItems =>
+      'There are no contributions waiting for review.';
+
+  @override
+  String get noPendingSuggestions =>
+      'There are no suggestions waiting for review.';
+
+  @override
+  String get suggestionPendingLabel => 'Pending';
+
+  @override
+  String get suggestionIdLabel => 'Suggestion';
+
+  @override
+  String get suggestionSubmitterLabel => 'Submitted by';
+
+  @override
+  String get suggestionRouteLabel => 'Route';
+
+  @override
+  String get suggestionRevisionLabel => 'Based on revision';
+
+  @override
+  String get suggestionFieldLabel => 'Suggested change';
+
+  @override
+  String get suggestionValueLabel => 'Proposed value';
+
+  @override
+  String get approveSuggestionButton => 'Approve';
+
+  @override
+  String get rejectSuggestionButton => 'Reject';
+
+  @override
+  String get suggestionApprovedMessage => 'Suggestion approved.';
+
+  @override
+  String get suggestionRejectedMessage => 'Suggestion rejected.';
+
+  @override
+  String get rejectSuggestionDialogTitle => 'Reject suggestion';
+
+  @override
+  String get rejectionReasonHint => 'Reason for rejection';
+
+  @override
+  String get rejectionReasonRequired =>
+      'Enter a reason to reject this suggestion.';
+
+  @override
+  String get routeContributionsSectionTitle => 'Route contributions';
+
+  @override
+  String get noPendingRouteContributions =>
+      'There are no route contributions waiting for review.';
+
+  @override
+  String get routeContributionTag => 'Route';
+
+  @override
+  String get applyContributionButton => 'Apply';
+
+  @override
+  String get routeContributionAppliedMessage =>
+      'Contribution applied. The route is now live.';
+
+  @override
+  String get routeContributionRejectedMessage => 'Contribution rejected.';
+
+  @override
+  String get rejectContributionDialogTitle => 'Reject contribution';
+
+  @override
+  String get sortByLabel => 'Sort by';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortOldest => 'Oldest first';
+
+  @override
+  String get sortByType => 'Type';
+
+  @override
+  String get untitledRoute => 'Untitled route';
+
+  @override
   String get searchByNameOrEmailHint => 'Search by name or email';
 
   @override
@@ -802,4 +1016,109 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountDeactivatedError =>
       'Your account has been deactivated due to policy violations. Please contact support.';
+
+  @override
+  String rejectionReasonLabel(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String durationMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String distanceKilometers(String km) {
+    return '$km km';
+  }
+
+  @override
+  String fareAmount(String amount) {
+    return '$amount EGP';
+  }
+
+  @override
+  String get fareUnknown => 'Fare unknown';
+
+  @override
+  String journeyOption(int number) {
+    return 'Option $number';
+  }
+
+  @override
+  String get journeyNoResults =>
+      'We couldn\'t find a way between these two places yet.';
+
+  @override
+  String get journeyNoResultsHint =>
+      'Try different points, or help us by adding a route you know.';
+
+  @override
+  String get walkLegTitle => 'Walk';
+
+  @override
+  String rideLegTitle(String vehicle) {
+    return 'Take the $vehicle';
+  }
+
+  @override
+  String waitAbout(String time) {
+    return 'Wait about $time';
+  }
+
+  @override
+  String rideFor(String time) {
+    return 'Ride for $time';
+  }
+
+  @override
+  String get journeyFollow => 'Follow my journey';
+
+  @override
+  String get journeyStopFollowing => 'Stop following';
+
+  @override
+  String get journeyLocating => 'Finding where you are…';
+
+  @override
+  String journeyStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String journeyRemaining(String time) {
+    return '$time left';
+  }
+
+  @override
+  String journeyToEndOfStep(String distance) {
+    return '$distance to the end of this step';
+  }
+
+  @override
+  String get journeyOffRoute => 'You seem to be off the route.';
+
+  @override
+  String get journeyArrived => 'You\'ve arrived!';
+
+  @override
+  String get journeyDone => 'Done';
+
+  @override
+  String get journeyNow => 'Now';
 }

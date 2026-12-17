@@ -20,8 +20,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.sweetpotato.anywherewithyou.road.model.TileCoordinate;
 import com.sweetpotato.anywherewithyou.road.repository.RoadRepository;
+import com.sweetpotato.anywherewithyou.shared.spatial.TileCoordinate;
 
 @ExtendWith(MockitoExtension.class)
 class RoadServiceTest {

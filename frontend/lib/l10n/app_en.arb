@@ -76,12 +76,18 @@
   "addPlace": "Add place",
   "favoritePlaceName": "Place name",
   "favoritePlaceNameRequired": "Enter a place name.",
-  "favoritePlaceLatitude": "Latitude",
-  "favoritePlaceLatitudeRequired": "Enter a latitude.",
-  "favoritePlaceLatitudeInvalid": "Enter a latitude between -90 and 90.",
-  "favoritePlaceLongitude": "Longitude",
-  "favoritePlaceLongitudeRequired": "Enter a longitude.",
-  "favoritePlaceLongitudeInvalid": "Enter a longitude between -180 and 180.",
+  "favoritePlaceLocation": "Location",
+  "favoritePlaceLocationRequired": "Pick a location on the map.",
+  "favoritePlaceNoLocationSelected": "No location selected yet",
+  "favoritePlacePickOnMap": "Pick on map",
+  "favoritePlaceChangeLocation": "Change location",
+  "favoritePlaceMapPickerTitle": "Pin the location",
+  "favoritePlaceMapPickerHint": "Tap the map to place the pin.",
+  "favoritePlaceMapPickerConfirm": "Use this location",
+  "favoritePlaceSuggestedLocationTitle": "Suggested location",
+  "favoritePlaceSuggestedLocationMessage": "This pin is still at the suggested spot.",
+  "favoritePlacePickDifferentLocation": "Pick on map",
+  "favoritePlaceUseSuggestedLocation": "Keep suggestion",
   "favoritePlaceType": "Place type",
   "favoritePlaceWork": "Work",
   "favoritePlaceOther": "Other",
@@ -121,6 +127,43 @@
   "suggestRouteTitle": "Suggest a route",
   "suggestRouteTag": "Draw a line",
   "suggestRouteDesc": "Draw a microbus, minivan, or bus route",
+  "routeContributionTitle": "Suggest a route",
+  "routeSnapAction": "Snap route",
+  "routeSnapAgainAction": "Re-snap route",
+  "routeSnapping": "Snapping route…",
+  "routeFallbackWarning": "Road snapping was unavailable. This is a straight-line fallback; edit the points or try again before submitting.",
+  "routeGeometryInvalid": "The snapped route needs at least two coordinates. Edit the points and snap again.",
+  "routeDistanceLabel": "Distance",
+  "routeDurationLabel": "Duration",
+  "routeMinutes": "min",
+  "routeVehicleTypeLabel": "Vehicle type",
+  "routeVehicleTypeHint": "Select a vehicle type",
+  "vehicleTypesLoadFailed": "Vehicle types could not be loaded.",
+  "routeTitleEnglish": "Route title (English)",
+  "routeTitleArabic": "Route title (Arabic)",
+  "routeTitleRequired": "Enter a route title in English or Arabic.",
+  "routeDescriptionEnglish": "Description (English, optional)",
+  "routeDescriptionArabic": "Description (Arabic, optional)",
+  "routeFareLabel": "Fare (EGP)",
+  "routeSubmitAction": "Submit route",
+  "routeSubmitting": "Submitting route…",
+  "routeSubmittedTitle": "Route submitted",
+  "routeSubmittedMessage": "Route #{routeId} was submitted for review.",
+  "@routeSubmittedMessage": {
+    "placeholders": {
+      "routeId": {
+        "type": "String"
+      }
+    }
+  },
+  "routeRemoveControlPoint": "Remove control point {index}",
+  "@routeRemoveControlPoint": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "reportProblemTitle": "Report a problem",
   "reportProblemTag": "Flag an issue",
   "reportProblemDesc": "Wrong route, wrong fare, or closed stop",
@@ -161,8 +204,22 @@
   "statusUnderReview": "Under review",
   "statusApproved": "Approved",
   "statusRejected": "Rejected",
+  "showContributionGuide": "Contribution guide",
+  "addContributionButton": "Add contribution",
+  "closeContributionGuide": "Close contribution guide",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "noContributionsForStatus": "No contributions yet",
   "daysAgo": "{count} days ago",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "{count}d ago",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -273,6 +330,37 @@
     }
   },
   "manageUsersButton": "Manage users",
+  "suggestionReviewButton": "Review contributions",
+  "suggestionReviewTitle": "Contribution review",
+  "suggestionReviewSubtitle": "Review route contributions and suggestions from the community.",
+  "noPendingReviewItems": "There are no contributions waiting for review.",
+  "noPendingSuggestions": "There are no suggestions waiting for review.",
+  "suggestionPendingLabel": "Pending",
+  "suggestionIdLabel": "Suggestion",
+  "suggestionSubmitterLabel": "Submitted by",
+  "suggestionRouteLabel": "Route",
+  "suggestionRevisionLabel": "Based on revision",
+  "suggestionFieldLabel": "Suggested change",
+  "suggestionValueLabel": "Proposed value",
+  "approveSuggestionButton": "Approve",
+  "rejectSuggestionButton": "Reject",
+  "suggestionApprovedMessage": "Suggestion approved.",
+  "suggestionRejectedMessage": "Suggestion rejected.",
+  "rejectSuggestionDialogTitle": "Reject suggestion",
+  "rejectionReasonHint": "Reason for rejection",
+  "rejectionReasonRequired": "Enter a reason to reject this suggestion.",
+  "routeContributionsSectionTitle": "Route contributions",
+  "noPendingRouteContributions": "There are no route contributions waiting for review.",
+  "routeContributionTag": "Route",
+  "applyContributionButton": "Apply",
+  "routeContributionAppliedMessage": "Contribution applied. The route is now live.",
+  "routeContributionRejectedMessage": "Contribution rejected.",
+  "rejectContributionDialogTitle": "Reject contribution",
+  "sortByLabel": "Sort by",
+  "sortNewest": "Newest first",
+  "sortOldest": "Oldest first",
+  "sortByType": "Type",
+  "untitledRoute": "Untitled route",
   "searchByNameOrEmailHint": "Search by name or email",
   "filterAll": "All",
   "filterActive": "Active",
@@ -326,5 +414,142 @@
     }
   },
   "cannotEditOwnAccountMessage": "You cannot modify your own role or account status",
-  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support."
+  "accountDeactivatedError": "Your account has been deactivated due to policy violations. Please contact support.",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{count} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceMeters": "{meters} m",
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKilometers": "{km} km",
+  "@distanceKilometers": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "fareAmount": "{amount} EGP",
+  "@fareAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fareUnknown": "Fare unknown",
+  "journeyOption": "Option {number}",
+  "@journeyOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNoResults": "We couldn't find a way between these two places yet.",
+  "journeyNoResultsHint": "Try different points, or help us by adding a route you know.",
+  "walkLegTitle": "Walk",
+  "rideLegTitle": "Take the {vehicle}",
+  "@rideLegTitle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "waitAbout": "Wait about {time}",
+  "@waitAbout": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rideFor": "Ride for {time}",
+  "@rideFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFollow": "Follow my journey",
+  "journeyStopFollowing": "Stop following",
+  "journeyLocating": "Finding where you are…",
+  "journeyStepOf": "Step {current} of {total}",
+  "@journeyStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRemaining": "{time} left",
+  "@journeyRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyToEndOfStep": "{distance} to the end of this step",
+  "@journeyToEndOfStep": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyOffRoute": "You seem to be off the route.",
+  "journeyArrived": "You've arrived!",
+  "journeyDone": "Done",
+  "journeyNow": "Now",
+  "rejectionReasonLabel": "Reason: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

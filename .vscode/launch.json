@@ -21,6 +21,16 @@
             "projectName": "Backend",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-AnywhereWithYouApplication<com.sweetpotato-anywhere-with-you-backend>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.sweetpotato.anywherewithyou.AnywhereWithYouApplication",
+            "projectName": "com.sweetpotato-anywhere-with-you-backend",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

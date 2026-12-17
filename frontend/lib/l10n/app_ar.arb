@@ -76,12 +76,18 @@
   "addPlace": "إضافة مكان",
   "favoritePlaceName": "اسم المكان",
   "favoritePlaceNameRequired": "أدخل اسم المكان.",
-  "favoritePlaceLatitude": "خط العرض",
-  "favoritePlaceLatitudeRequired": "أدخل خط العرض.",
-  "favoritePlaceLatitudeInvalid": "أدخل خط عرض بين -90 و90.",
-  "favoritePlaceLongitude": "خط الطول",
-  "favoritePlaceLongitudeRequired": "أدخل خط الطول.",
-  "favoritePlaceLongitudeInvalid": "أدخل خط طول بين -180 و180.",
+  "favoritePlaceLocation": "الموقع",
+  "favoritePlaceLocationRequired": "اختر موقعًا من الخريطة.",
+  "favoritePlaceNoLocationSelected": "لم يتم اختيار موقع بعد",
+  "favoritePlacePickOnMap": "اختر من الخريطة",
+  "favoritePlaceChangeLocation": "تغيير الموقع",
+  "favoritePlaceMapPickerTitle": "حدد الموقع",
+  "favoritePlaceMapPickerHint": "اضغط على الخريطة لتحديد الدبوس.",
+  "favoritePlaceMapPickerConfirm": "استخدم هذا الموقع",
+  "favoritePlaceSuggestedLocationTitle": "موقع مقترح",
+  "favoritePlaceSuggestedLocationMessage": "الدبوس لسه على الموقع الافتراضي المقترح",
+  "favoritePlacePickDifferentLocation": "اختر من الخريطة",
+  "favoritePlaceUseSuggestedLocation": "احتفظ بالاقتراح",
   "favoritePlaceType": "نوع المكان",
   "favoritePlaceWork": "العمل",
   "favoritePlaceOther": "أخرى",
@@ -121,6 +127,43 @@
   "suggestRouteTitle": "اقترح خط",
   "suggestRouteTag": "اقترح خط",
   "suggestRouteDesc": "ارسم مسار مشروع أو تونايه أو اتوبيس",
+  "routeContributionTitle": "اقترح خط",
+  "routeSnapAction": "طابق المسار مع الطرق",
+  "routeSnapAgainAction": "أعد مطابقة المسار",
+  "routeSnapping": "جارٍ مطابقة المسار…",
+  "routeFallbackWarning": "تعذّرت مطابقة المسار مع الطرق. هذا مسار بخط مستقيم؛ عدّل النقاط أو أعد المحاولة قبل الإرسال.",
+  "routeGeometryInvalid": "يجب أن يحتوي المسار المطابق على نقطتين على الأقل. عدّل النقاط وأعد المطابقة.",
+  "routeDistanceLabel": "المسافة",
+  "routeDurationLabel": "المدة",
+  "routeMinutes": "دقيقة",
+  "routeVehicleTypeLabel": "نوع المركبة",
+  "routeVehicleTypeHint": "اختر نوع المركبة",
+  "vehicleTypesLoadFailed": "تعذّر تحميل أنواع المركبات.",
+  "routeTitleEnglish": "اسم الخط بالإنجليزية",
+  "routeTitleArabic": "اسم الخط بالعربية",
+  "routeTitleRequired": "أدخل اسم الخط بالعربية أو الإنجليزية.",
+  "routeDescriptionEnglish": "الوصف بالإنجليزية (اختياري)",
+  "routeDescriptionArabic": "الوصف بالعربية (اختياري)",
+  "routeFareLabel": "الأجرة (جنيه)",
+  "routeSubmitAction": "إرسال الخط",
+  "routeSubmitting": "جارٍ إرسال الخط…",
+  "routeSubmittedTitle": "تم إرسال الخط",
+  "routeSubmittedMessage": "تم إرسال الخط رقم {routeId} للمراجعة.",
+  "@routeSubmittedMessage": {
+    "placeholders": {
+      "routeId": {
+        "type": "String"
+      }
+    }
+  },
+  "routeRemoveControlPoint": "إزالة نقطة التحكم {index}",
+  "@routeRemoveControlPoint": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "reportProblemTitle": "بلّغ عن مشكلة",
   "reportProblemTag": "بلّغ عن مشكلة",
   "reportProblemDesc": "خط غلط أو أجرة غلط أو موقف مقفول",
@@ -161,8 +204,20 @@
   "statusUnderReview": "قيد المراجعة",
   "statusApproved": "تمت الموافقة",
   "statusRejected": "مرفوض",
+  "showContributionGuide": "دليل المساهمة",
+  "addContributionButton": "إضافة مساهمة",
+  "closeContributionGuide": "إغلاق دليل المساهمة",
+  "noContributionsForStatus": "لا توجد مساهمات بعد",
   "daysAgo": "منذ {count} يوم",
   "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgoShort": "منذ {count} يوم",
+  "@daysAgoShort": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -273,6 +328,39 @@
     }
   },
   "manageUsersButton": "إدارة المستخدمين",
+  "suggestionReviewButton": "مراجعة المساهمات",
+  "suggestionReviewTitle": "مراجعة المساهمات",
+  "suggestionReviewSubtitle": "راجع مساهمات المسارات والمقترحات من المجتمع.",
+  "noPendingReviewItems": "لا توجد مساهمات بانتظار المراجعة.",
+  "noPendingSuggestions": "لا توجد مقترحات بانتظار المراجعة.",
+  "suggestionPendingLabel": "قيد المراجعة",
+  "suggestionIdLabel": "المقترح",
+  "suggestionSubmitterLabel": "مُرسل من",
+  "suggestionRouteLabel": "المسار",
+  "suggestionRevisionLabel": "مبني على المراجعة",
+  "suggestionFieldLabel": "التعديل المقترح",
+  "suggestionValueLabel": "القيمة المقترحة",
+  "approveSuggestionButton": "موافقة",
+  "rejectSuggestionButton": "رفض",
+  "suggestionApprovedMessage": "تمت الموافقة على المقترح.",
+  "suggestionRejectedMessage": "تم رفض المقترح.",
+  "rejectSuggestionDialogTitle": "رفض المقترح",
+  "rejectionReasonHint": "سبب الرفض",
+  "rejectionReasonRequired": "أدخل سبباً لرفض هذا المقترح.",
+  "routeContributionsSectionTitle": "مساهمات المسارات",
+  "noPendingRouteContributions": "لا توجد مساهمات مسارات بانتظار المراجعة.",
+  "routeContributionTag": "مسار",
+  "applyContributionButton": "تطبيق",
+  "routeContributionAppliedMessage": "تم تطبيق المساهمة. المسار أصبح ظاهراً الآن.",
+  "routeContributionRejectedMessage": "تم رفض المساهمة.",
+  "rejectContributionDialogTitle": "رفض المساهمة",
+  "sortByLabel": "ترتيب حسب",
+  "sortNewest": "الأحدث أولاً",
+  "sortOldest": "الأقدم أولاً",
+  "sortByType": "النوع",
+  "untitledRoute": "مسار بدون اسم",
+  "previousPage": "الصفحة السابقة",
+  "nextPage": "الصفحة التالية",
   "searchByNameOrEmailHint": "ابحث بالاسم أو البريد",
   "filterAll": "الكل",
   "filterActive": "نشط",
@@ -326,5 +414,142 @@
     }
   },
   "cannotEditOwnAccountMessage": "لا يمكنك تعديل دورك أو حالة حسابك",
-  "accountDeactivatedError": "تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم."
+  "accountDeactivatedError": "تم تعطيل حسابك بسبب مخالفة السياسات. يرجى التواصل مع الدعم.",
+  "rejectionReasonLabel": "السبب: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{count} دقيقة",
+  "@durationMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} ساعة",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} ساعة و{minutes} دقيقة",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceMeters": "{meters} متر",
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKilometers": "{km} كم",
+  "@distanceKilometers": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "fareAmount": "{amount} جنيه",
+  "@fareAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fareUnknown": "الأجرة غير معروفة",
+  "journeyOption": "الاختيار {number}",
+  "@journeyOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyNoResults": "لسه ملقيناش طريق بين المكانين دول.",
+  "journeyNoResultsHint": "جرّب نقاط تانية، أو ساعدنا وضيف خط تعرفه.",
+  "walkLegTitle": "امشي",
+  "rideLegTitle": "اركب {vehicle}",
+  "@rideLegTitle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "waitAbout": "استنى حوالي {time}",
+  "@waitAbout": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "rideFor": "هتركب لمدة {time}",
+  "@rideFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyFollow": "تابع مشوارك",
+  "journeyStopFollowing": "أوقف المتابعة",
+  "journeyLocating": "بندوّر على مكانك…",
+  "journeyStepOf": "الخطوة {current} من {total}",
+  "@journeyStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyRemaining": "فاضل {time}",
+  "@journeyRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyToEndOfStep": "فاضل {distance} على آخر الخطوة دي",
+  "@journeyToEndOfStep": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyOffRoute": "شكلك خرجت عن الطريق.",
+  "journeyArrived": "وصلت!",
+  "journeyDone": "تمام",
+  "journeyNow": "دلوقتي",
+  "rejectionReasonLabel": "السبب: {reason}",
+  "@rejectionReasonLabel": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

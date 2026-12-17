@@ -16,6 +16,7 @@ import 'package:anywhere_with_you/features/home/presentation/states/map_viewport
 import 'package:anywhere_with_you/features/home/presentation/widgets/current_location_layer.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/locate_me_button.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/roads_layer.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/routes_layer.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
@@ -191,6 +192,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
               ),
               const RoadsLayer(),
+              const RoutesLayer(),
               const CurrentLocationLayer(),
               RichAttributionWidget(
                 attributions: [
