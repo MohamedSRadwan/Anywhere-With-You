@@ -2353,6 +2353,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Route was different? Report it'**
   String get reportDifferentRoute;
+
+  /// Where to board a ride: the name of a nearby landmark
+  ///
+  /// In en, this message translates to:
+  /// **'Board near {place}'**
+  String rideBoardAt(String place);
+
+  /// Where to get off a ride: the name of a nearby landmark
+  ///
+  /// In en, this message translates to:
+  /// **'Get off near {place}'**
+  String rideAlightAt(String place);
+
+  /// Accessibility label for the picture of the hand signal for a ride
+  ///
+  /// In en, this message translates to:
+  /// **'Hand signal to stop this vehicle'**
+  String get rideGestureLabel;
 }
 
 class _AppLocalizationsDelegate

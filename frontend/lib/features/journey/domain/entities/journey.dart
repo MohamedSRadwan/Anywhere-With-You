@@ -17,6 +17,26 @@ final class Vehicle {
   final String? color;
 }
 
+/// A known place near a boarding or alighting point, such as a mosque or a school.
+/// Names come in both languages and either may be missing (never both).
+final class Landmark {
+  const Landmark({
+    required this.nameEn,
+    required this.nameAr,
+    required this.distanceMeters,
+    this.category,
+  });
+
+  final String? nameEn;
+  final String? nameAr;
+
+  /// The kind of place, as the backend names it (for example `MOSQUE`), or null.
+  final String? category;
+
+  /// How far the place is from the point it labels.
+  final double distanceMeters;
+}
+
 /// One step of a journey. The app follows legs in order and never needs to know
 /// whether the journey was direct or had transfers.
 sealed class JourneyLeg {
@@ -55,6 +75,9 @@ final class RideLeg extends JourneyLeg {
     required super.minutes,
     required this.fare,
     required this.geometry,
+    this.gestureAssetId,
+    this.boardLandmark,
+    this.alightLandmark,
     this.gestureImageUrl,
   });
 
@@ -71,6 +94,13 @@ final class RideLeg extends JourneyLeg {
 
   /// The part of the route between boarding and alighting. May be empty.
   final List<GeoPoint> geometry;
+
+  /// The picture of the hand signal for this vehicle, or null when there is none.
+  final int? gestureAssetId;
+
+  /// A named place near where to board / get off, or null when none is close.
+  final Landmark? boardLandmark;
+  final Landmark? alightLandmark;
 
   /// Optional URL of the hand-gesture / stop-sign image from the backend.
   final String? gestureImageUrl;

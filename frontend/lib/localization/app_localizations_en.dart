@@ -1240,4 +1240,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportDifferentRoute => 'Route was different? Report it';
+
+  @override
+  String rideBoardAt(String place) {
+    return 'Board near $place';
+  }
+
+  @override
+  String rideAlightAt(String place) {
+    return 'Get off near $place';
+  }
+
+  @override
+  String get rideGestureLabel => 'Hand signal to stop this vehicle';
 }

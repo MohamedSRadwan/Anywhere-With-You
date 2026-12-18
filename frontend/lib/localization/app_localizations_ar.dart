@@ -1218,4 +1218,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportDifferentRoute => 'الرحلة طلعت مختلفة؟ بلّغنا';
+
+  @override
+  String rideBoardAt(String place) {
+    return 'اركب قرب $place';
+  }
+
+  @override
+  String rideAlightAt(String place) {
+    return 'انزل قرب $place';
+  }
+
+  @override
+  String get rideGestureLabel => 'إشارة الإيد عشان توقف العربية دي';
 }

@@ -588,5 +588,19 @@
   "howWasJourneyQuestion": "How was your journey?",
   "feedbackGreat": "It was great",
   "feedbackBad": "It was bad",
-  "reportDifferentRoute": "Route was different? Report it"
+  "reportDifferentRoute": "Route was different? Report it",
+  "rideBoardAt": "Board near {place}",
+  "@rideBoardAt": {
+    "description": "Where to board a ride: the name of a nearby landmark",
+    "placeholders": { "place": { "type": "String" } }
+  },
+  "rideAlightAt": "Get off near {place}",
+  "@rideAlightAt": {
+    "description": "Where to get off a ride: the name of a nearby landmark",
+    "placeholders": { "place": { "type": "String" } }
+  },
+  "rideGestureLabel": "Hand signal to stop this vehicle",
+  "@rideGestureLabel": {
+    "description": "Accessibility label for the picture of the hand signal for a ride"
+  }
 }

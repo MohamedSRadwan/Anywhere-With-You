@@ -63,6 +63,25 @@ RideLeg _ride(Map<String, dynamic> map) {
     gestureImageUrl:
         _optionalString(map, 'gestureImageUrl') ??
         _optionalString(map, 'imageUrl'),
+    // Absent from older backends, so all three are optional.
+    gestureAssetId: _optionalNumber(map, 'gestureAssetId')?.toInt(),
+    boardLandmark: _optionalLandmark(map, 'boardLandmark'),
+    alightLandmark: _optionalLandmark(map, 'alightLandmark'),
+  );
+}
+
+Landmark? _optionalLandmark(Map<String, dynamic> map, String key) {
+  final value = map[key];
+  if (value == null) {
+    return null;
+  }
+
+  final landmark = _object(value, key);
+  return Landmark(
+    nameEn: _optionalString(landmark, 'nameEn'),
+    nameAr: _optionalString(landmark, 'nameAr'),
+    category: _optionalString(landmark, 'category'),
+    distanceMeters: _number(landmark, 'distanceMeters'),
   );
 }
 

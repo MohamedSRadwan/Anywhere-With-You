@@ -547,7 +547,15 @@
   "journeyArrived": "وصلت!",
   "journeyDone": "تمام",
   "journeyNow": "دلوقتي",
-  "whereTo": "رايح فين؟",
+  "rideBoardAt": "اركب قرب {place}",
+  "@rideBoardAt": {
+    "placeholders": { "place": { "type": "String" } }
+  },
+  "rideAlightAt": "انزل قرب {place}",
+  "@rideAlightAt": {
+    "placeholders": { "place": { "type": "String" } }
+  },
+  "rideGestureLabel": "إشارة الإيد عشان توقف العربية دي",
   "tapMapToPlacePoint": "اضغط على الخريطة لوضع نقطة",
   "tapMapToSetOrigin": "اضغط على الخريطة لتحديد نقطة البداية",
   "tapMapToSetDestination": "اضغط على الخريطة لتحديد الوجهة",

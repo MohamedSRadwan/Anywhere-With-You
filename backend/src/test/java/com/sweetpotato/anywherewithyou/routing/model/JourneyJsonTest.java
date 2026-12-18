@@ -38,7 +38,11 @@ class JourneyJsonTest {
         assertThat(ride.get("type").asText()).isEqualTo("RIDE");
         assertThat(ride.fieldNames()).toIterable().containsExactlyInAnyOrder(
                 "type", "revisionId", "titleEn", "titleAr", "vehicle", "board", "alight",
-                "waitMinutes", "minutes", "fare", "geometry");
+                "waitMinutes", "minutes", "fare", "geometry",
+                "gestureAssetId", "boardLandmark", "alightLandmark");
+        assertThat(ride.get("gestureAssetId").isNull()).isTrue();
+        assertThat(ride.get("boardLandmark").isNull()).isTrue();
+        assertThat(ride.get("alightLandmark").isNull()).isTrue();
         assertThat(ride.get("board").get("lat").asDouble()).isEqualTo(31.2);
         assertThat(ride.get("board").get("lon").asDouble()).isEqualTo(29.9);
     }
@@ -64,5 +68,20 @@ class JourneyJsonTest {
         assertThat(geometry.get(1).get("lon").asDouble()).isEqualTo(29.9100);
         assertThat(geometry.get(2).get("lat").asDouble()).isEqualTo(31.2050);
         assertThat(geometry.get(2).get("lon").asDouble()).isEqualTo(29.9100);
+    }
+    @Test
+    void rideSerializesItsGestureAssetId() throws Exception {
+        GeoPoint a = new GeoPoint(31.2, 29.9);
+        GeoPoint b = new GeoPoint(31.3, 30.0);
+        Leg.Ride ride = new Leg.Ride(7L, "en", "ar",
+                new VehicleInfo("BUS", "Bus", "أتوبيس", "#4285F4"),
+                a, b, 5.0, 10.0, null, List.of(a, b))
+                .withGestureAssetId(42L);
+        Journey journey = new Journey(List.of(ride), 15.0, null);
+
+        JsonNode json = mapper.readTree(mapper.writeValueAsString(journey))
+                .get("legs").get(0);
+
+        assertThat(json.get("gestureAssetId").asLong()).isEqualTo(42L);
     }
 }

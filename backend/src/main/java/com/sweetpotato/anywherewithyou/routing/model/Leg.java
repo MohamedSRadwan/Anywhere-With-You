@@ -41,9 +41,29 @@ public sealed interface Leg {
 
     /**
      * minutes is time on board only; fare is null when unknown.
+     * gestureAssetId, boardLandmark and alightLandmark are null when there is none.
      */
     record Ride(Long revisionId, String titleEn, String titleAr, VehicleInfo vehicle,
                 GeoPoint board, GeoPoint alight, double waitMinutes, double minutes,
-                BigDecimal fare, List<GeoPoint> geometry) implements Leg {
+                BigDecimal fare, List<GeoPoint> geometry,
+                Long gestureAssetId, Landmark boardLandmark, Landmark alightLandmark) implements Leg {
+
+        /** A ride with no gesture and no landmarks (they are added after planning). */
+        public Ride(Long revisionId, String titleEn, String titleAr, VehicleInfo vehicle,
+                    GeoPoint board, GeoPoint alight, double waitMinutes, double minutes,
+                    BigDecimal fare, List<GeoPoint> geometry) {
+            this(revisionId, titleEn, titleAr, vehicle, board, alight, waitMinutes, minutes,
+                    fare, geometry, null, null, null);
+        }
+
+        public Ride withGestureAssetId(Long assetId) {
+            return new Ride(revisionId, titleEn, titleAr, vehicle, board, alight, waitMinutes,
+                    minutes, fare, geometry, assetId, boardLandmark, alightLandmark);
+        }
+
+        public Ride withLandmarks(Landmark boardLandmark, Landmark alightLandmark) {
+            return new Ride(revisionId, titleEn, titleAr, vehicle, board, alight, waitMinutes,
+                    minutes, fare, geometry, gestureAssetId, boardLandmark, alightLandmark);
+        }
     }
 }
