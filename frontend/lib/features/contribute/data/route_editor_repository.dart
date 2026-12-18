@@ -14,6 +14,8 @@ class RouteEditorRepository {
   RouteEditorRepository(this._apiClient);
 
   final ApiClient _apiClient;
+  XFile? _cachedGestureImage;
+  int? _cachedGestureId;
 
   Future<RouteSnapPreview> snap(List<LatLng> points) async {
     final response = await _apiClient.post(
@@ -69,9 +71,7 @@ class RouteEditorRepository {
     required List<LatLng> path,
     XFile? gestureImage,
   }) async {
-    final gestureId = gestureImage == null
-        ? null
-        : await _uploadGesture(gestureImage);
+    final gestureId = await _gestureIdFor(gestureImage);
     final response = await _apiClient.post(
       '/users/contributions',
       data: {
@@ -94,6 +94,24 @@ class RouteEditorRepository {
       throw const FormatException('Expected a submitted contribution ID.');
     }
     return data['id'] as String;
+  }
+
+  Future<int?> _gestureIdFor(XFile? image) async {
+    if (image == null) {
+      _cachedGestureImage = null;
+      _cachedGestureId = null;
+      return null;
+    }
+    if (identical(image, _cachedGestureImage) && _cachedGestureId != null) {
+      return _cachedGestureId;
+    }
+
+    _cachedGestureImage = null;
+    _cachedGestureId = null;
+    final gestureId = await _uploadGesture(image);
+    _cachedGestureImage = image;
+    _cachedGestureId = gestureId;
+    return gestureId;
   }
 
   Future<int> _uploadGesture(XFile image) async {

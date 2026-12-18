@@ -163,8 +163,17 @@ class _RouteContributionEditorScreenState
       if (mounted) {
         context.pop(routeId);
       }
-    } on DioException {
-      _showMessage(l10n.unexpectedFailure);
+    } on DioException catch (error) {
+      final statusCode = error.response?.statusCode;
+      final isGestureUpload = error.requestOptions.path.endsWith('/gestures');
+      if (isGestureUpload && statusCode == 413) {
+        _showMessage(l10n.routeGestureTooLarge);
+      } else if (isGestureUpload &&
+          (statusCode == 415 || statusCode == 460)) {
+        _showMessage(l10n.routeGestureUnsupported);
+      } else {
+        _showMessage(l10n.unexpectedFailure);
+      }
     } on FormatException {
       _showMessage(l10n.unexpectedFailure);
     } finally {
