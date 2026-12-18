@@ -1,5 +1,6 @@
 package com.sweetpotato.anywherewithyou.routing.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,11 +19,17 @@ public class JourneyController {
 		this.service = service;
 	}
 
+	/**
+	 * Finds journeys between origin and destination, optionally filtered by
+	 * allowed vehicle type codes and a maximum total fare.
+	 */
 	@GetMapping
 	public List<Journey> findJourneys(@RequestParam double originLat,
 			@RequestParam double originLon, @RequestParam double destLat,
-			@RequestParam double destLon) {
+			@RequestParam double destLon,
+			@RequestParam(required = false) List<String> vehicleTypes,
+			@RequestParam(required = false) BigDecimal maxFare) {
 		return service.findJourneys(new GeoPoint(originLat, originLon),
-				new GeoPoint(destLat, destLon));
+				new GeoPoint(destLat, destLon), vehicleTypes, maxFare);
 	}
 }
