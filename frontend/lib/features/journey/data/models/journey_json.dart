@@ -60,6 +60,9 @@ RideLeg _ride(Map<String, dynamic> map) {
     minutes: _number(map, 'minutes'),
     fare: _optionalNumber(map, 'fare'),
     geometry: geometry == null ? const [] : _points(geometry),
+    gestureImageUrl:
+        _optionalString(map, 'gestureImageUrl') ??
+        _optionalString(map, 'imageUrl'),
   );
 }
 

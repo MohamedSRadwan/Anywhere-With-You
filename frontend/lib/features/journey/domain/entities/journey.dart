@@ -55,6 +55,7 @@ final class RideLeg extends JourneyLeg {
     required super.minutes,
     required this.fare,
     required this.geometry,
+    this.gestureImageUrl,
   });
 
   final int revisionId;
@@ -70,6 +71,9 @@ final class RideLeg extends JourneyLeg {
 
   /// The part of the route between boarding and alighting. May be empty.
   final List<GeoPoint> geometry;
+
+  /// Optional URL of the hand-gesture / stop-sign image from the backend.
+  final String? gestureImageUrl;
 
   @override
   List<GeoPoint> get path => geometry.length >= 2 ? geometry : [board, alight];
