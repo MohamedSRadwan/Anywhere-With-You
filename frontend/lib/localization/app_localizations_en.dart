@@ -175,13 +175,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterEmail => 'Enter your email.';
 
   @override
+  String get invalidEmailFormat => 'Enter a valid email address.';
+
+  @override
   String get enterUsername => 'Enter a username.';
 
   @override
-  String get passwordTooShort => 'Password must be at least 6 characters.';
+  String get enterPassword => 'Enter your password.';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 8 characters.';
 
   @override
   String get authRequestFailed => 'Authentication failed. Please try again.';
+
+  @override
+  String get emailAlreadyInUse => 'An account with this email already exists.';
 
   @override
   String get signInRequestReceived =>

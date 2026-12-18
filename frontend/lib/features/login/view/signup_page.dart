@@ -38,13 +38,8 @@ class _SignupPageState extends ConsumerState<SignupPage> {
           password: _passwordController.text,
         );
     if (success && mounted) {
-      context.go('/home');
-      // This simply returns the StartupDestination
-      // It routes us to the correct page
-      // But why delicate that to that provider? The idea is that the pages that-
-      // we can go to after login/signup have many options(homepage/onboarding/login again)-
-      // This provider selects the correct option based on our current state
       ref.invalidate(startupDestinationProvider);
+      context.go('/home');
     }
   }
 
@@ -131,10 +126,14 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                             color: colors.secondaryText,
                           ),
                         ),
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                            ? l10n.enterEmail
-                            : null,
+                        validator: (value) {
+                          final email = value?.trim() ?? '';
+                          if (email.isEmpty) return l10n.enterEmail;
+                          if (!isValidEmail(email)) {
+                            return l10n.invalidEmailFormat;
+                          }
+                          return null;
+                        },
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -249,7 +248,7 @@ class _PasswordField extends StatelessWidget {
         ),
       ),
       validator: (value) =>
-          value == null || value.length < 6 ? l10n.passwordTooShort : null,
+          value == null || value.length < 8 ? l10n.passwordTooShort : null,
     );
   }
 }
@@ -267,9 +266,12 @@ class _StatusMessage extends StatelessWidget {
     final message = switch (error!) {
       AuthError.invalidUsername => l10n.enterUsername,
       AuthError.invalidEmail => l10n.enterEmail,
+      AuthError.invalidEmailFormat => l10n.invalidEmailFormat,
+      AuthError.passwordRequired => l10n.enterPassword,
       AuthError.passwordTooShort => l10n.passwordTooShort,
       AuthError.requestFailed => l10n.authRequestFailed,
       AuthError.accountDeactivated => l10n.accountDeactivatedError,
+      AuthError.emailAlreadyInUse => l10n.emailAlreadyInUse,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

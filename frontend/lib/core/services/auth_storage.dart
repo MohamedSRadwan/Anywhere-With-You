@@ -22,7 +22,45 @@ class AuthStorage {
 
   Future<bool> hasAuthData() async {
     final authData = await _storage.read(key: _authDataKey);
-    return authData?.isNotEmpty ?? false;
+    if (authData == null || authData.isEmpty) return false;
+    final accessToken = await _storage.read(key: _accessTokenKey);
+    final refreshToken = await _storage.read(key: _refreshTokenKey);
+    return (accessToken?.isNotEmpty ?? false) &&
+        (refreshToken?.isNotEmpty ?? false);
+  }
+
+  /// Whether the stored access token is expired or missing. Tokens are JWTs
+  /// whose `exp` claim is a Unix timestamp in seconds. A token that cannot be
+  /// parsed is treated as expired so the app attempts a refresh.
+  Future<bool> isAccessTokenExpired({
+    Duration leeway = const Duration(seconds: 30),
+  }) async {
+    final token = await getAccessToken();
+    if (token == null || token.isEmpty) return true;
+    final expiry = _decodeJwtExpiry(token);
+    if (expiry == null) return true;
+    return DateTime.now().toUtc().add(leeway).isAfter(expiry);
+  }
+
+  static DateTime? _decodeJwtExpiry(String token) {
+    final parts = token.split('.');
+    if (parts.length != 3) return null;
+    try {
+      final payload = utf8.decode(base64Url.decode(base64Url.normalize(parts[1])));
+      final decoded = jsonDecode(payload);
+      if (decoded is Map<String, dynamic>) {
+        final exp = decoded['exp'];
+        if (exp is num) {
+          return DateTime.fromMillisecondsSinceEpoch(
+            exp.toInt() * 1000,
+            isUtc: true,
+          );
+        }
+      }
+    } catch (_) {
+      return null;
+    }
+    return null;
   }
 
   Future<StoredAuthData?> getStoredAuthData() async {

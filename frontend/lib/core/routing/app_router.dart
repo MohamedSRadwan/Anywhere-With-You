@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:anywhere_with_you/core/routing/app_shell.dart';
+import 'package:anywhere_with_you/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/services/session_events.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:anywhere_with_you/features/admin/presentation/providers/admin_dashboard_provider.dart';
 import 'package:anywhere_with_you/features/admin/presentation/screens/admin_dashboard_screen.dart';
@@ -18,6 +20,8 @@ import 'package:anywhere_with_you/features/journey/presentation/journey_route.da
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/startup',
+  refreshListenable: sessionExpiredNotifier,
+  redirect: _authRedirect,
   routes: [
     GoRoute(path: '/startup', builder: (context, state) => const StartupGate()),
     GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
@@ -100,6 +104,25 @@ final GoRouter appRouter = GoRouter(
     ),
   ],
 );
+
+Future<String?> _authRedirect(BuildContext context, GoRouterState state) async {
+  final location = state.matchedLocation;
+  final isPublicRoute =
+      location == '/startup' ||
+      location == '/login' ||
+      location == '/signup';
+  final storage = ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(authStorageProvider);
+  final hasSession = await storage.hasAuthData();
+
+  if (!hasSession && !isPublicRoute) return '/login';
+  if (hasSession && (location == '/login' || location == '/signup')) {
+    return '/home';
+  }
+  return null;
+}
 
 class AppRouterHost extends StatelessWidget {
   const AppRouterHost({super.key});

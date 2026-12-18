@@ -15,8 +15,6 @@ import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.PrecisionModel;
 import org.locationtech.jts.io.ParseException;
 import org.locationtech.jts.io.WKTReader;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -43,6 +41,9 @@ import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedSegment;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SegmentUse;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.State;
 
+import lombok.extern.slf4j.Slf4j;
+
+
 /**
  * Fills the database with a small road network, real Alexandria lines running on it, and
  * synthetic test fixtures, so the graph search (v2) can be tried end to end, transfers included.
@@ -63,27 +64,20 @@ import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.State;
  * {@code RETURNING} and PostGIS constructors, and it keeps the seeder independent of how those
  * entities end up being mapped.
  *
- * <h2>Behavior</h2>
- * <ul>
- * <li>Safe to run on every start. Network rows are found by their synthetic ids (at least
- * {@value SeedRoutes#SEED_ID_BASE}); a route is skipped when a revision with the same English
- * title exists.</li>
- * <li>A database seeded by the v1 seeder (routes with no segments) is upgraded automatically: seed
- * routes that should be matched but are not are deleted and written again.</li>
- * <li>{@code waslny.seed.reset=true} removes every seed row (routes, then network) and seeds from
- * scratch. It fails, and rolls back, if a non-seed route uses a seed segment.</li>
- * <li>It needs a user to own the routes: {@code waslny.seed.author-id}, otherwise the first row of
- * {@code users}. With none, it logs a warning and seeds nothing.</li>
- * <li>After a commit that changed anything it calls {@link RoutingGraphProvider#reload()}, because
- * the graph is otherwise built once at startup, possibly before this runner. A failure is logged and
- * rolled back; it does not stop the app from starting.</li>
- * </ul>
+ * <p>
+ * Safe to run on every start: a route is skipped when a revision with the same English title
+ * already exists. To reseed a route, delete it (and its revision) first.
+ *
+ * <p>
+ * It needs an existing user to own the routes (the contributor and the author). Set
+ * {@code waslny.seed.author-id} to a user's id. Without it, the first row of {@code users} is used.
+ * With no user at all, nothing is seeded and a warning is logged.
+ *
  */
+@Slf4j
 @Component
 @Profile("dev")
 public class DevRouteSeeder implements ApplicationRunner {
-
-	private static final Logger log = LoggerFactory.getLogger(DevRouteSeeder.class);
 
 	private static final GeometryFactory GEOMETRY = new GeometryFactory(new PrecisionModel(), 4326);
 

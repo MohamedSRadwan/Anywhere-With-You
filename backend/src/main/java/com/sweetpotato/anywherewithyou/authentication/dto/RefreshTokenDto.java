@@ -1,5 +1,6 @@
 package com.sweetpotato.anywherewithyou.authentication.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -7,6 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class RefreshTokenDTO {
+public class RefreshTokenDto {
+    @NotBlank(message = "Refresh token is required")
     private String refreshToken;
 }

@@ -3,10 +3,17 @@ enum AuthStatus { idle, loading, success, failure }
 enum AuthError {
   invalidUsername,
   invalidEmail,
+  invalidEmailFormat,
+  passwordRequired,
   passwordTooShort,
   requestFailed,
   accountDeactivated,
+  emailAlreadyInUse,
 }
+
+final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+bool isValidEmail(String value) => _emailPattern.hasMatch(value);
 
 class AuthState {
   const AuthState({

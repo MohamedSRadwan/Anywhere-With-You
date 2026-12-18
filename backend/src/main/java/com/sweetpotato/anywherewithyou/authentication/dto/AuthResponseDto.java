@@ -1,6 +1,6 @@
 package com.sweetpotato.anywherewithyou.authentication.dto;
 
-public record AuthResponseDTO(
+public record AuthResponseDto(
         String accessToken,
         String refreshToken,
         String username,
