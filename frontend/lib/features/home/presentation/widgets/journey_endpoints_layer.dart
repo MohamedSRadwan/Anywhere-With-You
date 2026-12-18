@@ -1,22 +1,26 @@
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/journey_endpoint.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Map marker layer rendering the chosen origin (A) and destination (B) pins
-/// before the rider runs a journey search (SCRUM-85).
+/// Map marker layer rendering the chosen origin (A), destination (B), and any
+/// pending tapped map pin before the rider runs a journey search (SCRUM-85).
 class JourneyEndpointsLayer extends StatelessWidget {
   const JourneyEndpointsLayer({
     super.key,
     required this.origin,
     required this.destination,
+    this.pendingPoint,
   });
 
   final JourneyEndpoint? origin;
   final JourneyEndpoint? destination;
+  final GeoPoint? pendingPoint;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final markers = <Marker>[
       if (origin != null)
         _buildMarker(
@@ -34,6 +38,19 @@ class JourneyEndpointsLayer extends StatelessWidget {
           ),
           label: 'B',
           color: Colors.red.shade700,
+        ),
+      if (pendingPoint != null)
+        Marker(
+          key: const Key('pending-map-marker'),
+          point: LatLng(pendingPoint!.latitude, pendingPoint!.longitude),
+          width: 44,
+          height: 44,
+          alignment: Alignment.topCenter,
+          child: Icon(
+            Icons.location_on,
+            size: 42,
+            color: theme.colorScheme.primary,
+          ),
         ),
     ];
 
