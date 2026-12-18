@@ -29,7 +29,6 @@ import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -379,16 +378,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 destination: _destination,
                 pendingPoint: _pendingMapPoint,
               ),
-              RichAttributionWidget(
-                attributions: [
-                  TextSourceAttribution(
-                    l10n.osmContributors,
-                    onTap: () => launchUrl(
-                      Uri.parse('https://openstreetmap.org/copyright'),
-                    ),
-                  ),
-                ],
-              ),
               PolygonLayer(
                 invertedFill: Colors.black.withValues(alpha: 0.5),
                 polygons: [
@@ -419,19 +408,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   : () => setState(() => _pickingFieldFromMap = null),
             ),
           ),
+          // Keep LocateMeButton above the point confirmation card when a point is selected.
           PositionedDirectional(
             end: 16,
             bottom:
                 padding.bottom +
-                _navBarClearance +
-                (_pendingMapPoint != null ? 176 : 0),
+                (_pendingMapPoint != null ? 196 : _navBarClearance),
             child: LocateMeButton(onPressed: _locateMe),
           ),
           if (_pendingMapPoint != null)
             Positioned(
               left: 16,
               right: 16,
-              bottom: padding.bottom + _navBarClearance,
+              // Positioned just above the bottom nav bar's raised center button.
+              bottom: padding.bottom + 24,
               child: MapPointConfirmationCard(
                 point: _pendingMapPoint!,
                 onSetOrigin: () =>
