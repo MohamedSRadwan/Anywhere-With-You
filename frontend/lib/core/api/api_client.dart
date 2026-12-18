@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import 'dart:developer' as developer;
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -111,6 +112,24 @@ class ApiClient {
     return _request(url, method: 'GET', queryParameters: queryParameters);
   }
 
+  /// Downloads a binary file (such as an image) as bytes. It sends the same access
+  /// token as every other call, and refreshes it the same way when it has expired.
+  Future<Uint8List> getBytes(String url) async {
+    final response = await _request(
+      url,
+      method: 'GET',
+      responseType: ResponseType.bytes,
+    );
+    final data = response.data;
+    if (data is Uint8List) {
+      return data;
+    }
+    if (data is List<int>) {
+      return Uint8List.fromList(data);
+    }
+    throw FormatException('Expected bytes from $url but got ${data.runtimeType}');
+  }
+
   Future<Response> post(String url, {dynamic data}) async {
     return _request(url, method: 'POST', data: data);
   }
@@ -128,6 +147,7 @@ class ApiClient {
     required String method,
     dynamic data,
     Map<String, dynamic>? queryParameters,
+    ResponseType? responseType,
     bool isRetry = false,
   }) async {
     final requiresAuthentication = !_isAuthEndpoint(url);
@@ -144,7 +164,11 @@ class ApiClient {
         baseUrl + url,
         data: data,
         queryParameters: queryParameters,
-        options: Options(method: method, headers: headers),
+        options: Options(
+          method: method,
+          headers: headers,
+          responseType: responseType,
+        ),
       );
       return response;
     } on DioException catch (error) {
@@ -174,6 +198,7 @@ class ApiClient {
         method: method,
         data: data,
         queryParameters: queryParameters,
+        responseType: responseType,
         isRetry: true,
       );
     }

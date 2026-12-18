@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 
@@ -52,6 +53,10 @@ String? localizedText(String? en, String? ar, Locale locale) {
   }
   return null;
 }
+
+/// The landmark's name in the current language, or null when there is no landmark.
+String? landmarkName(Landmark? landmark, Locale locale) =>
+    landmark == null ? null : localizedText(landmark.nameEn, landmark.nameAr, locale);
 
 String vehicleName(VehicleType vehicleType, AppLocalizations l10n) =>
     vehicleType.displayName(l10n);

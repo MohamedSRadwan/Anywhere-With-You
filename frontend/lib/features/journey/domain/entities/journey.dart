@@ -2,6 +2,26 @@ import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
+/// A known place near a boarding or alighting point, such as a mosque or a school.
+/// Names come in both languages and either may be missing (never both).
+final class Landmark {
+  const Landmark({
+    required this.nameEn,
+    required this.nameAr,
+    required this.distanceMeters,
+    this.category,
+  });
+
+  final String? nameEn;
+  final String? nameAr;
+
+  /// The kind of place, as the backend names it (for example `MOSQUE`), or null.
+  final String? category;
+
+  /// How far the place is from the point it labels.
+  final double distanceMeters;
+}
+
 /// One step of a journey. The app follows legs in order and never needs to know
 /// whether the journey was direct or had transfers.
 sealed class JourneyLeg {
@@ -41,6 +61,8 @@ final class RideLeg extends JourneyLeg {
     required this.fare,
     required this.geometry,
     this.gesture,
+    this.boardLandmark,
+    this.alightLandmark,
   });
 
   final int revisionId;
@@ -58,6 +80,10 @@ final class RideLeg extends JourneyLeg {
   final List<GeoPoint> geometry;
 
   final Gesture? gesture;
+
+  /// A named place near where to board / get off, or null when none is close.
+  final Landmark? boardLandmark;
+  final Landmark? alightLandmark;
 
   @override
   List<GeoPoint> get path => geometry.length >= 2 ? geometry : [board, alight];

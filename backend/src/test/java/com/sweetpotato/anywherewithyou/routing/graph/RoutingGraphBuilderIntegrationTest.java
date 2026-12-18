@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 import java.util.UUID;
 
+import com.sweetpotato.anywherewithyou.routing.osm.OsmImportRunner;
 import com.sweetpotato.anywherewithyou.user.model.AuthenticationProvider;
 import com.sweetpotato.anywherewithyou.user.model.User;
 import com.sweetpotato.anywherewithyou.user.model.UserRole;
@@ -17,6 +18,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -59,6 +61,9 @@ class RoutingGraphBuilderIntegrationTest {
 
     @Autowired
     private UserRepository userRepository;
+
+    @MockitoBean
+    private OsmImportRunner osmImportRunner;
 
 
     private static final int MAX_WALKING_MIN = 20;

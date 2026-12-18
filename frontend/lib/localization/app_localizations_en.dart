@@ -1138,4 +1138,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyNow => 'Now';
+
+  @override
+  String get tapMapToPlacePoint => 'Tap on the map to place a point';
+
+  @override
+  String get tapMapToSetOrigin => 'Tap on the map to set your origin';
+
+  @override
+  String get tapMapToSetDestination => 'Tap on the map to set your destination';
+
+  @override
+  String get selectedPoint => 'Selected point';
+
+  @override
+  String get fromHere => 'From here';
+
+  @override
+  String get toHere => 'To here';
+
+  @override
+  String get chooseOrigin => 'Choose origin';
+
+  @override
+  String get chooseDestination => 'Choose destination';
+
+  @override
+  String get swapEndpointsTooltip => 'Swap origin and destination';
+
+  @override
+  String get pickFromMapShort => 'Map';
+
+  @override
+  String get useCurrentLocationGps => 'Use current location (GPS)';
+
+  @override
+  String get currentLocationGps => 'Current location (GPS)';
+
+  @override
+  String get setAsOrigin => 'Set as origin';
+
+  @override
+  String get setAsDestination => 'Set as destination';
+
+  @override
+  String get districtsSectionTitle => 'Districts';
+
+  @override
+  String get searchDistrictsHint => 'Search districts...';
+
+  @override
+  String get couldNotLoadDistricts => 'Could not load districts.';
+
+  @override
+  String get noMatchingDistricts => 'No matching districts found.';
+
+  @override
+  String get searchButton => 'Search';
+
+  @override
+  String get bestOptionsTitle => 'Best options';
+
+  @override
+  String get sortFastest => 'Fastest';
+
+  @override
+  String get sortCheapest => 'Cheapest';
+
+  @override
+  String get bestBadge => 'Best';
+
+  @override
+  String get directJourney => 'Direct';
+
+  @override
+  String transfersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transfers',
+      one: '1 transfer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeyStepsTitle => 'Journey steps';
+
+  @override
+  String get startFromOrigin => 'Start from your origin';
+
+  @override
+  String get arrivedAtDestination => 'Arrived at destination';
+
+  @override
+  String get totalTimeAndFare => 'Total time · Total fare';
+
+  @override
+  String get arrivedSafelyTitle => 'You\'ve arrived safely!';
+
+  @override
+  String get howWasJourneyQuestion => 'How was your journey?';
+
+  @override
+  String get feedbackGreat => 'It was great';
+
+  @override
+  String get feedbackBad => 'It was bad';
+
+  @override
+  String get reportDifferentRoute => 'Route was different? Report it';
+
+  @override
+  String rideBoardAt(String place) {
+    return 'Board near $place';
+  }
+
+  @override
+  String rideAlightAt(String place) {
+    return 'Get off near $place';
+  }
+
+  @override
+  String get rideGestureLabel => 'Hand signal to stop this vehicle';
 }

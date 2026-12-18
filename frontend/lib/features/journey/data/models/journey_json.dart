@@ -57,6 +57,24 @@ RideLeg _ride(Map<String, dynamic> map) {
     fare: _optionalNumber(map, 'fare'),
     geometry: geometry == null ? const [] : _points(geometry),
     gesture: _gesture(map['gesture']),
+    // Absent from older backends, so landmarks remain optional.
+    boardLandmark: _optionalLandmark(map, 'boardLandmark'),
+    alightLandmark: _optionalLandmark(map, 'alightLandmark'),
+  );
+}
+
+Landmark? _optionalLandmark(Map<String, dynamic> map, String key) {
+  final value = map[key];
+  if (value == null) {
+    return null;
+  }
+
+  final landmark = _object(value, key);
+  return Landmark(
+    nameEn: _optionalString(landmark, 'nameEn'),
+    nameAr: _optionalString(landmark, 'nameAr'),
+    category: _optionalString(landmark, 'category'),
+    distanceMeters: _number(landmark, 'distanceMeters'),
   );
 }
 
