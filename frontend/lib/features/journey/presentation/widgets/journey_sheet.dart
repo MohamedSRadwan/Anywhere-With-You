@@ -576,7 +576,6 @@ class _VehicleBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final color = leg.vehicleType.color;
 
     return CircleAvatar(
