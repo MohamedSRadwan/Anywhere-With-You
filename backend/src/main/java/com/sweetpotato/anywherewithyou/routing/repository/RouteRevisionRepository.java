@@ -87,6 +87,7 @@ public interface RouteRevisionRepository
 			UUID authorId, Collection<RevisionStatus> statuses, Pageable pageable);
 
 	// Review queue: revisions in a given moderation state, newest first.
+	@EntityGraph(attributePaths = {"gesture", "gesture.asset"})
 	Page<RouteRevision> findByStatusOrderByCreatedAtDesc(RevisionStatus status,
 			Pageable pageable);
 
