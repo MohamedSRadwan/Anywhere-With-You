@@ -68,7 +68,7 @@ final class SeedGraphFixture {
 			List<double[]> geometry = network.straightGeometry(segment);
 			segmentIds.put(segment.key(), nextSegment);
 			segments.add(new SegmentRow(nextSegment, nodeIds.get(segment.fromNode()), nodeIds.get(segment.toNode()),
-					(int) Math.round(lengthMeters(geometry)),
+					lengthMeters(geometry),
 					geometry.stream().map(p -> new GeoPoint(p[0], p[1])).toList()));
 			nextSegment++;
 		}
@@ -83,7 +83,7 @@ final class SeedGraphFixture {
 			nextRevision++;
 			List<double[]> path = SeedRoutes.routePath(route, key -> network.straightGeometry(network.segment(key)));
 			revisions.add(new RevisionRow(nextRevision, route.titleEn(), route.titleAr(), route.vehicleType(),
-					route.fare(), route.durationMin(), (int) Math.round(lengthMeters(path))));
+						route.fare(), route.durationMin(), lengthMeters(path)));
 
 			List<RevisionSegmentRow> rows = new ArrayList<>();
 			for (SegmentUse use : route.segments()) {
