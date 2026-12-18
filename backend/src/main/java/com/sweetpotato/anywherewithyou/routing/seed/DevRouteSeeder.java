@@ -88,7 +88,8 @@ public class DevRouteSeeder implements ApplicationRunner {
 	private static final List<VehicleDefaults> VEHICLE_DEFAULTS = List.of(
 			new VehicleDefaults("MICROBUS", "Microbus", "مشروع", "#F4B400"),
 			new VehicleDefaults("MINIVAN", "Minivan", "تونايه", "#0F9D58"),
-			new VehicleDefaults("BUS", "Bus", "أتوبيس", "#4285F4"));
+			new VehicleDefaults("BUS", "Bus", "أتوبيس", "#4285F4"),
+			new VehicleDefaults("TRAIN", "Train / Metro", "قطار / مترو", "#16A34A"));
 
 	/** A segment as stored: its database id and geometry as (lat, lon) points in road direction. */
 	private record StoredSegment(long id, List<double[]> geometry) {
