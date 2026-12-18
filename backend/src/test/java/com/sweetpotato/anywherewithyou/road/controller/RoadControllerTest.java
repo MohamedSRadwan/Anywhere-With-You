@@ -13,6 +13,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import com.sweetpotato.anywherewithyou.authentication.config.SecurityConfig;
@@ -25,6 +26,7 @@ import com.sweetpotato.anywherewithyou.shared.spatial.TileCoordinate;
 		excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE,
 				classes = {JwtAuthFilter.class, SecurityConfig.class}))
 @AutoConfigureMockMvc(addFilters = false)
+@ActiveProfiles("test")
 class RoadControllerTest {
 	private static final String TILE_URI = "/roads/tiles/{z}/{x}/{y}";
 	private static final String EMPTY_COLLECTION =
