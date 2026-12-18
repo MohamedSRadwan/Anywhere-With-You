@@ -11,6 +11,25 @@ List<Journey> parseJourneys(Object? json) {
   return [for (final item in json) _journey(item)];
 }
 
+/// Parses the body of GET /vehicle-types.
+List<Vehicle> parseVehicles(Object? json) {
+  if (json is! List) {
+    throw const FormatException('Response must be an array of vehicle types');
+  }
+
+  return [for (final item in json) _vehicle(item)];
+}
+
+Vehicle _vehicle(Object? json) {
+  final vehicle = _object(json, 'vehicle');
+  return Vehicle(
+    code: _string(vehicle, 'code'),
+    nameEn: _optionalString(vehicle, 'nameEn'),
+    nameAr: _optionalString(vehicle, 'nameAr'),
+    color: _optionalString(vehicle, 'color'),
+  );
+}
+
 Journey _journey(Object? json) {
   final map = _object(json, 'journey');
 

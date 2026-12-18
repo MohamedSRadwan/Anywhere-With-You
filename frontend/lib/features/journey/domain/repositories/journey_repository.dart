@@ -3,4 +3,6 @@ import 'package:anywhere_with_you/features/journey/domain/entities/journey_query
 
 abstract interface class JourneyRepository {
   Future<List<Journey>> getJourneys(JourneyQuery query);
+
+  Future<List<Vehicle>> getVehicleTypes();
 }

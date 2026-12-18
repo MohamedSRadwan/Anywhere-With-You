@@ -21,4 +21,15 @@ final class JourneyRepositoryImpl implements JourneyRepository {
       throw SerializationFailure(cause: e, stackTrace: s);
     }
   }
+
+  @override
+  Future<List<Vehicle>> getVehicleTypes() async {
+    try {
+      return await _remote.fetchVehicleTypes();
+    } on DioException catch (e, s) {
+      throw mapDioExceptionToFailure(e, s);
+    } on FormatException catch (e, s) {
+      throw SerializationFailure(cause: e, stackTrace: s);
+    }
+  }
 }

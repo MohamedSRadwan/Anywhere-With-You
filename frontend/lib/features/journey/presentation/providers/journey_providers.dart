@@ -12,6 +12,7 @@ import 'package:anywhere_with_you/features/journey/domain/repositories/location_
 import 'package:anywhere_with_you/features/journey/domain/services/journey_progress_calculator.dart';
 import 'package:anywhere_with_you/features/journey/domain/usecases/get_journeys.dart';
 import 'package:anywhere_with_you/features/journey/presentation/states/tracking_state.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'journey_providers.g.dart';
@@ -40,6 +41,11 @@ JourneyProgressCalculator journeyProgressCalculator(Ref ref) =>
 @riverpod
 Future<List<Journey>> journeys(Ref ref, JourneyQuery query) =>
     ref.watch(getJourneysProvider)(query);
+
+/// Supported vehicle types returned by the backend for filtering.
+final vehicleTypesProvider = FutureProvider<List<Vehicle>>(
+  (ref) => ref.watch(journeyRepositoryProvider).getVehicleTypes(),
+);
 
 /// Follows one journey with the device position. The screen calls [start] and
 /// [stop]; leaving the screen disposes this and cancels the position stream.
