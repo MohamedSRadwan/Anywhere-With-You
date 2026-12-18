@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:anywhere_with_you/core/api/api_client.dart';
-import 'package:anywhere_with_you/features/journey/presentation/journey_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The bytes of a gesture picture, downloaded through [ApiClient] so the request
