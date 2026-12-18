@@ -32,7 +32,11 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-
+/**
+ * The v1 direct query ({@code findDirectCandidates}) against PostGIS. It reads only a route's
+ * {@code path}: it knows nothing about road segments or {@code segments_matched_at}, and the
+ * tables below are a reduced copy of the real ones, enough for that query.
+ */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @Testcontainers(disabledWithoutDocker = true)
 class DirectJourneyQueryTest {
@@ -58,6 +62,8 @@ class DirectJourneyQueryTest {
 
         jdbc.execute("CREATE EXTENSION IF NOT EXISTS postgis");
         jdbc.execute("DROP TABLE IF EXISTS routes, route_revisions");
+        // Fare and duration are nullable here on purpose, to test how the query maps unknowns. In the
+        // real schema both are NOT NULL (V4).
         jdbc.execute("CREATE TABLE route_revisions (id bigserial PRIMARY KEY, title_en text, title_ar text, "
             + "vehicle_type varchar(20), fare numeric(8,2), duration_min int, "
                 + "path geometry(LineString, 4326))");
@@ -194,18 +200,38 @@ class DirectJourneyQueryTest {
         }
     }
 
-    /** The expected table written on {@code SeedRoutes.testFixtures()}, run through query and planner. */
+    /**
+     * What the direct planner returns on the seeded test grid ({@code SeedRoutes.testNetworkNodes()}).
+     * Each route is stored with the path {@code SeedRoutes.routePath} builds from its segments.
+     *
+     * <p>
+     * This planner is the v1 one: one ride, no transfers, and no idea of road segments. So it
+     * differs from the graph planner on the same data (see {@code SeededJourneysTest}):
+     * <ul>
+     * <li>T12 (approved, not matched to segments) <em>is</em> found here; the graph never loads it.</li>
+     * <li>A0 to E returns only the slow direct bus T10. The faster T8 + T9 transfer needs the graph.</li>
+     * <li>A0 to SE returns nothing: it needs two transfers.</li>
+     * <li>Fractions are planar (lon/lat), so a ride over a bend (T10) is timed slightly differently
+     * from the graph's metre-based one: 22.1 min here against 23.7 min there for A0 to MID.</li>
+     * </ul>
+     * Expected values were computed by reproducing the query's arithmetic (planar
+     * {@code ST_LineLocatePoint}, wait 5 min, walking about 0 m); they have not been run
+     * against PostGIS by the author.
+     */
     @Nested
     class SeedFixtureExpectations {
 
         @BeforeEach
         void seed() {
+            SeedRoutes.Network network = SeedRoutes.network();
             for (SeedRoutes.SeedRoute s : SeedRoutes.all()) {
+                double[][] path = SeedRoutes.routePath(s, key -> network.straightGeometry(network.segment(key)))
+                        .toArray(new double[0][]);
                 if (s.state() == SeedRoutes.State.UNDER_REVIEW) {
-                    insertRevision(s.titleEn(), money(s), s.durationMin(), s.waypoints());
+                    insertRevision(s.titleEn(), money(s), s.durationMin(), path);
                     continue;
                 }
-                insertRoute(s.titleEn(), money(s), s.durationMin(), s.waypoints());
+                insertRoute(s.titleEn(), money(s), s.durationMin(), path);
                 if (s.state() == SeedRoutes.State.ARCHIVED) {
                     jdbc.update("UPDATE routes SET archived_at = now() WHERE id = (SELECT max(id) FROM routes)");
                 }
@@ -214,42 +240,80 @@ class DirectJourneyQueryTest {
 
         @Test
         void southbound() {
-            assertJourneys(SeedRoutes.TEST_A0, SeedRoutes.TEST_A1, "T1=17.0", "T4=19.0", "T2=25.0");
+            // T12 is approved but unmatched: the direct planner does not care, so it is here too.
+            assertJourneys("t_a0", "t_a1", "T12=15.0", "T1=17.0", "T4=19.0", "T2=25.0");
         }
 
         @Test
         void northbound() {
-            assertJourneys(SeedRoutes.TEST_A1, SeedRoutes.TEST_A0, "T3=17.0");
+            assertJourneys("t_a1", "t_a0", "T3=17.0");
         }
 
         @Test
         void halfWay() {
-            // T1 and T8 tie, and the query has no ORDER BY, so their relative order is not asserted.
-            assertThat(plan(SeedRoutes.TEST_A0, SeedRoutes.TEST_MID))
-                    .containsExactlyInAnyOrder("T1=11.0", "T8=11.0", "T4=12.0", "T2=15.0");
+            // T1 and T8 tie, and the planner's sort is stable over an unordered query, so their
+            // relative order is not asserted. T10 bends at MID: planar fraction 3/7, not 1/2.
+            assertThat(plan("t_a0", "t_mid"))
+                    .containsExactlyInAnyOrder("T12=10.0", "T1=11.0", "T8=11.0", "T4=12.0", "T2=15.0", "T10=22.1");
+        }
+
+        @Test
+        void aSlowDirectLineIsTheOnlyCandidateAcrossTheBend() {
+            // The graph also offers T8 + T9 with one transfer (24.0 min); the direct planner cannot.
+            assertJourneys("t_a0", "t_e", "T10=45.0");
+        }
+
+        @Test
+        void startingMidwayPicksTheFeederOverTheLongLine() {
+            assertJourneys("t_mid", "t_e", "T9=13.0", "T10=27.9");
+        }
+
+        @Test
+        void aDestinationThatNeedsTransfersHasNoDirectJourney() {
+            assertThat(plan("t_a0", "t_se")).isEmpty();
+        }
+
+        @Test
+        void archivedAndUnderReviewRoutesAreNeverReturned() {
+            String[][] queries = {{"t_a0", "t_a1"}, {"t_a1", "t_a0"}, {"t_a0", "t_mid"}, {"t_a0", "t_e"},
+                    {"t_mid", "t_e"}};
+            for (String[] query : queries) {
+                assertThat(plan(query[0], query[1])).noneMatch(j -> j.startsWith("T6=") || j.startsWith("T7="));
+            }
         }
 
         @Test
         void unreachableDestination() {
-            assertThat(plan(SeedRoutes.TEST_A0, new double[] {31.316667, 30.066667})).isEmpty();
+            assertThat(planTo("t_a0", new double[] {31.316667, 30.066667})).isEmpty();
         }
 
-        private void assertJourneys(double[] from, double[] to, String... expected) {
+        private void assertJourneys(String from, String to, String... expected) {
             assertThat(plan(from, to)).containsExactly(expected);
         }
 
-        private List<String> plan(double[] from, double[] to) {
+        private List<String> plan(String from, String to) {
+            return planTo(from, at(to));
+        }
+
+        private List<String> planTo(String from, double[] to) {
             CostProperties properties = new CostProperties(500, 5, 80, 1.3);
             DirectJourneyPlanner planner = new DirectJourneyPlanner(
                     repository, new JourneyCostCalculator(properties), properties);
+            double[] origin = at(from);
 
-            return planner.plan(new GeoPoint(from[0], from[1]), new GeoPoint(to[0], to[1])).stream()
+            return planner.plan(new GeoPoint(origin[0], origin[1]), new GeoPoint(to[0], to[1])).stream()
                     .map(j -> {
                         String title = ((Leg.Ride) j.legs().get(1)).titleEn();
                         String code = title.substring(SeedRoutes.TEST_PREFIX.length()).split(" ")[0];
                         return code + "=" + Math.round(j.totalMinutes() * 10) / 10.0;
                     })
                     .toList();
+        }
+
+        /** (lat, lon) of a seeded test junction. */
+        private double[] at(String nodeKey) {
+            SeedRoutes.SeedNode node = SeedRoutes.network().node(nodeKey);
+            return new double[] {node.lat(), node.lon()};
         }
 
         private String money(SeedRoutes.SeedRoute s) {

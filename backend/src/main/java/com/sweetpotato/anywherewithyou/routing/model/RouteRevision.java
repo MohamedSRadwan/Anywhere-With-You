@@ -2,15 +2,11 @@ package com.sweetpotato.anywherewithyou.routing.model;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
-import jakarta.persistence.*;
-import org.hibernate.annotations.Generated;
-import org.hibernate.generator.EventType;
-import org.locationtech.jts.geom.LineString;
-import org.locationtech.jts.geom.Point;
-import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
-import com.sweetpotato.anywherewithyou.user.model.User;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -21,6 +17,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
@@ -29,6 +27,11 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Generated;
+import org.hibernate.generator.EventType;
+import org.locationtech.jts.geom.LineString;
+import org.locationtech.jts.geom.Point;
+import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 
 @Entity
 @Table(name = "route_revisions",
@@ -101,6 +104,14 @@ public class RouteRevision {
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
 	@Column(name = "length_m", insertable = false, updatable = false)
 	private Integer lengthM;
+
+	@Column(name = "segments_matched_at")
+	private Instant segmentsMatchedAt;
+
+	@Builder.Default
+	@OneToMany(mappedBy = "revision", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OrderBy("seq ASC")
+	private List<RouteRevisionSegment> segments = new ArrayList<>();
 
 	@Builder.Default
 	@Enumerated(EnumType.STRING)
