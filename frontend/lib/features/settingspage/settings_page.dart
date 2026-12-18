@@ -12,7 +12,9 @@ import 'package:go_router/go_router.dart';
 import 'widgets/settings_options_card.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 import 'package:anywhere_with_you/core/themes/theme_provider.dart';
+import 'package:anywhere_with_you/core/widgets/app_logo.dart';
 import 'package:anywhere_with_you/core/services/app_preferences.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
@@ -98,7 +100,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -130,6 +132,30 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 ),
                 const SizedBox(height: 16),
                 LogoutButton(onPressed: () => _onLogout()),
+                const SizedBox(height: 28),
+                Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Opacity(
+                        opacity: 0.85,
+                        child: AppLogo(
+                          variant: AppLogoVariant.horizontal,
+                          height: 32,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        'v1.0',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context)
+                              .extension<AppThemeColors>()
+                              ?.secondaryText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

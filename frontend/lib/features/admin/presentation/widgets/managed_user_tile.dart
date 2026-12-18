@@ -20,7 +20,9 @@ class ManagedUserTile extends StatelessWidget {
         : user.isModerator
         ? colors.secondary
         : (isDark ? colors.surfaceVariant : const Color(0xFFE8EDF5));
-    final avatarFg = (user.isAdmin || user.isModerator)
+    final avatarFg = user.isAdmin
+        ? theme.colorScheme.onPrimary
+        : user.isModerator
         ? Colors.white
         : theme.colorScheme.primary;
     final statusDotColor = user.isActive

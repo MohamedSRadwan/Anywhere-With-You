@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/services/onboarding_storage.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_logo.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 
 class OnBoardingScreen extends ConsumerStatefulWidget {
@@ -88,14 +89,10 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.asset(
-                          'assets/images/anywhere_with_you.jpeg',
-                          width: 36,
-                          height: 36,
-                          fit: BoxFit.contain,
-                        ),
+                      const AppLogo(
+                        variant: AppLogoVariant.circular,
+                        width: 36,
+                        height: 36,
                       ),
                       Visibility(
                         visible: !isLastPage,

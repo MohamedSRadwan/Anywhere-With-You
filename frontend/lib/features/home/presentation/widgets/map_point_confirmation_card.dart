@@ -1,3 +1,5 @@
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_svg_icon.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,9 +43,12 @@ class MapPointConfirmationCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 22,
-                  backgroundColor: theme.colorScheme.primaryContainer,
-                  child: Icon(
-                    Icons.place_outlined,
+                  backgroundColor: theme.colorScheme.primary.withValues(
+                    alpha: theme.brightness == Brightness.dark ? 0.18 : 0.12,
+                  ),
+                  child: AppSvgIcon(
+                    'assets/icons/map_pin.svg',
+                    size: 22,
                     color: theme.colorScheme.primary,
                   ),
                 ),
@@ -71,7 +76,12 @@ class MapPointConfirmationCard extends StatelessWidget {
                 IconButton(
                   key: const Key('dismiss-map-point-button'),
                   onPressed: onDismiss,
-                  icon: const Icon(Icons.close),
+                  icon: AppSvgIcon(
+                    'assets/icons/close.svg',
+                    size: 18,
+                    color: theme.extension<AppThemeColors>()?.secondaryText ??
+                        theme.colorScheme.onSurfaceVariant,
+                  ),
                   style: IconButton.styleFrom(
                     backgroundColor: theme.colorScheme.surfaceContainerHighest
                         .withValues(alpha: 0.6),

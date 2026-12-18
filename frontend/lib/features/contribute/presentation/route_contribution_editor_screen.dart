@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:anywhere_with_you/core/widgets/app_map_attribution.dart';
 import 'package:anywhere_with_you/features/contribute/data/route_editor_repository.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
@@ -11,7 +12,6 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class RouteContributionEditorScreen extends ConsumerStatefulWidget {
   const RouteContributionEditorScreen({super.key});
@@ -271,16 +271,7 @@ class _RouteContributionEditorScreenState
                         ),
                     ],
                   ),
-                  RichAttributionWidget(
-                    attributions: [
-                      TextSourceAttribution(
-                        l10n.osmContributors,
-                        onTap: () => launchUrl(
-                          Uri.parse('https://openstreetmap.org/copyright'),
-                        ),
-                      ),
-                    ],
-                  ),
+                  const AppMapAttribution(),
                 ],
               ),
             ),

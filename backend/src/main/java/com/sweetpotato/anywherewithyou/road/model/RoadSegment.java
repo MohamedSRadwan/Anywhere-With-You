@@ -49,5 +49,5 @@ public class RoadSegment {
 
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
     @Column(name = "length_m", insertable = false, updatable = false)
-    private Integer lengthM;
+    private Double lengthM;
 }

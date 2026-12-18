@@ -103,7 +103,7 @@ public class RouteRevision {
 
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
 	@Column(name = "length_m", insertable = false, updatable = false)
-	private Integer lengthM;
+	private Double lengthM;
 
 	@Column(name = "segments_matched_at")
 	private Instant segmentsMatchedAt;

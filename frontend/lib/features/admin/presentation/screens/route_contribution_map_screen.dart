@@ -1,4 +1,5 @@
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_map_attribution.dart';
 import 'package:anywhere_with_you/features/admin/data/models/route_contribution.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/route_geometry.dart';
@@ -8,7 +9,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Full-screen map previewing a pending [RouteContribution] alongside all
 /// currently stored routes in distinct colors.
@@ -99,16 +99,7 @@ class RouteContributionMapScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                RichAttributionWidget(
-                  attributions: [
-                    TextSourceAttribution(
-                      l10n.osmContributors,
-                      onTap: () => launchUrl(
-                        Uri.parse('https://openstreetmap.org/copyright'),
-                      ),
-                    ),
-                  ],
-                ),
+                const AppMapAttribution(),
               ],
             ),
             Positioned(

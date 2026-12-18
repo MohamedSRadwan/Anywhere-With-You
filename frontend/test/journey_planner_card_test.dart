@@ -1,8 +1,11 @@
+import 'package:anywhere_with_you/core/themes/dark_theme.dart';
+import 'package:anywhere_with_you/core/themes/light_theme.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/district.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/journey_endpoint.dart';
 import 'package:anywhere_with_you/features/home/domain/repositories/district_repository.dart';
 import 'package:anywhere_with_you/features/home/presentation/providers/district_providers.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/journey_planner_card.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_search_sheet.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/map_point_confirmation_card.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/map_search_header.dart';
@@ -204,4 +207,124 @@ void main() {
       expect(sheetResult, isA<SearchJourneyResult>());
     },
   );
+
+  testWidgets('JourneyPlannerCard shows transit rail, pick-on-map, hide, swap, and Search CTA when ready', (
+    tester,
+  ) async {
+    var originTapped = false;
+    var destinationTapped = false;
+    var pickOriginFromMap = false;
+    var pickDestinationFromMap = false;
+    var hidden = false;
+    var expanded = false;
+    var swapped = false;
+    var searched = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: LightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: JourneyPlannerCard(
+            origin: null,
+            destination: null,
+            onTapOrigin: () => originTapped = true,
+            onTapDestination: () => destinationTapped = true,
+            onPickOriginFromMap: () => pickOriginFromMap = true,
+            onPickDestinationFromMap: () => pickDestinationFromMap = true,
+            onClearOrigin: () {},
+            onClearDestination: () {},
+            onSwap: () => swapped = true,
+            onSearch: () => searched = true,
+            onHide: () => hidden = true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Choose origin'), findsOneWidget);
+    expect(find.text('Choose destination'), findsOneWidget);
+    expect(find.byKey(const Key('find-journey-button')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('origin-field-tile')));
+    await tester.tap(find.byKey(const Key('destination-field-tile')));
+    await tester.tap(find.byKey(const Key('pick-origin-on-map-button')));
+    await tester.tap(find.byKey(const Key('pick-destination-on-map-button')));
+    await tester.tap(find.byKey(const Key('collapse-planner-button')));
+    expect(originTapped, isTrue);
+    expect(destinationTapped, isTrue);
+    expect(pickOriginFromMap, isTrue);
+    expect(pickDestinationFromMap, isTrue);
+    expect(hidden, isTrue);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: DarkTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: JourneyPlannerCard(
+            origin: const JourneyEndpoint(
+              point: GeoPoint(latitude: 31.2156, longitude: 29.9465),
+              label: 'Smouha',
+              source: EndpointSource.district,
+            ),
+            destination: const JourneyEndpoint(
+              point: GeoPoint(latitude: 31.2345, longitude: 29.9499),
+              label: 'Stanley',
+              source: EndpointSource.district,
+            ),
+            onTapOrigin: () {},
+            onTapDestination: () {},
+            onPickOriginFromMap: () {},
+            onPickDestinationFromMap: () {},
+            onClearOrigin: () {},
+            onClearDestination: () {},
+            onSwap: () => swapped = true,
+            onSearch: () => searched = true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Smouha'), findsOneWidget);
+    expect(find.text('Stanley'), findsOneWidget);
+    expect(find.byKey(const Key('find-journey-button')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('swap-endpoints-button')));
+    await tester.tap(find.byKey(const Key('find-journey-button')));
+    expect(swapped, isTrue);
+    expect(searched, isTrue);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: DarkTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: CollapsedPlannerPill(
+            origin: const JourneyEndpoint(
+              point: GeoPoint(latitude: 31.2156, longitude: 29.9465),
+              label: 'Smouha',
+              source: EndpointSource.district,
+            ),
+            destination: const JourneyEndpoint(
+              point: GeoPoint(latitude: 31.2345, longitude: 29.9499),
+              label: 'Stanley',
+              source: EndpointSource.district,
+            ),
+            onExpand: () => expanded = true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Smouha → Stanley'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('expand-planner-pill')));
+    expect(expanded, isTrue);
+  });
 }

@@ -5,6 +5,7 @@ import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/services/onboarding_storage.dart';
 import 'package:anywhere_with_you/core/splash-screen/on_boarding_screen.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_logo.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
@@ -82,10 +83,9 @@ class _StartupLoading extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Image.asset(
-                    'assets/images/anywhere_with_you.jpeg',
-                    width: 180,
-                    fit: BoxFit.contain,
+                  const AppLogo(
+                    variant: AppLogoVariant.horizontal,
+                    width: 220,
                   ),
                   const SizedBox(height: 28),
                   ClipRRect(
