@@ -1192,6 +1192,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bestOptionsTitle => 'Best options';
 
   @override
+  String get filterResults => 'Filter results';
+
+  @override
+  String get filterVehicleTypesTitle => 'Vehicle types';
+
+  @override
+  String get filterVehicleTypesSubtitle =>
+      'Choose one or more. We\'ll only show journeys using these vehicles.';
+
+  @override
+  String get filterMaxFareLabel => 'Maximum fare (EGP)';
+
+  @override
+  String get filterMaxFareHint => 'No limit';
+
+  @override
+  String get filterClearAll => 'Clear filters';
+
+  @override
+  String filterResultsCount(int shown, int total) {
+    return 'Showing $shown of $total results';
+  }
+
+  @override
+  String get filterNoMatchingJourneys => 'No journeys match your filters';
+
+  @override
+  String get filterNoMatchingJourneysHint =>
+      'Try selecting different vehicle types or increasing the maximum fare.';
+
+  @override
   String get sortFastest => 'Fastest';
 
   @override

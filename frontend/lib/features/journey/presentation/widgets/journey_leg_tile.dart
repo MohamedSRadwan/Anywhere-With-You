@@ -10,7 +10,7 @@ enum LegStatus { upcoming, current, done }
 /// Returns a vehicle icon matching the vehicle code or name.
 IconData vehicleIconFor(Vehicle vehicle) {
   final key = '${vehicle.code} ${vehicle.nameEn ?? ''}'.toLowerCase();
-  if (key.contains('tram') || key.contains('train')) {
+  if (key.contains('tram') || key.contains('train') || key.contains('metro')) {
     return Icons.tram;
   }
   if (key.contains('taxi') || key.contains('car')) {

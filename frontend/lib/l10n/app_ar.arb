@@ -576,6 +576,25 @@
   "noMatchingDistricts": "لم يتم العثور على مناطق مطابقة.",
   "searchButton": "بحث",
   "bestOptionsTitle": "أفضل الخيارات",
+  "filterResults": "تصفية النتائج",
+  "filterVehicleTypesTitle": "أنواع المواصلات",
+  "filterVehicleTypesSubtitle": "اختار وسيلة أو أكثر. هنعرض الرحلات اللي بتستخدم الوسائل دي بس.",
+  "filterMaxFareLabel": "الحد الأقصى للأجرة (جنيه)",
+  "filterMaxFareHint": "بدون حد",
+  "filterClearAll": "مسح التصفية",
+  "filterResultsCount": "عرض {shown} من {total} نتائج",
+  "@filterResultsCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "filterNoMatchingJourneys": "لا توجد رحلات تطابق التصفية",
+  "filterNoMatchingJourneysHint": "جرّب اختيار وسائل مواصلات أخرى أو زيادة الحد الأقصى للأجرة.",
   "sortFastest": "الأسرع",
   "sortCheapest": "الأرخص",
   "bestBadge": "الأفضل",

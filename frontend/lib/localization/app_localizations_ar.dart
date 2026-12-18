@@ -1176,6 +1176,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bestOptionsTitle => 'أفضل الخيارات';
 
   @override
+  String get filterResults => 'تصفية النتائج';
+
+  @override
+  String get filterVehicleTypesTitle => 'أنواع المواصلات';
+
+  @override
+  String get filterVehicleTypesSubtitle =>
+      'اختار وسيلة أو أكثر. هنعرض الرحلات اللي بتستخدم الوسائل دي بس.';
+
+  @override
+  String get filterMaxFareLabel => 'الحد الأقصى للأجرة (جنيه)';
+
+  @override
+  String get filterMaxFareHint => 'بدون حد';
+
+  @override
+  String get filterClearAll => 'مسح التصفية';
+
+  @override
+  String filterResultsCount(int shown, int total) {
+    return 'عرض $shown من $total نتائج';
+  }
+
+  @override
+  String get filterNoMatchingJourneys => 'لا توجد رحلات تطابق التصفية';
+
+  @override
+  String get filterNoMatchingJourneysHint =>
+      'جرّب اختيار وسائل مواصلات أخرى أو زيادة الحد الأقصى للأجرة.';
+
+  @override
   String get sortFastest => 'الأسرع';
 
   @override
