@@ -65,7 +65,7 @@ class RouteContributionMapScreen extends ConsumerWidget {
               children: [
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.sweetpotato.anywherewithyou',
+                  userAgentPackageName: 'com.sweetpotato.anywhere_with_you',
                 ),
                 PolylineLayer(polylines: polylines),
                 if (contributionPoints.length >= 2)
