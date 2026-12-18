@@ -20,4 +20,9 @@ public class RouteService {
 		return repository.findApprovedRouteTile(tile.getZ(), tile.getX(),
 				tile.getY(), tolerance);
 	}
+
+	@Transactional(readOnly = true)
+	public String getAllRoutes() {
+		return repository.findAllApprovedRoutes();
+	}
 }

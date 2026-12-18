@@ -4,6 +4,7 @@ import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/features/admin/data/models/route_contribution.dart';
 import 'package:anywhere_with_you/features/admin/data/repositories/remote_route_contribution_repository.dart';
 import 'package:anywhere_with_you/features/admin/data/repositories/route_contribution_repository.dart';
+import 'package:anywhere_with_you/features/home/presentation/providers/route_providers.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 
 part 'route_contribution_provider.freezed.dart';
@@ -127,13 +128,14 @@ class RouteContributionReviewNotifier
     }
   }
 
-  Future<void> applyContribution(String contributionId) {
-    return _review(
+  Future<void> applyContribution(String contributionId) async {
+    await _review(
       contributionId,
       () => ref
           .read(routeContributionRepositoryProvider)
           .applyContribution(contributionId),
     );
+    ref.invalidate(allRoutesProvider);
   }
 
   Future<void> rejectContribution(String contributionId, String reason) {

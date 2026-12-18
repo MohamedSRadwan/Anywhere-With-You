@@ -1,3 +1,4 @@
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'route_contribution.freezed.dart';
@@ -22,6 +23,9 @@ abstract class RouteContribution with _$RouteContribution {
     @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,
     @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)
     String? rejectionReason,
+    @JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson)
+    @Default(<GeoPoint>[])
+    List<GeoPoint> path,
   }) = _RouteContribution;
 
   factory RouteContribution.fromJson(Map<String, dynamic> json) =>
@@ -83,19 +87,29 @@ abstract class RouteContributionPageData with _$RouteContributionPageData {
   }) {
     final rawPage = json['page'];
     final page = rawPage is Map ? Map<String, dynamic>.from(rawPage) : json;
+    final rawContent = json['content'];
+    if (rawContent is! List) {
+      throw const FormatException('Contribution page content must be a list.');
+    }
+    final contributions = [
+      for (final item in rawContent)
+        if (item is Map)
+          RouteContribution.fromJson(Map<String, dynamic>.from(item))
+        else
+          throw const FormatException('Contribution item must be an object.'),
+    ];
     final totalElements =
-        _intFromJson(page['totalElements']) ??
-        (json['content'] is List ? (json['content'] as List).length : 0);
+        _intFromJson(page['totalElements']) ?? contributions.length;
     final totalPages =
         _intFromJson(page['totalPages']) ??
         (totalElements == 0 ? 0 : (totalElements / pageSize).ceil());
 
-    return _$RouteContributionPageDataFromJson({
-      'content': json['content'],
-      'pageIndex': _intFromJson(page['number']) ?? requestedPage,
-      'totalPages': totalPages,
-      'totalElements': totalElements,
-    });
+    return RouteContributionPageData(
+      contributions: List.unmodifiable(contributions),
+      pageIndex: _intFromJson(page['number']) ?? requestedPage,
+      totalPages: totalPages,
+      totalElements: totalElements,
+    );
   }
 }
 
@@ -130,4 +144,35 @@ String _idFromJson(Object? value) {
     return value.toString();
   }
   throw const FormatException('Invalid route contribution id.');
+}
+
+List<GeoPoint> _pathFromJson(Object? value) {
+  if (value == null) {
+    return const [];
+  }
+  if (value is! List) {
+    throw const FormatException('Contribution path must be a list.');
+  }
+  final points = <GeoPoint>[];
+  for (final item in value) {
+    if (item is! Map) {
+      throw const FormatException('Contribution path point must be an object.');
+    }
+    final lat = item['lat'];
+    final lon = item['lon'] ?? item['lng'];
+    if (lat is! num || lon is! num) {
+      throw const FormatException(
+        'Contribution path point must have numeric lat and lon.',
+      );
+    }
+    points.add(GeoPoint(latitude: lat.toDouble(), longitude: lon.toDouble()));
+  }
+  return List.unmodifiable(points);
+}
+
+List<Map<String, double>> _pathToJson(List<GeoPoint> points) {
+  return [
+    for (final point in points)
+      {'lat': point.latitude, 'lon': point.longitude},
+  ];
 }

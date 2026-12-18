@@ -86,7 +86,7 @@ as GeoPoint,
 @override
 @pragma('vm:prefer-inline')
 $GeoPointCopyWith<$Res> get point {
-
+  
   return $GeoPointCopyWith<$Res>(_self.point, (value) {
     return _then(_self.copyWith(point: value));
   });
@@ -305,7 +305,7 @@ as GeoPoint,
 @override
 @pragma('vm:prefer-inline')
 $GeoPointCopyWith<$Res> get point {
-
+  
   return $GeoPointCopyWith<$Res>(_self.point, (value) {
     return _then(_self.copyWith(point: value));
   });

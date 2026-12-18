@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:anywhere_with_you/features/admin/data/models/route_contribution.dart';
+import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 
 void main() {
   test('deserializes contribution payloads and normalizes display fields', () {
@@ -12,6 +13,10 @@ void main() {
       'type': 'ROUTE',
       'status': 'UNDER_REVIEW',
       'createdAt': '2026-12-15T10:00:00Z',
+      'path': [
+        {'lat': 31.2, 'lon': 29.9},
+        {'lat': 31.25, 'lng': 29.95},
+      ],
     });
 
     expect(contribution.id, '42');
@@ -20,6 +25,10 @@ void main() {
     expect(contribution.titleAr, 'وسط البلد');
     expect(contribution.status, RouteContributionStatus.underReview);
     expect(contribution.localizedTitle('ar'), 'وسط البلد');
+    expect(contribution.path, const [
+      GeoPoint(latitude: 31.2, longitude: 29.9),
+      GeoPoint(latitude: 31.25, longitude: 29.95),
+    ]);
   });
 
   test(
@@ -33,11 +42,23 @@ void main() {
       expect(contribution.username, '—');
       expect(contribution.type, 'ROUTE');
       expect(contribution.status, RouteContributionStatus.underReview);
+      expect(contribution.path, isEmpty);
 
       expect(
         () => RouteContribution.fromJson({
           'id': null,
           'createdAt': '2026-12-15T10:00:00Z',
+        }),
+        throwsA(isA<CheckedFromJsonException>()),
+      );
+
+      expect(
+        () => RouteContribution.fromJson({
+          'id': '7',
+          'createdAt': '2026-12-15T10:00:00Z',
+          'path': [
+            {'lat': 'invalid', 'lon': 29.9},
+          ],
         }),
         throwsA(isA<CheckedFromJsonException>()),
       );

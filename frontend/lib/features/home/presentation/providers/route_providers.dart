@@ -27,6 +27,10 @@ Future<List<RouteGeometry>> routeTile(Ref ref, TileCoordinate tile) =>
     ref.watch(getRoutesInTileProvider)(tile);
 
 @riverpod
+Future<List<RouteGeometry>> allRoutes(Ref ref) =>
+    ref.watch(routeRepositoryProvider).getAllRoutes();
+
+@riverpod
 List<RouteGeometry> visibleRoutes(Ref ref) {
   final tiles = ref.watch(visibleTilesProvider).tiles;
   final routesById = <int, RouteGeometry>{};

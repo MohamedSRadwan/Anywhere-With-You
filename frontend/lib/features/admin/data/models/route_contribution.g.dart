@@ -19,6 +19,7 @@ _RouteContribution _$RouteContributionFromJson(Map<String, dynamic> json) =>
           'titleEn',
           'titleAr',
           'rejectionReason',
+          'path',
         ],
       );
       final val = _RouteContribution(
@@ -48,6 +49,10 @@ _RouteContribution _$RouteContributionFromJson(Map<String, dynamic> json) =>
           'rejectionReason',
           (v) => _trimmedStringFromJson(v),
         ),
+        path: $checkedConvert(
+          'path',
+          (v) => v == null ? const <GeoPoint>[] : _pathFromJson(v),
+        ),
       );
       return val;
     });
@@ -62,40 +67,11 @@ Map<String, dynamic> _$RouteContributionToJson(_RouteContribution instance) =>
       'titleEn': ?instance.titleEn,
       'titleAr': ?instance.titleAr,
       'rejectionReason': ?instance.rejectionReason,
+      'path': _pathToJson(instance.path),
     };
 
 const _$RouteContributionStatusEnumMap = {
   RouteContributionStatus.underReview: 'UNDER_REVIEW',
   RouteContributionStatus.approved: 'APPROVED',
   RouteContributionStatus.rejected: 'REJECTED',
-};
-
-_RouteContributionPageData _$RouteContributionPageDataFromJson(
-  Map<String, dynamic> json,
-) => $checkedCreate('_RouteContributionPageData', json, ($checkedConvert) {
-  $checkKeys(
-    json,
-    allowedKeys: const ['content', 'pageIndex', 'totalPages', 'totalElements'],
-  );
-  final val = _RouteContributionPageData(
-    contributions: $checkedConvert(
-      'content',
-      (v) => (v as List<dynamic>)
-          .map((e) => RouteContribution.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    ),
-    pageIndex: $checkedConvert('pageIndex', (v) => (v as num).toInt()),
-    totalPages: $checkedConvert('totalPages', (v) => (v as num).toInt()),
-    totalElements: $checkedConvert('totalElements', (v) => (v as num).toInt()),
-  );
-  return val;
-}, fieldKeyMap: const {'contributions': 'content'});
-
-Map<String, dynamic> _$RouteContributionPageDataToJson(
-  _RouteContributionPageData instance,
-) => <String, dynamic>{
-  'content': instance.contributions.map((e) => e.toJson()).toList(),
-  'pageIndex': instance.pageIndex,
-  'totalPages': instance.totalPages,
-  'totalElements': instance.totalElements,
 };

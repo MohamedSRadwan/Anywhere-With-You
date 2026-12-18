@@ -1253,4 +1253,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rideGestureLabel => 'Hand signal to stop this vehicle';
+
+  @override
+  String get viewRouteOnMapHint => 'Tap card to view on map';
+
+  @override
+  String get contributedRouteLegend => 'Contributed route';
+
+  @override
+  String get storedRoutesLegend => 'Stored routes';
+
+  @override
+  String get routeGeometryUnavailable =>
+      'Route path is not available for this contribution.';
+
+  @override
+  String get storedRoutesLoadFailed => 'Could not load stored routes.';
 }

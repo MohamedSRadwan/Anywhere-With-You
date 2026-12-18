@@ -1,7 +1,9 @@
 package com.sweetpotato.anywherewithyou.contribution.dto;
 
 import java.time.Instant;
+import java.util.List;
 
+import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 
 /**
@@ -21,5 +23,6 @@ public record ContributionDisplayDTO(
 		String type,
 		RevisionStatus status,
 		String rejectionReason,
-		Instant createdAt) {
+		Instant createdAt,
+		List<GeoPoint> path) {
 }

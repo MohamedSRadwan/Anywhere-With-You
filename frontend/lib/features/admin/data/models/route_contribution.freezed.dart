@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RouteContribution {
 
-@JsonKey(fromJson: _idFromJson) String get id;@JsonKey(fromJson: _usernameFromJson, defaultValue: '—') String get username; String get type;@JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) RouteContributionStatus get status;@JsonKey(name: 'createdAt') DateTime get createdAt;@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? get titleEn;@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? get titleAr;@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) String? get rejectionReason;
+@JsonKey(fromJson: _idFromJson) String get id;@JsonKey(fromJson: _usernameFromJson, defaultValue: '—') String get username; String get type;@JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) RouteContributionStatus get status;@JsonKey(name: 'createdAt') DateTime get createdAt;@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? get titleEn;@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? get titleAr;@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) String? get rejectionReason;@JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson) List<GeoPoint> get path;
 /// Create a copy of RouteContribution
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $RouteContributionCopyWith<RouteContribution> get copyWith => _$RouteContributio
 @override
 bool operator ==(Object other) {
   final _this = this as RouteContribution;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteContribution&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.titleEn, _this.titleEn) || other.titleEn == _this.titleEn)&&(identical(other.titleAr, _this.titleAr) || other.titleAr == _this.titleAr)&&(identical(other.rejectionReason, _this.rejectionReason) || other.rejectionReason == _this.rejectionReason));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteContribution&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.titleEn, _this.titleEn) || other.titleEn == _this.titleEn)&&(identical(other.titleAr, _this.titleAr) || other.titleAr == _this.titleAr)&&(identical(other.rejectionReason, _this.rejectionReason) || other.rejectionReason == _this.rejectionReason)&&const DeepCollectionEquality().equals(other.path, _this.path));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RouteContribution;
-  return Object.hash(runtimeType,_this.id,_this.username,_this.type,_this.status,_this.createdAt,_this.titleEn,_this.titleAr,_this.rejectionReason);
+  return Object.hash(runtimeType,_this.id,_this.username,_this.type,_this.status,_this.createdAt,_this.titleEn,_this.titleAr,_this.rejectionReason,const DeepCollectionEquality().hash(_this.path));
 }
 
 @override
 String toString() {
   final _this = this as RouteContribution;
-  return 'RouteContribution(id: ${_this.id}, username: ${_this.username}, type: ${_this.type}, status: ${_this.status}, createdAt: ${_this.createdAt}, titleEn: ${_this.titleEn}, titleAr: ${_this.titleAr}, rejectionReason: ${_this.rejectionReason})';
+  return 'RouteContribution(id: ${_this.id}, username: ${_this.username}, type: ${_this.type}, status: ${_this.status}, createdAt: ${_this.createdAt}, titleEn: ${_this.titleEn}, titleAr: ${_this.titleAr}, rejectionReason: ${_this.rejectionReason}, path: ${_this.path})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $RouteContributionCopyWith<$Res>  {
   factory $RouteContributionCopyWith(RouteContribution value, $Res Function(RouteContribution) _then) = _$RouteContributionCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(fromJson: _idFromJson) String id,@JsonKey(fromJson: _usernameFromJson, defaultValue: '—') String username, String type,@JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) RouteContributionStatus status,@JsonKey(name: 'createdAt') DateTime createdAt,@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? titleEn,@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) String? rejectionReason
+@JsonKey(fromJson: _idFromJson) String id,@JsonKey(fromJson: _usernameFromJson, defaultValue: '—') String username, String type,@JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) RouteContributionStatus status,@JsonKey(name: 'createdAt') DateTime createdAt,@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? titleEn,@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) String? rejectionReason,@JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson) List<GeoPoint> path
 });
 
 
@@ -71,7 +71,7 @@ class _$RouteContributionCopyWithImpl<$Res>
 
 /// Create a copy of RouteContribution
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? username = null,Object? type = null,Object? status = null,Object? createdAt = null,Object? titleEn = freezed,Object? titleAr = freezed,Object? rejectionReason = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? username = null,Object? type = null,Object? status = null,Object? createdAt = null,Object? titleEn = freezed,Object? titleAr = freezed,Object? rejectionReason = freezed,Object? path = null,}) {
   return _then(RouteContribution(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
@@ -81,7 +81,8 @@ as RouteContributionStatus,createdAt: null == createdAt ? _self.createdAt : crea
 as DateTime,titleEn: freezed == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
 as String?,titleAr: freezed == titleAr ? _self.titleAr : titleAr // ignore: cast_nullable_to_non_nullable
 as String?,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+as List<GeoPoint>,
   ));
 }
 
@@ -166,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')  String username,  String type, @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview)  RouteContributionStatus status, @JsonKey(name: 'createdAt')  DateTime createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson)  String? titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson)  String? titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)  String? rejectionReason)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')  String username,  String type, @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview)  RouteContributionStatus status, @JsonKey(name: 'createdAt')  DateTime createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson)  String? titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson)  String? titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)  String? rejectionReason, @JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson)  List<GeoPoint> path)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RouteContribution() when $default != null:
-return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,_that.titleEn,_that.titleAr,_that.rejectionReason);case _:
+return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,_that.titleEn,_that.titleAr,_that.rejectionReason,_that.path);case _:
   return orElse();
 
 }
@@ -187,10 +188,10 @@ return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')  String username,  String type, @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview)  RouteContributionStatus status, @JsonKey(name: 'createdAt')  DateTime createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson)  String? titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson)  String? titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)  String? rejectionReason)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(fromJson: _idFromJson)  String id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')  String username,  String type, @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview)  RouteContributionStatus status, @JsonKey(name: 'createdAt')  DateTime createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson)  String? titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson)  String? titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)  String? rejectionReason, @JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson)  List<GeoPoint> path)  $default,) {final _that = this;
 switch (_that) {
 case _RouteContribution():
-return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,_that.titleEn,_that.titleAr,_that.rejectionReason);case _:
+return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,_that.titleEn,_that.titleAr,_that.rejectionReason,_that.path);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +208,10 @@ return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _idFromJson)  String id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')  String username,  String type, @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview)  RouteContributionStatus status, @JsonKey(name: 'createdAt')  DateTime createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson)  String? titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson)  String? titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)  String? rejectionReason)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(fromJson: _idFromJson)  String id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—')  String username,  String type, @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview)  RouteContributionStatus status, @JsonKey(name: 'createdAt')  DateTime createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson)  String? titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson)  String? titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)  String? rejectionReason, @JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson)  List<GeoPoint> path)?  $default,) {final _that = this;
 switch (_that) {
 case _RouteContribution() when $default != null:
-return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,_that.titleEn,_that.titleAr,_that.rejectionReason);case _:
+return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,_that.titleEn,_that.titleAr,_that.rejectionReason,_that.path);case _:
   return null;
 
 }
@@ -222,7 +223,7 @@ return $default(_that.id,_that.username,_that.type,_that.status,_that.createdAt,
 @JsonSerializable()
 
 class _RouteContribution extends RouteContribution {
-  const _RouteContribution({@JsonKey(fromJson: _idFromJson) required this.id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—') required this.username, this.type = 'ROUTE', @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) required this.status, @JsonKey(name: 'createdAt') required this.createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) this.titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) this.titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) this.rejectionReason}): super._();
+  const _RouteContribution({@JsonKey(fromJson: _idFromJson) required this.id, @JsonKey(fromJson: _usernameFromJson, defaultValue: '—') required this.username, this.type = 'ROUTE', @JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) required this.status, @JsonKey(name: 'createdAt') required this.createdAt, @JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) this.titleEn, @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) this.titleAr, @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) this.rejectionReason, @JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson)  List<GeoPoint> path = const <GeoPoint>[]}): _path = path,super._();
   factory _RouteContribution.fromJson(Map<String, dynamic> json) => _$RouteContributionFromJson(json);
 
 @override@JsonKey(fromJson: _idFromJson) final  String id;
@@ -233,6 +234,13 @@ class _RouteContribution extends RouteContribution {
 @override@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) final  String? titleEn;
 @override@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) final  String? titleAr;
 @override@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) final  String? rejectionReason;
+ final  List<GeoPoint> _path;
+@override@JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson) List<GeoPoint> get path {
+  if (_path is EqualUnmodifiableListView) return _path;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_path);
+}
+
 
 /// Create a copy of RouteContribution
 /// with the given fields replaced by the non-null parameter values.
@@ -247,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteContribution&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleAr, titleAr) || other.titleAr == titleAr)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteContribution&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.type, type) || other.type == type)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.titleEn, titleEn) || other.titleEn == titleEn)&&(identical(other.titleAr, titleAr) || other.titleAr == titleAr)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&const DeepCollectionEquality().equals(other.path, _path));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,username,type,status,createdAt,titleEn,titleAr,rejectionReason);
+    return Object.hash(runtimeType,id,username,type,status,createdAt,titleEn,titleAr,rejectionReason,const DeepCollectionEquality().hash(_path));
 }
 
 @override
 String toString() {
-    return 'RouteContribution(id: $id, username: $username, type: $type, status: $status, createdAt: $createdAt, titleEn: $titleEn, titleAr: $titleAr, rejectionReason: $rejectionReason)';
+    return 'RouteContribution(id: $id, username: $username, type: $type, status: $status, createdAt: $createdAt, titleEn: $titleEn, titleAr: $titleAr, rejectionReason: $rejectionReason, path: $path)';
 }
 
 
@@ -269,7 +277,7 @@ abstract mixin class _$RouteContributionCopyWith<$Res> implements $RouteContribu
   factory _$RouteContributionCopyWith(_RouteContribution value, $Res Function(_RouteContribution) _then) = __$RouteContributionCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(fromJson: _idFromJson) String id,@JsonKey(fromJson: _usernameFromJson, defaultValue: '—') String username, String type,@JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) RouteContributionStatus status,@JsonKey(name: 'createdAt') DateTime createdAt,@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? titleEn,@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) String? rejectionReason
+@JsonKey(fromJson: _idFromJson) String id,@JsonKey(fromJson: _usernameFromJson, defaultValue: '—') String username, String type,@JsonKey(unknownEnumValue: RouteContributionStatus.underReview, defaultValue: RouteContributionStatus.underReview) RouteContributionStatus status,@JsonKey(name: 'createdAt') DateTime createdAt,@JsonKey(name: 'titleEn', fromJson: _trimmedStringFromJson) String? titleEn,@JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,@JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson) String? rejectionReason,@JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson) List<GeoPoint> path
 });
 
 
@@ -286,7 +294,7 @@ class __$RouteContributionCopyWithImpl<$Res>
 
 /// Create a copy of RouteContribution
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? username = null,Object? type = null,Object? status = null,Object? createdAt = null,Object? titleEn = freezed,Object? titleAr = freezed,Object? rejectionReason = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? username = null,Object? type = null,Object? status = null,Object? createdAt = null,Object? titleEn = freezed,Object? titleAr = freezed,Object? rejectionReason = freezed,Object? path = null,}) {
   return _then(_RouteContribution(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
@@ -296,7 +304,8 @@ as RouteContributionStatus,createdAt: null == createdAt ? _self.createdAt : crea
 as DateTime,titleEn: freezed == titleEn ? _self.titleEn : titleEn // ignore: cast_nullable_to_non_nullable
 as String?,titleAr: freezed == titleAr ? _self.titleAr : titleAr // ignore: cast_nullable_to_non_nullable
 as String?,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,path: null == path ? _self._path : path // ignore: cast_nullable_to_non_nullable
+as List<GeoPoint>,
   ));
 }
 
@@ -313,8 +322,6 @@ mixin _$RouteContributionPageData {
 @pragma('vm:prefer-inline')
 $RouteContributionPageDataCopyWith<RouteContributionPageData> get copyWith => _$RouteContributionPageDataCopyWithImpl<RouteContributionPageData>(this as RouteContributionPageData, _$identity);
 
-  /// Serializes this RouteContributionPageData to a JSON map.
-  Map<String, dynamic> toJson();
 
 
 @override
@@ -323,7 +330,7 @@ bool operator ==(Object other) {
   return identical(this, other) || (other.runtimeType == runtimeType&&other is RouteContributionPageData&&const DeepCollectionEquality().equals(other.contributions, _this.contributions)&&(identical(other.pageIndex, _this.pageIndex) || other.pageIndex == _this.pageIndex)&&(identical(other.totalPages, _this.totalPages) || other.totalPages == _this.totalPages)&&(identical(other.totalElements, _this.totalElements) || other.totalElements == _this.totalElements));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as RouteContributionPageData;
@@ -505,11 +512,11 @@ return $default(_that.contributions,_that.pageIndex,_that.totalPages,_that.total
 }
 
 /// @nodoc
-@JsonSerializable()
+
 
 class _RouteContributionPageData implements RouteContributionPageData {
   const _RouteContributionPageData({@JsonKey(name: 'content') required  List<RouteContribution> contributions, @JsonKey(name: 'pageIndex') required this.pageIndex, @JsonKey(name: 'totalPages') required this.totalPages, @JsonKey(name: 'totalElements') required this.totalElements}): _contributions = contributions;
-  factory _RouteContributionPageData.fromJson(Map<String, dynamic> json) => _$RouteContributionPageDataFromJson(json);
+  
 
  final  List<RouteContribution> _contributions;
 @override@JsonKey(name: 'content') List<RouteContribution> get contributions {
@@ -528,17 +535,14 @@ class _RouteContributionPageData implements RouteContributionPageData {
 @pragma('vm:prefer-inline')
 _$RouteContributionPageDataCopyWith<_RouteContributionPageData> get copyWith => __$RouteContributionPageDataCopyWithImpl<_RouteContributionPageData>(this, _$identity);
 
-@override
-Map<String, dynamic> toJson() {
-  return _$RouteContributionPageDataToJson(this, );
-}
+
 
 @override
 bool operator ==(Object other) {
     return identical(this, other) || (other.runtimeType == runtimeType&&other is _RouteContributionPageData&&const DeepCollectionEquality().equals(other.contributions, _contributions)&&(identical(other.pageIndex, pageIndex) || other.pageIndex == pageIndex)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&(identical(other.totalElements, totalElements) || other.totalElements == totalElements));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
     return Object.hash(runtimeType,const DeepCollectionEquality().hash(_contributions),pageIndex,totalPages,totalElements);
