@@ -6,7 +6,21 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -17,15 +31,13 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.Point;
+import com.sweetpotato.anywherewithyou.gesture.model.Gesture;
 
 @Entity
-@Table(
-		name = "route_revisions",
+@Table(name = "route_revisions",
 		uniqueConstraints = @UniqueConstraint(
 				name = "uq_route_revisions_route_revision",
-				columnNames = {"route_id", "revision"}
-		)
-)
+				columnNames = {"route_id", "revision"}))
 @Getter
 @Setter
 @Builder
@@ -62,12 +74,13 @@ public class RouteRevision {
 	@Column(name = "description_ar", columnDefinition = "text")
 	private String descriptionAr;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "vehicle_type_id", nullable = false)
+	@Enumerated(EnumType.STRING)
+	@Column(name = "vehicle_type", nullable = false, length = 20)
 	private VehicleType vehicleType;
 
-	@Column(name = "gesture_asset_id")
-	private Long gestureAssetId;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "gesture_id")
+	private Gesture gesture;
 
 	@Column(nullable = false, precision = 8, scale = 2)
 	private BigDecimal fare;
@@ -79,11 +92,13 @@ public class RouteRevision {
 	private LineString path;
 
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
-	@Column(name = "start_point", columnDefinition = "geometry(Point, 4326)", insertable = false, updatable = false)
+	@Column(name = "start_point", columnDefinition = "geometry(Point, 4326)",
+			insertable = false, updatable = false)
 	private Point startPoint;
 
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
-	@Column(name = "end_point", columnDefinition = "geometry(Point, 4326)", insertable = false, updatable = false)
+	@Column(name = "end_point", columnDefinition = "geometry(Point, 4326)",
+			insertable = false, updatable = false)
 	private Point endPoint;
 
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
@@ -116,10 +131,12 @@ public class RouteRevision {
 	private Instant reviewedAt;
 
 	@Generated(event = EventType.INSERT)
-	@Column(name = "created_at", nullable = false, insertable = false, updatable = false)
+	@Column(name = "created_at", nullable = false, insertable = false,
+			updatable = false)
 	private Instant createdAt;
 
 	@Generated(event = {EventType.INSERT, EventType.UPDATE})
-	@Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
+	@Column(name = "updated_at", nullable = false, insertable = false,
+			updatable = false)
 	private Instant updatedAt;
 }

@@ -4,14 +4,13 @@ import com.sweetpotato.anywherewithyou.routing.exception.InvalidJourneyRequestEx
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -35,19 +34,17 @@ class JourneyServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new JourneyService(planner);
+        service = new JourneyService(planner, JourneyEnricher.NONE);
     }
 
     @Nested
     class CoordinateValidation {
 
         @ParameterizedTest
-        @CsvSource({
-                "-90.0, -180.0,  90.0,  180.0",
-                " 90.0,  180.0, -90.0, -180.0",
-                "  0.0,    0.0,  31.2,   29.9"
-        })
-        void findJourneys_acceptsExactCoordinateBoundaries(double oLat, double oLon, double dLat, double dLon) {
+        @CsvSource({"-90.0, -180.0,  90.0,  180.0",
+                " 90.0,  180.0, -90.0, -180.0", "  0.0,    0.0,  31.2,   29.9"})
+        void findJourneys_acceptsExactCoordinateBoundaries(double oLat,
+                double oLon, double dLat, double dLon) {
             GeoPoint origin = new GeoPoint(oLat, oLon);
             GeoPoint destination = new GeoPoint(dLat, dLon);
             when(planner.plan(origin, destination)).thenReturn(List.of());
@@ -59,19 +56,15 @@ class JourneyServiceTest {
         }
 
         @ParameterizedTest
-        @CsvSource({
-                "-90.0001,  29.9, latitude",
-                " 90.0001,  29.9, latitude",
-                " NaN,      29.9, latitude",
-                " Infinity, 29.9, latitude",
-                "-Infinity, 29.9, latitude",
-                " 31.2,    -180.0001, longitude",
+        @CsvSource({"-90.0001,  29.9, latitude", " 90.0001,  29.9, latitude",
+                " NaN,      29.9, latitude", " Infinity, 29.9, latitude",
+                "-Infinity, 29.9, latitude", " 31.2,    -180.0001, longitude",
                 " 31.2,     180.0001, longitude",
                 " 31.2,     NaN,      longitude",
                 " 31.2,     Infinity, longitude",
-                " 31.2,    -Infinity, longitude"
-        })
-        void findJourneys_rejectsInvalidOriginWithoutCallingPlanner(double lat, double lon, String expectedField) {
+                " 31.2,    -Infinity, longitude"})
+        void findJourneys_rejectsInvalidOriginWithoutCallingPlanner(double lat,
+                double lon, String expectedField) {
             GeoPoint badOrigin = new GeoPoint(lat, lon);
             GeoPoint validDest = new GeoPoint(31.25, 29.95);
 
@@ -84,15 +77,12 @@ class JourneyServiceTest {
         }
 
         @ParameterizedTest
-        @CsvSource({
-                "-90.0001,  29.9, latitude",
-                " 90.0001,  29.9, latitude",
-                " NaN,      29.9, latitude",
-                " 31.2,    -180.0001, longitude",
+        @CsvSource({"-90.0001,  29.9, latitude", " 90.0001,  29.9, latitude",
+                " NaN,      29.9, latitude", " 31.2,    -180.0001, longitude",
                 " 31.2,     180.0001, longitude",
-                " 31.2,     NaN,      longitude"
-        })
-        void findJourneys_rejectsInvalidDestinationWithoutCallingPlanner(double lat, double lon, String expectedField) {
+                " 31.2,     NaN,      longitude"})
+        void findJourneys_rejectsInvalidDestinationWithoutCallingPlanner(
+                double lat, double lon, String expectedField) {
             GeoPoint validOrigin = new GeoPoint(31.20, 29.91);
             GeoPoint badDest = new GeoPoint(lat, lon);
 
@@ -128,14 +118,13 @@ class JourneyServiceTest {
 
             List<Journey> result = service.findJourneys(origin, destination);
 
-            assertThat(result)
-                    .hasSize(10)
+            assertThat(result).hasSize(10)
                     .containsExactlyElementsOf(fifteenJourneys.subList(0, 10));
         }
 
         private List<Journey> createJourneys(int count) {
-            return IntStream.range(0, count)
-                    .mapToObj(i -> new Journey(List.of(), 10.0 + i, BigDecimal.ONE))
+            return IntStream.range(0, count).mapToObj(
+                    i -> new Journey(List.of(), 10.0 + i, BigDecimal.ONE))
                     .toList();
         }
     }
@@ -147,11 +136,7 @@ class JourneyServiceTest {
         private final GeoPoint mid = new GeoPoint(31.22, 29.93);
         private final GeoPoint destination = new GeoPoint(31.25, 29.95);
 
-        private final VehicleInfo bus = new VehicleInfo("BUS", "Bus", "أتوبيس", "#4285F4");
-        private final VehicleInfo microbus = new VehicleInfo("MICROBUS", "Microbus", "مشروع", "#F4B400");
-        private final VehicleInfo minivan = new VehicleInfo("MINIVAN", "Minivan", "تونايه", "#0F9D58");
-
-        private Leg.Ride ride(VehicleInfo vehicle, BigDecimal fare) {
+        private Leg.Ride ride(VehicleType vehicle, BigDecimal fare) {
             return new Leg.Ride(1L, "Route", "مسار", vehicle, origin, destination, 2.0, 10.0, fare, List.of(origin, destination));
         }
 
@@ -161,9 +146,9 @@ class JourneyServiceTest {
 
         @Test
         void findJourneys_filtersBySingleVehicleType() {
-            Journey busOnly = new Journey(List.of(walk(), ride(bus, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
-            Journey microbusOnly = new Journey(List.of(ride(microbus, new BigDecimal("6"))), 12.0, new BigDecimal("6"));
-            Journey mixed = new Journey(List.of(ride(bus, new BigDecimal("5")), ride(microbus, new BigDecimal("6"))), 25.0, new BigDecimal("11"));
+            Journey busOnly = new Journey(List.of(walk(), ride(VehicleType.BUS, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
+            Journey microbusOnly = new Journey(List.of(ride(VehicleType.MICROBUS, new BigDecimal("6"))), 12.0, new BigDecimal("6"));
+            Journey mixed = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5")), ride(VehicleType.MICROBUS, new BigDecimal("6"))), 25.0, new BigDecimal("11"));
             when(planner.plan(origin, destination)).thenReturn(List.of(busOnly, microbusOnly, mixed));
 
             List<Journey> result = service.findJourneys(origin, destination, List.of("bus"), null);
@@ -173,9 +158,9 @@ class JourneyServiceTest {
 
         @Test
         void findJourneys_filtersByMultipleVehicleTypes() {
-            Journey busOnly = new Journey(List.of(ride(bus, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
-            Journey mixedAllowed = new Journey(List.of(ride(bus, new BigDecimal("5")), ride(microbus, new BigDecimal("6"))), 25.0, new BigDecimal("11"));
-            Journey mixedDisallowed = new Journey(List.of(ride(bus, new BigDecimal("5")), ride(minivan, new BigDecimal("7"))), 20.0, new BigDecimal("12"));
+            Journey busOnly = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
+            Journey mixedAllowed = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5")), ride(VehicleType.MICROBUS, new BigDecimal("6"))), 25.0, new BigDecimal("11"));
+            Journey mixedDisallowed = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5")), ride(VehicleType.MINIVAN, new BigDecimal("7"))), 20.0, new BigDecimal("12"));
             when(planner.plan(origin, destination)).thenReturn(List.of(busOnly, mixedAllowed, mixedDisallowed));
 
             List<Journey> result = service.findJourneys(origin, destination, List.of("BUS", "MICROBUS"), null);
@@ -185,10 +170,10 @@ class JourneyServiceTest {
 
         @Test
         void findJourneys_filtersByMaxFareAndExcludesUnknownFare() {
-            Journey cheap = new Journey(List.of(ride(bus, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
-            Journey exact = new Journey(List.of(ride(microbus, new BigDecimal("10.00"))), 12.0, new BigDecimal("10.00"));
-            Journey expensive = new Journey(List.of(ride(minivan, new BigDecimal("15"))), 10.0, new BigDecimal("15"));
-            Journey unknownFare = new Journey(List.of(ride(bus, null)), 14.0, null);
+            Journey cheap = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
+            Journey exact = new Journey(List.of(ride(VehicleType.MICROBUS, new BigDecimal("10.00"))), 12.0, new BigDecimal("10.00"));
+            Journey expensive = new Journey(List.of(ride(VehicleType.MINIVAN, new BigDecimal("15"))), 10.0, new BigDecimal("15"));
+            Journey unknownFare = new Journey(List.of(ride(VehicleType.BUS, null)), 14.0, null);
             when(planner.plan(origin, destination)).thenReturn(List.of(cheap, exact, expensive, unknownFare));
 
             List<Journey> result = service.findJourneys(origin, destination, null, new BigDecimal("10"));
@@ -198,9 +183,9 @@ class JourneyServiceTest {
 
         @Test
         void findJourneys_appliesVehicleTypeAndMaxFareTogether() {
-            Journey busCheap = new Journey(List.of(ride(bus, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
-            Journey busExpensive = new Journey(List.of(ride(bus, new BigDecimal("12"))), 12.0, new BigDecimal("12"));
-            Journey microbusCheap = new Journey(List.of(ride(microbus, new BigDecimal("6"))), 10.0, new BigDecimal("6"));
+            Journey busCheap = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
+            Journey busExpensive = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("12"))), 12.0, new BigDecimal("12"));
+            Journey microbusCheap = new Journey(List.of(ride(VehicleType.MICROBUS, new BigDecimal("6"))), 10.0, new BigDecimal("6"));
             when(planner.plan(origin, destination)).thenReturn(List.of(busCheap, busExpensive, microbusCheap));
 
             List<Journey> result = service.findJourneys(origin, destination, List.of("BUS"), new BigDecimal("10"));
@@ -210,8 +195,8 @@ class JourneyServiceTest {
 
         @Test
         void findJourneys_restoresAllWhenFiltersEmptyOrNull() {
-            Journey j1 = new Journey(List.of(ride(bus, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
-            Journey j2 = new Journey(List.of(ride(microbus, new BigDecimal("12"))), 12.0, new BigDecimal("12"));
+            Journey j1 = new Journey(List.of(ride(VehicleType.BUS, new BigDecimal("5"))), 15.0, new BigDecimal("5"));
+            Journey j2 = new Journey(List.of(ride(VehicleType.MICROBUS, new BigDecimal("12"))), 12.0, new BigDecimal("12"));
             when(planner.plan(origin, destination)).thenReturn(List.of(j1, j2));
 
             List<Journey> result = service.findJourneys(origin, destination, List.of(), null);

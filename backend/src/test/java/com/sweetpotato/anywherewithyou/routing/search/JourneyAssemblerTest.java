@@ -16,7 +16,7 @@ import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 class JourneyAssemblerTest {
 
@@ -68,7 +68,7 @@ class JourneyAssemblerTest {
         GeoPoint stopB = new GeoPoint(31.2100, 29.9000);
         GeoPoint origin = new GeoPoint(31.1995, 29.9000);      // about 55 m south of stopA
         GeoPoint destination = new GeoPoint(31.2105, 29.9000); // about 55 m north of stopB
-        VehicleInfo bus = new VehicleInfo("BUS", "Bus", "أتوبيس", "#4285F4");
+        VehicleType bus = VehicleType.BUS;
         List<Node> nodes = List.of(
                 new Node.Street(0, 1L, stopA),
                 new Node.Street(1, 2L, stopB),

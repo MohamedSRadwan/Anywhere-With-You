@@ -477,6 +477,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get routeSubmitting => 'جارٍ إرسال الخط…';
 
   @override
+  String get routeGestureTooLarge =>
+      'الصورة كبيرة جدًا. اختر صورة لا يتجاوز حجمها 5 ميجابايت.';
+
+  @override
+  String get routeGestureUnsupported =>
+      'تنسيق الصورة غير مدعوم. اختر صورة أخرى.';
+
+  @override
   String get routeSubmittedTitle => 'تم إرسال الخط';
 
   @override
@@ -594,6 +602,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vehicleBus => 'اتوبيس';
+
+  @override
+  String get vehicleTrain => 'قطار / مترو';
 
   @override
   String get stepDrawRouteOnMap => '2. ارسم المسار على الخريطة';

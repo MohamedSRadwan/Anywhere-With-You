@@ -19,6 +19,7 @@ _RouteContribution _$RouteContributionFromJson(Map<String, dynamic> json) =>
           'titleEn',
           'titleAr',
           'rejectionReason',
+          'gesture',
           'path',
         ],
       );
@@ -49,6 +50,10 @@ _RouteContribution _$RouteContributionFromJson(Map<String, dynamic> json) =>
           'rejectionReason',
           (v) => _trimmedStringFromJson(v),
         ),
+        gesture: $checkedConvert(
+          'gesture',
+          (v) => v == null ? null : Gesture.fromJson(v as Map<String, dynamic>),
+        ),
         path: $checkedConvert(
           'path',
           (v) => v == null ? const <GeoPoint>[] : _pathFromJson(v),
@@ -67,6 +72,7 @@ Map<String, dynamic> _$RouteContributionToJson(_RouteContribution instance) =>
       'titleEn': ?instance.titleEn,
       'titleAr': ?instance.titleAr,
       'rejectionReason': ?instance.rejectionReason,
+      'gesture': ?instance.gesture?.toJson(),
       'path': _pathToJson(instance.path),
     };
 

@@ -2,11 +2,12 @@ import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/features/journey/data/models/journey_json.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
 abstract interface class JourneyRemoteDataSource {
   Future<List<Journey>> fetchJourneys(JourneyQuery query);
 
-  Future<List<Vehicle>> fetchVehicleTypes();
+  Future<List<VehicleType>> fetchVehicleTypes();
 }
 
 final class JourneyRemoteDataSourceImpl implements JourneyRemoteDataSource {
@@ -39,8 +40,8 @@ final class JourneyRemoteDataSourceImpl implements JourneyRemoteDataSource {
   }
 
   @override
-  Future<List<Vehicle>> fetchVehicleTypes() async {
+  Future<List<VehicleType>> fetchVehicleTypes() async {
     final response = await _apiClient.get('/vehicle-types');
-    return parseVehicles(response.data);
+    return parseVehicleTypes(response.data);
   }
 }

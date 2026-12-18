@@ -18,13 +18,10 @@ import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraph;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 class DijkstraAndIterativePenaltyRouterTest {
-
     private static final CostProperties COST = new CostProperties(500, 5, 80, 1.3);
-    private static final VehicleInfo MICROBUS = new VehicleInfo("MICROBUS", "Microbus", "مشروع", "#F4B400");
-    private static final VehicleInfo BUS = new VehicleInfo("BUS", "Bus", "أتوبيس", "#4285F4");
 
     private static final GeoPoint RAML = new GeoPoint(31.2015, 29.9010);
     private static final GeoPoint VICTORIA = new GeoPoint(31.2486, 29.9697);
@@ -50,15 +47,15 @@ class DijkstraAndIterativePenaltyRouterTest {
         addStreet(nodes, adj, 102L, ABU_QIR);
 
         // Route 0 (revId=10): RAML -> VICTORIA
-        addLine(nodes, adj, routes, 10L, "Raml - Victoria Fast", MICROBUS,
+        addLine(nodes, adj, routes, 10L, "Raml - Victoria Fast", VehicleType.MICROBUS,
                 new BigDecimal("10.00"), 5.0, 0, 1, 20.0);
 
         // Route 1 (revId=11): RAML -> VICTORIA (alternative)
-        addLine(nodes, adj, routes, 11L, "Raml - Victoria Bus", BUS,
+        addLine(nodes, adj, routes, 11L, "Raml - Victoria Bus", VehicleType.BUS,
                 new BigDecimal("8.00"), 5.0, 0, 1, 24.0);
 
         // Route 2 (revId=20): VICTORIA -> ABU_QIR
-        addLine(nodes, adj, routes, 20L, "Victoria - Abu Qir", MICROBUS,
+        addLine(nodes, adj, routes, 20L, "Victoria - Abu Qir", VehicleType.MICROBUS,
                 route20Fare, 5.0, 1, 2, 25.0);
 
         return new RoutingGraph(nodes, adj, routes);
@@ -71,10 +68,10 @@ class DijkstraAndIterativePenaltyRouterTest {
 
     private void addLine(
             List<Node> nodes, List<List<Edge>> adj, List<RouteMeta> routes,
-            long revId, String title, VehicleInfo vehicle, BigDecimal fare,
+            long revId, String title, VehicleType vehicleType, BigDecimal fare,
             double waitMin, int fromStreet, int toStreet, double rideMin) {
         int routeIdx = routes.size();
-        routes.add(new RouteMeta(revId, title, title, vehicle, fare, waitMin));
+        routes.add(new RouteMeta(revId, title, title, vehicleType, fare, waitMin));
 
         double fareVal = fare != null ? fare.doubleValue() : 0.0;
         double boardScore = waitMin + 0.5 * fareVal + 3.0;
@@ -162,7 +159,7 @@ class DijkstraAndIterativePenaltyRouterTest {
         addStreet(nodes, adj, 101L, to);
         double walkMin = 1400.0 / 80.0;
         adj.get(0).add(new Edge.Walk(1, walkMin * 1.5, walkMin));
-        addLine(nodes, adj, routes, 30L, "Bus", BUS, new BigDecimal(fare), 5.0, 0, 1, rideMin);
+        addLine(nodes, adj, routes, 30L, "Bus", VehicleType.BUS, new BigDecimal(fare), 5.0, 0, 1, rideMin);
         return new RoutingGraph(nodes, adj, routes);
     }
 

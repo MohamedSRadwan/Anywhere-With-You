@@ -5,6 +5,7 @@ import 'package:anywhere_with_you/features/journey/presentation/journey_format.d
 import 'package:anywhere_with_you/features/journey/presentation/states/tracking_state.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_leg_tile.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/live_status_card.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,7 +49,7 @@ class JourneySheet extends StatefulWidget {
   final VoidCallback onFollow;
   final VoidCallback onStop;
   final VoidCallback onDone;
-  final List<Vehicle> availableVehicles;
+  final List<VehicleType> availableVehicles;
   final Set<String> selectedVehicleTypes;
   final double? maxFare;
   final int? totalCount;
@@ -338,7 +339,6 @@ class _JourneySheetState extends State<JourneySheet> {
   Widget _buildFilterPanel(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
@@ -376,14 +376,14 @@ class _JourneySheetState extends State<JourneySheet> {
                 children: [
                   for (final vehicle in widget.availableVehicles)
                     _VehicleFilterChip(
-                      key: Key('vehicle-filter-chip-${vehicle.code}'),
+                      key: Key('vehicle-filter-chip-${vehicle.api}'),
                       vehicle: vehicle,
-                      label: vehicleName(vehicle, locale),
+                      label: vehicle.displayName(l10n),
                       selected: widget.selectedVehicleTypes.contains(
-                        vehicle.code,
+                        vehicle.api,
                       ),
                       onTap: () =>
-                          widget.onToggleVehicleType?.call(vehicle.code),
+                          widget.onToggleVehicleType?.call(vehicle.api),
                     ),
                 ],
               ),
@@ -862,13 +862,12 @@ class _VehicleBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = parseHexColor(leg.vehicle.color, theme.colorScheme.primary);
+    final color = leg.vehicleType.color;
 
     return CircleAvatar(
       radius: 18,
       backgroundColor: color.withValues(alpha: 0.16),
-      child: Icon(vehicleIconFor(leg.vehicle), size: 18, color: color),
+      child: Icon(vehicleIconFor(leg.vehicleType), size: 18, color: color),
     );
   }
 }
@@ -942,7 +941,7 @@ class _VehicleFilterChip extends StatelessWidget {
     required this.onTap,
   });
 
-  final Vehicle vehicle;
+  final VehicleType vehicle;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -950,7 +949,7 @@ class _VehicleFilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final color = parseHexColor(vehicle.color, theme.colorScheme.primary);
+    final color = vehicle.color;
     final borderColor = selected
         ? theme.colorScheme.primary
         : theme.colorScheme.outlineVariant;

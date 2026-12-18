@@ -16,8 +16,8 @@ Future<void> main() async {
   // "DotEnv has not been initialized" error.
   await dotenv.load(fileName: 'env.dev');
 
-  final webClientId = _requireEnv("GOOGLE_CLIENT_ID_WEB");
-  final androidClientId = _requireEnv("GOOGLE_CLIENT_ID_ANDROID");
+  final webClientId = _requireEnv('GOOGLE_CLIENT_ID_WEB');
+  final androidClientId = _requireEnv('GOOGLE_CLIENT_ID_ANDROID');
 
   await GoogleSignIn.instance.initialize(
     clientId: kIsWeb ? webClientId : androidClientId,

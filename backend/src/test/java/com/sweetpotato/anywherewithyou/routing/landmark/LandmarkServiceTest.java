@@ -14,12 +14,13 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.utility.DockerImageName;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Landmark;
+import com.sweetpotato.anywherewithyou.testsupport.PostgresContainerConfiguration;
 
 /**
  * Runs the real SQL on PostGIS, on the schema the migrations create.
@@ -38,8 +39,7 @@ import com.sweetpotato.anywherewithyou.routing.model.Landmark;
 class LandmarkServiceTest {
 
     @Container
-    static final PostgreSQLContainer<?> DB = new PostgreSQLContainer<>(
-            DockerImageName.parse("postgis/postgis:16-3.4").asCompatibleSubstituteFor("postgres"));
+    static final PostgreSQLContainer DB = PostgresContainerConfiguration.newPostgis();
 
     private static final GeoPoint MOSQUE = new GeoPoint(31.2000, 29.9000);
 

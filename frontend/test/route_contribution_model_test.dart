@@ -31,6 +31,26 @@ void main() {
     ]);
   });
 
+  test('parses the optional reviewer gesture payload', () {
+    final contribution = RouteContribution.fromJson({
+      'id': 42,
+      'username': 'Alex',
+      'status': 'UNDER_REVIEW',
+      'createdAt': '2026-12-15T10:00:00Z',
+      'gesture': {
+        'id': 87,
+        'url': 'https://example.test/gesture.png',
+        'contentType': 'image/png',
+        'sizeBytes': 2048,
+      },
+    });
+
+    expect(contribution.gesture?.id, 87);
+    expect(contribution.gesture?.url, 'https://example.test/gesture.png');
+    expect(contribution.gesture?.contentType, 'image/png');
+    expect(contribution.gesture?.sizeBytes, 2048);
+  });
+
   test(
     'defaults missing optional API values while rejecting malformed ids',
     () {

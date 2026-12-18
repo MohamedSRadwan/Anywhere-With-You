@@ -16,14 +16,13 @@ import com.sweetpotato.anywherewithyou.route.dto.RouteSubmissionRequest;
 import com.sweetpotato.anywherewithyou.route.exception.DuplicateRouteException;
 import com.sweetpotato.anywherewithyou.route.exception.InvalidRouteSubmissionException;
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
+import com.sweetpotato.anywherewithyou.gesture.service.GestureService;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRepository;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRevisionRepository;
-import com.sweetpotato.anywherewithyou.routing.repository.VehicleTypeRepository;
-import com.sweetpotato.anywherewithyou.shared.exception.ResourceNotFoundException;
 
 @Service
 public class RouteSubmissionService {
@@ -34,18 +33,18 @@ public class RouteSubmissionService {
 
 	private final RouteRepository routeRepository;
 	private final RouteRevisionRepository revisionRepository;
-	private final VehicleTypeRepository vehicleTypeRepository;
 	private final ContributionMapper contributionMapper;
+	private final GestureService gestureService;
 
 	public RouteSubmissionService(
 			RouteRepository routeRepository,
 			RouteRevisionRepository revisionRepository,
-			VehicleTypeRepository vehicleTypeRepository,
-			ContributionMapper contributionMapper) {
+			ContributionMapper contributionMapper,
+			GestureService gestureService) {
 		this.routeRepository = routeRepository;
 		this.revisionRepository = revisionRepository;
-		this.vehicleTypeRepository = vehicleTypeRepository;
 		this.contributionMapper = contributionMapper;
+		this.gestureService = gestureService;
 	}
 
 	@Transactional
@@ -57,12 +56,13 @@ public class RouteSubmissionService {
 					"An English or Arabic route title is required.");
 		}
 
-		VehicleType vehicleType = vehicleTypeRepository.findByCode(request.vehicleCode())
-				.orElseThrow(() -> new ResourceNotFoundException("Vehicle type not found."));
+		VehicleType vehicleType = request.vehicleType();
 
 		if (routeAlreadyExists(vehicleType, titleEn, titleAr)) {
 			throw new DuplicateRouteException("A route with this title already exists.");
 		}
+		var gesture = request.gestureId() == null ? null
+				: gestureService.requireOwnedGesture(request.gestureId(), contributorId);
 
 		Route route = routeRepository.saveAndFlush(
 				Route.builder().contributorId(contributorId).build());
@@ -78,6 +78,7 @@ public class RouteSubmissionService {
 				.descriptionEn(request.descriptionEn())
 				.descriptionAr(request.descriptionAr())
 				.vehicleType(vehicleType)
+				.gesture(gesture)
 				.fare(request.fare())
 				.durationMin(request.durationMin())
 				.path(path)

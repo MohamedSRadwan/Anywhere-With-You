@@ -11,6 +11,7 @@ import 'package:anywhere_with_you/features/journey/presentation/states/tracking_
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_completed_sheet.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_map.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_sheet.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -237,7 +238,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
     final activeQuery = _activeQuery;
     final result = ref.watch(journeysProvider(activeQuery));
     final vehicleTypesAsync = ref.watch(vehicleTypesProvider);
-    final availableVehicles = vehicleTypesAsync.value ?? const <Vehicle>[];
+    final availableVehicles = vehicleTypesAsync.value ?? const <VehicleType>[];
 
     if (result.hasValue) {
       _hasLoadedOnce = true;

@@ -11,14 +11,16 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 public record RouteSubmissionRequest(
 		@Size(max = 200) String titleEn,
 		@Size(max = 200) String titleAr,
 		@Size(max = 10000) String descriptionEn,
 		@Size(max = 10000) String descriptionAr,
-		@NotBlank @Size(max = 30) String vehicleCode,
+		@NotNull VehicleType vehicleType,
 		@NotNull @DecimalMin("0.00") @Digits(integer = 6, fraction = 2) BigDecimal fare,
 		@NotNull @Positive Integer durationMin,
+		Long gestureId,
 		@NotEmpty @Size(min = 2, max = 10000) List<@Valid LatLngDto> path) {
 }

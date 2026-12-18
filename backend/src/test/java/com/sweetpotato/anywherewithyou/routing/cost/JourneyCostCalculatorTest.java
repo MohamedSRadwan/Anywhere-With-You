@@ -3,7 +3,7 @@ package com.sweetpotato.anywherewithyou.routing.cost;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.repository.DirectJourneyCandidate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -96,9 +96,7 @@ class JourneyCostCalculatorTest {
                 assertThat(ride.revisionId()).isEqualTo(42L);
                 assertThat(ride.titleEn()).isEqualTo("Corniche Microbus");
                 assertThat(ride.titleAr()).isEqualTo("ميكروباص الكورنيش");
-                assertThat(ride.vehicle()).isEqualTo(
-                        new VehicleInfo("MICROBUS", "Microbus", "ميكروباص", "#FF5733")
-                );
+                assertThat(ride.vehicleType()).isEqualTo(VehicleType.MICROBUS);
                 assertThat(ride.board()).isEqualTo(expectedBoard);
                 assertThat(ride.alight()).isEqualTo(expectedAlight);
                 assertThat(ride.waitMinutes()).isCloseTo(5.0, within(1e-6));
@@ -144,10 +142,7 @@ class JourneyCostCalculatorTest {
             when(c.getRevisionId()).thenReturn(42L);
             when(c.getTitleEn()).thenReturn("Corniche Microbus");
             when(c.getTitleAr()).thenReturn("ميكروباص الكورنيش");
-            when(c.getVehicleCode()).thenReturn("MICROBUS");
-            when(c.getVehicleNameEn()).thenReturn("Microbus");
-            when(c.getVehicleNameAr()).thenReturn("ميكروباص");
-            when(c.getVehicleColor()).thenReturn("#FF5733");
+            when(c.getVehicleType()).thenReturn(VehicleType.MICROBUS.name());
             when(c.getFare()).thenReturn(new BigDecimal("5.50"));
             when(c.getDurationMin()).thenReturn(40);
             when(c.getBoardFraction()).thenReturn(0.25);

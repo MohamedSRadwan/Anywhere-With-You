@@ -1,21 +1,6 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
-
-/// The vehicle a ride uses. Names come in both languages and may be missing.
-final class Vehicle {
-  const Vehicle({
-    required this.code,
-    required this.nameEn,
-    required this.nameAr,
-    required this.color,
-  });
-
-  final String code;
-  final String? nameEn;
-  final String? nameAr;
-
-  /// Hex color such as `#F4B400`, or null.
-  final String? color;
-}
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
 /// A known place near a boarding or alighting point, such as a mosque or a school.
 /// Names come in both languages and either may be missing (never both).
@@ -68,23 +53,22 @@ final class RideLeg extends JourneyLeg {
     required this.revisionId,
     required this.titleEn,
     required this.titleAr,
-    required this.vehicle,
+    required this.vehicleType,
     required this.board,
     required this.alight,
     required this.waitMinutes,
     required super.minutes,
     required this.fare,
     required this.geometry,
-    this.gestureAssetId,
+    this.gesture,
     this.boardLandmark,
     this.alightLandmark,
-    this.gestureImageUrl,
   });
 
   final int revisionId;
   final String? titleEn;
   final String? titleAr;
-  final Vehicle vehicle;
+  final VehicleType vehicleType;
   final GeoPoint board;
   final GeoPoint alight;
   final double waitMinutes;
@@ -95,15 +79,11 @@ final class RideLeg extends JourneyLeg {
   /// The part of the route between boarding and alighting. May be empty.
   final List<GeoPoint> geometry;
 
-  /// The picture of the hand signal for this vehicle, or null when there is none.
-  final int? gestureAssetId;
+  final Gesture? gesture;
 
   /// A named place near where to board / get off, or null when none is close.
   final Landmark? boardLandmark;
   final Landmark? alightLandmark;
-
-  /// Optional URL of the hand-gesture / stop-sign image from the backend.
-  final String? gestureImageUrl;
 
   @override
   List<GeoPoint> get path => geometry.length >= 2 ? geometry : [board, alight];

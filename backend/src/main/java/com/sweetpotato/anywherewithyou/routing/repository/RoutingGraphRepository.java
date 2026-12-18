@@ -12,6 +12,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import com.sweetpotato.anywherewithyou.routing.model.GeoJsonLineString;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 /**
  * Reads the road network and the active route revisions from the database.
@@ -32,15 +33,12 @@ public class RoutingGraphRepository {
             int lengthM,
             List<GeoPoint> polyline) {}
 
-    /** One active route revision joined with its vehicle type. */
+    /** One active route revision. */
     public record RevisionRow(
             long id,
             String titleEn,
             String titleAr,
-            String vehicleCode,
-            String vehicleNameEn,
-            String vehicleNameAr,
-            String vehicleColor,
+            VehicleType vehicleType,
             BigDecimal fare,
             int durationMin,
             int lengthM) {}
@@ -107,11 +105,10 @@ public class RoutingGraphRepository {
         jdbc.query(
                 """
                 SELECT rv.id, rv.title_en, rv.title_ar,
-                       vt.code, vt.name_en, vt.name_ar, vt.color,
+                       rv.vehicle_type,
                        rv.fare, rv.duration_min, rv.length_m
                 FROM routes r
                 JOIN route_revisions rv ON rv.id = r.current_revision_id
-                JOIN vehicle_types vt ON vt.id = rv.vehicle_type_id
                 WHERE r.archived_at IS NULL
                   AND rv.status = 'APPROVED'
                   AND rv.segments_matched_at IS NOT NULL
@@ -123,10 +120,7 @@ public class RoutingGraphRepository {
                             rs.getLong("id"),
                             rs.getString("title_en"),
                             rs.getString("title_ar"),
-                            rs.getString("code"),
-                            rs.getString("name_en"),
-                            rs.getString("name_ar"),
-                            rs.getString("color"),
+                            VehicleType.valueOf(rs.getString("vehicle_type")),
                             rs.getBigDecimal("fare"),
                             rs.getInt("duration_min"),
                             rs.getInt("length_m"));

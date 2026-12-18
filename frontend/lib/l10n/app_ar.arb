@@ -150,6 +150,8 @@
   "routeFareLabel": "الأجرة (جنيه)",
   "routeSubmitAction": "إرسال الخط",
   "routeSubmitting": "جارٍ إرسال الخط…",
+  "routeGestureTooLarge": "الصورة كبيرة جدًا. اختر صورة لا يتجاوز حجمها 5 ميجابايت.",
+  "routeGestureUnsupported": "تنسيق الصورة غير مدعوم. اختر صورة أخرى.",
   "routeSubmittedTitle": "تم إرسال الخط",
   "routeSubmittedMessage": "تم إرسال الخط رقم {routeId} للمراجعة.",
   "@routeSubmittedMessage": {
@@ -235,6 +237,7 @@
   "vehicleMicrobus": "مشروع",
   "vehicleMinivan": "تونايه",
   "vehicleBus": "اتوبيس",
+  "vehicleTrain": "قطار / مترو",
   "stepDrawRouteOnMap": "2. ارسم المسار على الخريطة",
   "tapMapToAddPoint": "اضغط على الخريطة لإضافة نقطة",
   "mapPointsLabel": "نقاط",

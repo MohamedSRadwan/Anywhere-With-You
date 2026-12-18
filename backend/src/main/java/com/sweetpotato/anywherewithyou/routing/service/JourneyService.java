@@ -23,7 +23,10 @@ public class JourneyService {
     private final JourneyPlanner planner;
     private final JourneyEnricher enricher;
 
-    /** For callers that need only the planned journeys (no landmarks or gestures). */
+    /**
+     * For callers that need only the planned journeys (no landmarks or
+     * gestures).
+     */
     public JourneyService(JourneyPlanner planner) {
         this(planner, JourneyEnricher.NONE);
     }
@@ -85,10 +88,8 @@ public class JourneyService {
             boolean allRidesAllowed = journey.legs().stream()
                     .filter(Leg.Ride.class::isInstance)
                     .map(Leg.Ride.class::cast)
-                    .allMatch(ride -> ride.vehicle() != null
-                            && ride.vehicle().code() != null
-                            && allowedVehicleCodes.contains(
-                                    ride.vehicle().code().trim().toUpperCase(Locale.ROOT)));
+                    .allMatch(ride -> ride.vehicleType() != null
+                            && allowedVehicleCodes.contains(ride.vehicleType().name()));
             if (!allRidesAllowed) {
                 return false;
             }
@@ -106,11 +107,15 @@ public class JourneyService {
     private static void requireValid(String name, GeoPoint point) {
         // Written as a negation so that NaN fails too.
         if (!(point.lat() >= -90 && point.lat() <= 90))
-            throw new InvalidJourneyRequestException(name + " latitude must be between -90 and 90 but was " + point.lat());
+            throw new InvalidJourneyRequestException(
+                    name + " latitude must be between -90 and 90 but was "
+                            + point.lat());
 
 
         if (!(point.lon() >= -180 && point.lon() <= 180))
-            throw new InvalidJourneyRequestException(name + " longitude must be between -180 and 180 but was " + point.lon());
+            throw new InvalidJourneyRequestException(
+                    name + " longitude must be between -180 and 180 but was "
+                            + point.lon());
 
     }
 }

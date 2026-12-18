@@ -1,7 +1,6 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/journey/domain/services/journey_progress_calculator.dart';
-import 'package:anywhere_with_you/features/journey/presentation/journey_format.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,7 +69,7 @@ class JourneyMap extends StatelessWidget {
 
   Color _legColor(JourneyLeg leg, ColorScheme scheme) => switch (leg) {
     WalkLeg() => scheme.outline,
-    RideLeg ride => parseHexColor(ride.vehicle.color, scheme.primary),
+    RideLeg ride => ride.vehicleType.color,
   };
 
   List<Polyline> _polylines(ColorScheme scheme) {
@@ -106,7 +105,7 @@ class JourneyMap extends StatelessWidget {
 
     for (final leg in journey.legs) {
       if (leg is RideLeg) {
-        final color = parseHexColor(leg.vehicle.color, scheme.primary);
+        final color = leg.vehicleType.color;
         markers
           ..add(_dot(_latLng(leg.board), color, 16))
           ..add(_dot(_latLng(leg.alight), color, 16));

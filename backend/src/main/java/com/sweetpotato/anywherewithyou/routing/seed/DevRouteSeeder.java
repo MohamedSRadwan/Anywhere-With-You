@@ -33,7 +33,6 @@ import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRepository;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRevisionRepository;
-import com.sweetpotato.anywherewithyou.routing.repository.VehicleTypeRepository;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.Network;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedNode;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedRoad;
@@ -82,15 +81,6 @@ public class DevRouteSeeder implements ApplicationRunner {
 
 	private static final GeometryFactory GEOMETRY = new GeometryFactory(new PrecisionModel(), 4326);
 
-	private record VehicleDefaults(String code, String nameEn, String nameAr, String color) {
-	}
-
-	private static final List<VehicleDefaults> VEHICLE_DEFAULTS = List.of(
-			new VehicleDefaults("MICROBUS", "Microbus", "مشروع", "#F4B400"),
-			new VehicleDefaults("MINIVAN", "Minivan", "تونايه", "#0F9D58"),
-			new VehicleDefaults("BUS", "Bus", "أتوبيس", "#4285F4"),
-			new VehicleDefaults("TRAIN", "Train / Metro", "قطار / مترو", "#16A34A"));
-
 	/** A segment as stored: its database id and geometry as (lat, lon) points in road direction. */
 	private record StoredSegment(long id, List<double[]> geometry) {
 	}
@@ -107,10 +97,8 @@ public class DevRouteSeeder implements ApplicationRunner {
 			return routesCreated > 0 || routesRemoved > 0 || networkRowsCreated > 0;
 		}
 	}
-
 	private final RouteRepository routeRepository;
 	private final RouteRevisionRepository revisionRepository;
-	private final VehicleTypeRepository vehicleTypeRepository;
 	private final JdbcTemplate jdbc;
 	private final TransactionTemplate transaction;
 	private final RoadSnappingService roadSnappingService;
@@ -119,13 +107,12 @@ public class DevRouteSeeder implements ApplicationRunner {
 	private final boolean reset;
 
 	public DevRouteSeeder(RouteRepository routeRepository, RouteRevisionRepository revisionRepository,
-	                      VehicleTypeRepository vehicleTypeRepository, JdbcTemplate jdbc, TransactionTemplate transaction,
+	                      JdbcTemplate jdbc, TransactionTemplate transaction,
 	                      RoadSnappingService roadSnappingService, RoutingGraphProvider graphProvider,
 	                      @Value("${waslny.seed.author-id:}") String configuredAuthorId,
 	                      @Value("${waslny.seed.reset:false}") boolean reset) {
 		this.routeRepository = routeRepository;
 		this.revisionRepository = revisionRepository;
-		this.vehicleTypeRepository = vehicleTypeRepository;
 		this.jdbc = jdbc;
 		this.transaction = transaction;
 		this.roadSnappingService = roadSnappingService;
@@ -169,9 +156,7 @@ public class DevRouteSeeder implements ApplicationRunner {
 		// Deletes go first and use SQL only, so nothing stale sits in the persistence context.
 		int removed = reset ? removeAllSeedData(routes) : removeStaleV1Routes(routes);
 
-		Map<String, VehicleType> vehicleTypes = ensureVehicleTypes();
 		NetworkResult stored = ensureRoadNetwork(network);
-
 		Set<String> existingTitles = new HashSet<>(
 				jdbc.queryForList("SELECT title_en FROM route_revisions WHERE title_en IS NOT NULL", String.class));
 
@@ -183,10 +168,7 @@ public class DevRouteSeeder implements ApplicationRunner {
 				continue;
 			}
 
-			VehicleType vehicleType = vehicleTypes.get(seed.vehicleCode());
-			if (vehicleType == null) {
-				throw new IllegalStateException("Unknown vehicle code in seed data: " + seed.vehicleCode());
-			}
+			VehicleType vehicleType = seed.vehicleType();
 
 			insert(seed, author, vehicleType, stored.segments());
 			created++;
@@ -205,21 +187,6 @@ public class DevRouteSeeder implements ApplicationRunner {
 
 		List<UUID> ids = jdbc.queryForList("SELECT id FROM users LIMIT 1", UUID.class);
 		return ids.isEmpty() ? null : ids.get(0);
-	}
-
-	private Map<String, VehicleType> ensureVehicleTypes() {
-		Map<String, VehicleType> byCode = new HashMap<>();
-		for (VehicleType type : vehicleTypeRepository.findAll()) {
-			byCode.put(type.getCode(), type);
-		}
-
-		for (VehicleDefaults defaults : VEHICLE_DEFAULTS) {
-			byCode.computeIfAbsent(defaults.code(),
-					code -> vehicleTypeRepository.save(VehicleType.builder().code(code).nameEn(defaults.nameEn())
-							.nameAr(defaults.nameAr()).color(defaults.color()).build()));
-		}
-
-		return byCode;
 	}
 
 	// ------------------------------------------------------------- road network
