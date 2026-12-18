@@ -596,5 +596,10 @@
   "howWasJourneyQuestion": "إزاي كانت رحلتك؟",
   "feedbackGreat": "كانت ممتازة",
   "feedbackBad": "كانت سيئة",
-  "reportDifferentRoute": "الرحلة طلعت مختلفة؟ بلّغنا"
+  "reportDifferentRoute": "الرحلة طلعت مختلفة؟ بلّغنا",
+  "viewRouteOnMapHint": "اضغط على البطاقة للعرض على الخريطة",
+  "contributedRouteLegend": "المسار المقترح",
+  "storedRoutesLegend": "المسارات المحفوظة",
+  "routeGeometryUnavailable": "مسار الخط غير متاح لهذه المساهمة.",
+  "storedRoutesLoadFailed": "تعذّر تحميل المسارات المحفوظة."
 }

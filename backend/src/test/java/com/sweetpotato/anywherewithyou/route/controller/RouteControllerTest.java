@@ -39,6 +39,19 @@ class RouteControllerTest {
 	private RouteService service;
 
 	@Test
+	void servesAllApprovedRoutesAsGeoJson() {
+		given(service.getAllRoutes()).willReturn(ROUTE_COLLECTION);
+
+		var result = mvc.get().uri("/routes").exchange();
+
+		assertThat(result).hasStatusOk().bodyJson().extractingPath("$.type")
+				.isEqualTo("FeatureCollection");
+		assertThat(result).bodyJson().extractingPath("$.features[0].id")
+				.isEqualTo(42);
+		then(service).should().getAllRoutes();
+	}
+
+	@Test
 	void servesRouteGeoJsonForMapTile() {
 		given(service.getTile(any())).willReturn(ROUTE_COLLECTION);
 

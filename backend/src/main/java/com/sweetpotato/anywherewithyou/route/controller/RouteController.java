@@ -18,6 +18,11 @@ public class RouteController {
 		this.service = service;
 	}
 
+	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<String> getAllRoutes() {
+		return ResponseEntity.ok(service.getAllRoutes());
+	}
+
 	@GetMapping(value = "/tiles/{z}/{x}/{y}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<String> getTile(@PathVariable int z,
 			@PathVariable int x, @PathVariable int y) {

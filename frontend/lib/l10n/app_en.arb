@@ -602,5 +602,10 @@
   "rideGestureLabel": "Hand signal to stop this vehicle",
   "@rideGestureLabel": {
     "description": "Accessibility label for the picture of the hand signal for a ride"
-  }
+  },
+  "viewRouteOnMapHint": "Tap card to view on map",
+  "contributedRouteLegend": "Contributed route",
+  "storedRoutesLegend": "Stored routes",
+  "routeGeometryUnavailable": "Route path is not available for this contribution.",
+  "storedRoutesLoadFailed": "Could not load stored routes."
 }

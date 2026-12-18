@@ -7,6 +7,7 @@ import 'package:anywhere_with_you/core/errors/failure_messages.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 import 'package:anywhere_with_you/features/admin/data/models/route_contribution.dart';
 import 'package:anywhere_with_you/features/admin/presentation/providers/route_contribution_provider.dart';
+import 'package:anywhere_with_you/features/admin/presentation/screens/route_contribution_map_screen.dart';
 import 'package:anywhere_with_you/features/admin/presentation/widgets/route_contribution_review_card.dart';
 import 'package:anywhere_with_you/features/suggestion/data/models/suggestion.dart';
 import 'package:anywhere_with_you/features/suggestion/presentation/suggestion_view_model.dart';
@@ -87,6 +88,14 @@ class _SuggestionPageState extends ConsumerState<SuggestionPage> {
       if (!mounted) return;
       _showError(error);
     }
+  }
+
+  void _openContributionMap(RouteContribution contribution) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RouteContributionMapScreen(contribution: contribution),
+      ),
+    );
   }
 
   void _showMessage(String message) {
@@ -286,6 +295,8 @@ class _SuggestionPageState extends ConsumerState<SuggestionPage> {
                               contribution: entry.contribution!,
                               isProcessing: contributionState.processingIds
                                   .contains(entry.contribution!.id),
+                              onTap: () =>
+                                  _openContributionMap(entry.contribution!),
                               onApply: () =>
                                   _applyContribution(entry.contribution!),
                               onReject: () =>

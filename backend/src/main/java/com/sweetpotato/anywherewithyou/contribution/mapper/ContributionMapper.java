@@ -1,9 +1,15 @@
 package com.sweetpotato.anywherewithyou.contribution.mapper;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.LineString;
 import org.mapstruct.Mapper;
 
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDTO;
+import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 
@@ -35,7 +41,22 @@ public interface ContributionMapper {
 				CONTRIBUTION_TYPE_ROUTE,
 				revision.getStatus(),
 				rejectionReason(revision),
-				revision.getCreatedAt());
+				revision.getCreatedAt(),
+				pathPoints(revision));
+	}
+
+	// JTS LineString stores coordinates as (x = lon, y = lat).
+	private static List<GeoPoint> pathPoints(RouteRevision revision) {
+		LineString path = revision.getPath();
+		if (path == null) {
+			return List.of();
+		}
+		Coordinate[] coordinates = path.getCoordinates();
+		List<GeoPoint> points = new ArrayList<>(coordinates.length);
+		for (Coordinate coordinate : coordinates) {
+			points.add(new GeoPoint(coordinate.y, coordinate.x));
+		}
+		return List.copyOf(points);
 	}
 
 	// Guard against leaking a stale rejection reason if a revision is not

@@ -222,6 +222,47 @@ final class RouteTileFamily extends $Family
   String toString() => r'routeTileProvider';
 }
 
+@ProviderFor(allRoutes)
+final allRoutesProvider = AllRoutesProvider._();
+
+final class AllRoutesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<RouteGeometry>>,
+          List<RouteGeometry>,
+          FutureOr<List<RouteGeometry>>
+        >
+    with
+        $FutureModifier<List<RouteGeometry>>,
+        $FutureProvider<List<RouteGeometry>> {
+  AllRoutesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'allRoutesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$allRoutesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<RouteGeometry>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<RouteGeometry>> create(Ref ref) {
+    return allRoutes(ref);
+  }
+}
+
+String _$allRoutesHash() => r'4d8b813b5791e087f30839561906a22b42c98717';
+
 @ProviderFor(visibleRoutes)
 final visibleRoutesProvider = VisibleRoutesProvider._();
 
