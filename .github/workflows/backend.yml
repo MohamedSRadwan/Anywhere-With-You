@@ -48,6 +48,13 @@ jobs:
                   ADMIN_USERNAME: admin
                   ADMIN_PASSWORD: ci-test-admin-password-long-enough-123
                   CORS_ALLOWED_ORIGIN_PATTERNS: "http://localhost:*,http://127.0.0.1:*"
+                  STORAGE_ENDPOINT: http://localhost:8333
+                  STORAGE_REGION: us-east-1
+                  STORAGE_ACCESS_KEY: ci-test-access-key
+                  STORAGE_SECRET_KEY: ci-test-secret-key
+                  STORAGE_PRIVATE_BUCKET: awy-private
+                  STORAGE_PUBLIC_BUCKET: awy-public
+                  STORAGE_PUBLIC_BASE_URL: http://localhost:8333/awy-public
 
             - name: Upload JaCoCo report
               if: always()
