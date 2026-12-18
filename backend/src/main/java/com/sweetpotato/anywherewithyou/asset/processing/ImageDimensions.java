@@ -7,7 +7,7 @@ import com.sweetpotato.anywherewithyou.asset.model.ImageFormat;
 final class ImageDimensions {
 	record Size(long width, long height) {
 		long pixels() {
-			return width * height;
+			return Math.multiplyExact(width, height);
 		}
 	}
 

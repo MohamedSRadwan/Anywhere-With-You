@@ -51,6 +51,17 @@ class ImageProcessorTest {
 	}
 
 	@Test
+	void rejectsPngDimensionsWhosePixelCountOverflowsLong() {
+		byte[] oversized = ImageFixtures.pngWithMetadata(1);
+		byte[] fourBillion = {(byte) 0xEE, 0x6B, 0x28, 0x00};
+		System.arraycopy(fourBillion, 0, oversized, 16, 4);
+		System.arraycopy(fourBillion, 0, oversized, 20, 4);
+
+		assertThrows(AssetTooLargeException.class,
+				() -> processor.process("image/png", oversized));
+	}
+
+	@Test
 	void acceptsImagesAtTheLimit() {
 		byte[] ok = ImageFixtures.image("png", 100, 100); // exactly 10,000
 

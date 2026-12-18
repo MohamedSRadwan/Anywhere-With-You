@@ -23,9 +23,12 @@ public class ImageProcessor implements AssetProcessor {
 						"Unsupported content type: " + contentType));
 
 		ImageDimensions.Size size = ImageDimensions.read(format, data);
-		if (size.pixels() > properties.maximumImagePixels()) {
-			throw new AssetTooLargeException("The image dimensions are too large ("
-					+ size.width() + " x " + size.height() + ").");
+		try {
+			if (size.pixels() > properties.maximumImagePixels()) {
+				throw tooLarge(size);
+			}
+		} catch (ArithmeticException exception) {
+			throw tooLarge(size);
 		}
 
 		return switch (format) {
@@ -34,5 +37,10 @@ public class ImageProcessor implements AssetProcessor {
 			case WEBP -> WebpMetadataStripper.strip(data);
 			case GIF -> data;
 		};
+	}
+
+	private static AssetTooLargeException tooLarge(ImageDimensions.Size size) {
+		return new AssetTooLargeException("The image dimensions are too large ("
+				+ size.width() + " x " + size.height() + ").");
 	}
 }
