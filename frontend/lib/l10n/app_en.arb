@@ -239,6 +239,7 @@
   "vehicleMicrobus": "Microbus",
   "vehicleMinivan": "Minivan",
   "vehicleBus": "Bus",
+  "vehicleTrain": "Train / Metro",
   "stepDrawRouteOnMap": "2. Draw the route on the map",
   "tapMapToAddPoint": "Tap the map to add a point",
   "mapPointsLabel": "Points",
@@ -570,6 +571,25 @@
   "noMatchingDistricts": "No matching districts found.",
   "searchButton": "Search",
   "bestOptionsTitle": "Best options",
+  "filterResults": "Filter results",
+  "filterVehicleTypesTitle": "Vehicle types",
+  "filterVehicleTypesSubtitle": "Choose one or more. We'll only show journeys using these vehicles.",
+  "filterMaxFareLabel": "Maximum fare (EGP)",
+  "filterMaxFareHint": "No limit",
+  "filterClearAll": "Clear filters",
+  "filterResultsCount": "Showing {shown} of {total} results",
+  "@filterResultsCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "filterNoMatchingJourneys": "No journeys match your filters",
+  "filterNoMatchingJourneysHint": "Try selecting different vehicle types or increasing the maximum fare.",
   "sortFastest": "Fastest",
   "sortCheapest": "Cheapest",
   "bestBadge": "Best",

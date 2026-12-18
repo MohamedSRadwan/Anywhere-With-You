@@ -29,7 +29,6 @@ import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -43,8 +42,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const _initialCenter = LatLng(31.206494942391885, 29.925076386251106);
   static const _initialZoom = 14.0;
   static const _locateZoom = 16.0;
-  // Clearance above AppShell's CurvedNavigationBar (height 60 + raised button).
-  static const _navBarClearance = 84.0;
 
   static const _alexandriaBoundary = [
     LatLng(31.3144959, 30.0873103),
@@ -379,16 +376,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 destination: _destination,
                 pendingPoint: _pendingMapPoint,
               ),
-              RichAttributionWidget(
-                attributions: [
-                  TextSourceAttribution(
-                    l10n.osmContributors,
-                    onTap: () => launchUrl(
-                      Uri.parse('https://openstreetmap.org/copyright'),
-                    ),
-                  ),
-                ],
-              ),
               PolygonLayer(
                 invertedFill: Colors.black.withValues(alpha: 0.5),
                 polygons: [
@@ -419,19 +406,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   : () => setState(() => _pickingFieldFromMap = null),
             ),
           ),
+          // Place LocateMeButton just above the bottom nav bar, or just above
+          // the point confirmation card when a point is selected.
           PositionedDirectional(
             end: 16,
-            bottom:
-                padding.bottom +
-                _navBarClearance +
-                (_pendingMapPoint != null ? 176 : 0),
+            bottom: padding.bottom + (_pendingMapPoint != null ? 172 : 24),
             child: LocateMeButton(onPressed: _locateMe),
           ),
           if (_pendingMapPoint != null)
             Positioned(
               left: 16,
               right: 16,
-              bottom: padding.bottom + _navBarClearance,
+              // Positioned just above the bottom nav bar's raised center button.
+              bottom: padding.bottom + 24,
               child: MapPointConfirmationCard(
                 point: _pendingMapPoint!,
                 onSetOrigin: () =>

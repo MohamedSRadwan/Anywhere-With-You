@@ -11,6 +11,7 @@ import 'package:anywhere_with_you/features/journey/presentation/states/tracking_
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_completed_sheet.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_map.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_sheet.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -40,6 +41,55 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
   int _selected = 0;
   bool _showingSteps = false;
   bool _following = true;
+  // Active rider filter state; changes trigger a new backend query via _activeQuery.
+  Set<String> _selectedVehicleTypes = const {};
+  double? _maxFare;
+  // Unfiltered total kept so the sheet can display "Showing X of Y results".
+  int? _unfilteredTotalCount;
+  // Last non-empty result kept on the map while filtered queries are loading or empty.
+  List<Journey> _lastJourneys = const [];
+  // Prevents tearing down the map and sheet (full-screen spinner) when toggling/clearing filters.
+  bool _hasLoadedOnce = false;
+
+  JourneyQuery get _activeQuery => widget.query.withFilters(
+    vehicleTypes: _selectedVehicleTypes,
+    maxFare: _maxFare,
+    clearMaxFare: _maxFare == null,
+  );
+
+  void _toggleVehicleType(String code) {
+    final next = Set<String>.from(_selectedVehicleTypes);
+    if (!next.add(code)) {
+      next.remove(code);
+    }
+    ref.read(journeyTrackerProvider.notifier).stop();
+    setState(() {
+      _selectedVehicleTypes = next;
+      _selected = 0;
+      _showingSteps = false;
+    });
+  }
+
+  void _updateMaxFare(double? fare) {
+    if (fare == _maxFare) return;
+    ref.read(journeyTrackerProvider.notifier).stop();
+    setState(() {
+      _maxFare = fare;
+      _selected = 0;
+      _showingSteps = false;
+    });
+  }
+
+  void _clearFilters() {
+    if (_selectedVehicleTypes.isEmpty && _maxFare == null) return;
+    ref.read(journeyTrackerProvider.notifier).stop();
+    setState(() {
+      _selectedVehicleTypes = const {};
+      _maxFare = null;
+      _selected = 0;
+      _showingSteps = false;
+    });
+  }
 
   @override
   void dispose() {
@@ -185,82 +235,121 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
 
     final l10n = AppLocalizations.of(context)!;
     final tracking = ref.watch(journeyTrackerProvider);
-    final result = ref.watch(journeysProvider(widget.query));
+    final activeQuery = _activeQuery;
+    final result = ref.watch(journeysProvider(activeQuery));
+    final vehicleTypesAsync = ref.watch(vehicleTypesProvider);
+    final availableVehicles = vehicleTypesAsync.value ?? const <VehicleType>[];
+
+    if (result.hasValue) {
+      _hasLoadedOnce = true;
+      final data = result.value!;
+      if (!activeQuery.hasFilters) {
+        _unfilteredTotalCount = data.length;
+      }
+      if (data.isNotEmpty) {
+        _lastJourneys = data;
+      }
+    }
+
+    if (!_hasLoadedOnce) {
+      return Scaffold(
+        body: result.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, _) => _ErrorView(
+            message: error is Failure
+                ? failureMessage(error, l10n)
+                : l10n.unexpectedFailure,
+            onRetry: () => ref.invalidate(journeysProvider(activeQuery)),
+          ),
+          data: (_) => const SizedBox.shrink(),
+        ),
+      );
+    }
+
+    final journeys = result.value ?? _lastJourneys;
+    if (journeys.isEmpty && !activeQuery.hasFilters) {
+      return Scaffold(
+        body: _EmptyView(
+          message: l10n.journeyNoResults,
+          hint: l10n.journeyNoResultsHint,
+        ),
+      );
+    }
+
+    final mapJourneys = journeys.isNotEmpty ? journeys : _lastJourneys;
+    final selected = mapJourneys.isEmpty
+        ? 0
+        : min(_selected, mapJourneys.length - 1);
+    final journey = mapJourneys.isNotEmpty ? mapJourneys[selected] : null;
 
     return Scaffold(
-      body: result.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => _ErrorView(
-          message: error is Failure
-              ? failureMessage(error, l10n)
-              : l10n.unexpectedFailure,
-          onRetry: () => ref.invalidate(journeysProvider(widget.query)),
-        ),
-        data: (journeys) {
-          if (journeys.isEmpty) {
-            return _EmptyView(
-              message: l10n.journeyNoResults,
-              hint: l10n.journeyNoResultsHint,
-            );
-          }
-
-          final selected = min(_selected, journeys.length - 1);
-          final journey = journeys[selected];
-
-          return Stack(
-            children: [
-              JourneyMap(
-                controller: _controller,
-                journey: journey,
-                progress: tracking.progress,
-                fitPadding: _fitPadding(context),
-                onUserGesture: () {
-                  if (_following && tracking.isLive) {
-                    setState(() => _following = false);
-                  }
-                },
+      body: Stack(
+        children: [
+          if (journey != null)
+            JourneyMap(
+              controller: _controller,
+              journey: journey,
+              progress: tracking.progress,
+              fitPadding: _fitPadding(context),
+              onUserGesture: () {
+                if (_following && tracking.isLive) {
+                  setState(() => _following = false);
+                }
+              },
+            ),
+          PositionedDirectional(
+            top: MediaQuery.paddingOf(context).top + 8,
+            start: 12,
+            child: IconButton.filledTonal(
+              icon: const BackButtonIcon(),
+              onPressed: () {
+                if (_showingSteps) {
+                  ref.read(journeyTrackerProvider.notifier).stop();
+                  setState(() => _showingSteps = false);
+                } else {
+                  context.pop();
+                }
+              },
+            ),
+          ),
+          if (tracking.isLive && !_following)
+            PositionedDirectional(
+              top: MediaQuery.paddingOf(context).top + 8,
+              end: 12,
+              child: IconButton.filledTonal(
+                icon: const Icon(Icons.my_location),
+                onPressed: () => _recenter(tracking),
               ),
-              PositionedDirectional(
-                top: MediaQuery.paddingOf(context).top + 8,
-                start: 12,
-                child: IconButton.filledTonal(
-                  icon: const BackButtonIcon(),
-                  onPressed: () {
-                    if (_showingSteps) {
-                      ref.read(journeyTrackerProvider.notifier).stop();
-                      setState(() => _showingSteps = false);
-                    } else {
-                      context.pop();
-                    }
-                  },
-                ),
-              ),
-              if (tracking.isLive && !_following)
-                PositionedDirectional(
-                  top: MediaQuery.paddingOf(context).top + 8,
-                  end: 12,
-                  child: IconButton.filledTonal(
-                    icon: const Icon(Icons.my_location),
-                    onPressed: () => _recenter(tracking),
-                  ),
-                ),
-              JourneySheet(
-                journeys: journeys,
-                selected: selected,
-                showingSteps: _showingSteps,
-                tracking: tracking,
-                onSelected: (index) => _select(index, journeys),
-                onOpenSteps: (index) {
-                  _select(index, journeys);
-                  setState(() => _showingSteps = true);
-                },
-                onFollow: () => _follow(journey),
-                onStop: () => _stop(journey),
-                onDone: () => _showCompletedSheet(journey),
-              ),
-            ],
-          );
-        },
+            ),
+          JourneySheet(
+            journeys: journeys,
+            selected: selected,
+            showingSteps: _showingSteps && journey != null,
+            tracking: tracking,
+            availableVehicles: availableVehicles,
+            selectedVehicleTypes: _selectedVehicleTypes,
+            maxFare: _maxFare,
+            totalCount: _unfilteredTotalCount ?? journeys.length,
+            isFilteringLoading: result.isLoading,
+            onToggleVehicleType: _toggleVehicleType,
+            onMaxFareChanged: _updateMaxFare,
+            onClearFilters: _clearFilters,
+            onSelected: (index) => _select(index, journeys),
+            onOpenSteps: (index) {
+              _select(index, journeys);
+              setState(() => _showingSteps = true);
+            },
+            onFollow: () {
+              if (journey != null) _follow(journey);
+            },
+            onStop: () {
+              if (journey != null) _stop(journey);
+            },
+            onDone: () {
+              if (journey != null) _showCompletedSheet(journey);
+            },
+          ),
+        ],
       ),
     );
   }

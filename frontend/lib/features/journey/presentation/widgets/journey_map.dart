@@ -1,11 +1,9 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/journey/domain/services/journey_progress_calculator.dart';
-import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 LatLng _latLng(GeoPoint point) => LatLng(point.latitude, point.longitude);
 
@@ -46,7 +44,6 @@ class JourneyMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
 
     return FlutterMap(
@@ -66,15 +63,6 @@ class JourneyMap extends StatelessWidget {
         ),
         PolylineLayer(polylines: _polylines(scheme)),
         MarkerLayer(markers: _markers(scheme)),
-        RichAttributionWidget(
-          attributions: [
-            TextSourceAttribution(
-              l10n.osmContributors,
-              onTap: () =>
-                  launchUrl(Uri.parse('https://openstreetmap.org/copyright')),
-            ),
-          ],
-        ),
       ],
     );
   }

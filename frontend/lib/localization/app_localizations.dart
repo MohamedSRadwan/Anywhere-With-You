@@ -1220,6 +1220,12 @@ abstract class AppLocalizations {
   /// **'Bus'**
   String get vehicleBus;
 
+  /// No description provided for @vehicleTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Train / Metro'**
+  String get vehicleTrain;
+
   /// No description provided for @stepDrawRouteOnMap.
   ///
   /// In en, this message translates to:
@@ -2281,6 +2287,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Best options'**
   String get bestOptionsTitle;
+
+  /// No description provided for @filterResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter results'**
+  String get filterResults;
+
+  /// No description provided for @filterVehicleTypesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle types'**
+  String get filterVehicleTypesTitle;
+
+  /// No description provided for @filterVehicleTypesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more. We\'ll only show journeys using these vehicles.'**
+  String get filterVehicleTypesSubtitle;
+
+  /// No description provided for @filterMaxFareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum fare (EGP)'**
+  String get filterMaxFareLabel;
+
+  /// No description provided for @filterMaxFareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get filterMaxFareHint;
+
+  /// No description provided for @filterClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get filterClearAll;
+
+  /// No description provided for @filterResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} results'**
+  String filterResultsCount(int shown, int total);
+
+  /// No description provided for @filterNoMatchingJourneys.
+  ///
+  /// In en, this message translates to:
+  /// **'No journeys match your filters'**
+  String get filterNoMatchingJourneys;
+
+  /// No description provided for @filterNoMatchingJourneysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try selecting different vehicle types or increasing the maximum fare.'**
+  String get filterNoMatchingJourneysHint;
 
   /// No description provided for @sortFastest.
   ///

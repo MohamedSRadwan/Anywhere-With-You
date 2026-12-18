@@ -10,6 +10,7 @@ enum LegStatus { upcoming, current, done }
 IconData vehicleIconFor(VehicleType vehicleType) => switch (vehicleType) {
   VehicleType.microbus || VehicleType.minivan => Icons.airport_shuttle,
   VehicleType.bus => Icons.directions_bus_filled,
+  VehicleType.train => Icons.tram,
 };
 
 /// One timeline step card in the "Journey steps" sheet.
