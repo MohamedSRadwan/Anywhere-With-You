@@ -16,10 +16,11 @@ import 'package:anywhere_with_you/features/home/presentation/providers/location_
 import 'package:anywhere_with_you/features/home/presentation/providers/roads_providers.dart';
 import 'package:anywhere_with_you/features/home/presentation/states/map_viewport.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/current_location_layer.dart';
-import 'package:anywhere_with_you/features/home/presentation/widgets/district_picker_sheet.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_endpoints_layer.dart';
-import 'package:anywhere_with_you/features/home/presentation/widgets/journey_planner_card.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/journey_search_sheet.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/locate_me_button.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/map_point_confirmation_card.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/map_search_header.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/roads_layer.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/routes_layer.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
@@ -42,6 +43,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const _initialCenter = LatLng(31.206494942391885, 29.925076386251106);
   static const _initialZoom = 14.0;
   static const _locateZoom = 16.0;
+  // Clearance above AppShell's CurvedNavigationBar (height 60 + raised button).
+  static const _navBarClearance = 84.0;
 
   static const _alexandriaBoundary = [
     LatLng(31.3144959, 30.0873103),
@@ -79,9 +82,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   JourneyEndpoint? _origin;
   JourneyEndpoint? _destination;
-  ActiveEndpointField _activeField = ActiveEndpointField.origin;
-  bool _pickingFromMap = false;
-  bool _locatingForEndpoint = false;
+  GeoPoint? _pendingMapPoint;
+  ActiveEndpointField? _pickingFieldFromMap;
 
   @override
   void dispose() {
@@ -179,40 +181,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       );
   }
 
-  /// Sets the currently active endpoint (origin or destination) and advances
-  /// focus to the other field if it is still empty.
-  void _setActiveEndpoint(JourneyEndpoint endpoint) {
-    setState(() {
-      if (_activeField == ActiveEndpointField.origin) {
-        _origin = endpoint;
-        if (_destination == null) {
-          _activeField = ActiveEndpointField.destination;
-        } else {
-          _pickingFromMap = false;
-        }
-      } else {
-        _destination = endpoint;
-        if (_origin == null) {
-          _activeField = ActiveEndpointField.origin;
-        } else {
-          _pickingFromMap = false;
-        }
-      }
-    });
-  }
-
-  /// SCRUM-81: Uses device GPS to populate the active endpoint after validating
-  /// that the returned coordinates lie within the Alexandria service area.
-  Future<void> _useGpsForActiveField() async {
-    if (_locatingForEndpoint) return;
+  /// SCRUM-81: Uses device GPS to obtain the rider's current location after
+  /// validating that the returned coordinates lie within Alexandria.
+  Future<JourneyEndpoint?> _fetchGpsEndpoint() async {
     final notifier = ref.read(currentLocationProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    setState(() => _locatingForEndpoint = true);
     try {
       final point = await notifier.locate();
-      if (!mounted) return;
+      if (!mounted) return null;
 
       final target = LatLng(point.latitude, point.longitude);
       if (!_alexandriaBounds.contains(target)) {
@@ -220,31 +198,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         messenger
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(l10n.locationOutsideArea)));
-        return;
+        return null;
       }
 
-      _setActiveEndpoint(
-        JourneyEndpoint(
-          point: point,
-          label: 'Current location (GPS)',
-          source: EndpointSource.gps,
-        ),
-      );
       _controller.move(target, max(_controller.camera.zoom, _locateZoom));
+      return JourneyEndpoint(
+        point: point,
+        label: l10n.currentLocationGps,
+        source: EndpointSource.gps,
+      );
     } on Failure catch (failure) {
-      if (!mounted) return;
-      _showLocationFailure(failure, l10n);
-    } finally {
       if (mounted) {
-        setState(() => _locatingForEndpoint = false);
+        _showLocationFailure(failure, l10n);
       }
+      return null;
     }
   }
 
-  /// SCRUM-82: Handles map taps when "Tap map" mode is active, setting the
-  /// active endpoint to the tapped coordinates.
+  /// SCRUM-82: Tapping anywhere on the map either populates the field being
+  /// picked from the sheet, or drops a pending pin and opens the bottom
+  /// "From here / To here" confirmation card.
   void _onMapTap(TapPosition _, LatLng latLng) {
-    if (!_pickingFromMap) return;
     if (!_alexandriaBounds.contains(latLng)) {
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
@@ -253,38 +227,95 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       return;
     }
 
+    final point = GeoPoint(
+      latitude: latLng.latitude,
+      longitude: latLng.longitude,
+    );
+
+    final targetField = _pickingFieldFromMap;
+    if (targetField != null) {
+      final endpoint = _mapTapEndpoint(point);
+      setState(() {
+        if (targetField == ActiveEndpointField.origin) {
+          _origin = endpoint;
+        } else {
+          _destination = endpoint;
+        }
+        _pickingFieldFromMap = null;
+        _pendingMapPoint = null;
+      });
+      _openSearchSheet(
+        initialActiveField: targetField == ActiveEndpointField.origin
+            ? ActiveEndpointField.destination
+            : ActiveEndpointField.origin,
+      );
+      return;
+    }
+
+    setState(() => _pendingMapPoint = point);
+  }
+
+  JourneyEndpoint _mapTapEndpoint(GeoPoint point) {
     final label =
-        '${latLng.latitude.toStringAsFixed(4)}, ${latLng.longitude.toStringAsFixed(4)}';
-    _setActiveEndpoint(
-      JourneyEndpoint(
-        point: GeoPoint(latitude: latLng.latitude, longitude: latLng.longitude),
-        label: label,
-        source: EndpointSource.mapTap,
-      ),
+        '${point.latitude.toStringAsFixed(4)}, ${point.longitude.toStringAsFixed(4)}';
+    return JourneyEndpoint(
+      point: point,
+      label: label,
+      source: EndpointSource.mapTap,
     );
   }
 
-  /// SCRUM-83: Opens [DistrictPickerSheet] and populates the active endpoint
-  /// with the chosen district's name and coordinates.
-  Future<void> _pickDistrictForActiveField() async {
-    final title = _activeField == ActiveEndpointField.origin
-        ? 'Choose origin district'
-        : 'Choose destination district';
-    final district = await DistrictPickerSheet.show(context, title: title);
-    if (district == null || !mounted) return;
+  void _confirmPendingPointAs(ActiveEndpointField field) {
+    final pending = _pendingMapPoint;
+    if (pending == null) return;
+    final endpoint = _mapTapEndpoint(pending);
+    setState(() {
+      if (field == ActiveEndpointField.origin) {
+        _origin = endpoint;
+      } else {
+        _destination = endpoint;
+      }
+      _pendingMapPoint = null;
+    });
+    if (_origin != null && _destination != null) {
+      _openSearchSheet(initialActiveField: field);
+    }
+  }
 
-    final languageCode = Localizations.localeOf(context).languageCode;
-    _setActiveEndpoint(
-      JourneyEndpoint(
-        point: district.point,
-        label: district.localizedName(languageCode),
-        source: EndpointSource.district,
-      ),
+  Future<void> _openSearchSheet({
+    ActiveEndpointField? initialActiveField,
+  }) async {
+    final activeField =
+        initialActiveField ??
+        (_origin == null
+            ? ActiveEndpointField.origin
+            : ActiveEndpointField.destination);
+
+    setState(() {
+      _pendingMapPoint = null;
+      _pickingFieldFromMap = null;
+    });
+
+    final result = await JourneySearchSheet.show(
+      context,
+      origin: _origin,
+      destination: _destination,
+      initialActiveField: activeField,
+      onOriginChanged: (endpoint) => setState(() => _origin = endpoint),
+      onDestinationChanged: (endpoint) =>
+          setState(() => _destination = endpoint),
+      onSwap: _swapEndpoints,
+      onRequestGps: _fetchGpsEndpoint,
     );
-    _controller.move(
-      LatLng(district.point.latitude, district.point.longitude),
-      max(_controller.camera.zoom, _initialZoom),
-    );
+
+    if (!mounted || result == null) return;
+
+    switch (result) {
+      case PickFromMapResult(:final field):
+        setState(() => _pickingFieldFromMap = field);
+      case SearchJourneyResult():
+        _searchJourney();
+    }
   }
 
   void _swapEndpoints() {
@@ -335,7 +366,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
               ),
-              if (!_pickingFromMap && _origin == null && _destination == null) ...[
+              if (_pickingFieldFromMap == null &&
+                  _pendingMapPoint == null &&
+                  _origin == null &&
+                  _destination == null) ...[
                 const RoadsLayer(),
                 const RoutesLayer(),
               ],
@@ -343,6 +377,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               JourneyEndpointsLayer(
                 origin: _origin,
                 destination: _destination,
+                pendingPoint: _pendingMapPoint,
               ),
               RichAttributionWidget(
                 attributions: [
@@ -368,36 +403,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           Positioned(
             top: padding.top + 12,
-            left: 12,
-            right: 12,
-            child: JourneyPlannerCard(
+            left: 16,
+            right: 16,
+            child: MapSearchHeader(
               origin: _origin,
               destination: _destination,
-              activeField: _activeField,
-              pickingFromMap: _pickingFromMap,
-              locatingGps: _locatingForEndpoint,
-              onSelectField: (field) => setState(() => _activeField = field),
-              onClearOrigin: () => setState(() {
-                _origin = null;
-                _activeField = ActiveEndpointField.origin;
-              }),
-              onClearDestination: () => setState(() {
-                _destination = null;
-                _activeField = ActiveEndpointField.destination;
-              }),
-              onSwap: _swapEndpoints,
-              onUseGps: _useGpsForActiveField,
-              onToggleMapTap: () =>
-                  setState(() => _pickingFromMap = !_pickingFromMap),
-              onPickDistrict: _pickDistrictForActiveField,
-              onSearch: _searchJourney,
+              pickingHint: switch (_pickingFieldFromMap) {
+                ActiveEndpointField.origin => l10n.tapMapToSetOrigin,
+                ActiveEndpointField.destination => l10n.tapMapToSetDestination,
+                null => null,
+              },
+              onTapSearch: _openSearchSheet,
+              onCancelPicking: _pickingFieldFromMap == null
+                  ? null
+                  : () => setState(() => _pickingFieldFromMap = null),
             ),
           ),
           PositionedDirectional(
             end: 16,
-            bottom: padding.bottom + 16,
+            bottom:
+                padding.bottom +
+                _navBarClearance +
+                (_pendingMapPoint != null ? 176 : 0),
             child: LocateMeButton(onPressed: _locateMe),
           ),
+          if (_pendingMapPoint != null)
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: padding.bottom + _navBarClearance,
+              child: MapPointConfirmationCard(
+                point: _pendingMapPoint!,
+                onSetOrigin: () =>
+                    _confirmPendingPointAs(ActiveEndpointField.origin),
+                onSetDestination: () =>
+                    _confirmPendingPointAs(ActiveEndpointField.destination),
+                onDismiss: () => setState(() => _pendingMapPoint = null),
+              ),
+            ),
         ],
       ),
     );

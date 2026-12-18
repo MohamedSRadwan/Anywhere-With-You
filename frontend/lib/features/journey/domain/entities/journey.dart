@@ -78,6 +78,7 @@ final class RideLeg extends JourneyLeg {
     this.gestureAssetId,
     this.boardLandmark,
     this.alightLandmark,
+    this.gestureImageUrl,
   });
 
   final int revisionId;
@@ -100,6 +101,9 @@ final class RideLeg extends JourneyLeg {
   /// A named place near where to board / get off, or null when none is close.
   final Landmark? boardLandmark;
   final Landmark? alightLandmark;
+
+  /// Optional URL of the hand-gesture / stop-sign image from the backend.
+  final String? gestureImageUrl;
 
   @override
   List<GeoPoint> get path => geometry.length >= 2 ? geometry : [board, alight];

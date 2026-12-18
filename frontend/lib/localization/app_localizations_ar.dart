@@ -1116,6 +1116,110 @@ class AppLocalizationsAr extends AppLocalizations {
   String get journeyNow => 'دلوقتي';
 
   @override
+  String get tapMapToPlacePoint => 'اضغط على الخريطة لوضع نقطة';
+
+  @override
+  String get tapMapToSetOrigin => 'اضغط على الخريطة لتحديد نقطة البداية';
+
+  @override
+  String get tapMapToSetDestination => 'اضغط على الخريطة لتحديد الوجهة';
+
+  @override
+  String get selectedPoint => 'نقطة مختارة';
+
+  @override
+  String get fromHere => 'من هنا';
+
+  @override
+  String get toHere => 'إلى هنا';
+
+  @override
+  String get chooseOrigin => 'اختر نقطة البداية';
+
+  @override
+  String get chooseDestination => 'اختر الوجهة';
+
+  @override
+  String get swapEndpointsTooltip => 'تبديل البداية والوجهة';
+
+  @override
+  String get pickFromMapShort => 'الخريطة';
+
+  @override
+  String get useCurrentLocationGps => 'استخدم موقعك الحالي (GPS)';
+
+  @override
+  String get currentLocationGps => 'الموقع الحالي (GPS)';
+
+  @override
+  String get setAsOrigin => 'تحديد كنقطة بداية';
+
+  @override
+  String get setAsDestination => 'تحديد كوجهة';
+
+  @override
+  String get districtsSectionTitle => 'الأحياء والمناطق';
+
+  @override
+  String get searchDistrictsHint => 'ابحث عن حي أو منطقة...';
+
+  @override
+  String get couldNotLoadDistricts => 'تعذّر تحميل المناطق.';
+
+  @override
+  String get noMatchingDistricts => 'لم يتم العثور على مناطق مطابقة.';
+
+  @override
+  String get searchButton => 'بحث';
+
+  @override
+  String get bestOptionsTitle => 'أفضل الخيارات';
+
+  @override
+  String get sortFastest => 'الأسرع';
+
+  @override
+  String get sortCheapest => 'الأرخص';
+
+  @override
+  String get bestBadge => 'الأفضل';
+
+  @override
+  String get directJourney => 'بدون تغيير';
+
+  @override
+  String transfersCount(int count) {
+    return '$count تغيير';
+  }
+
+  @override
+  String get journeyStepsTitle => 'خطوات الرحلة';
+
+  @override
+  String get startFromOrigin => 'ابدأ من نقطة البداية';
+
+  @override
+  String get arrivedAtDestination => 'وصلت للوجهة!';
+
+  @override
+  String get totalTimeAndFare => 'الوقت الكلي · الأجرة الكلية';
+
+  @override
+  String get arrivedSafelyTitle => 'وصلت بالسلامة!';
+
+  @override
+  String get howWasJourneyQuestion => 'إزاي كانت رحلتك؟';
+
+  @override
+  String get feedbackGreat => 'كانت ممتازة';
+
+  @override
+  String get feedbackBad => 'كانت سيئة';
+
+  @override
+  String get reportDifferentRoute => 'الرحلة طلعت مختلفة؟ بلّغنا';
+
+  @override
   String rideBoardAt(String place) {
     return 'اركب قرب $place';
   }

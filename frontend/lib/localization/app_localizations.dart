@@ -2150,6 +2150,210 @@ abstract class AppLocalizations {
   /// **'Now'**
   String get journeyNow;
 
+  /// No description provided for @tapMapToPlacePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the map to place a point'**
+  String get tapMapToPlacePoint;
+
+  /// No description provided for @tapMapToSetOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the map to set your origin'**
+  String get tapMapToSetOrigin;
+
+  /// No description provided for @tapMapToSetDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the map to set your destination'**
+  String get tapMapToSetDestination;
+
+  /// No description provided for @selectedPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected point'**
+  String get selectedPoint;
+
+  /// No description provided for @fromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'From here'**
+  String get fromHere;
+
+  /// No description provided for @toHere.
+  ///
+  /// In en, this message translates to:
+  /// **'To here'**
+  String get toHere;
+
+  /// No description provided for @chooseOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose origin'**
+  String get chooseOrigin;
+
+  /// No description provided for @chooseDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose destination'**
+  String get chooseDestination;
+
+  /// No description provided for @swapEndpointsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap origin and destination'**
+  String get swapEndpointsTooltip;
+
+  /// No description provided for @pickFromMapShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get pickFromMapShort;
+
+  /// No description provided for @useCurrentLocationGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location (GPS)'**
+  String get useCurrentLocationGps;
+
+  /// No description provided for @currentLocationGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location (GPS)'**
+  String get currentLocationGps;
+
+  /// No description provided for @setAsOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as origin'**
+  String get setAsOrigin;
+
+  /// No description provided for @setAsDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as destination'**
+  String get setAsDestination;
+
+  /// No description provided for @districtsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Districts'**
+  String get districtsSectionTitle;
+
+  /// No description provided for @searchDistrictsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search districts...'**
+  String get searchDistrictsHint;
+
+  /// No description provided for @couldNotLoadDistricts.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load districts.'**
+  String get couldNotLoadDistricts;
+
+  /// No description provided for @noMatchingDistricts.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching districts found.'**
+  String get noMatchingDistricts;
+
+  /// No description provided for @searchButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchButton;
+
+  /// No description provided for @bestOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best options'**
+  String get bestOptionsTitle;
+
+  /// No description provided for @sortFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get sortFastest;
+
+  /// No description provided for @sortCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get sortCheapest;
+
+  /// No description provided for @bestBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get bestBadge;
+
+  /// No description provided for @directJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get directJourney;
+
+  /// No description provided for @transfersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transfer} other{{count} transfers}}'**
+  String transfersCount(int count);
+
+  /// No description provided for @journeyStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey steps'**
+  String get journeyStepsTitle;
+
+  /// No description provided for @startFromOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from your origin'**
+  String get startFromOrigin;
+
+  /// No description provided for @arrivedAtDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at destination'**
+  String get arrivedAtDestination;
+
+  /// No description provided for @totalTimeAndFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time · Total fare'**
+  String get totalTimeAndFare;
+
+  /// No description provided for @arrivedSafelyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve arrived safely!'**
+  String get arrivedSafelyTitle;
+
+  /// No description provided for @howWasJourneyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your journey?'**
+  String get howWasJourneyQuestion;
+
+  /// No description provided for @feedbackGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'It was great'**
+  String get feedbackGreat;
+
+  /// No description provided for @feedbackBad.
+  ///
+  /// In en, this message translates to:
+  /// **'It was bad'**
+  String get feedbackBad;
+
+  /// No description provided for @reportDifferentRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route was different? Report it'**
+  String get reportDifferentRoute;
+
   /// Where to board a ride: the name of a nearby landmark
   ///
   /// In en, this message translates to:
