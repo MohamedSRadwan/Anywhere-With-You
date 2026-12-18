@@ -8,6 +8,7 @@ import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart'
 import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
 import 'package:anywhere_with_you/features/journey/presentation/providers/journey_providers.dart';
 import 'package:anywhere_with_you/features/journey/presentation/states/tracking_state.dart';
+import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_completed_sheet.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_map.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_sheet.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
@@ -37,6 +38,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
 
   final _controller = MapController();
   int _selected = 0;
+  bool _showingSteps = false;
   bool _following = true;
 
   @override
@@ -140,6 +142,43 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
     );
   }
 
+  Future<void> _showCompletedSheet(Journey journey) async {
+    ref.read(journeyTrackerProvider.notifier).stop();
+
+    final completed = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) => JourneyCompletedSheet(
+        journey: journey,
+        onReport: () {
+          Navigator.of(sheetContext).pop(false);
+          if (!mounted) return;
+          final isAr = Localizations.localeOf(context).languageCode == 'ar';
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  isAr
+                      ? 'شكراً لإبلاغنا، سنراجع المسار قريباً.'
+                      : 'Thanks for letting us know. We will review this route.',
+                ),
+              ),
+            );
+        },
+        onConfirm: (_) => Navigator.of(sheetContext).pop(true),
+      ),
+    );
+
+    if (completed == true && mounted) {
+      context.pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.listen(journeyTrackerProvider, _onTrackingChanged);
@@ -183,16 +222,23 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
               ),
               PositionedDirectional(
                 top: MediaQuery.paddingOf(context).top + 8,
-                start: 8,
+                start: 12,
                 child: IconButton.filledTonal(
                   icon: const BackButtonIcon(),
-                  onPressed: () => context.pop(),
+                  onPressed: () {
+                    if (_showingSteps) {
+                      ref.read(journeyTrackerProvider.notifier).stop();
+                      setState(() => _showingSteps = false);
+                    } else {
+                      context.pop();
+                    }
+                  },
                 ),
               ),
               if (tracking.isLive && !_following)
                 PositionedDirectional(
                   top: MediaQuery.paddingOf(context).top + 8,
-                  end: 8,
+                  end: 12,
                   child: IconButton.filledTonal(
                     icon: const Icon(Icons.my_location),
                     onPressed: () => _recenter(tracking),
@@ -201,10 +247,16 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
               JourneySheet(
                 journeys: journeys,
                 selected: selected,
+                showingSteps: _showingSteps,
                 tracking: tracking,
                 onSelected: (index) => _select(index, journeys),
+                onOpenSteps: (index) {
+                  _select(index, journeys);
+                  setState(() => _showingSteps = true);
+                },
                 onFollow: () => _follow(journey),
                 onStop: () => _stop(journey),
+                onDone: () => _showCompletedSheet(journey),
               ),
             ],
           );

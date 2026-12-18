@@ -547,12 +547,46 @@
   "journeyArrived": "وصلت!",
   "journeyDone": "تمام",
   "journeyNow": "دلوقتي",
-  "rejectionReasonLabel": "السبب: {reason}",
-  "@rejectionReasonLabel": {
+  "whereTo": "رايح فين؟",
+  "tapMapToPlacePoint": "اضغط على الخريطة لوضع نقطة",
+  "tapMapToSetOrigin": "اضغط على الخريطة لتحديد نقطة البداية",
+  "tapMapToSetDestination": "اضغط على الخريطة لتحديد الوجهة",
+  "selectedPoint": "نقطة مختارة",
+  "fromHere": "من هنا",
+  "toHere": "إلى هنا",
+  "chooseOrigin": "اختر نقطة البداية",
+  "chooseDestination": "اختر الوجهة",
+  "swapEndpointsTooltip": "تبديل البداية والوجهة",
+  "pickFromMapShort": "الخريطة",
+  "useCurrentLocationGps": "استخدم موقعك الحالي (GPS)",
+  "currentLocationGps": "الموقع الحالي (GPS)",
+  "setAsOrigin": "تحديد كنقطة بداية",
+  "setAsDestination": "تحديد كوجهة",
+  "districtsSectionTitle": "الأحياء والمناطق",
+  "searchDistrictsHint": "ابحث عن حي أو منطقة...",
+  "couldNotLoadDistricts": "تعذّر تحميل المناطق.",
+  "noMatchingDistricts": "لم يتم العثور على مناطق مطابقة.",
+  "searchButton": "بحث",
+  "bestOptionsTitle": "أفضل الخيارات",
+  "sortFastest": "الأسرع",
+  "sortCheapest": "الأرخص",
+  "bestBadge": "الأفضل",
+  "directJourney": "بدون تغيير",
+  "transfersCount": "{count} تغيير",
+  "@transfersCount": {
     "placeholders": {
-      "reason": {
-        "type": "String"
+      "count": {
+        "type": "int"
       }
     }
-  }
+  },
+  "journeyStepsTitle": "خطوات الرحلة",
+  "startFromOrigin": "ابدأ من نقطة البداية",
+  "arrivedAtDestination": "وصلت للوجهة!",
+  "totalTimeAndFare": "الوقت الكلي · الأجرة الكلية",
+  "arrivedSafelyTitle": "وصلت بالسلامة!",
+  "howWasJourneyQuestion": "إزاي كانت رحلتك؟",
+  "feedbackGreat": "كانت ممتازة",
+  "feedbackBad": "كانت سيئة",
+  "reportDifferentRoute": "الرحلة طلعت مختلفة؟ بلّغنا"
 }

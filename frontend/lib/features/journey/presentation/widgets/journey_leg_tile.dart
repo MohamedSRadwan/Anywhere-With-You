@@ -6,12 +6,33 @@ import 'package:material_ui/material_ui.dart';
 
 enum LegStatus { upcoming, current, done }
 
-/// One row of the step list. Looks the same for every kind of journey.
+/// Returns a vehicle icon matching the vehicle code or name.
+IconData vehicleIconFor(Vehicle vehicle) {
+  final key = '${vehicle.code} ${vehicle.nameEn ?? ''}'.toLowerCase();
+  if (key.contains('tram') || key.contains('train')) {
+    return Icons.tram;
+  }
+  if (key.contains('taxi') || key.contains('car')) {
+    return Icons.local_taxi;
+  }
+  if (key.contains('micro') || key.contains('van')) {
+    return Icons.airport_shuttle;
+  }
+  return Icons.directions_bus_filled;
+}
+
+/// One timeline step card in the "Journey steps" sheet.
 class JourneyLegTile extends StatelessWidget {
-  const JourneyLegTile({super.key, required this.leg, required this.status});
+  const JourneyLegTile({
+    super.key,
+    required this.leg,
+    required this.status,
+    this.isLast = false,
+  });
 
   final JourneyLeg leg;
   final LegStatus status;
+  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
@@ -19,98 +40,273 @@ class JourneyLegTile extends StatelessWidget {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
 
-    final (icon, color, title, details) = switch (leg) {
-      WalkLeg walk => (
-        Icons.directions_walk,
-        theme.colorScheme.outline,
-        l10n.walkLegTitle,
-        [
-          formatDistance(distanceMeters(walk.from, walk.to), l10n),
-          formatMinutes(walk.minutes, l10n),
-        ],
-      ),
-      RideLeg ride => (
-        Icons.directions_bus_filled,
-        parseHexColor(ride.vehicle.color, theme.colorScheme.primary),
-        l10n.rideLegTitle(vehicleName(ride.vehicle, locale)),
-        [
-          l10n.waitAbout(formatMinutes(ride.waitMinutes, l10n)),
-          l10n.rideFor(formatMinutes(ride.minutes, l10n)),
-          if (ride.fare != null) formatFare(ride.fare!, l10n),
-        ],
-      ),
-    };
-
-    final routeTitle = switch (leg) {
-      RideLeg ride => localizedText(ride.titleEn, ride.titleAr, locale),
-      WalkLeg() => null,
-    };
+    final (icon, color, badgeTitle, description, durationText, fareText) =
+        switch (leg) {
+          WalkLeg walk => (
+            Icons.directions_walk,
+            theme.colorScheme.outline,
+            l10n.walkLegTitle,
+            formatDistance(distanceMeters(walk.from, walk.to), l10n),
+            formatMinutes(walk.minutes, l10n),
+            null as String?,
+          ),
+          RideLeg ride => (
+            vehicleIconFor(ride.vehicle),
+            parseHexColor(ride.vehicle.color, theme.colorScheme.primary),
+            vehicleName(ride.vehicle, locale),
+            localizedText(ride.titleEn, ride.titleAr, locale) ??
+                l10n.rideLegTitle(vehicleName(ride.vehicle, locale)),
+            formatMinutes(ride.minutes, l10n),
+            ride.fare == null ? null : formatFare(ride.fare!, l10n),
+          ),
+        };
 
     final dimmed = status == LegStatus.done;
     final isCurrent = status == LegStatus.current;
+    final rideLeg = leg is RideLeg ? leg as RideLeg : null;
+    final stopSignLabel = locale.languageCode == 'ar'
+        ? 'إشارة الإيقاف'
+        : 'Stop sign';
 
     return Opacity(
-      opacity: dimmed ? 0.5 : 1,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: isCurrent
-              ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5)
-              : null,
-          borderRadius: BorderRadius.circular(12),
-          border: isCurrent
-              ? Border.all(color: theme.colorScheme.primary, width: 1.5)
-              : null,
-        ),
+      opacity: dimmed ? 0.55 : 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CircleAvatar(
-              radius: 18,
-              backgroundColor: color,
-              child: Icon(
-                dimmed ? Icons.check : icon,
-                size: 20,
-                color: Colors.white,
+            // Timeline icon + vertical connector rail
+            SizedBox(
+              width: 40,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircleAvatar(
+                    radius: 19,
+                    backgroundColor: color.withValues(alpha: 0.16),
+                    child: Icon(
+                      dimmed ? Icons.check : icon,
+                      size: 20,
+                      color: color,
+                    ),
+                  ),
+                  if (!isLast)
+                    Container(
+                      width: 2,
+                      height: 64,
+                      margin: const EdgeInsets.only(top: 6),
+                      color: theme.colorScheme.outlineVariant,
+                    ),
+                ],
               ),
             ),
             const SizedBox(width: 12),
+            // Step card
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+              child: Material(
+                elevation: isCurrent ? 2 : 1,
+                color: theme.colorScheme.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(
+                    color: isCurrent
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.outlineVariant.withValues(
+                            alpha: 0.6,
+                          ),
+                    width: isCurrent ? 1.5 : 1,
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(
-                        child: Text(
-                          title,
-                          style: theme.textTheme.titleMedium,
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        badgeTitle,
+                                        style: theme.textTheme.labelLarge
+                                            ?.copyWith(
+                                              color: color,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                    ),
+                                    if (isCurrent)
+                                      Chip(
+                                        label: Text(l10n.journeyNow),
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  description,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (rideLeg != null) ...[
+                            const SizedBox(width: 12),
+                            _GestureImageThumbnail(
+                              imageUrl: rideLeg.gestureImageUrl,
+                              accentColor: color,
+                            ),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Divider(
+                        height: 1,
+                        color: theme.colorScheme.outlineVariant.withValues(
+                          alpha: 0.5,
                         ),
                       ),
-                      if (isCurrent) ...[
-                        const SizedBox(width: 8),
-                        Chip(
-                          label: Text(l10n.journeyNow),
-                          visualDensity: VisualDensity.compact,
-                        ),
-                      ],
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.schedule,
+                            size: 15,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            durationText,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          if (fareText != null) ...[
+                            const SizedBox(width: 14),
+                            Icon(
+                              Icons.account_balance_wallet_outlined,
+                              size: 15,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              fareText,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                          if (rideLeg != null) ...[
+                            const Spacer(),
+                            Icon(
+                              Icons.front_hand_outlined,
+                              size: 15,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              stopSignLabel,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
                     ],
                   ),
-                  if (routeTitle != null)
-                    Text(routeTitle, style: theme.textTheme.bodyMedium),
-                  const SizedBox(height: 2),
-                  Text(
-                    details.join(' · '),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _GestureImageThumbnail extends StatelessWidget {
+  const _GestureImageThumbnail({
+    required this.imageUrl,
+    required this.accentColor,
+  });
+
+  final String? imageUrl;
+  final Color accentColor;
+
+  static const double _size = 72;
+
+  @override
+  Widget build(BuildContext context) {
+    final trimmedUrl = imageUrl?.trim();
+    final hasImage = trimmedUrl != null && trimmedUrl.isNotEmpty;
+
+    return SizedBox(
+      width: _size,
+      height: _size,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: hasImage
+            ? Image.network(
+                trimmedUrl,
+                key: const Key('gesture-network-image'),
+                width: _size,
+                height: _size,
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+                  return _buildFallback();
+                },
+                errorBuilder: (context, error, stackTrace) => _buildFallback(),
+              )
+            : _buildFallback(),
+      ),
+    );
+  }
+
+  Widget _buildFallback() {
+    return Container(
+      key: const Key('gesture-image-fallback'),
+      width: _size,
+      height: _size,
+      color: accentColor.withValues(alpha: 0.12),
+      child: Stack(
+        children: [
+          Center(
+            child: Icon(
+              Icons.front_hand_outlined,
+              size: 32,
+              color: accentColor,
+            ),
+          ),
+          PositionedDirectional(
+            bottom: 5,
+            end: 5,
+            child: Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(
+                color: accentColor,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.camera_alt_outlined,
+                size: 13,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
