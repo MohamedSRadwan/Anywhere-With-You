@@ -99,6 +99,7 @@ class AdminContributionControllerTest {
 				status,
 				rejectionReason,
 				Instant.parse("2026-12-01T10:00:00Z"),
+				null,
 				List.of(new GeoPoint(31.2, 29.9), new GeoPoint(31.3, 30.0)));
 	}
 }

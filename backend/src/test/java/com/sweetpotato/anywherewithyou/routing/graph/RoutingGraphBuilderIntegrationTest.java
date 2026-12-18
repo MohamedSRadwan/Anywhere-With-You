@@ -19,27 +19,23 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.utility.DockerImageName;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import com.sweetpotato.anywherewithyou.routing.cost.CostProperties;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.search.IterativePenaltyRouter;
+import com.sweetpotato.anywherewithyou.testsupport.PostgresContainerConfiguration;
 
 @SpringBootTest
-@Testcontainers
+@Testcontainers(disabledWithoutDocker = true)
 class RoutingGraphBuilderIntegrationTest {
 
     @Container
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>(
-            DockerImageName.parse("postgis/postgis:16-3.4")
-                    .asCompatibleSubstituteFor("postgres"))
-            .withDatabaseName("awy_test")
-            .withUsername("test")
-            .withPassword("test");
+    private static final PostgreSQLContainer postgres = PostgresContainerConfiguration.newPostgis();
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
@@ -76,7 +72,7 @@ class RoutingGraphBuilderIntegrationTest {
     void cleanDatabase() {
         jdbc.execute("""
                 TRUNCATE TABLE route_revision_segments, route_revisions, routes,
-                               road_segments, road_nodes, roads, vehicle_types, users
+                               road_segments, road_nodes, roads, users
                 RESTART IDENTITY CASCADE
                 """);
     }
@@ -92,11 +88,7 @@ class RoutingGraphBuilderIntegrationTest {
                 .authenticationProvider(AuthenticationProvider.LOCAL)
                 .build()).getId();
 
-        Short vtId = jdbc.queryForObject("""
-                INSERT INTO vehicle_types (code, name_en, name_ar, color)
-                VALUES ('MICROBUS', 'Microbus', 'مشروع', '#F4B400')
-                RETURNING id
-                """, Short.class);
+        VehicleType vt = VehicleType.MICROBUS;
 
         // 3 road nodes spaced ~1.11 km apart heading north along lon 29.9000
         Long n1 = insertRoadNode(1001L, 29.9000, 31.2000);
@@ -119,7 +111,7 @@ class RoutingGraphBuilderIntegrationTest {
         Long seg2 = insertRoadSegment(roadId, 1, n3, n2, 29.9000, 31.2200, 29.9000, 31.2100);
 
         // Route A: n1 -> n2 (approved & matched)
-        Long revA = insertMatchedRoute(userId, vtId, "Line A", 5.00, 4, false, true,
+        Long revA = insertMatchedRoute(userId, vt, "Line A", 5.00, 4, false, true,
                 29.9000, 31.2000, 29.9000, 31.2100);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
@@ -127,7 +119,7 @@ class RoutingGraphBuilderIntegrationTest {
                 """, revA, seg1);
 
         // Route B: n2 -> n3 via seg2 reversed (approved & matched)
-        Long revB = insertMatchedRoute(userId, vtId, "Line B", 6.00, 5, false, true,
+        Long revB = insertMatchedRoute(userId, vt, "Line B", 6.00, 5, false, true,
                 29.9000, 31.2100, 29.9000, 31.2200);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
@@ -135,11 +127,11 @@ class RoutingGraphBuilderIntegrationTest {
                 """, revB, seg2);
 
         // Route C: archived (must be ignored)
-        insertMatchedRoute(userId, vtId, "Archived Line", 2.00, 1, true, true,
+        insertMatchedRoute(userId, vt, "Archived Line", 2.00, 1, true, true,
                 29.9000, 31.2000, 29.9000, 31.2200);
 
         // Route D: unmatched (segments_matched_at IS NULL, must be ignored)
-        insertMatchedRoute(userId, vtId, "Unmatched Line", 2.00, 1, false, false,
+        insertMatchedRoute(userId, vt, "Unmatched Line", 2.00, 1, false, false,
                 29.9000, 31.2000, 29.9000, 31.2200);
 
         // Act: build graph from PostGIS
@@ -198,7 +190,7 @@ class RoutingGraphBuilderIntegrationTest {
     }
 
     private Long insertMatchedRoute(
-            UUID userId, Short vtId, String title, Double fare, int durationMin,
+            UUID userId, VehicleType vehicleType, String title, Double fare, int durationMin,
             boolean archived, boolean matched,
             double lon1, double lat1, double lon2, double lat2) {
         Long routeId = jdbc.queryForObject("""
@@ -210,7 +202,7 @@ class RoutingGraphBuilderIntegrationTest {
         Long revId = jdbc.queryForObject("""
                         INSERT INTO route_revisions (
                             route_id, revision, author_id, title_en, title_ar,
-                            vehicle_type_id, fare, duration_min, path, status, segments_matched_at
+                            vehicle_type, fare, duration_min, path, status, segments_matched_at
                         )
                         VALUES (
                             ?, 1, ?, ?, ?, ?, ?, ?,
@@ -219,7 +211,7 @@ class RoutingGraphBuilderIntegrationTest {
                             CASE WHEN ? THEN now() ELSE NULL END
                         )
                         RETURNING id
-                        """, Long.class, routeId, userId, title, title, vtId, fare, durationMin,
+                        """, Long.class, routeId, userId, title, title, vehicleType.name(), fare, durationMin,
                 lon1, lat1, lon2, lat2, matched);
 
         jdbc.update("UPDATE routes SET current_revision_id = ? WHERE id = ?", revId, routeId);
@@ -237,11 +229,7 @@ class RoutingGraphBuilderIntegrationTest {
                 .authenticationProvider(AuthenticationProvider.LOCAL)
                 .build()).getId();
 
-        Short vtId = jdbc.queryForObject("""
-                INSERT INTO vehicle_types (code, name_en, name_ar, color)
-                VALUES ('BUS', 'Bus', 'أتوبيس', '#4285F4')
-                RETURNING id
-                """, Short.class);
+        VehicleType vt = VehicleType.BUS;
 
         Long n1 = insertRoadNode(2001L, 29.9000, 31.2000);
         Long n2 = insertRoadNode(2002L, 29.9000, 31.2100);
@@ -261,7 +249,7 @@ class RoutingGraphBuilderIntegrationTest {
         Long validSeg = insertRoadSegment(roadId, 1, n1, n2, 29.9000, 31.2000, 29.9000, 31.2100);
 
         // First revision references validSeg then zeroSeg -> must be dropped completely
-        Long brokenRev = insertMatchedRoute(userId, vtId, "Broken Line", 5.00, 5, false, true,
+        Long brokenRev = insertMatchedRoute(userId, vt, "Broken Line", 5.00, 5, false, true,
                 29.9000, 31.2000, 29.9000, 31.2100);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
@@ -270,7 +258,7 @@ class RoutingGraphBuilderIntegrationTest {
                 """, brokenRev, validSeg, brokenRev, zeroSeg);
 
         // Second revision is valid -> must become routeIndex 0 cleanly
-        Long validRev = insertMatchedRoute(userId, vtId, "Valid Line", 5.00, 5, false, true,
+        Long validRev = insertMatchedRoute(userId, vt, "Valid Line", 5.00, 5, false, true,
                 29.9000, 31.2000, 29.9000, 31.2100);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
@@ -294,11 +282,7 @@ class RoutingGraphBuilderIntegrationTest {
                 .authenticationProvider(AuthenticationProvider.LOCAL)
                 .build()).getId();
 
-        Short vtId = jdbc.queryForObject("""
-                INSERT INTO vehicle_types (code, name_en, name_ar, color)
-                VALUES ('TRAM', 'Tram', 'ترام', '#0F9D58')
-                RETURNING id
-                """, Short.class);
+        VehicleType vt = VehicleType.MINIVAN;
 
         Long n1 = insertRoadNode(3001L, 29.9000, 31.2000);
         Long n2 = insertRoadNode(3002L, 29.9000, 31.2100);
@@ -317,7 +301,7 @@ class RoutingGraphBuilderIntegrationTest {
 
         // Route with unknown fare (scored using defaultFare = 10.0, but RouteMeta.fare stays null)
         // TODO settle for fare nullability ( i set it as the default fare for now)
-        Long unknownFareRev = insertMatchedRoute(userId, vtId, "Unknown Fare Line", 10.0, 5, false, true,
+        Long unknownFareRev = insertMatchedRoute(userId, vt, "Unknown Fare Line", 10.0, 5, false, true,
                 29.9000, 31.2000, 29.9000, 31.2100);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)
@@ -325,7 +309,7 @@ class RoutingGraphBuilderIntegrationTest {
                 """, unknownFareRev, seg);
 
         // Route with identical 5-min duration and known 3.00 EGP fare (< defaultFare 10.0)
-        Long cheapKnownRev = insertMatchedRoute(userId, vtId, "Cheap Known Line", 3.00, 5, false, true,
+        Long cheapKnownRev = insertMatchedRoute(userId, vt, "Cheap Known Line", 3.00, 5, false, true,
                 29.9000, 31.2000, 29.9000, 31.2100);
         jdbc.update("""
                 INSERT INTO route_revision_segments (revision_id, seq, segment_id, reversed, from_fraction, to_fraction)

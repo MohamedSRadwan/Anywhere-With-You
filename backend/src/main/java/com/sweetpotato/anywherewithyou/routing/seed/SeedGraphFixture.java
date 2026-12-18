@@ -13,7 +13,6 @@ import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraphBuilder;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository.JunctionRow;
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository.RevisionRow;
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository.RevisionSegmentRow;
@@ -82,11 +81,9 @@ final class SeedGraphFixture {
 				continue; // archived routes, routes under review and unmatched routes are not loaded
 			}
 			nextRevision++;
-			VehicleInfo vehicle = vehicle(route.vehicleCode());
 			List<double[]> path = SeedRoutes.routePath(route, key -> network.straightGeometry(network.segment(key)));
-			revisions.add(new RevisionRow(nextRevision, route.titleEn(), route.titleAr(), vehicle.code(),
-					vehicle.nameEn(), vehicle.nameAr(), vehicle.color(), route.fare(), route.durationMin(),
-					(int) Math.round(lengthMeters(path))));
+			revisions.add(new RevisionRow(nextRevision, route.titleEn(), route.titleAr(), route.vehicleType(),
+					route.fare(), route.durationMin(), (int) Math.round(lengthMeters(path))));
 
 			List<RevisionSegmentRow> rows = new ArrayList<>();
 			for (SegmentUse use : route.segments()) {
@@ -138,15 +135,6 @@ final class SeedGraphFixture {
 					new GeoPoint(points.get(i)[0], points.get(i)[1]));
 		}
 		return meters;
-	}
-
-	private static VehicleInfo vehicle(String code) {
-		return switch (code) {
-			case "MICROBUS" -> new VehicleInfo("MICROBUS", "Microbus", "مشروع", "#F4B400");
-			case "MINIVAN" -> new VehicleInfo("MINIVAN", "Minivan", "تونايه", "#0F9D58");
-			case "BUS" -> new VehicleInfo("BUS", "Bus", "أتوبيس", "#4285F4");
-			default -> throw new IllegalArgumentException("Unknown vehicle code: " + code);
-		};
 	}
 
 	/** Defaults of {@code routing.cost}, named so the positional order cannot be mixed up. */

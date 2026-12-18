@@ -9,13 +9,7 @@ public interface DirectJourneyCandidate {
 
 	String getTitleAr();
 
-	String getVehicleCode();
-
-	String getVehicleNameEn();
-
-	String getVehicleNameAr();
-
-	String getVehicleColor();
+	String getVehicleType();
 
 	BigDecimal getFare();
 

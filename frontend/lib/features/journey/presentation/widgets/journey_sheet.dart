@@ -576,13 +576,12 @@ class _VehicleBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = parseHexColor(leg.vehicle.color, theme.colorScheme.primary);
+    final color = leg.vehicleType.color;
 
     return CircleAvatar(
       radius: 18,
       backgroundColor: color.withValues(alpha: 0.16),
-      child: Icon(vehicleIconFor(leg.vehicle), size: 18, color: color),
+      child: Icon(vehicleIconFor(leg.vehicleType), size: 18, color: color),
     );
   }
 }

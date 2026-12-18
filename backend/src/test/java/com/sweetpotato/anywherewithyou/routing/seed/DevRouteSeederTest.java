@@ -41,10 +41,8 @@ import com.sweetpotato.anywherewithyou.route.service.RoadSnappingService;
 import com.sweetpotato.anywherewithyou.routing.graph.RoutingGraphProvider;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRepository;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRevisionRepository;
-import com.sweetpotato.anywherewithyou.routing.repository.VehicleTypeRepository;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedNode;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedRoute;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedSegment;
@@ -65,8 +63,6 @@ class DevRouteSeederTest {
     @Mock
     private RouteRevisionRepository revisionRepository;
     @Mock
-    private VehicleTypeRepository vehicleTypeRepository;
-    @Mock
     private TransactionTemplate transaction;
     @Mock
     private RoadSnappingService roadSnappingService;
@@ -84,8 +80,6 @@ class DevRouteSeederTest {
             TransactionCallback<?> action = invocation.getArgument(0);
             return action.doInTransaction(mock(TransactionStatus.class));
         });
-        lenient().when(vehicleTypeRepository.findAll()).thenReturn(List.of(vehicleType("MICROBUS"),
-                vehicleType("MINIVAN"), vehicleType("BUS")));
         lenient().when(routeRepository.save(any(Route.class))).thenAnswer(invocation -> invocation.getArgument(0));
         lenient().when(revisionRepository.save(any(RouteRevision.class))).thenAnswer(invocation -> {
             RouteRevision revision = invocation.getArgument(0);
@@ -319,7 +313,7 @@ class DevRouteSeederTest {
     // ------------------------------------------------------------------ helpers
 
     private DevRouteSeeder seeder(boolean reset, String authorId) {
-        return new DevRouteSeeder(routeRepository, revisionRepository, vehicleTypeRepository, jdbc, transaction,
+        return new DevRouteSeeder(routeRepository, revisionRepository, jdbc, transaction,
                 roadSnappingService, graphProvider, authorId, reset);
     }
 
@@ -327,10 +321,6 @@ class DevRouteSeederTest {
         ArgumentCaptor<RouteRevision> revisions = ArgumentCaptor.forClass(RouteRevision.class);
         verify(revisionRepository, atLeastOnce()).save(revisions.capture());
         return revisions.getAllValues();
-    }
-
-    private static VehicleType vehicleType(String code) {
-        return VehicleType.builder().code(code).build();
     }
 
     /** Three points, so a snapped segment is told apart from a straight one (two). */

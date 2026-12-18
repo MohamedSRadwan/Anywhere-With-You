@@ -5,8 +5,10 @@ import com.sweetpotato.anywherewithyou.routing.cost.JourneyCostCalculator;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes;
 import com.sweetpotato.anywherewithyou.routing.service.DirectJourneyPlanner;
+import com.sweetpotato.anywherewithyou.testsupport.PostgresContainerConfiguration;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -16,9 +18,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
-import org.testcontainers.DockerClientFactory;
-import org.testcontainers.containers.PostgreSQLContainer;
-import org.testcontainers.utility.DockerImageName;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -29,7 +31,6 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
  * The v1 direct query ({@code findDirectCandidates}) against PostGIS. It reads only a route's
@@ -37,6 +38,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  * tables below are a reduced copy of the real ones, enough for that query.
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@Testcontainers(disabledWithoutDocker = true)
 class DirectJourneyQueryTest {
 
     // Synthetic north-south corridor: A (north) -> B (south), about 3.3 km.
@@ -45,47 +47,33 @@ class DirectJourneyQueryTest {
     private static final double B_LAT = 31.1600;
     private static final double[][] SOUTHBOUND = {{A_LAT, LON}, {B_LAT, LON}};
 
-    private PostgreSQLContainer<?> postgres;
+    @Container
+    private static final PostgreSQLContainer postgres = PostgresContainerConfiguration.newPostgis();
+
     private JdbcTemplate jdbc;
     private RouteRevisionRepository repository;
-    private long vehicleTypeId;
 
     @BeforeAll
     void startDatabase() {
-        assumeTrue(DockerClientFactory.instance().isDockerAvailable(), "Skipped: needs Docker for PostGIS");
-        postgres = new PostgreSQLContainer<>(
-                DockerImageName.parse("postgis/postgis:16-3.4").asCompatibleSubstituteFor("postgres"));
-        postgres.start();
         DriverManagerDataSource dataSource = new DriverManagerDataSource(
                 postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
         jdbc = new JdbcTemplate(dataSource);
         repository = repositoryOver(new NamedParameterJdbcTemplate(dataSource));
 
         jdbc.execute("CREATE EXTENSION IF NOT EXISTS postgis");
-        jdbc.execute("DROP TABLE IF EXISTS routes, route_revisions, vehicle_types");
-        jdbc.execute("CREATE TABLE vehicle_types (id bigserial PRIMARY KEY, code text, name_en text, "
-                + "name_ar text, color text)");
+        jdbc.execute("DROP TABLE IF EXISTS routes, route_revisions");
         // Fare and duration are nullable here on purpose, to test how the query maps unknowns. In the
         // real schema both are NOT NULL (V4).
         jdbc.execute("CREATE TABLE route_revisions (id bigserial PRIMARY KEY, title_en text, title_ar text, "
-                + "vehicle_type_id bigint, fare numeric(8,2), duration_min int, "
+            + "vehicle_type varchar(20), fare numeric(8,2), duration_min int, "
                 + "path geometry(LineString, 4326))");
         jdbc.execute("CREATE TABLE routes (id bigserial PRIMARY KEY, current_revision_id bigint, "
                 + "archived_at timestamptz)");
     }
 
-    @org.junit.jupiter.api.AfterAll
-    void stopDatabase() {
-        if (postgres != null) {
-            postgres.stop();
-        }
-    }
-
     @BeforeEach
     void cleanTables() {
-        jdbc.execute("TRUNCATE routes, route_revisions, vehicle_types");
-        vehicleTypeId = jdbc.queryForObject("INSERT INTO vehicle_types (code, name_en, name_ar, color) "
-                + "VALUES ('MICROBUS', 'Microbus', 'مشروع', '#F4B400') RETURNING id", Long.class);
+        jdbc.execute("TRUNCATE routes, route_revisions");
     }
 
     @Nested
@@ -100,10 +88,7 @@ class DirectJourneyQueryTest {
             assertThat(c.getRevisionId()).isEqualTo(id);
             assertThat(c.getTitleEn()).isEqualTo("T1");
             assertThat(c.getTitleAr()).isEqualTo("T1 ar");
-            assertThat(c.getVehicleCode()).isEqualTo("MICROBUS");
-            assertThat(c.getVehicleNameEn()).isEqualTo("Microbus");
-            assertThat(c.getVehicleNameAr()).isEqualTo("مشروع");
-            assertThat(c.getVehicleColor()).isEqualTo("#F4B400");
+            assertThat(c.getVehicleType()).isEqualTo(VehicleType.MICROBUS.name());
             assertThat(c.getFare()).isEqualByComparingTo("6.00");
             assertThat(c.getDurationMin()).isEqualTo(12);
         }
@@ -359,9 +344,9 @@ class DirectJourneyQueryTest {
                 .map(p -> p[1] + " " + p[0])
                 .collect(java.util.stream.Collectors.joining(",", "LINESTRING(", ")"));
         return jdbc.queryForObject("INSERT INTO route_revisions "
-                        + "(title_en, title_ar, vehicle_type_id, fare, duration_min, path) "
+                        + "(title_en, title_ar, vehicle_type, fare, duration_min, path) "
                         + "VALUES (?, ?, ?, CAST(? AS numeric), CAST(? AS int), ST_GeomFromText(?, 4326)) RETURNING id",
-                Long.class, title, title + " ar", vehicleTypeId, fare, durationMin, wkt);
+                Long.class, title, title + " ar", VehicleType.MICROBUS.name(), fare, durationMin, wkt);
     }
 
     /** Binds parameters by their @Param order and maps columns to getters by alias, as Spring Data does. */

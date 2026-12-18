@@ -1,5 +1,7 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
 /// Parses the body of GET /journeys. Any unexpected shape throws a
 /// [FormatException], which the repository turns into a SerializationFailure.
@@ -41,30 +43,21 @@ JourneyLeg _leg(Object? json) {
 }
 
 RideLeg _ride(Map<String, dynamic> map) {
-  final vehicle = _object(map['vehicle'], 'vehicle');
   final geometry = map['geometry'];
 
   return RideLeg(
     revisionId: _number(map, 'revisionId').toInt(),
     titleEn: _optionalString(map, 'titleEn'),
     titleAr: _optionalString(map, 'titleAr'),
-    vehicle: Vehicle(
-      code: _string(vehicle, 'code'),
-      nameEn: _optionalString(vehicle, 'nameEn'),
-      nameAr: _optionalString(vehicle, 'nameAr'),
-      color: _optionalString(vehicle, 'color'),
-    ),
+    vehicleType: VehicleType.fromApi(_string(map, 'vehicleType')),
     board: _point(map['board']),
     alight: _point(map['alight']),
     waitMinutes: _number(map, 'waitMinutes'),
     minutes: _number(map, 'minutes'),
     fare: _optionalNumber(map, 'fare'),
     geometry: geometry == null ? const [] : _points(geometry),
-    gestureImageUrl:
-        _optionalString(map, 'gestureImageUrl') ??
-        _optionalString(map, 'imageUrl'),
-    // Absent from older backends, so all three are optional.
-    gestureAssetId: _optionalNumber(map, 'gestureAssetId')?.toInt(),
+    gesture: _gesture(map['gesture']),
+    // Absent from older backends, so landmarks remain optional.
     boardLandmark: _optionalLandmark(map, 'boardLandmark'),
     alightLandmark: _optionalLandmark(map, 'alightLandmark'),
   );
@@ -83,6 +76,13 @@ Landmark? _optionalLandmark(Map<String, dynamic> map, String key) {
     category: _optionalString(landmark, 'category'),
     distanceMeters: _number(landmark, 'distanceMeters'),
   );
+}
+
+Gesture? _gesture(Object? json) {
+  if (json == null) {
+    return null;
+  }
+  return Gesture.fromJson(Map<String, dynamic>.from(_object(json, 'gesture')));
 }
 
 List<GeoPoint> _points(Object geometry) {

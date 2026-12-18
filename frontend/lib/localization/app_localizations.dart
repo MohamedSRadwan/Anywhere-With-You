@@ -998,6 +998,18 @@ abstract class AppLocalizations {
   /// **'Submitting route…'**
   String get routeSubmitting;
 
+  /// No description provided for @routeGestureTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is too large. Choose an image no larger than 5 MB.'**
+  String get routeGestureTooLarge;
+
+  /// No description provided for @routeGestureUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This image format is not supported. Choose a different image.'**
+  String get routeGestureUnsupported;
+
   /// No description provided for @routeSubmittedTitle.
   ///
   /// In en, this message translates to:

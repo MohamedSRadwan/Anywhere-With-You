@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -33,19 +32,17 @@ class JourneyServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new JourneyService(planner);
+        service = new JourneyService(planner, JourneyEnricher.NONE);
     }
 
     @Nested
     class CoordinateValidation {
 
         @ParameterizedTest
-        @CsvSource({
-                "-90.0, -180.0,  90.0,  180.0",
-                " 90.0,  180.0, -90.0, -180.0",
-                "  0.0,    0.0,  31.2,   29.9"
-        })
-        void findJourneys_acceptsExactCoordinateBoundaries(double oLat, double oLon, double dLat, double dLon) {
+        @CsvSource({"-90.0, -180.0,  90.0,  180.0",
+                " 90.0,  180.0, -90.0, -180.0", "  0.0,    0.0,  31.2,   29.9"})
+        void findJourneys_acceptsExactCoordinateBoundaries(double oLat,
+                double oLon, double dLat, double dLon) {
             GeoPoint origin = new GeoPoint(oLat, oLon);
             GeoPoint destination = new GeoPoint(dLat, dLon);
             when(planner.plan(origin, destination)).thenReturn(List.of());
@@ -57,19 +54,15 @@ class JourneyServiceTest {
         }
 
         @ParameterizedTest
-        @CsvSource({
-                "-90.0001,  29.9, latitude",
-                " 90.0001,  29.9, latitude",
-                " NaN,      29.9, latitude",
-                " Infinity, 29.9, latitude",
-                "-Infinity, 29.9, latitude",
-                " 31.2,    -180.0001, longitude",
+        @CsvSource({"-90.0001,  29.9, latitude", " 90.0001,  29.9, latitude",
+                " NaN,      29.9, latitude", " Infinity, 29.9, latitude",
+                "-Infinity, 29.9, latitude", " 31.2,    -180.0001, longitude",
                 " 31.2,     180.0001, longitude",
                 " 31.2,     NaN,      longitude",
                 " 31.2,     Infinity, longitude",
-                " 31.2,    -Infinity, longitude"
-        })
-        void findJourneys_rejectsInvalidOriginWithoutCallingPlanner(double lat, double lon, String expectedField) {
+                " 31.2,    -Infinity, longitude"})
+        void findJourneys_rejectsInvalidOriginWithoutCallingPlanner(double lat,
+                double lon, String expectedField) {
             GeoPoint badOrigin = new GeoPoint(lat, lon);
             GeoPoint validDest = new GeoPoint(31.25, 29.95);
 
@@ -82,15 +75,12 @@ class JourneyServiceTest {
         }
 
         @ParameterizedTest
-        @CsvSource({
-                "-90.0001,  29.9, latitude",
-                " 90.0001,  29.9, latitude",
-                " NaN,      29.9, latitude",
-                " 31.2,    -180.0001, longitude",
+        @CsvSource({"-90.0001,  29.9, latitude", " 90.0001,  29.9, latitude",
+                " NaN,      29.9, latitude", " 31.2,    -180.0001, longitude",
                 " 31.2,     180.0001, longitude",
-                " 31.2,     NaN,      longitude"
-        })
-        void findJourneys_rejectsInvalidDestinationWithoutCallingPlanner(double lat, double lon, String expectedField) {
+                " 31.2,     NaN,      longitude"})
+        void findJourneys_rejectsInvalidDestinationWithoutCallingPlanner(
+                double lat, double lon, String expectedField) {
             GeoPoint validOrigin = new GeoPoint(31.20, 29.91);
             GeoPoint badDest = new GeoPoint(lat, lon);
 
@@ -126,14 +116,13 @@ class JourneyServiceTest {
 
             List<Journey> result = service.findJourneys(origin, destination);
 
-            assertThat(result)
-                    .hasSize(10)
+            assertThat(result).hasSize(10)
                     .containsExactlyElementsOf(fifteenJourneys.subList(0, 10));
         }
 
         private List<Journey> createJourneys(int count) {
-            return IntStream.range(0, count)
-                    .mapToObj(i -> new Journey(List.of(), 10.0 + i, BigDecimal.ONE))
+            return IntStream.range(0, count).mapToObj(
+                    i -> new Journey(List.of(), 10.0 + i, BigDecimal.ONE))
                     .toList();
         }
     }

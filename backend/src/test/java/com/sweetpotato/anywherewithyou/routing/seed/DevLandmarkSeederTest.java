@@ -11,17 +11,17 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import org.springframework.transaction.support.TransactionTemplate;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.utility.DockerImageName;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+
+import com.sweetpotato.anywherewithyou.testsupport.PostgresContainerConfiguration;
 
 @Testcontainers
 class DevLandmarkSeederTest {
 
     @Container
-    static final PostgreSQLContainer<?> DB = new PostgreSQLContainer<>(
-            DockerImageName.parse("postgis/postgis:16-3.4").asCompatibleSubstituteFor("postgres"));
+    static final PostgreSQLContainer DB = PostgresContainerConfiguration.newPostgis();
 
     private static JdbcTemplate jdbc;
     private static DevLandmarkSeeder seeder;

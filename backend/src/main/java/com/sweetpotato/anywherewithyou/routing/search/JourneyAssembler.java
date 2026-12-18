@@ -62,7 +62,7 @@ final class JourneyAssembler {
                     }
 
                     legs.add(new Leg.Ride(
-                            meta.revisionId(), meta.titleEn(), meta.titleAr(), meta.vehicle(),
+                            meta.revisionId(), meta.titleEn(), meta.titleAr(), meta.vehicleType(),
                             geometry.getFirst(), geometry.getLast(),
                             meta.waitMinutes(), rideMinutes, meta.fare(),
                             List.copyOf(geometry)));

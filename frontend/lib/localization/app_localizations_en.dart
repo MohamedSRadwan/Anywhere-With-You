@@ -485,6 +485,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeSubmitting => 'Submitting route…';
 
   @override
+  String get routeGestureTooLarge =>
+      'This image is too large. Choose an image no larger than 5 MB.';
+
+  @override
+  String get routeGestureUnsupported =>
+      'This image format is not supported. Choose a different image.';
+
+  @override
   String get routeSubmittedTitle => 'Route submitted';
 
   @override

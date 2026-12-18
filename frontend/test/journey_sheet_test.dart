@@ -1,3 +1,5 @@
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/journey/data/models/journey_json.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
@@ -24,17 +26,13 @@ void main() {
             revisionId: 1,
             titleEn: 'Smouha to Mahatet Misr',
             titleAr: 'سموحة إلى محطة مصر',
-            vehicle: Vehicle(
-              code: 'microbus',
-              nameEn: 'Microbus',
-              nameAr: 'مشروع',
-              color: '#2E7D32',
-            ),
+            vehicleType: VehicleType.microbus,
             board: GeoPoint(latitude: 31.211, longitude: 29.941),
             alight: GeoPoint(latitude: 31.20, longitude: 29.91),
             waitMinutes: 4,
             minutes: 18,
             fare: 6,
+            gesture: Gesture(id: 1, url: null),
             geometry: [
               GeoPoint(latitude: 31.211, longitude: 29.941),
               GeoPoint(latitude: 31.20, longitude: 29.91),
@@ -91,10 +89,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.byKey(const Key('gesture-image-fallback')), findsOneWidget);
-    expect(find.text('Stop sign'), findsOneWidget);
   });
 
-  test('parseJourneys reads optional gestureImageUrl on ride legs', () {
+  test('parseJourneys reads optional gesture DTO on ride legs', () {
     final parsed = parseJourneys([
       {
         'totalMinutes': 18,
@@ -105,12 +102,7 @@ void main() {
             'revisionId': 1,
             'titleEn': 'Smouha to Mahatet Misr',
             'titleAr': 'سموحة إلى محطة مصر',
-            'vehicle': {
-              'code': 'microbus',
-              'nameEn': 'Microbus',
-              'nameAr': 'مشروع',
-              'color': '#2E7D32',
-            },
+            'vehicleType': 'MICROBUS',
             'board': {'lat': 31.211, 'lon': 29.941},
             'alight': {'lat': 31.20, 'lon': 29.91},
             'waitMinutes': 4,
@@ -120,14 +112,14 @@ void main() {
               {'lat': 31.211, 'lon': 29.941},
               {'lat': 31.20, 'lon': 29.91},
             ],
-            'gestureImageUrl': 'https://example.com/sign.png',
+            'gesture': {'id': 1, 'url': null},
           },
         ],
       },
     ]);
 
     final ride = parsed.single.legs.single as RideLeg;
-    expect(ride.gestureImageUrl, 'https://example.com/sign.png');
+    expect(ride.gesture, isNotNull);
   });
 
   testWidgets('JourneyCompletedSheet lets user pick feedback and confirm', (

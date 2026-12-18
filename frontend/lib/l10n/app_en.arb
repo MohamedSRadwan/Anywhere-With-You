@@ -150,6 +150,8 @@
   "routeFareLabel": "Fare (EGP)",
   "routeSubmitAction": "Submit route",
   "routeSubmitting": "Submitting route…",
+  "routeGestureTooLarge": "This image is too large. Choose an image no larger than 5 MB.",
+  "routeGestureUnsupported": "This image format is not supported. Choose a different image.",
   "routeSubmittedTitle": "Route submitted",
   "routeSubmittedMessage": "Route #{routeId} was submitted for review.",
   "@routeSubmittedMessage": {

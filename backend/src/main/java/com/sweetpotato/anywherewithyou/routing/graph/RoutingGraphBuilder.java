@@ -16,7 +16,7 @@ import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository.RoadData;
 import com.sweetpotato.anywherewithyou.routing.repository.RoutingGraphRepository.SegmentRow;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 /**
  * Builds the two-layer routing graph (street layer plus one ride layer per route)
@@ -207,11 +207,7 @@ public class RoutingGraphBuilder {
                 rev.id(),
                 rev.titleEn(),
                 rev.titleAr(),
-                new VehicleInfo(
-                        rev.vehicleCode(),
-                        rev.vehicleNameEn(),
-                        rev.vehicleNameAr(),
-                        rev.vehicleColor()),
+                rev.vehicleType(),
                 rev.fare(),
                 waitMin));
 

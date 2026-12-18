@@ -104,6 +104,30 @@ class RouteContributionReviewCard extends StatelessWidget {
                   ),
                 ],
               ),
+              if (contribution.gesture?.url case final String gestureUrl
+                  when gestureUrl.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                GestureDetector(
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => Dialog(
+                      child: InteractiveViewer(
+                        child: Image.network(gestureUrl, fit: BoxFit.contain),
+                      ),
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.network(
+                      gestureUrl,
+                      height: 160,
+                      width: double.infinity,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+              ],
               if (onTap != null) ...[
                 const SizedBox(height: 10),
                 Row(

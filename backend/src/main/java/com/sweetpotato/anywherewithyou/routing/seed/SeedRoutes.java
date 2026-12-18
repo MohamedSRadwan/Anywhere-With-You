@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
 /**
  * The data {@link DevRouteSeeder} writes: a small road network and the routes that run on it.
@@ -108,8 +109,8 @@ public final class SeedRoutes {
 	 *                 {@code segments_matched_at}. False reproduces a route the graph must ignore.
 	 */
 	public record SeedRoute(String titleEn, String titleAr, String descriptionEn, String descriptionAr,
-	                        String vehicleCode, BigDecimal fare, int durationMin, List<SegmentUse> segments, State state,
-	                        boolean matched) {
+	                        VehicleType vehicleType, BigDecimal fare, int durationMin, List<SegmentUse> segments,
+	                        State state, boolean matched) {
 	}
 
 	/** The road network the routes run on. */
@@ -325,26 +326,26 @@ public final class SeedRoutes {
 
 		// Masrawy: Midan El-Fasha, Sidi Bishr - Raml Station, via the Corniche. 10 EGP.
 		routes.addAll(twoWay(net, List.of(fwd("corniche-1"), fwd("corniche-2"), fwd("corniche-3"), fwd("corniche-4")),
-				"Corniche", "طريق الكورنيش", "MICROBUS", "10.00", 32, SRC_MASRAWY));
+				"Corniche", "طريق الكورنيش", VehicleType.MICROBUS, "10.00", 32, SRC_MASRAWY));
 		// Masrawy: Victoria - Raml Station, via Abu Qir Road. 10 EGP.
 		routes.addAll(twoWay(net, List.of(fwd("abu-qir-road-1"), fwd("abu-qir-road-2")), "Abu Qir Road",
-				"طريق أبو قير", "MICROBUS", "10.00", 26, SRC_MASRAWY));
+				"طريق أبو قير", VehicleType.MICROBUS, "10.00", 26, SRC_MASRAWY));
 		// Masrawy: Bakos - Raml Station, via the Corniche. Microbus 9, minibus 10.
 		routes.addAll(twoWay(net, List.of(fwd("corniche-1"), fwd("corniche-2"), fwd("corniche-3")), "Corniche",
-				"طريق الكورنيش", "MICROBUS", "9.00", 20, SRC_MASRAWY));
+				"طريق الكورنيش", VehicleType.MICROBUS, "9.00", 20, SRC_MASRAWY));
 		routes.addAll(twoWay(net, List.of(fwd("corniche-1"), fwd("corniche-2"), fwd("corniche-3")),
-				"Corniche, minibus", "طريق الكورنيش، ميني باص", "BUS", "10.00", 20, SRC_MASRAWY));
+				"Corniche, minibus", "طريق الكورنيش، ميني باص", VehicleType.BUS, "10.00", 20, SRC_MASRAWY));
 		// Masrawy: Victoria (tram line) - Raml Station. 10 EGP.
 		routes.addAll(twoWay(net, List.of(fwd("abu-qir-road-1"), fwd("tram-1"), fwd("tram-2")), "tram line",
-				"خط الترام", "MICROBUS", "10.00", 26, SRC_MASRAWY));
+				"خط الترام", VehicleType.MICROBUS, "10.00", 26, SRC_MASRAWY));
 		// Masrawy: the connector Bakos - Shods - Victoria, 6 EGP flat. Shods is not on the network
 		// (no verified coordinate), so the connector drives the tram corridor stretch directly.
-		routes.addAll(twoWay(net, List.of(fwd("tram-2")), "connector", "الوصلة", "MICROBUS", "6.00", 6,
+		routes.addAll(twoWay(net, List.of(fwd("tram-2")), "connector", "الوصلة", VehicleType.MICROBUS, "6.00", 6,
 				SRC_MASRAWY));
 		// Official tariff: Abu Qir - Victoria, 8.50 EGP. The road runs Victoria to Abu Qir, so the
 		// Abu Qir to Victoria direction is the reversed one.
 		routes.addAll(twoWay(net, List.of(new SegmentUse("abu-qir-road-3", true)), "Abu Qir Road", "طريق أبو قير",
-				"MICROBUS", "8.50", 29, SRC_TARIFF));
+				VehicleType.MICROBUS, "8.50", 29, SRC_TARIFF));
 
 		routes.addAll(testFixtures());
 		net.validate(routes);
@@ -353,9 +354,9 @@ public final class SeedRoutes {
 
 	/** A line that runs both ways: the route as given, then its reverse. */
 	private static List<SeedRoute> twoWay(Network net, List<SegmentUse> forward, String viaEn, String viaAr,
-	                                      String vehicle, String fare, int minutes, String source) {
-		return List.of(directed(net, forward, viaEn, viaAr, vehicle, fare, minutes, source),
-				directed(net, reverse(forward), viaEn, viaAr, vehicle, fare, minutes, source));
+	                                      VehicleType vehicleType, String fare, int minutes, String source) {
+		return List.of(directed(net, forward, viaEn, viaAr, vehicleType, fare, minutes, source),
+				directed(net, reverse(forward), viaEn, viaAr, vehicleType, fare, minutes, source));
 	}
 
 	/** The same stretch driven the other way: segments in reverse order, each flipped. */
@@ -368,13 +369,13 @@ public final class SeedRoutes {
 		return List.copyOf(back);
 	}
 
-	private static SeedRoute directed(Network net, List<SegmentUse> uses, String viaEn, String viaAr, String vehicle,
-	                                  String fare, int minutes, String source) {
+	private static SeedRoute directed(Network net, List<SegmentUse> uses, String viaEn, String viaAr,
+	                                  VehicleType vehicleType, String fare, int minutes, String source) {
 		SeedNode from = net.node(net.startOf(uses.getFirst()));
 		SeedNode to = net.node(net.endOf(uses.getLast()));
 		return new SeedRoute(from.nameEn() + " – " + to.nameEn() + " (" + viaEn + ")",
 				from.nameAr() + " - " + to.nameAr() + " (" + viaAr + ")", source + CAVEAT,
-				"المصدر: بيانات منشورة." + CAVEAT_AR, vehicle, new BigDecimal(fare), minutes, uses, State.APPROVED,
+				"المصدر: بيانات منشورة." + CAVEAT_AR, vehicleType, new BigDecimal(fare), minutes, uses, State.APPROVED,
 				true);
 	}
 
@@ -406,33 +407,35 @@ public final class SeedRoutes {
 
 		// T5 (no duration) is gone: duration_min is NOT NULL, see the migrations.
 		return List.of(
-				fixture("T1 Southbound microbus", "T1 ميكروباص جنوبًا", "MICROBUS", "6.00", 12, ns, State.APPROVED, true),
-				fixture("T2 Southbound bus, slower and cheaper", "T2 أتوبيس جنوبًا", "BUS", "4.00", 20, ns,
+				fixture("T1 Southbound microbus", "T1 ميكروباص جنوبًا", VehicleType.MICROBUS, "6.00", 12, ns,
 						State.APPROVED, true),
-				fixture("T3 Northbound only (direction check)", "T3 شمالًا فقط", "MICROBUS", "6.00", 12, nsNorthbound,
+				fixture("T2 Southbound bus, slower and cheaper", "T2 أتوبيس جنوبًا", VehicleType.BUS, "4.00", 20, ns,
 						State.APPROVED, true),
-				fixture("T4 Southbound minivan", "T4 تونايه جنوبًا", "MINIVAN", "5.00", 14, ns, State.APPROVED, true),
-				fixture("T6 Archived route (must not appear)", "T6 خط مؤرشف", "MICROBUS", "5.00", 10, ns,
+				fixture("T3 Northbound only (direction check)", "T3 شمالًا فقط", VehicleType.MICROBUS, "6.00", 12,
+						nsNorthbound, State.APPROVED, true),
+				fixture("T4 Southbound minivan", "T4 تونايه جنوبًا", VehicleType.MINIVAN, "5.00", 14, ns,
+						State.APPROVED, true),
+				fixture("T6 Archived route (must not appear)", "T6 خط مؤرشف", VehicleType.MICROBUS, "5.00", 10, ns,
 						State.ARCHIVED, true),
-				fixture("T7 Under review (must not appear)", "T7 قيد المراجعة", "MICROBUS", "5.00", 10, ns,
+				fixture("T7 Under review (must not appear)", "T7 قيد المراجعة", VehicleType.MICROBUS, "5.00", 10, ns,
 						State.UNDER_REVIEW, false),
-				fixture("T8 Half corridor (near the origin only)", "T8 نصف الطريق", "MICROBUS", "3.00", 6, half,
-						State.APPROVED, true),
-				fixture("T9 Eastbound feeder (transfer at MID)", "T9 خط شرقًا (تبديل عند المنتصف)", "MICROBUS", "4.00", 8,
-						eastFeeder, State.APPROVED, true),
-				fixture("T10 Slow direct bus A0 to E", "T10 أتوبيس مباشر بطيء", "BUS", "3.00", 40, slowDirect,
-						State.APPROVED, true),
-				fixture("T11 Southbound feeder at E (second transfer)", "T11 خط جنوبًا (التبديل الثاني)", "MINIVAN", "4.00",
-						7, southFeeder, State.APPROVED, true),
+				fixture("T8 Half corridor (near the origin only)", "T8 نصف الطريق", VehicleType.MICROBUS, "3.00", 6,
+						half, State.APPROVED, true),
+				fixture("T9 Eastbound feeder (transfer at MID)", "T9 خط شرقًا (تبديل عند المنتصف)",
+						VehicleType.MICROBUS, "4.00", 8, eastFeeder, State.APPROVED, true),
+				fixture("T10 Slow direct bus A0 to E", "T10 أتوبيس مباشر بطيء", VehicleType.BUS, "3.00", 40,
+						slowDirect, State.APPROVED, true),
+				fixture("T11 Southbound feeder at E (second transfer)", "T11 خط جنوبًا (التبديل الثاني)",
+						VehicleType.MINIVAN, "4.00", 7, southFeeder, State.APPROVED, true),
 				fixture("T12 Approved but not matched (must not appear in the graph)", "T12 معتمد بدون مطابقة",
-						"MICROBUS", "5.00", 10, ns, State.APPROVED, false));
+						VehicleType.MICROBUS, "5.00", 10, ns, State.APPROVED, false));
 	}
 
-	private static SeedRoute fixture(String titleEn, String titleAr, String vehicle, String fare, int minutes,
+	private static SeedRoute fixture(String titleEn, String titleAr, VehicleType vehicleType, String fare, int minutes,
 	                                 List<SegmentUse> segments, State state, boolean matched) {
 		return new SeedRoute(TEST_PREFIX + titleEn, "[اختبار] " + titleAr,
-				"Synthetic test fixture for the graph search. " + SEED_MARKER, "بيانات اختبار للتطوير فقط.", vehicle,
-				new BigDecimal(fare), minutes, segments, state, matched);
+				"Synthetic test fixture for the graph search. " + SEED_MARKER, "بيانات اختبار للتطوير فقط.",
+				vehicleType, new BigDecimal(fare), minutes, segments, state, matched);
 	}
 
 	// ------------------------------------------------------------------- path

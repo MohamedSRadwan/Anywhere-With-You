@@ -1,5 +1,6 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
 
 part 'route_contribution.freezed.dart';
 part 'route_contribution.g.dart';
@@ -23,6 +24,7 @@ abstract class RouteContribution with _$RouteContribution {
     @JsonKey(name: 'titleAr', fromJson: _trimmedStringFromJson) String? titleAr,
     @JsonKey(name: 'rejectionReason', fromJson: _trimmedStringFromJson)
     String? rejectionReason,
+    Gesture? gesture,
     @JsonKey(name: 'path', fromJson: _pathFromJson, toJson: _pathToJson)
     @Default(<GeoPoint>[])
     List<GeoPoint> path,

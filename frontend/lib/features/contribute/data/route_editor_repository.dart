@@ -1,6 +1,9 @@
 import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 
 final routeEditorRepositoryProvider = Provider<RouteEditorRepository>((ref) {
@@ -11,6 +14,8 @@ class RouteEditorRepository {
   RouteEditorRepository(this._apiClient);
 
   final ApiClient _apiClient;
+  XFile? _cachedGestureImage;
+  int? _cachedGestureId;
 
   Future<RouteSnapPreview> snap(List<LatLng> points) async {
     final response = await _apiClient.post(
@@ -60,11 +65,13 @@ class RouteEditorRepository {
     required String? titleAr,
     required String? descriptionEn,
     required String? descriptionAr,
-    required String vehicleCode,
+    required VehicleType vehicleType,
     required double fare,
     required int durationMinutes,
     required List<LatLng> path,
+    XFile? gestureImage,
   }) async {
+    final gestureId = await _gestureIdFor(gestureImage);
     final response = await _apiClient.post(
       '/users/contributions',
       data: {
@@ -72,9 +79,10 @@ class RouteEditorRepository {
         'titleAr': titleAr,
         'descriptionEn': descriptionEn,
         'descriptionAr': descriptionAr,
-        'vehicleCode': vehicleCode,
+        'vehicleType': vehicleType.api,
         'fare': fare,
         'durationMin': durationMinutes,
+        'gestureId': gestureId,
         'path': [
           for (final point in path)
             {'lat': point.latitude, 'lng': point.longitude},
@@ -86,6 +94,41 @@ class RouteEditorRepository {
       throw const FormatException('Expected a submitted contribution ID.');
     }
     return data['id'] as String;
+  }
+
+  Future<int?> _gestureIdFor(XFile? image) async {
+    if (image == null) {
+      _cachedGestureImage = null;
+      _cachedGestureId = null;
+      return null;
+    }
+    if (identical(image, _cachedGestureImage) && _cachedGestureId != null) {
+      return _cachedGestureId;
+    }
+
+    _cachedGestureImage = null;
+    _cachedGestureId = null;
+    final gestureId = await _uploadGesture(image);
+    _cachedGestureImage = image;
+    _cachedGestureId = gestureId;
+    return gestureId;
+  }
+
+  Future<int> _uploadGesture(XFile image) async {
+    final response = await _apiClient.post(
+      '/gestures',
+      data: FormData.fromMap({
+        'file': MultipartFile.fromBytes(
+          await image.readAsBytes(),
+          filename: image.name,
+        ),
+      }),
+    );
+    final data = response.data;
+    if (data is! Map || data['id'] is! num) {
+      throw const FormatException('Expected an uploaded gesture ID.');
+    }
+    return (data['id'] as num).toInt();
   }
 }
 

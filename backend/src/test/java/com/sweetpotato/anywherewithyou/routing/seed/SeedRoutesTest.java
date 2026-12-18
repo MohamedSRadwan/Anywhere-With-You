@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.math.BigDecimal;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.Network;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SeedRoute;
 import com.sweetpotato.anywherewithyou.routing.seed.SeedRoutes.SegmentUse;
@@ -66,8 +67,8 @@ class SeedRoutesTest {
 	@Test
 	void aGapBetweenSegmentsIsRejected() {
 		// corniche-1 ends at the library; tram-2 starts at Bakos.
-		SeedRoute broken = new SeedRoute("Broken", "Broken", "d " + SeedRoutes.SEED_MARKER, "d", "MICROBUS",
-				new BigDecimal("5.00"), 10,
+		SeedRoute broken = new SeedRoute("Broken", "Broken", "d " + SeedRoutes.SEED_MARKER, "d",
+				VehicleType.MICROBUS, new BigDecimal("5.00"), 10,
 				List.of(new SegmentUse("corniche-1", false), new SegmentUse("tram-2", false)), State.APPROVED, true);
 
 		assertThatThrownBy(() -> network.validate(List.of(broken))).isInstanceOf(IllegalStateException.class)

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -21,7 +22,7 @@ class LandmarkAndRideTest {
 
     private static Leg.Ride plainRide() {
         return new Leg.Ride(10L, "Raml - Victoria", "المحطة - فيكتوريا",
-                new VehicleInfo("MICROBUS", "Microbus", "ميكروباص", "#F4B400"),
+            VehicleType.MICROBUS,
                 A, B, 5.0, 20.0, new BigDecimal("7.50"), List.of(A, B));
     }
 
@@ -56,10 +57,10 @@ class LandmarkAndRideTest {
     }
 
     @Test
-    void theTenArgumentConstructorStillWorksAndHasNoExtras() {
+    void constructorStillWorksAndHasNoExtras() {
         Leg.Ride ride = plainRide();
 
-        assertNull(ride.gestureAssetId());
+        assertNull(ride.gesture());
         assertNull(ride.boardLandmark());
         assertNull(ride.alightLandmark());
     }
@@ -69,39 +70,42 @@ class LandmarkAndRideTest {
         Leg.Ride ride = plainRide();
         Landmark board = new Landmark("Corniche", null, "MOSQUE", 4.0);
         Landmark alight = new Landmark(null, "شارع", "MOSQUE", 9.0);
+        GestureDTO gesture = new GestureDTO(42L, "https://example.test/gesture.jpg", "image/jpeg", 100L);
 
-        Leg.Ride changed = ride.withGestureAssetId(42L).withLandmarks(board, alight);
+        Leg.Ride changed = ride.withGesture(gesture).withLandmarks(board, alight);
 
-        assertEquals(42L, changed.gestureAssetId());
+        assertEquals(gesture, changed.gesture());
         assertEquals(board, changed.boardLandmark());
         assertEquals(alight, changed.alightLandmark());
         assertEquals(ride.revisionId(), changed.revisionId());
-        assertEquals(ride.vehicle(), changed.vehicle());
+        assertEquals(ride.vehicleType(), changed.vehicleType());
         assertEquals(ride.fare(), changed.fare());
         assertEquals(ride.geometry(), changed.geometry());
-        assertNull(ride.gestureAssetId(), "the original is immutable");
+        assertNull(ride.gesture(), "the original is immutable");
     }
 
     @Test
     void landmarksSurviveSettingTheGestureAfterwards() {
         Landmark board = new Landmark("Corniche", null, "MOSQUE", 4.0);
+        GestureDTO gesture = new GestureDTO(1L, "https://example.test/gesture.jpg", "image/jpeg", 100L);
 
-        Leg.Ride ride = plainRide().withLandmarks(board, null).withGestureAssetId(1L);
+        Leg.Ride ride = plainRide().withLandmarks(board, null).withGesture(gesture);
 
         assertEquals(board, ride.boardLandmark());
-        assertEquals(1L, ride.gestureAssetId());
+        assertEquals(gesture, ride.gesture());
     }
 
     @Test
     void jsonCarriesTheGestureAndLandmarks() throws Exception {
-        Leg.Ride ride = plainRide().withGestureAssetId(42L)
+        Leg.Ride ride = plainRide().withGesture(new GestureDTO(42L,
+                "https://example.test/gesture.jpg", "image/jpeg", 100L))
                 .withLandmarks(new Landmark("Corniche", "الكورنيش", "MOSQUE", 4.5), null);
         Journey journey = new Journey(List.<Leg>of(ride), 25.0, new BigDecimal("7.50"));
 
         JsonNode leg = JSON.readTree(JSON.writeValueAsString(journey)).get("legs").get(0);
 
         assertEquals("RIDE", leg.get("type").asText());
-        assertEquals(42, leg.get("gestureAssetId").asInt());
+        assertEquals(42, leg.get("gesture").get("id").asInt());
         assertEquals("Corniche", leg.get("boardLandmark").get("nameEn").asText());
         assertEquals("الكورنيش", leg.get("boardLandmark").get("nameAr").asText());
         assertEquals("MOSQUE", leg.get("boardLandmark").get("category").asText());
@@ -115,11 +119,11 @@ class LandmarkAndRideTest {
 
         JsonNode leg = JSON.readTree(JSON.writeValueAsString(journey)).get("legs").get(0);
 
-        for (String field : List.of("revisionId", "titleEn", "titleAr", "vehicle", "board", "alight",
-                "waitMinutes", "minutes", "fare", "geometry")) {
+        for (String field : List.of("revisionId", "titleEn", "titleAr", "vehicleType", "board", "alight",
+            "waitMinutes", "minutes", "fare", "geometry", "gesture", "boardLandmark", "alightLandmark")) {
             assertTrue(leg.has(field), "missing " + field);
         }
-        assertTrue(leg.get("gestureAssetId").isNull());
+        assertTrue(leg.get("gesture").isNull());
         assertFalse(leg.get("geometry").isEmpty());
     }
 
