@@ -24,6 +24,7 @@ import org.springframework.security.core.Authentication;
 import com.sweetpotato.anywherewithyou.contribution.dto.ContributionDisplayDTO;
 import com.sweetpotato.anywherewithyou.contribution.dto.RejectContributionRequest;
 import com.sweetpotato.anywherewithyou.contribution.service.ContributionService;
+import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 
 @ExtendWith(MockitoExtension.class)
@@ -98,6 +99,7 @@ class AdminContributionControllerTest {
 				status,
 				rejectionReason,
 				Instant.parse("2026-12-01T10:00:00Z"),
-				null);
+				null,
+				List.of(new GeoPoint(31.2, 29.9), new GeoPoint(31.3, 30.0)));
 	}
 }

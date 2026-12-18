@@ -46,4 +46,13 @@ class RouteServiceTest {
 		assertThat(tolerance.getValue())
 				.isCloseTo(0.001373291015625, within(1e-12));
 	}
+
+	@Test
+	void fetchesAllApprovedRoutes() {
+		String geoJson = "{\"type\":\"FeatureCollection\",\"features\":[]}";
+		given(repository.findAllApprovedRoutes()).willReturn(geoJson);
+
+		assertThat(service.getAllRoutes()).isEqualTo(geoJson);
+		then(repository).should().findAllApprovedRoutes();
+	}
 }

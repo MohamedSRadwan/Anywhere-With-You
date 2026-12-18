@@ -2383,6 +2383,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hand signal to stop this vehicle'**
   String get rideGestureLabel;
+
+  /// No description provided for @viewRouteOnMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap card to view on map'**
+  String get viewRouteOnMapHint;
+
+  /// No description provided for @contributedRouteLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributed route'**
+  String get contributedRouteLegend;
+
+  /// No description provided for @storedRoutesLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored routes'**
+  String get storedRoutesLegend;
+
+  /// No description provided for @routeGeometryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Route path is not available for this contribution.'**
+  String get routeGeometryUnavailable;
+
+  /// No description provided for @storedRoutesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load stored routes.'**
+  String get storedRoutesLoadFailed;
 }
 
 class _AppLocalizationsDelegate

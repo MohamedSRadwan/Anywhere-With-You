@@ -1239,4 +1239,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rideGestureLabel => 'إشارة الإيد عشان توقف العربية دي';
+
+  @override
+  String get viewRouteOnMapHint => 'اضغط على البطاقة للعرض على الخريطة';
+
+  @override
+  String get contributedRouteLegend => 'المسار المقترح';
+
+  @override
+  String get storedRoutesLegend => 'المسارات المحفوظة';
+
+  @override
+  String get routeGeometryUnavailable => 'مسار الخط غير متاح لهذه المساهمة.';
+
+  @override
+  String get storedRoutesLoadFailed => 'تعذّر تحميل المسارات المحفوظة.';
 }

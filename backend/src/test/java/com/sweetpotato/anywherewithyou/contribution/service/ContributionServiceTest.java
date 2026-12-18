@@ -29,6 +29,7 @@ import com.sweetpotato.anywherewithyou.contribution.exception.ContributionAlread
 import com.sweetpotato.anywherewithyou.contribution.mapper.ContributionMapper;
 import com.sweetpotato.anywherewithyou.gesture.mapper.GestureMapper;
 import com.sweetpotato.anywherewithyou.gesture.service.GestureService;
+import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.Route;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
@@ -126,11 +127,17 @@ class ContributionServiceTest {
 	@Test
 	void reviewQueueReplacesContributorIdWithUsername() {
 		var pageable = PageRequest.of(0, 10);
+		var path = new org.locationtech.jts.geom.GeometryFactory().createLineString(
+				new org.locationtech.jts.geom.Coordinate[] {
+						new org.locationtech.jts.geom.Coordinate(29.9, 31.2),
+						new org.locationtech.jts.geom.Coordinate(30.0, 31.3)
+				});
 		RouteRevision revision = RouteRevision.builder()
 				.id(21L)
 				.authorId(USER_ID)
 				.titleEn("Stanley - Raml")
 				.status(RevisionStatus.UNDER_REVIEW)
+				.path(path)
 				.createdAt(CREATED_AT)
 				.build();
 		when(routeRevisionRepository.findByStatusOrderByCreatedAtDesc(
@@ -151,7 +158,8 @@ class ContributionServiceTest {
 				RevisionStatus.UNDER_REVIEW,
 				null,
 				CREATED_AT,
-				null));
+				null,
+				List.of(new GeoPoint(31.2, 29.9), new GeoPoint(31.3, 30.0))));
 	}
 
 	@Test
