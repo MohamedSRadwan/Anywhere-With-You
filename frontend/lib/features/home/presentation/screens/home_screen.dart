@@ -42,8 +42,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static const _initialCenter = LatLng(31.206494942391885, 29.925076386251106);
   static const _initialZoom = 14.0;
   static const _locateZoom = 16.0;
-  // Clearance above AppShell's CurvedNavigationBar (height 60 + raised button).
-  static const _navBarClearance = 84.0;
 
   static const _alexandriaBoundary = [
     LatLng(31.3144959, 30.0873103),
@@ -408,12 +406,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   : () => setState(() => _pickingFieldFromMap = null),
             ),
           ),
-          // Keep LocateMeButton above the point confirmation card when a point is selected.
+          // Place LocateMeButton just above the bottom nav bar, or just above
+          // the point confirmation card when a point is selected.
           PositionedDirectional(
             end: 16,
-            bottom:
-                padding.bottom +
-                (_pendingMapPoint != null ? 196 : _navBarClearance),
+            bottom: padding.bottom + (_pendingMapPoint != null ? 172 : 24),
             child: LocateMeButton(onPressed: _locateMe),
           ),
           if (_pendingMapPoint != null)
