@@ -6,20 +6,24 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import com.sweetpotato.anywherewithyou.routing.model.RevisionStatus;
 import com.sweetpotato.anywherewithyou.routing.model.RouteRevision;
 import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 
-public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Long> {
+public interface RouteRevisionRepository
+		extends JpaRepository<RouteRevision, Long> {
+	@EntityGraph(attributePaths = {"gesture", "gesture.asset"})
+	List<RouteRevision> findByIdIn(Collection<Long> ids);
 
 	/**
-	 * Live revisions that pass within radius metres of both ends, in travel order.
-	 * Fractions are computed in lon/lat space, so they are slightly approximate.
-	 * rideGeometry is cut from the path with those same fractions, so it starts and
-	 * ends exactly at the board and alight points.
-	 * Later migration: GiST index on CAST(path AS geography).
+	 * Live revisions that pass within radius metres of both ends, in travel
+	 * order. Fractions are computed in lon/lat space, so they are slightly
+	 * approximate. rideGeometry is cut from the path with those same fractions,
+	 * so it starts and ends exactly at the board and alight points. Later
+	 * migration: GiST index on CAST(path AS geography).
 	 */
 	@Query(
 			value = """
@@ -72,9 +76,9 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 					""",
 			nativeQuery = true)
 	List<DirectJourneyCandidate> findDirectCandidates(
-			@Param("originLon") double originLon, @Param("originLat") double originLat,
-			@Param("destLon") double destLon, @Param("destLat") double destLat,
-			@Param("radius") double radiusMeters);
+			@Param("originLon") double originLon,
+			@Param("originLat") double originLat, @Param("destLon") double destLon,
+			@Param("destLat") double destLat, @Param("radius") double radiusMeters);
 
 	// Fetches a page of the signed-in contributor's revisions that match the
 	// visible statuses (excluding drafts/withdrawn), newest first so recent
@@ -83,14 +87,17 @@ public interface RouteRevisionRepository extends JpaRepository<RouteRevision, Lo
 			UUID authorId, Collection<RevisionStatus> statuses, Pageable pageable);
 
 	// Review queue: revisions in a given moderation state, newest first.
-	Page<RouteRevision> findByStatusOrderByCreatedAtDesc(
-			RevisionStatus status, Pageable pageable);
+	Page<RouteRevision> findByStatusOrderByCreatedAtDesc(RevisionStatus status,
+			Pageable pageable);
 
-	List<RouteRevision> findByTitleEnAndDescriptionEnContaining(String titleEn, String descriptionMarker);
+	List<RouteRevision> findByTitleEnAndDescriptionEnContaining(String titleEn,
+			String descriptionMarker);
 
 	boolean existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleEnIgnoreCase(
-			VehicleType vehicleType, Collection<RevisionStatus> statuses, String titleEn);
+			VehicleType vehicleType, Collection<RevisionStatus> statuses,
+			String titleEn);
 
 	boolean existsByRouteArchivedAtIsNullAndVehicleTypeAndStatusInAndTitleAr(
-			VehicleType vehicleType, Collection<RevisionStatus> statuses, String titleAr);
+			VehicleType vehicleType, Collection<RevisionStatus> statuses,
+			String titleAr);
 }

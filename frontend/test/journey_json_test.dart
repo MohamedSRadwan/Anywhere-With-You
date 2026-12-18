@@ -20,6 +20,12 @@ void main() {
             'minutes': 10,
             'fare': 4,
             'geometry': [],
+            'gesture': {
+              'id': 12,
+              'url': 'https://example.test/gesture.jpg',
+              'contentType': 'image/jpeg',
+              'sizeBytes': 1234,
+            },
           },
         ],
         'totalMinutes': 15,
@@ -30,6 +36,7 @@ void main() {
     final ride = journeys.single.legs.single as RideLeg;
     expect(ride.vehicleType, VehicleType.bus);
     expect(ride.vehicleType.api, 'BUS');
+    expect(ride.gesture?.url, 'https://example.test/gesture.jpg');
   });
 
   test('rejects unknown vehicle type values', () {

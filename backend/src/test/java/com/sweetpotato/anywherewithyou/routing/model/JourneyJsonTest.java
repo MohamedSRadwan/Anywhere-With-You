@@ -1,5 +1,6 @@
 package com.sweetpotato.anywherewithyou.routing.model;
 
+import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -20,7 +21,9 @@ class JourneyJsonTest {
         Journey journey = new Journey(List.of(
                 new Leg.Walk(a, a, 1.0),
                 new Leg.Ride(7L, "en", "ar", VehicleType.BUS,
-                        a, b, 5.0, 10.0, null, List.of(a, b))),
+                        a, b, 5.0, 10.0, null, List.of(a, b),
+                        new GestureDTO(12L, "https://example.test/gesture.jpg",
+                                "image/jpeg", 1234L))),
                 16.0, null);
 
         JsonNode json = mapper.readTree(mapper.writeValueAsString(journey));
@@ -38,10 +41,18 @@ class JourneyJsonTest {
         assertThat(ride.get("type").asText()).isEqualTo("RIDE");
         assertThat(ride.fieldNames()).toIterable().containsExactlyInAnyOrder(
                 "type", "revisionId", "titleEn", "titleAr", "vehicleType", "board", "alight",
-                "waitMinutes", "minutes", "fare", "geometry");
+                "waitMinutes", "minutes", "fare", "geometry", "gesture");
         assertThat(ride.get("vehicleType").asText()).isEqualTo("BUS");
         assertThat(ride.get("board").get("lat").asDouble()).isEqualTo(31.2);
         assertThat(ride.get("board").get("lon").asDouble()).isEqualTo(29.9);
+        JsonNode gesture = ride.get("gesture");
+        assertThat(gesture.fieldNames()).toIterable()
+                .containsExactlyInAnyOrder("id", "url", "contentType", "sizeBytes");
+        assertThat(gesture.get("id").asLong()).isEqualTo(12L);
+        assertThat(gesture.get("url").asText())
+                .isEqualTo("https://example.test/gesture.jpg");
+        assertThat(gesture.get("contentType").asText()).isEqualTo("image/jpeg");
+        assertThat(gesture.get("sizeBytes").asLong()).isEqualTo(1234L);
     }
 
     @Test

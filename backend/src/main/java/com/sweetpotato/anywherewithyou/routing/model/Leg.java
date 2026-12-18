@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
+import com.sweetpotato.anywherewithyou.gesture.dto.GestureDTO;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
 @JsonSubTypes({@JsonSubTypes.Type(value = Leg.Walk.class, name = "WALK"), @JsonSubTypes.Type(value = Leg.Ride.class, name = "RIDE")})
@@ -44,6 +45,12 @@ public sealed interface Leg {
      */
     record Ride(Long revisionId, String titleEn, String titleAr, VehicleType vehicleType,
                 GeoPoint board, GeoPoint alight, double waitMinutes, double minutes,
-                BigDecimal fare, List<GeoPoint> geometry) implements Leg {
+                BigDecimal fare, List<GeoPoint> geometry, GestureDTO gesture) implements Leg {
+        public Ride(Long revisionId, String titleEn, String titleAr, VehicleType vehicleType,
+                GeoPoint board, GeoPoint alight, double waitMinutes, double minutes,
+                BigDecimal fare, List<GeoPoint> geometry) {
+            this(revisionId, titleEn, titleAr, vehicleType, board, alight, waitMinutes,
+                    minutes, fare, geometry, null);
+        }
     }
 }

@@ -106,6 +106,33 @@ class JourneyLegTile extends StatelessWidget {
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
+                  if (leg case RideLeg(:final gesture?)
+                      when gesture.url?.isNotEmpty == true) ...[
+                    const SizedBox(height: 8),
+                    GestureDetector(
+                      onTap: () => showDialog<void>(
+                        context: context,
+                        builder: (context) => Dialog(
+                          child: InteractiveViewer(
+                            child: Image.network(
+                              gesture.url!,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.network(
+                          gesture.url!,
+                          height: 96,
+                          width: 128,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

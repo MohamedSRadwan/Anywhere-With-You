@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
 
 part 'route_contribution.freezed.dart';
 part 'route_contribution.g.dart';
@@ -37,19 +38,6 @@ abstract class RouteContribution with _$RouteContribution {
     }
     return titleAr ?? '';
   }
-}
-
-@freezed
-abstract class Gesture with _$Gesture {
-  const factory Gesture({
-    required int id,
-    String? url,
-    @JsonKey(name: 'contentType') String? contentType,
-    @JsonKey(name: 'sizeBytes') int? sizeBytes,
-    }) = _Gesture;
-
-    factory Gesture.fromJson(Map<String, dynamic> json) =>
-      _$GestureFromJson(json);
 }
 
 enum RouteContributionStatus {

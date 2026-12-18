@@ -1,4 +1,5 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
 /// One step of a journey. The app follows legs in order and never needs to know
@@ -39,6 +40,7 @@ final class RideLeg extends JourneyLeg {
     required super.minutes,
     required this.fare,
     required this.geometry,
+    this.gesture,
   });
 
   final int revisionId;
@@ -54,6 +56,8 @@ final class RideLeg extends JourneyLeg {
 
   /// The part of the route between boarding and alighting. May be empty.
   final List<GeoPoint> geometry;
+
+  final Gesture? gesture;
 
   @override
   List<GeoPoint> get path => geometry.length >= 2 ? geometry : [board, alight];

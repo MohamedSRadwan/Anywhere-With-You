@@ -1,4 +1,5 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
@@ -55,7 +56,15 @@ RideLeg _ride(Map<String, dynamic> map) {
     minutes: _number(map, 'minutes'),
     fare: _optionalNumber(map, 'fare'),
     geometry: geometry == null ? const [] : _points(geometry),
+    gesture: _gesture(map['gesture']),
   );
+}
+
+Gesture? _gesture(Object? json) {
+  if (json == null) {
+    return null;
+  }
+  return Gesture.fromJson(Map<String, dynamic>.from(_object(json, 'gesture')));
 }
 
 List<GeoPoint> _points(Object geometry) {
