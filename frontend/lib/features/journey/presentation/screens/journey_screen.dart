@@ -116,7 +116,8 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
       return;
     }
 
-    final journeys = _visibleJourneys();
+    final journeys =
+        ref.read(journeysProvider(_activeQuery)).value ?? _lastJourneys;
     final journey =
         journeys.isNotEmpty && _selected < journeys.length
         ? journeys[_selected]
@@ -160,9 +161,11 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
-    final routeTitle = isAr && leg.titleAr.isNotEmpty
-        ? leg.titleAr
-        : leg.titleEn;
+    final titleAr = leg.titleAr;
+    final titleEn = leg.titleEn;
+    final routeTitle = (isAr && titleAr != null && titleAr.isNotEmpty)
+        ? titleAr
+        : (titleEn ?? titleAr ?? '');
 
     await showDialog<void>(
       context: context,
