@@ -98,7 +98,7 @@
   "favoritePlacesLoadFailed": "تعذّر تحميل الأماكن المفضلة.",
   "favoritePlacesUpdateFailed": "تعذّر تحديث الأماكن المفضلة. حاول مرة أخرى.",
   "madeInAlexandria": "صنع في الإسكندرية بواسطة",
-  "csedCredit": "فريق من CSED 28 · كلية الهندسة",
+  "csedCredit": "SWEet potato",
   "editProfile": "تعديل الحساب",
   "save": "حفظ",
   "cancel": "إلغاء",
@@ -623,5 +623,16 @@
   "contributedRouteLegend": "المسار المقترح",
   "storedRoutesLegend": "المسارات المحفوظة",
   "routeGeometryUnavailable": "مسار الخط غير متاح لهذه المساهمة.",
-  "storedRoutesLoadFailed": "تعذّر تحميل المسارات المحفوظة."
+  "storedRoutesLoadFailed": "تعذّر تحميل المسارات المحفوظة.",
+  "appTagline": "اعرف مسارات الميكروباص والفان والأتوبيس في مدينتك.",
+  "changingLanguage": "جاري تغيير اللغة...",
+  "alightAlarmTitle": "استعد للنزول",
+  "alightAlarmBody": "اقتربت من محطة النزول في {route}.",
+  "@alightAlarmBody": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  }
 }

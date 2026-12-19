@@ -261,12 +261,29 @@ class _RouteContributionEditorScreenState
                       )
                         Marker(
                           point: _controlPoints[index],
-                          width: 44,
-                          height: 44,
+                          width: 24,
+                          height: 24,
                           child: IconButton.filled(
                             tooltip: l10n.routeRemoveControlPoint(index + 1),
                             onPressed: () => _removePoint(index),
-                            icon: Text('${index + 1}'),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(
+                              minWidth: 24,
+                              minHeight: 24,
+                            ),
+                            style: IconButton.styleFrom(
+                              backgroundColor: theme.colorScheme.primary,
+                              foregroundColor: theme.colorScheme.onPrimary,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            icon: Text(
+                              '${index + 1}',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: theme.colorScheme.onPrimary,
+                              ),
+                            ),
                           ),
                         ),
                     ],

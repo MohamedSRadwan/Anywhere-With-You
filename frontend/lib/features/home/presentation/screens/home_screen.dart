@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -9,21 +8,17 @@ import 'package:anywhere_with_you/core/errors/failure.dart';
 import 'package:anywhere_with_you/core/errors/failure_messages.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 import 'package:anywhere_with_you/core/widgets/app_svg_icon.dart';
-import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/journey_endpoint.dart';
 import 'package:anywhere_with_you/features/home/domain/errors/location_failure.dart';
 import 'package:anywhere_with_you/features/home/presentation/location_failure_messages.dart';
 import 'package:anywhere_with_you/features/home/presentation/providers/location_providers.dart';
-import 'package:anywhere_with_you/features/home/presentation/providers/roads_providers.dart';
-import 'package:anywhere_with_you/features/home/presentation/states/map_viewport.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/current_location_layer.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_endpoints_layer.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_planner_card.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_search_sheet.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/locate_me_button.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/map_point_confirmation_card.dart';
-import 'package:anywhere_with_you/features/home/presentation/widgets/routes_layer.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
 import 'package:anywhere_with_you/features/journey/presentation/journey_route.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
@@ -39,7 +34,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  static const _debounce = Duration(milliseconds: 300);
   static const _initialCenter = LatLng(31.206494942391885, 29.925076386251106);
   static const _initialZoom = 14.0;
   static const _locateZoom = 16.0;
@@ -76,7 +70,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static final _alexandriaBounds = LatLngBounds.fromPoints(_alexandriaBoundary);
 
   final _controller = MapController();
-  Timer? _debounceTimer;
 
   JourneyEndpoint? _origin;
   JourneyEndpoint? _destination;
@@ -86,36 +79,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   void dispose() {
-    _debounceTimer?.cancel();
     _controller.dispose();
 
     super.dispose();
-  }
-
-  void _scheduleViewportUpdate(MapCamera camera) {
-    _debounceTimer?.cancel();
-    _debounceTimer = Timer(_debounce, () => _updateViewport(camera));
-  }
-
-  void _updateViewport(MapCamera camera) {
-    if (!mounted) {
-      return;
-    }
-
-    final visible = camera.visibleBounds;
-    ref
-        .read(mapViewportProvider.notifier)
-        .update(
-          MapViewport(
-            bounds: GeoBounds(
-              west: visible.west,
-              south: visible.south,
-              east: visible.east,
-              north: visible.north,
-            ),
-            zoom: camera.zoom,
-          ),
-        );
   }
 
   Future<void> _locateMe() async {
@@ -356,20 +322,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               minZoom: 9,
               onTap: _onMapTap,
-              onMapReady: () => _updateViewport(_controller.camera),
-              onPositionChanged: (camera, hasGesture) =>
-                  _scheduleViewportUpdate(camera),
             ),
             children: [
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
               ),
-              if (_pickingFieldFromMap == null &&
-                  _pendingMapPoint == null &&
-                  _origin == null &&
-                  _destination == null)
-                const RoutesLayer(),
               const CurrentLocationLayer(),
               JourneyEndpointsLayer(
                 origin: _origin,
@@ -391,7 +349,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           Positioned(
             left: 16,
             right: 16,
-            bottom: padding.bottom + 84,
+            bottom: padding.bottom + 8,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,

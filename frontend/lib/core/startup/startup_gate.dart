@@ -72,88 +72,36 @@ class _StartupLoading extends StatelessWidget {
     final backgroundColor = theme.brightness == Brightness.dark
         ? theme.scaffoldBackgroundColor
         : Colors.white;
+    final logoSize = (MediaQuery.sizeOf(context).width * 0.52).clamp(
+      160.0,
+      260.0,
+    );
 
     return Scaffold(
       backgroundColor: backgroundColor,
       body: SafeArea(
-        child: Column(
-          children: [
-            const Spacer(),
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const AppLogo(
-                    variant: AppLogoVariant.horizontal,
-                    width: 220,
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppLogo(
+                  variant: AppLogoVariant.circular,
+                  width: logoSize,
+                  height: logoSize,
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  l10n.appTagline,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: colors.secondaryText,
                   ),
-                  const SizedBox(height: 28),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(999),
-                    child: SizedBox(
-                      width: 110,
-                      height: 4,
-                      child: LinearProgressIndicator(
-                        backgroundColor: colors.surfaceVariant,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          colors.accent,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 24, left: 24, right: 24),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.primary,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(
-                      Icons.groups_outlined,
-                      size: 20,
-                      color: colors.primaryIcon,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          l10n.madeInAlexandria,
-                          textAlign: TextAlign.start,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            fontSize: 12,
-                            color: colors.secondaryText,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          l10n.csedCredit,
-                          textAlign: TextAlign.start,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: colors.primaryText,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

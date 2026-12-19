@@ -98,7 +98,7 @@
   "favoritePlacesLoadFailed": "Couldn't load favorite places.",
   "favoritePlacesUpdateFailed": "Couldn't update favorite places. Please try again.",
   "madeInAlexandria": "Made in Alexandria by",
-  "csedCredit": "A team from CSED 28 · Faculty of Engineering",
+  "csedCredit": "SWEet potato",
   "editProfile": "Edit profile",
   "save": "Save",
   "cancel": "Cancel",
@@ -629,5 +629,16 @@
   "contributedRouteLegend": "Contributed route",
   "storedRoutesLegend": "Stored routes",
   "routeGeometryUnavailable": "Route path is not available for this contribution.",
-  "storedRoutesLoadFailed": "Could not load stored routes."
+  "storedRoutesLoadFailed": "Could not load stored routes.",
+  "appTagline": "Find microbus, minivan, and bus routes across your city.",
+  "changingLanguage": "Changing language...",
+  "alightAlarmTitle": "Prepare to get off",
+  "alightAlarmBody": "You are approaching your stop on {route}.",
+  "@alightAlarmBody": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  }
 }
