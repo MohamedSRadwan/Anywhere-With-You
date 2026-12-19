@@ -11,6 +11,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.Environment;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -22,23 +26,31 @@ public class OsmImportRunner implements CommandLineRunner {
 
     private final ImportRepository repository;
     private final Environment env;
+    private final ResourceLoader resourceLoader;
 
-    public OsmImportRunner(ImportRepository repository, Environment env) {
+    public OsmImportRunner(ImportRepository repository, Environment env, ResourceLoader resourceLoader) {
         this.repository = repository;
         this.env = env;
+        this.resourceLoader = resourceLoader;
     }
 
     @Override
     public void run(String... args) throws Exception {
         String file = env.getProperty("osm.file");
         if (file == null || file.isBlank()) {
-            throw new IllegalArgumentException("--osm.file=<path to OSM XML> is required");
+            throw new IllegalArgumentException(
+                    "--osm.file=<classpath location, file path, or classpath:/file: URL> is required");
         }
         boolean dryRun = env.getProperty("osm.dry-run", Boolean.class, true);
         int minComponent = env.getProperty("osm.min-component", Integer.class, 5);
 
+        Resource resource = resolve(file);
+        if (!resource.exists()) {
+            throw new IllegalArgumentException("OSM file not found: " + file + " (resolved to " + resource + ")");
+        }
+
         ImportPlan plan;
-        try (InputStream in = new BufferedInputStream(Files.newInputStream(Path.of(file)))) {
+        try (InputStream in = new BufferedInputStream(resource.getInputStream())) {
             plan = ImportPlanner.plan(in);
         }
 
@@ -69,5 +81,17 @@ public class OsmImportRunner implements CommandLineRunner {
         result.staleSegments().stream().limit(SAMPLE)
                 .forEach(s -> log.info("  stale id={} road={} {}->{} piece={}",
                         s.id(), s.roadOsmId(), s.fromOsmNode(), s.toOsmNode(), s.pieceIdx()));
+    }
+
+    /** Explicit prefix wins; then a real file on disk; otherwise the classpath (works inside the jar). */
+    private Resource resolve(String location) {
+        if (location.startsWith("classpath:") || location.startsWith("file:")) {
+            return resourceLoader.getResource(location);
+        }
+        Path path = Path.of(location);
+        if (Files.exists(path)) {
+            return new FileSystemResource(path);
+        }
+        return new ClassPathResource(location);
     }
 }
