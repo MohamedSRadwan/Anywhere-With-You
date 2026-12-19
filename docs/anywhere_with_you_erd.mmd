@@ -1,0 +1,179 @@
+erDiagram
+  users {
+    uuid id PK
+    string email UK
+    string name
+    string password_hash "null for Google-only"
+    string authentication_provider "LOCAL, GOOGLE"
+    string role "USER, MODERATOR, ADMIN"
+    string status "ACTIVE, DEACTIVATED"
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  refresh_tokens {
+    uuid id PK
+    uuid user_id FK
+    string token_hash UK
+    timestamptz created_at
+    timestamptz expires_at
+    timestamptz revoked_at
+  }
+
+  assets {
+    bigint id PK
+    uuid uploader_id FK
+    string storage_key UK
+    string content_type
+    int size_bytes
+    timestamptz created_at
+  }
+
+  vehicle_types {
+    smallint id PK
+    string code UK
+    string name_en
+    string name_ar
+    string color
+    bigint icon_asset_id FK
+  }
+
+  routes {
+    bigint id PK
+    uuid contributor_id FK "original creator"
+    bigint current_revision_id FK "live revision, null until first approval"
+    timestamptz archived_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  route_revisions {
+    bigint id PK
+    bigint route_id FK
+    int revision "unique per route"
+    bigint based_on_revision_id FK "null for the first revision"
+    uuid author_id FK "contributor, moderator or admin"
+    string title_en
+    string title_ar
+    string description_en
+    string description_ar
+    smallint vehicle_type_id FK
+    bigint gesture_asset_id FK
+    decimal fare
+    int duration_min
+    geometry path "LineString 4326, directed"
+    geometry start_point "generated from path"
+    geometry end_point "generated from path"
+    int length_m "generated from path"
+    string status "DRAFT, UNDER_REVIEW, APPROVED, REJECTED, WITHDRAWN"
+    string rejection_reason
+    uuid reviewer_id FK
+    timestamptz submitted_at
+    timestamptz reviewed_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  
+  confirmations {
+    bigint id PK
+    uuid user_id FK
+    bigint revision_id FK "revision confirmed against"
+    timestamptz created_at
+  }
+  comments {
+    bigint id PK
+    bigint route_id FK
+    uuid author_id FK
+    string body
+    string status "VISIBLE, HIDDEN, REMOVED"
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  suggestions {
+    bigint id PK
+    uuid suggester_id FK
+    bigint route_id FK
+    bigint base_revision_id FK "revision suggested against"
+    string field_name
+    jsonb proposed_value
+    string note
+    string status "PENDING, APPROVED, REJECTED, STALE"
+    string rejection_reason
+    uuid reviewer_id FK
+    timestamptz reviewed_at
+    bigint applied_revision_id FK "revision created on approval"
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  route_reports {
+    bigint id PK
+    uuid reporter_id FK
+    bigint route_id FK
+    bigint revision_id FK "revision reported against"
+    string reason "WRONG_PATH, WRONG_FARE, OUTDATED, OTHER"
+    string note
+    string status "OPEN, RESOLVED, DISMISSED"
+    string resolution_note
+    uuid reviewer_id FK
+    timestamptz created_at
+    timestamptz reviewed_at
+  }
+  comment_reports {
+    bigint id PK
+    uuid reporter_id FK
+    bigint comment_id FK
+    string reason "SPAM, ABUSE, OTHER"
+    string note
+    string status "OPEN, RESOLVED, DISMISSED"
+    string resolution_note
+    uuid reviewer_id FK
+    timestamptz created_at
+    timestamptz reviewed_at
+  }
+  favorite_places {
+    bigint id PK
+    uuid user_id FK
+    string name
+    geometry location "Point 4326"
+    timestamptz created_at
+  }
+
+  roads {
+    bigint id PK
+    bigint osm_id UK
+    string name_en
+    string name_ar
+    string type "MOTORWAY, TRUNK, PRIMARY, SECONDARY, TERTIARY, UNCLASSIFIED, RESIDENTIAL, SERVICE, PEDESTRIAN, OTHER"
+    geometry geom "LineString 4326"
+  }
+  users ||--o{ refresh_tokens : "has"
+  users ||--o{ assets : "uploads"
+  users ||--o{ routes : "contributes"
+  users ||--o{ route_revisions : "authors"
+  users |o--o{ route_revisions : "reviews"
+  users ||--o{ confirmations : "confirms"
+  users ||--o{ comments : "writes"
+  users ||--o{ suggestions : "suggests"
+  users |o--o{ suggestions : "reviews"
+  users ||--o{ route_reports : "files"
+  users |o--o{ route_reports : "reviews"
+  users ||--o{ comment_reports : "files"
+  users |o--o{ comment_reports : "reviews"
+  users ||--o{ favorite_places : "saves"
+
+  assets |o--o{ vehicle_types : "icon of"
+  assets |o--o{ route_revisions : "signal of"
+
+  vehicle_types ||--o{ route_revisions : "classifies"
+
+  routes ||--o{ route_revisions : "versioned as"
+  routes }o--o| route_revisions : "current version"
+  routes ||--o{ comments : "gets"
+  routes ||--o{ suggestions : "gets"
+  routes ||--o{ route_reports : "reported in"
+
+  route_revisions |o--o{ route_revisions : "based on"
+  route_revisions ||--o{ confirmations : "confirmed against"
+  route_revisions ||--o{ suggestions : "suggested against"
+  route_revisions ||--o{ route_reports : "reported against"
+  route_revisions |o--o{ suggestions : "applied as"
+
+  comments ||--o{ comment_reports : "reported in"

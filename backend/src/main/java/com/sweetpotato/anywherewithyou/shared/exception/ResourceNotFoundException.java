@@ -1,0 +1,7 @@
+package com.sweetpotato.anywherewithyou.shared.exception;
+
+public class ResourceNotFoundException extends RuntimeException {
+	public ResourceNotFoundException(String message) {
+		super(message);
+	}
+}

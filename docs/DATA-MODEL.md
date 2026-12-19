@@ -1,4 +1,4 @@
-# Data Model — Waslny
+# Data Model — Anywhere With You
 
 PostgreSQL 16. All user-generated tables have audit fields
 (`created_by`, `created_at`, `updated_at`) and soft-delete where applicable.
@@ -38,7 +38,7 @@ districts *─* segments (origin/destination districts, free-text fallback)
 | active | BOOLEAN | admin can deactivate |
 | created_at / updated_at | TIMESTAMPTZ | |
 
-*Seed:* `admin@waslny.local` / admin credentials, role ADMIN (not registrable).
+*Seed:* `admin@awy.local` / admin credentials, role ADMIN (not registrable).
 
 ### vehicle_types (site data)
 | id | code | name_en | name_ar | icon | color |

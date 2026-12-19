@@ -1,18 +1,18 @@
-# Architecture — Waslny
+# Architecture — Anywhere With You
 
 ## 1. Overview
 
 Classic 3-tier, monolith-first architecture. The backend is a single Spring
-Boot deployable exposing a REST API consumed by the Flutter mobile app. A future
-React web client would reuse the same API unchanged.
+Boot deployable exposing a REST API consumed by the Flutter app on Android and
+Web. Both clients share the same Dart codebase and REST contract.
 
 ```
 ┌──────────────────────┐         ┌────────────────────────────────────────┐
-│  Flutter mobile app  │  HTTPS  │            Spring Boot monolith        │
-│  (Android / iOS)     │ ◄─────► │  ┌─────────┐  ┌──────────┐  ┌────────┐ │
-│  flutter_map (OSM)   │  JSON   │  │ Web/REST│─►│ Services │─►│JPA/Repo│ │
-│  geolocator (GPS)    │         │  │ Controllers  │ (business) │ (data)  │ │
-│  secure storage(JWT) │         │  └─────────┘  └──────────┘  └───┬────┘ │
+│ Flutter Android/Web  │  HTTPS  │            Spring Boot monolith        │
+│ flutter_map (OSM)    │ ◄─────► │  ┌─────────┐  ┌──────────┐  ┌────────┐ │
+│ Google Sign-In       │  JSON   │  │ Web/REST│─►│ Services │─►│JPA/Repo│ │
+│ geolocator (GPS)     │         │  │ Controllers  │ (business) │ (data)  │ │
+│ secure storage (JWT) │         │  └─────────┘  └──────────┘  └───┬────┘ │
 └──────────────────────┘         │  Security (JWT/OAuth/RBAC)        │      │
                                  │  Media service (gesture photos)   │      │
                                  └────────────────┬──────────────────┘      │
@@ -64,7 +64,7 @@ contributor) or reject with reason.
 ## 4. Backend Package Structure
 
 ```
-com.waslny
+com.backend
 ├── config          (SecurityConfig, JwtConfig, OpenApiConfig, WebConfig)
 ├── auth            (controllers, dto, GoogleTokenVerifier, JwtService)
 ├── users           (User entity, UserService, AdminUserController)
@@ -87,7 +87,7 @@ com.waslny
 - **Observability:** Spring Actuator health endpoints; structured logs for
   moderation actions.
 
-## 6. Client Architecture (Flutter)
+## 6. Client Architecture (Flutter: Android + Web)
 
 - Presentation / application / domain / data layers (feature-first folders:
   auth, map, contribute, search, trip, community, favorites, admin).
@@ -96,7 +96,14 @@ com.waslny
 - Local cache: drift/SQLite for favorites & last journey (offline resilience
   of the trip view).
 - OSM tiles via `flutter_map`; location via `geolocator`; background alerts via
-  foreground service (Android) / significant-change (iOS) — evaluated in M3.
+  foreground service (Android) — evaluated in M3.
+- Google sign-in uses platform-specific widgets via conditional imports:
+  a native themed button on Android, and Google Identity Services' rendered
+  button on Web. The web development origin must be registered on the OAuth
+  client before web sign-in can be used.
+- Runtime configuration (API URL and Google client IDs) comes from `env.dev`,
+  loaded with `flutter_dotenv` at startup. `env.dev` is git-ignored; use
+  `env.example` as the template.
 
 ## 7. Scalability Notes (design-level, not implemented)
 
