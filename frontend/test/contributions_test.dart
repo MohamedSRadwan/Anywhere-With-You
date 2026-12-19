@@ -125,7 +125,16 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [contributionRepositoryProvider.overrideWithValue(repo)],
+          overrides: [
+            storedAuthDataProvider.overrideWith(
+              (ref) async => const StoredAuthData(
+                username: 'demo_user',
+                email: 'demo@awy.local',
+                role: 'USER',
+              ),
+            ),
+            contributionRepositoryProvider.overrideWithValue(repo),
+          ],
           child: MaterialApp(
             theme: LightTheme.theme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,

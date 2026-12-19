@@ -4,6 +4,8 @@ import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.
 
 abstract interface class RouteRemoteDataSource {
   Future<List<RouteGeometryModel>> fetchTile(TileCoordinate coordinate);
+
+  Future<List<RouteGeometryModel>> fetchAllRoutes();
 }
 
 final class RouteRemoteDataSourceImpl implements RouteRemoteDataSource {
@@ -17,6 +19,20 @@ final class RouteRemoteDataSourceImpl implements RouteRemoteDataSource {
       '/routes/tiles/${tile.z}/${tile.x}/${tile.y}',
     );
 
-    return RouteGeometryModel.listFromGeoJson(response.data);
+    return _parseGeoJson(response.data);
+  }
+
+  @override
+  Future<List<RouteGeometryModel>> fetchAllRoutes() async {
+    final response = await _apiClient.get('/routes');
+
+    return _parseGeoJson(response.data);
+  }
+
+  List<RouteGeometryModel> _parseGeoJson(Object? data) {
+    if (data is! Map) {
+      throw const FormatException('Object must be a GeoJSON FeatureCollection');
+    }
+    return RouteGeometryModel.listFromGeoJson(Map<String, dynamic>.from(data));
   }
 }

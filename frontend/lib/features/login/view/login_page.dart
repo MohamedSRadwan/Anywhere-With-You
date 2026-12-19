@@ -4,9 +4,11 @@ import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_logo.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
@@ -31,7 +33,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _googleAuthService = GoogleAuthService();
   StreamSubscription<GoogleSignInAuthenticationEvent>? _googleAuthSubscription;
   bool _isGoogleSigningIn = false;
 
@@ -68,7 +69,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   void dispose() {
     _googleAuthSubscription?.cancel();
-    _googleAuthService.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -86,7 +86,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     AuthResponse? appAuth;
     try {
-      appAuth = await _googleAuthService.exchangeIdToken(idToken);
+      final googleAuthService = GoogleAuthService(
+        apiClient: ref.read(apiClientProvider),
+      );
+      appAuth = await googleAuthService.exchangeIdToken(idToken);
     } catch (error, stackTrace) {
       developer.log(
         'Google token exchange failed',
@@ -158,13 +161,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           password: _passwordController.text,
         );
     if (success && mounted) {
-      context.go('/home');
-      // This simply returns the StartupDestination
-      // It routes us to the correct page
-      // But why delicate that to that provider? The idea is that the pages that-
-      // we can go to after login/signup have many options(homepage/onboarding/login again)-
-      // This provider selects the correct option based on our current state
       ref.invalidate(startupDestinationProvider);
+      context.go('/home');
     }
   }
 
@@ -198,11 +196,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Center(
-                      child: Image.asset(
-                        'assets/images/anywhere_with_you.jpeg',
-                        height: 104,
-                        fit: BoxFit.contain,
+                    const Center(
+                      child: AppLogo(
+                        variant: AppLogoVariant.horizontal,
+                        height: 68,
                       ),
                     ),
                     const SizedBox(height: 28),
@@ -240,10 +237,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             color: colors.secondaryText,
                           ),
                         ),
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                            ? l10n.enterEmail
-                            : null,
+                        validator: (value) {
+                          final email = value?.trim() ?? '';
+                          if (email.isEmpty) return l10n.enterEmail;
+                          if (!isValidEmail(email)) {
+                            return l10n.invalidEmailFormat;
+                          }
+                          return null;
+                        },
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -389,7 +390,7 @@ class _PasswordField extends StatelessWidget {
         ),
       ),
       validator: (value) =>
-          value == null || value.length < 6 ? l10n.passwordTooShort : null,
+          value == null || value.isEmpty ? l10n.enterPassword : null,
     );
   }
 }
@@ -407,9 +408,12 @@ class _StatusMessage extends StatelessWidget {
     final message = switch (error!) {
       AuthError.invalidUsername => l10n.enterUsername,
       AuthError.invalidEmail => l10n.enterEmail,
+      AuthError.invalidEmailFormat => l10n.invalidEmailFormat,
+      AuthError.passwordRequired => l10n.enterPassword,
       AuthError.passwordTooShort => l10n.passwordTooShort,
       AuthError.requestFailed => l10n.authRequestFailed,
       AuthError.accountDeactivated => l10n.accountDeactivatedError,
+      AuthError.emailAlreadyInUse => l10n.emailAlreadyInUse,
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

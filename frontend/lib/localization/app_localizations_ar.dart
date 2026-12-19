@@ -173,14 +173,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get enterEmail => 'أدخل بريدك الإلكتروني.';
 
   @override
+  String get invalidEmailFormat => 'أدخل بريدًا إلكترونيًا صالحًا.';
+
+  @override
   String get enterUsername => 'أدخل اسم المستخدم.';
 
   @override
+  String get enterPassword => 'أدخل كلمة السر.';
+
+  @override
   String get passwordTooShort =>
-      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.';
+      'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.';
 
   @override
   String get authRequestFailed => 'فشلت المصادقة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get emailAlreadyInUse => 'يوجد حساب بهذا البريد الإلكتروني بالفعل.';
 
   @override
   String get signInRequestReceived =>
@@ -244,22 +253,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get favoritePlaceNameRequired => 'أدخل اسم المكان.';
 
   @override
-  String get favoritePlaceLatitude => 'خط العرض';
+  String get favoritePlaceLocation => 'الموقع';
 
   @override
-  String get favoritePlaceLatitudeRequired => 'أدخل خط العرض.';
+  String get favoritePlaceLocationRequired => 'اختر موقعًا من الخريطة.';
 
   @override
-  String get favoritePlaceLatitudeInvalid => 'أدخل خط عرض بين -90 و90.';
+  String get favoritePlaceNoLocationSelected => 'لم يتم اختيار موقع بعد';
 
   @override
-  String get favoritePlaceLongitude => 'خط الطول';
+  String get favoritePlacePickOnMap => 'اختر من الخريطة';
 
   @override
-  String get favoritePlaceLongitudeRequired => 'أدخل خط الطول.';
+  String get favoritePlaceChangeLocation => 'تغيير الموقع';
 
   @override
-  String get favoritePlaceLongitudeInvalid => 'أدخل خط طول بين -180 و180.';
+  String get favoritePlaceMapPickerTitle => 'حدد الموقع';
+
+  @override
+  String get favoritePlaceMapPickerHint => 'اضغط على الخريطة لتحديد الدبوس.';
+
+  @override
+  String get favoritePlaceMapPickerConfirm => 'استخدم هذا الموقع';
+
+  @override
+  String get favoritePlaceSuggestedLocationTitle => 'موقع مقترح';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'الدبوس لسه على الموقع الافتراضي المقترح';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'اختر من الخريطة';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'احتفظ بالاقتراح';
 
   @override
   String get favoritePlaceType => 'نوع المكان';
@@ -284,7 +312,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get madeInAlexandria => 'صنع في الإسكندرية بواسطة';
 
   @override
-  String get csedCredit => 'فريق من CSED 28 · كلية الهندسة';
+  String get csedCredit => 'SWEet potato';
 
   @override
   String get editProfile => 'تعديل الحساب';
@@ -449,6 +477,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get routeSubmitting => 'جارٍ إرسال الخط…';
 
   @override
+  String get routeGestureTooLarge =>
+      'الصورة كبيرة جدًا. اختر صورة لا يتجاوز حجمها 5 ميجابايت.';
+
+  @override
+  String get routeGestureUnsupported =>
+      'تنسيق الصورة غير مدعوم. اختر صورة أخرى.';
+
+  @override
   String get routeSubmittedTitle => 'تم إرسال الخط';
 
   @override
@@ -566,6 +602,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vehicleBus => 'اتوبيس';
+
+  @override
+  String get vehicleTrain => 'قطار / مترو';
 
   @override
   String get stepDrawRouteOnMap => '2. ارسم المسار على الخريطة';
@@ -801,14 +840,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get manageUsersButton => 'إدارة المستخدمين';
 
   @override
-  String get suggestionReviewButton => 'مراجعة المقترحات';
+  String get suggestionReviewButton => 'مراجعة المساهمات';
 
   @override
-  String get suggestionReviewTitle => 'مراجعة المقترحات';
+  String get suggestionReviewTitle => 'مراجعة المساهمات';
 
   @override
   String get suggestionReviewSubtitle =>
-      'راجع تعديلات المسارات المقترحة من المجتمع.';
+      'راجع مساهمات المسارات والمقترحات من المجتمع.';
+
+  @override
+  String get noPendingReviewItems => 'لا توجد مساهمات بانتظار المراجعة.';
 
   @override
   String get noPendingSuggestions => 'لا توجد مقترحات بانتظار المراجعة.';
@@ -854,6 +896,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rejectionReasonRequired => 'أدخل سبباً لرفض هذا المقترح.';
+
+  @override
+  String get routeContributionsSectionTitle => 'مساهمات المسارات';
+
+  @override
+  String get noPendingRouteContributions =>
+      'لا توجد مساهمات مسارات بانتظار المراجعة.';
+
+  @override
+  String get routeContributionTag => 'مسار';
+
+  @override
+  String get applyContributionButton => 'تطبيق';
+
+  @override
+  String get routeContributionAppliedMessage =>
+      'تم تطبيق المساهمة. المسار أصبح ظاهراً الآن.';
+
+  @override
+  String get routeContributionRejectedMessage => 'تم رفض المساهمة.';
+
+  @override
+  String get rejectContributionDialogTitle => 'رفض المساهمة';
+
+  @override
+  String get sortByLabel => 'ترتيب حسب';
+
+  @override
+  String get sortNewest => 'الأحدث أولاً';
+
+  @override
+  String get sortOldest => 'الأقدم أولاً';
+
+  @override
+  String get sortByType => 'النوع';
+
+  @override
+  String get untitledRoute => 'مسار بدون اسم';
 
   @override
   String get searchByNameOrEmailHint => 'ابحث بالاسم أو البريد';
@@ -1045,4 +1125,181 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get journeyNow => 'دلوقتي';
+
+  @override
+  String get tapMapToPlacePoint => 'اضغط على الخريطة لوضع نقطة';
+
+  @override
+  String get tapMapToSetOrigin => 'اضغط على الخريطة لتحديد نقطة البداية';
+
+  @override
+  String get tapMapToSetDestination => 'اضغط على الخريطة لتحديد الوجهة';
+
+  @override
+  String get selectedPoint => 'نقطة مختارة';
+
+  @override
+  String get fromHere => 'من هنا';
+
+  @override
+  String get toHere => 'إلى هنا';
+
+  @override
+  String get chooseOrigin => 'اختر نقطة البداية';
+
+  @override
+  String get chooseDestination => 'اختر الوجهة';
+
+  @override
+  String get swapEndpointsTooltip => 'تبديل البداية والوجهة';
+
+  @override
+  String get pickFromMapShort => 'الخريطة';
+
+  @override
+  String get useCurrentLocationGps => 'استخدم موقعك الحالي (GPS)';
+
+  @override
+  String get currentLocationGps => 'الموقع الحالي (GPS)';
+
+  @override
+  String get setAsOrigin => 'تحديد كنقطة بداية';
+
+  @override
+  String get setAsDestination => 'تحديد كوجهة';
+
+  @override
+  String get districtsSectionTitle => 'الأحياء والمناطق';
+
+  @override
+  String get searchDistrictsHint => 'ابحث عن حي أو منطقة...';
+
+  @override
+  String get couldNotLoadDistricts => 'تعذّر تحميل المناطق.';
+
+  @override
+  String get noMatchingDistricts => 'لم يتم العثور على مناطق مطابقة.';
+
+  @override
+  String get searchButton => 'بحث';
+
+  @override
+  String get bestOptionsTitle => 'أفضل الخيارات';
+
+  @override
+  String get filterResults => 'تصفية النتائج';
+
+  @override
+  String get filterVehicleTypesTitle => 'أنواع المواصلات';
+
+  @override
+  String get filterVehicleTypesSubtitle =>
+      'اختار وسيلة أو أكثر. هنعرض الرحلات اللي بتستخدم الوسائل دي بس.';
+
+  @override
+  String get filterMaxFareLabel => 'الحد الأقصى للأجرة (جنيه)';
+
+  @override
+  String get filterMaxFareHint => 'بدون حد';
+
+  @override
+  String get filterClearAll => 'مسح التصفية';
+
+  @override
+  String filterResultsCount(int shown, int total) {
+    return 'عرض $shown من $total نتائج';
+  }
+
+  @override
+  String get filterNoMatchingJourneys => 'لا توجد رحلات تطابق التصفية';
+
+  @override
+  String get filterNoMatchingJourneysHint =>
+      'جرّب اختيار وسائل مواصلات أخرى أو زيادة الحد الأقصى للأجرة.';
+
+  @override
+  String get sortFastest => 'الأسرع';
+
+  @override
+  String get sortCheapest => 'الأرخص';
+
+  @override
+  String get bestBadge => 'الأفضل';
+
+  @override
+  String get directJourney => 'بدون تغيير';
+
+  @override
+  String transfersCount(int count) {
+    return '$count تغيير';
+  }
+
+  @override
+  String get journeyStepsTitle => 'خطوات الرحلة';
+
+  @override
+  String get startFromOrigin => 'ابدأ من نقطة البداية';
+
+  @override
+  String get arrivedAtDestination => 'وصلت للوجهة!';
+
+  @override
+  String get totalTimeAndFare => 'الوقت الكلي · الأجرة الكلية';
+
+  @override
+  String get arrivedSafelyTitle => 'وصلت بالسلامة!';
+
+  @override
+  String get howWasJourneyQuestion => 'إزاي كانت رحلتك؟';
+
+  @override
+  String get feedbackGreat => 'كانت ممتازة';
+
+  @override
+  String get feedbackBad => 'كانت سيئة';
+
+  @override
+  String get reportDifferentRoute => 'الرحلة طلعت مختلفة؟ بلّغنا';
+
+  @override
+  String rideBoardAt(String place) {
+    return 'اركب قرب $place';
+  }
+
+  @override
+  String rideAlightAt(String place) {
+    return 'انزل قرب $place';
+  }
+
+  @override
+  String get rideGestureLabel => 'إشارة الإيد عشان توقف العربية دي';
+
+  @override
+  String get viewRouteOnMapHint => 'اضغط على البطاقة للعرض على الخريطة';
+
+  @override
+  String get contributedRouteLegend => 'المسار المقترح';
+
+  @override
+  String get storedRoutesLegend => 'المسارات المحفوظة';
+
+  @override
+  String get routeGeometryUnavailable => 'مسار الخط غير متاح لهذه المساهمة.';
+
+  @override
+  String get storedRoutesLoadFailed => 'تعذّر تحميل المسارات المحفوظة.';
+
+  @override
+  String get appTagline => 'اعرف مسارات الميكروباص والفان والأتوبيس في مدينتك.';
+
+  @override
+  String get changingLanguage => 'جاري تغيير اللغة...';
+
+  @override
+  String get alightAlarmTitle => 'استعد للنزول';
+
+  @override
+  String alightAlarmBody(String route) {
+    return 'اقتربت من محطة النزول في $route.';
+  }
 }

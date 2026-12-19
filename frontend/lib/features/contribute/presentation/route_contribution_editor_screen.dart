@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'dart:typed_data';
 
+import 'package:anywhere_with_you/core/widgets/app_map_attribution.dart';
 import 'package:anywhere_with_you/features/contribute/data/route_editor_repository.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class RouteContributionEditorScreen extends ConsumerStatefulWidget {
   const RouteContributionEditorScreen({super.key});
@@ -31,9 +34,11 @@ class _RouteContributionEditorScreenState
   final _fareController = TextEditingController();
   final _durationController = TextEditingController(text: '20');
   final _controlPoints = <LatLng>[];
+  XFile? _gestureImage;
+  Uint8List? _gestureImageBytes;
 
   List<LatLng> _previewPoints = const [];
-  String _vehicleCode = 'MICROBUS';
+  VehicleType _vehicleType = VehicleType.microbus;
   int _previewRequest = 0;
   int _distanceMeters = 0;
   bool _isSnapping = false;
@@ -149,16 +154,26 @@ class _RouteContributionEditorScreenState
             titleAr: _optionalText(_titleArController),
             descriptionEn: _optionalText(_descriptionEnController),
             descriptionAr: _optionalText(_descriptionArController),
-            vehicleCode: _vehicleCode,
+            vehicleType: _vehicleType,
             fare: double.parse(_fareController.text.trim()),
             durationMinutes: int.parse(_durationController.text.trim()),
             path: _previewPoints,
+            gestureImage: _gestureImage,
           );
       if (mounted) {
         context.pop(routeId);
       }
-    } on DioException {
-      _showMessage(l10n.unexpectedFailure);
+    } on DioException catch (error) {
+      final statusCode = error.response?.statusCode;
+      final isGestureUpload = error.requestOptions.path.endsWith('/gestures');
+      if (isGestureUpload && statusCode == 413) {
+        _showMessage(l10n.routeGestureTooLarge);
+      } else if (isGestureUpload &&
+          (statusCode == 415 || statusCode == 460)) {
+        _showMessage(l10n.routeGestureUnsupported);
+      } else {
+        _showMessage(l10n.unexpectedFailure);
+      }
     } on FormatException {
       _showMessage(l10n.unexpectedFailure);
     } finally {
@@ -166,6 +181,28 @@ class _RouteContributionEditorScreenState
         setState(() => _isSubmitting = false);
       }
     }
+  }
+
+  Future<void> _pickGestureImage() async {
+    final image = await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (image == null) {
+      return;
+    }
+    final bytes = await image.readAsBytes();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _gestureImage = image;
+      _gestureImageBytes = bytes;
+    });
+  }
+
+  void _clearGestureImage() {
+    setState(() {
+      _gestureImage = null;
+      _gestureImageBytes = null;
+    });
   }
 
   String? _optionalText(TextEditingController controller) {
@@ -224,26 +261,34 @@ class _RouteContributionEditorScreenState
                       )
                         Marker(
                           point: _controlPoints[index],
-                          width: 44,
-                          height: 44,
+                          width: 24,
+                          height: 24,
                           child: IconButton.filled(
                             tooltip: l10n.routeRemoveControlPoint(index + 1),
                             onPressed: () => _removePoint(index),
-                            icon: Text('${index + 1}'),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(
+                              minWidth: 24,
+                              minHeight: 24,
+                            ),
+                            style: IconButton.styleFrom(
+                              backgroundColor: theme.colorScheme.primary,
+                              foregroundColor: theme.colorScheme.onPrimary,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            icon: Text(
+                              '${index + 1}',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: theme.colorScheme.onPrimary,
+                              ),
+                            ),
                           ),
                         ),
                     ],
                   ),
-                  RichAttributionWidget(
-                    attributions: [
-                      TextSourceAttribution(
-                        l10n.osmContributors,
-                        onTap: () => launchUrl(
-                          Uri.parse('https://openstreetmap.org/copyright'),
-                        ),
-                      ),
-                    ],
-                  ),
+                  const AppMapAttribution(),
                 ],
               ),
             ),
@@ -321,30 +366,23 @@ class _RouteContributionEditorScreenState
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   children: [
-                    DropdownButtonFormField<String>(
-                      initialValue: _vehicleCode,
+                    DropdownButtonFormField<VehicleType>(
+                      initialValue: _vehicleType,
                       decoration: InputDecoration(
                         labelText: l10n.routeVehicleTypeLabel,
                       ),
                       items: [
-                        DropdownMenuItem(
-                          value: 'MICROBUS',
-                          child: Text(l10n.vehicleMicrobus),
-                        ),
-                        DropdownMenuItem(
-                          value: 'MINIVAN',
-                          child: Text(l10n.vehicleMinivan),
-                        ),
-                        DropdownMenuItem(
-                          value: 'BUS',
-                          child: Text(l10n.vehicleBus),
-                        ),
+                        for (final vehicleType in VehicleType.values)
+                          DropdownMenuItem(
+                            value: vehicleType,
+                            child: Text(vehicleType.displayName(l10n)),
+                          ),
                       ],
                       onChanged: _isSubmitting
                           ? null
                           : (value) {
                               if (value != null) {
-                                setState(() => _vehicleCode = value);
+                                setState(() => _vehicleType = value);
                               }
                             },
                     ),
@@ -389,6 +427,32 @@ class _RouteContributionEditorScreenState
                         labelText: l10n.routeDescriptionArabic,
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    OutlinedButton.icon(
+                      onPressed: _isSubmitting ? null : _pickGestureImage,
+                      icon: const Icon(Icons.add_photo_alternate_outlined),
+                      label: Text(l10n.uploadHandGesturePhoto),
+                    ),
+                    if (_gestureImageBytes != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Image.memory(
+                              _gestureImageBytes!,
+                              height: 144,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: l10n.actionClear,
+                            onPressed: _isSubmitting ? null : _clearGestureImage,
+                            icon: const Icon(Icons.close),
+                          ),
+                        ],
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     TextFormField(
                       controller: _fareController,

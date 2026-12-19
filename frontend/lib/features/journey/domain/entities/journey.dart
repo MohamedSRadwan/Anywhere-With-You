@@ -1,20 +1,25 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
+import 'package:anywhere_with_you/features/gesture/data/models/gesture.dart';
+import 'package:anywhere_with_you/features/vehicle/domain/vehicle_type.dart';
 
-/// The vehicle a ride uses. Names come in both languages and may be missing.
-final class Vehicle {
-  const Vehicle({
-    required this.code,
+/// A known place near a boarding or alighting point, such as a mosque or a school.
+/// Names come in both languages and either may be missing (never both).
+final class Landmark {
+  const Landmark({
     required this.nameEn,
     required this.nameAr,
-    required this.color,
+    required this.distanceMeters,
+    this.category,
   });
 
-  final String code;
   final String? nameEn;
   final String? nameAr;
 
-  /// Hex color such as `#F4B400`, or null.
-  final String? color;
+  /// The kind of place, as the backend names it (for example `MOSQUE`), or null.
+  final String? category;
+
+  /// How far the place is from the point it labels.
+  final double distanceMeters;
 }
 
 /// One step of a journey. The app follows legs in order and never needs to know
@@ -48,19 +53,22 @@ final class RideLeg extends JourneyLeg {
     required this.revisionId,
     required this.titleEn,
     required this.titleAr,
-    required this.vehicle,
+    required this.vehicleType,
     required this.board,
     required this.alight,
     required this.waitMinutes,
     required super.minutes,
     required this.fare,
     required this.geometry,
+    this.gesture,
+    this.boardLandmark,
+    this.alightLandmark,
   });
 
   final int revisionId;
   final String? titleEn;
   final String? titleAr;
-  final Vehicle vehicle;
+  final VehicleType vehicleType;
   final GeoPoint board;
   final GeoPoint alight;
   final double waitMinutes;
@@ -70,6 +78,12 @@ final class RideLeg extends JourneyLeg {
 
   /// The part of the route between boarding and alighting. May be empty.
   final List<GeoPoint> geometry;
+
+  final Gesture? gesture;
+
+  /// A named place near where to board / get off, or null when none is close.
+  final Landmark? boardLandmark;
+  final Landmark? alightLandmark;
 
   @override
   List<GeoPoint> get path => geometry.length >= 2 ? geometry : [board, alight];

@@ -2,6 +2,7 @@ package com.sweetpotato.anywherewithyou.authentication.config;
 
 import com.sweetpotato.anywherewithyou.authentication.service.AccessTokenService;
 import com.sweetpotato.anywherewithyou.authentication.service.JwtAuthFilter;
+import com.sweetpotato.anywherewithyou.user.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -13,6 +14,7 @@ import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,12 +29,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         excludeFilters = @ComponentScan.Filter(
                 type = FilterType.ASSIGNABLE_TYPE,
                 classes = JwtAuthFilter.class))
-@AutoConfigureMockMvc
 @Import({
         SecurityConfig.class,
         SecurityConfigTest.JwtFilterTestConfiguration.class,
         SecurityConfigTest.RoleProtectedController.class
 })
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
 class SecurityConfigTest {
     @Autowired
     private MockMvc mockMvc;
@@ -73,7 +76,8 @@ class SecurityConfigTest {
     static class JwtFilterTestConfiguration {
         @Bean
         JwtAuthFilter jwtAuthFilter() {
-            return new JwtAuthFilter(mock(AccessTokenService.class));
+            return new JwtAuthFilter(mock(AccessTokenService.class),
+                    mock(UserRepository.class));
         }
     }
 }

@@ -175,13 +175,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterEmail => 'Enter your email.';
 
   @override
+  String get invalidEmailFormat => 'Enter a valid email address.';
+
+  @override
   String get enterUsername => 'Enter a username.';
 
   @override
-  String get passwordTooShort => 'Password must be at least 6 characters.';
+  String get enterPassword => 'Enter your password.';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 8 characters.';
 
   @override
   String get authRequestFailed => 'Authentication failed. Please try again.';
+
+  @override
+  String get emailAlreadyInUse => 'An account with this email already exists.';
 
   @override
   String get signInRequestReceived =>
@@ -245,24 +254,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritePlaceNameRequired => 'Enter a place name.';
 
   @override
-  String get favoritePlaceLatitude => 'Latitude';
+  String get favoritePlaceLocation => 'Location';
 
   @override
-  String get favoritePlaceLatitudeRequired => 'Enter a latitude.';
+  String get favoritePlaceLocationRequired => 'Pick a location on the map.';
 
   @override
-  String get favoritePlaceLatitudeInvalid =>
-      'Enter a latitude between -90 and 90.';
+  String get favoritePlaceNoLocationSelected => 'No location selected yet';
 
   @override
-  String get favoritePlaceLongitude => 'Longitude';
+  String get favoritePlacePickOnMap => 'Pick on map';
 
   @override
-  String get favoritePlaceLongitudeRequired => 'Enter a longitude.';
+  String get favoritePlaceChangeLocation => 'Change location';
 
   @override
-  String get favoritePlaceLongitudeInvalid =>
-      'Enter a longitude between -180 and 180.';
+  String get favoritePlaceMapPickerTitle => 'Pin the location';
+
+  @override
+  String get favoritePlaceMapPickerHint => 'Tap the map to place the pin.';
+
+  @override
+  String get favoritePlaceMapPickerConfirm => 'Use this location';
+
+  @override
+  String get favoritePlaceSuggestedLocationTitle => 'Suggested location';
+
+  @override
+  String get favoritePlaceSuggestedLocationMessage =>
+      'This pin is still at the suggested spot.';
+
+  @override
+  String get favoritePlacePickDifferentLocation => 'Pick on map';
+
+  @override
+  String get favoritePlaceUseSuggestedLocation => 'Keep suggestion';
 
   @override
   String get favoritePlaceType => 'Place type';
@@ -287,7 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get madeInAlexandria => 'Made in Alexandria by';
 
   @override
-  String get csedCredit => 'A team from CSED 28 · Faculty of Engineering';
+  String get csedCredit => 'SWEet potato';
 
   @override
   String get editProfile => 'Edit profile';
@@ -459,6 +485,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routeSubmitting => 'Submitting route…';
 
   @override
+  String get routeGestureTooLarge =>
+      'This image is too large. Choose an image no larger than 5 MB.';
+
+  @override
+  String get routeGestureUnsupported =>
+      'This image format is not supported. Choose a different image.';
+
+  @override
   String get routeSubmittedTitle => 'Route submitted';
 
   @override
@@ -576,6 +610,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehicleBus => 'Bus';
+
+  @override
+  String get vehicleTrain => 'Train / Metro';
 
   @override
   String get stepDrawRouteOnMap => '2. Draw the route on the map';
@@ -813,14 +850,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageUsersButton => 'Manage users';
 
   @override
-  String get suggestionReviewButton => 'Review suggestions';
+  String get suggestionReviewButton => 'Review contributions';
 
   @override
-  String get suggestionReviewTitle => 'Suggestion review';
+  String get suggestionReviewTitle => 'Contribution review';
 
   @override
   String get suggestionReviewSubtitle =>
-      'Review proposed route changes from the community.';
+      'Review route contributions and suggestions from the community.';
+
+  @override
+  String get noPendingReviewItems =>
+      'There are no contributions waiting for review.';
 
   @override
   String get noPendingSuggestions =>
@@ -868,6 +909,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rejectionReasonRequired =>
       'Enter a reason to reject this suggestion.';
+
+  @override
+  String get routeContributionsSectionTitle => 'Route contributions';
+
+  @override
+  String get noPendingRouteContributions =>
+      'There are no route contributions waiting for review.';
+
+  @override
+  String get routeContributionTag => 'Route';
+
+  @override
+  String get applyContributionButton => 'Apply';
+
+  @override
+  String get routeContributionAppliedMessage =>
+      'Contribution applied. The route is now live.';
+
+  @override
+  String get routeContributionRejectedMessage => 'Contribution rejected.';
+
+  @override
+  String get rejectContributionDialogTitle => 'Reject contribution';
+
+  @override
+  String get sortByLabel => 'Sort by';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortOldest => 'Oldest first';
+
+  @override
+  String get sortByType => 'Type';
+
+  @override
+  String get untitledRoute => 'Untitled route';
 
   @override
   String get searchByNameOrEmailHint => 'Search by name or email';
@@ -1062,4 +1141,189 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyNow => 'Now';
+
+  @override
+  String get tapMapToPlacePoint => 'Tap on the map to place a point';
+
+  @override
+  String get tapMapToSetOrigin => 'Tap on the map to set your origin';
+
+  @override
+  String get tapMapToSetDestination => 'Tap on the map to set your destination';
+
+  @override
+  String get selectedPoint => 'Selected point';
+
+  @override
+  String get fromHere => 'From here';
+
+  @override
+  String get toHere => 'To here';
+
+  @override
+  String get chooseOrigin => 'Choose origin';
+
+  @override
+  String get chooseDestination => 'Choose destination';
+
+  @override
+  String get swapEndpointsTooltip => 'Swap origin and destination';
+
+  @override
+  String get pickFromMapShort => 'Map';
+
+  @override
+  String get useCurrentLocationGps => 'Use current location (GPS)';
+
+  @override
+  String get currentLocationGps => 'Current location (GPS)';
+
+  @override
+  String get setAsOrigin => 'Set as origin';
+
+  @override
+  String get setAsDestination => 'Set as destination';
+
+  @override
+  String get districtsSectionTitle => 'Districts';
+
+  @override
+  String get searchDistrictsHint => 'Search districts...';
+
+  @override
+  String get couldNotLoadDistricts => 'Could not load districts.';
+
+  @override
+  String get noMatchingDistricts => 'No matching districts found.';
+
+  @override
+  String get searchButton => 'Search';
+
+  @override
+  String get bestOptionsTitle => 'Best options';
+
+  @override
+  String get filterResults => 'Filter results';
+
+  @override
+  String get filterVehicleTypesTitle => 'Vehicle types';
+
+  @override
+  String get filterVehicleTypesSubtitle =>
+      'Choose one or more. We\'ll only show journeys using these vehicles.';
+
+  @override
+  String get filterMaxFareLabel => 'Maximum fare (EGP)';
+
+  @override
+  String get filterMaxFareHint => 'No limit';
+
+  @override
+  String get filterClearAll => 'Clear filters';
+
+  @override
+  String filterResultsCount(int shown, int total) {
+    return 'Showing $shown of $total results';
+  }
+
+  @override
+  String get filterNoMatchingJourneys => 'No journeys match your filters';
+
+  @override
+  String get filterNoMatchingJourneysHint =>
+      'Try selecting different vehicle types or increasing the maximum fare.';
+
+  @override
+  String get sortFastest => 'Fastest';
+
+  @override
+  String get sortCheapest => 'Cheapest';
+
+  @override
+  String get bestBadge => 'Best';
+
+  @override
+  String get directJourney => 'Direct';
+
+  @override
+  String transfersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transfers',
+      one: '1 transfer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get journeyStepsTitle => 'Journey steps';
+
+  @override
+  String get startFromOrigin => 'Start from your origin';
+
+  @override
+  String get arrivedAtDestination => 'Arrived at destination';
+
+  @override
+  String get totalTimeAndFare => 'Total time · Total fare';
+
+  @override
+  String get arrivedSafelyTitle => 'You\'ve arrived safely!';
+
+  @override
+  String get howWasJourneyQuestion => 'How was your journey?';
+
+  @override
+  String get feedbackGreat => 'It was great';
+
+  @override
+  String get feedbackBad => 'It was bad';
+
+  @override
+  String get reportDifferentRoute => 'Route was different? Report it';
+
+  @override
+  String rideBoardAt(String place) {
+    return 'Board near $place';
+  }
+
+  @override
+  String rideAlightAt(String place) {
+    return 'Get off near $place';
+  }
+
+  @override
+  String get rideGestureLabel => 'Hand signal to stop this vehicle';
+
+  @override
+  String get viewRouteOnMapHint => 'Tap card to view on map';
+
+  @override
+  String get contributedRouteLegend => 'Contributed route';
+
+  @override
+  String get storedRoutesLegend => 'Stored routes';
+
+  @override
+  String get routeGeometryUnavailable =>
+      'Route path is not available for this contribution.';
+
+  @override
+  String get storedRoutesLoadFailed => 'Could not load stored routes.';
+
+  @override
+  String get appTagline =>
+      'Find microbus, minivan, and bus routes across your city.';
+
+  @override
+  String get changingLanguage => 'Changing language...';
+
+  @override
+  String get alightAlarmTitle => 'Prepare to get off';
+
+  @override
+  String alightAlarmBody(String route) {
+    return 'You are approaching your stop on $route.';
+  }
 }

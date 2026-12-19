@@ -29,7 +29,11 @@ class SignupViewModel extends Notifier<AuthState> {
       _fail(AuthError.invalidEmail);
       return false;
     }
-    if (password.length < 6) {
+    if (!isValidEmail(normalizedEmail)) {
+      _fail(AuthError.invalidEmailFormat);
+      return false;
+    }
+    if (password.length < 8) {
       _fail(AuthError.passwordTooShort);
       return false;
     }
@@ -47,6 +51,9 @@ class SignupViewModel extends Notifier<AuthState> {
       ref.invalidate(userProfileProvider);
       state = const AuthState(status: AuthStatus.success);
       return true;
+    } on EmailAlreadyInUseFailure {
+      _fail(AuthError.emailAlreadyInUse);
+      return false;
     } on AuthFailure {
       _fail(AuthError.requestFailed);
       return false;

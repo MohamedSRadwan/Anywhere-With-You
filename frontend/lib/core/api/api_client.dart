@@ -1,10 +1,13 @@
 import 'package:dio/dio.dart';
 
 import 'dart:developer' as developer;
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
+import 'package:anywhere_with_you/core/services/session_events.dart';
+import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 
 final dioProvider = Provider<Dio>((ref) {
   final dio = Dio(
@@ -18,10 +21,12 @@ final dioProvider = Provider<Dio>((ref) {
 });
 
 final apiClientProvider = Provider<ApiClient>((ref) {
-  return ApiClient(
+  final client = ApiClient(
     ref.watch(dioProvider),
     storage: ref.watch(authStorageProvider),
   );
+  client.onRefreshAccessToken = client.refreshAccessToken;
+  return client;
 });
 
 typedef RefreshAccessToken = Future<bool> Function();
@@ -33,9 +38,13 @@ class ApiClient {
   Future<bool>? _refreshFuture;
   RefreshAccessToken? onRefreshAccessToken;
 
-  ApiClient(Dio dio, {required this.storage, this.onRefreshAccessToken})
-    : _dio = dio,
-      baseUrl = _readBaseUrl();
+  ApiClient(
+    Dio dio, {
+    required this.storage,
+    this.onRefreshAccessToken,
+    String? baseUrl,
+  }) : _dio = dio,
+       baseUrl = baseUrl ?? _readBaseUrl();
 
   static String _readBaseUrl() {
     final configuredBaseUrl = dotenv.env['BACKEND_API']?.trim();
@@ -47,11 +56,78 @@ class ApiClient {
     return configuredBaseUrl;
   }
 
+  /// Refreshes the access token using the stored refresh token. Concurrent
+  /// callers share one in-flight request so a rotated refresh token is never
+  /// submitted twice. Clears the session and notifies listeners on failure.
+  Future<bool> refreshAccessToken() {
+    final inFlight = _refreshFuture;
+    if (inFlight != null) return inFlight;
+    final future = _performRefresh();
+    _refreshFuture = future;
+    future.whenComplete(() {
+      if (identical(_refreshFuture, future)) {
+        _refreshFuture = null;
+      }
+    });
+    return future;
+  }
+
+  Future<bool> _performRefresh() async {
+    final refreshToken = await storage.getRefreshToken();
+    if (refreshToken == null || refreshToken.isEmpty) {
+      await _expireSession();
+      return false;
+    }
+
+    try {
+      final response = await _dio.post(
+        '$baseUrl/auth/refresh',
+        data: {'refreshToken': refreshToken},
+      );
+      final authResponse = AuthResponse.fromJson(
+        Map<String, dynamic>.from(response.data as Map),
+      );
+      await storage.saveAuthData(authResponse);
+      return true;
+    } catch (error) {
+      developer.log(
+        'Access-token refresh failed; clearing auth data',
+        name: 'auth',
+        error: error,
+      );
+      await _expireSession();
+      return false;
+    }
+  }
+
+  Future<void> _expireSession() async {
+    await storage.clearAuthData();
+    notifySessionExpired();
+  }
+
   Future<Response> get(
     String url, {
     Map<String, dynamic>? queryParameters,
   }) async {
     return _request(url, method: 'GET', queryParameters: queryParameters);
+  }
+
+  /// Downloads a binary file (such as an image) as bytes. It sends the same access
+  /// token as every other call, and refreshes it the same way when it has expired.
+  Future<Uint8List> getBytes(String url) async {
+    final response = await _request(
+      url,
+      method: 'GET',
+      responseType: ResponseType.bytes,
+    );
+    final data = response.data;
+    if (data is Uint8List) {
+      return data;
+    }
+    if (data is List<int>) {
+      return Uint8List.fromList(data);
+    }
+    throw FormatException('Expected bytes from $url but got ${data.runtimeType}');
   }
 
   Future<Response> post(String url, {dynamic data}) async {
@@ -71,6 +147,7 @@ class ApiClient {
     required String method,
     dynamic data,
     Map<String, dynamic>? queryParameters,
+    ResponseType? responseType,
     bool isRetry = false,
   }) async {
     final requiresAuthentication = !_isAuthEndpoint(url);
@@ -87,7 +164,11 @@ class ApiClient {
         baseUrl + url,
         data: data,
         queryParameters: queryParameters,
-        options: Options(method: method, headers: headers),
+        options: Options(
+          method: method,
+          headers: headers,
+          responseType: responseType,
+        ),
       );
       return response;
     } on DioException catch (error) {
@@ -107,14 +188,7 @@ class ApiClient {
       }
 
       final refreshFuture = _refreshFuture ??= onRefreshAccessToken!();
-      late final bool refreshed;
-      try {
-        refreshed = await refreshFuture;
-      } finally {
-        if (identical(_refreshFuture, refreshFuture)) {
-          _refreshFuture = null;
-        }
-      }
+      final refreshed = await refreshFuture;
       if (!refreshed) {
         rethrow;
       }
@@ -124,6 +198,7 @@ class ApiClient {
         method: method,
         data: data,
         queryParameters: queryParameters,
+        responseType: responseType,
         isRetry: true,
       );
     }

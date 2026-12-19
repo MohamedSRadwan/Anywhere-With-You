@@ -5,8 +5,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.sweetpotato.anywherewithyou.road.model.RoadType;
-import com.sweetpotato.anywherewithyou.road.model.TileCoordinate;
 import com.sweetpotato.anywherewithyou.road.repository.RoadRepository;
+import com.sweetpotato.anywherewithyou.shared.spatial.TileCoordinate;
+import com.sweetpotato.anywherewithyou.shared.spatial.TileService;
 
 @Service
 public class RoadService {
@@ -18,17 +19,12 @@ public class RoadService {
 
 	@Transactional(readOnly = true)
 	public String getTile(TileCoordinate tile) {
-		final double tolerance = toleranceAtZoom(tile.getZ());
+		final double tolerance = TileService.simplificationTolerance(tile.getZ());
 
 		final List<String> types = typesAtZoom(tile.getZ());
 
 		return repository.findTileFeatureCollection(tile.getZ(), tile.getX(),
 				tile.getY(), tolerance, types);
-	}
-
-	private double toleranceAtZoom(int zoom) {
-		final double degreesPerTile = 360.0 / (1L << zoom);
-		return degreesPerTile / 512.0;
 	}
 
 	private List<String> typesAtZoom(int zoom) {

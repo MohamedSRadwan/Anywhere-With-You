@@ -3,6 +3,7 @@ name: Flutter CI
 on:
   push:
     branches: [dev, staging, main]
+    tags: ["v*"]
   pull_request:
 
 jobs:
@@ -10,6 +11,8 @@ jobs:
     name: Frontend checks and build
 
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: frontend
@@ -33,7 +36,19 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Create placeholder env.dev
+      - name: Create env.dev from repository secret
+        if: github.event_name == 'push'
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: |
+          if [ -z "$ENV_FILE" ]; then
+            echo "The ENV_FILE repository secret is required for push builds." >&2
+            exit 1
+          fi
+          printf '%s' "$ENV_FILE" > env.dev
+
+      - name: Create placeholder env.dev for pull requests
+        if: github.event_name == 'pull_request'
         run: touch env.dev
 
       - name: Analyze code
@@ -70,3 +85,12 @@ jobs:
           name: app-x86_64-release
           path: frontend/build/app/outputs/flutter-apk/app-x86_64-release.apk
           if-no-files-found: ignore
+
+      - name: Publish APKs to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            frontend/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            frontend/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+            frontend/build/app/outputs/flutter-apk/app-x86_64-release.apk

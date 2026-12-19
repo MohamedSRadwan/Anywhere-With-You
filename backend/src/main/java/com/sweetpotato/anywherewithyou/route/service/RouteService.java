@@ -2,7 +2,8 @@ package com.sweetpotato.anywherewithyou.route.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.sweetpotato.anywherewithyou.road.model.TileCoordinate;
+import com.sweetpotato.anywherewithyou.shared.spatial.TileCoordinate;
+import com.sweetpotato.anywherewithyou.shared.spatial.TileService;
 import com.sweetpotato.anywherewithyou.routing.repository.RouteRepository;
 
 @Service
@@ -15,8 +16,13 @@ public class RouteService {
 
 	@Transactional(readOnly = true)
 	public String getTile(TileCoordinate tile) {
-		double tolerance = 360.0 / (1L << tile.getZ()) / 512.0;
+		double tolerance = TileService.simplificationTolerance(tile.getZ());
 		return repository.findApprovedRouteTile(tile.getZ(), tile.getX(),
 				tile.getY(), tolerance);
+	}
+
+	@Transactional(readOnly = true)
+	public String getAllRoutes() {
+		return repository.findAllApprovedRoutes();
 	}
 }

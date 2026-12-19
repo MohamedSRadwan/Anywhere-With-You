@@ -416,16 +416,28 @@ abstract class AppLocalizations {
   /// **'Enter your email.'**
   String get enterEmail;
 
+  /// No description provided for @invalidEmailFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get invalidEmailFormat;
+
   /// No description provided for @enterUsername.
   ///
   /// In en, this message translates to:
   /// **'Enter a username.'**
   String get enterUsername;
 
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get enterPassword;
+
   /// No description provided for @passwordTooShort.
   ///
   /// In en, this message translates to:
-  /// **'Password must be at least 6 characters.'**
+  /// **'Password must be at least 8 characters.'**
   String get passwordTooShort;
 
   /// No description provided for @authRequestFailed.
@@ -433,6 +445,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication failed. Please try again.'**
   String get authRequestFailed;
+
+  /// No description provided for @emailAlreadyInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get emailAlreadyInUse;
 
   /// No description provided for @signInRequestReceived.
   ///
@@ -554,41 +572,77 @@ abstract class AppLocalizations {
   /// **'Enter a place name.'**
   String get favoritePlaceNameRequired;
 
-  /// No description provided for @favoritePlaceLatitude.
+  /// No description provided for @favoritePlaceLocation.
   ///
   /// In en, this message translates to:
-  /// **'Latitude'**
-  String get favoritePlaceLatitude;
+  /// **'Location'**
+  String get favoritePlaceLocation;
 
-  /// No description provided for @favoritePlaceLatitudeRequired.
+  /// No description provided for @favoritePlaceLocationRequired.
   ///
   /// In en, this message translates to:
-  /// **'Enter a latitude.'**
-  String get favoritePlaceLatitudeRequired;
+  /// **'Pick a location on the map.'**
+  String get favoritePlaceLocationRequired;
 
-  /// No description provided for @favoritePlaceLatitudeInvalid.
+  /// No description provided for @favoritePlaceNoLocationSelected.
   ///
   /// In en, this message translates to:
-  /// **'Enter a latitude between -90 and 90.'**
-  String get favoritePlaceLatitudeInvalid;
+  /// **'No location selected yet'**
+  String get favoritePlaceNoLocationSelected;
 
-  /// No description provided for @favoritePlaceLongitude.
+  /// No description provided for @favoritePlacePickOnMap.
   ///
   /// In en, this message translates to:
-  /// **'Longitude'**
-  String get favoritePlaceLongitude;
+  /// **'Pick on map'**
+  String get favoritePlacePickOnMap;
 
-  /// No description provided for @favoritePlaceLongitudeRequired.
+  /// No description provided for @favoritePlaceChangeLocation.
   ///
   /// In en, this message translates to:
-  /// **'Enter a longitude.'**
-  String get favoritePlaceLongitudeRequired;
+  /// **'Change location'**
+  String get favoritePlaceChangeLocation;
 
-  /// No description provided for @favoritePlaceLongitudeInvalid.
+  /// No description provided for @favoritePlaceMapPickerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter a longitude between -180 and 180.'**
-  String get favoritePlaceLongitudeInvalid;
+  /// **'Pin the location'**
+  String get favoritePlaceMapPickerTitle;
+
+  /// No description provided for @favoritePlaceMapPickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place the pin.'**
+  String get favoritePlaceMapPickerHint;
+
+  /// No description provided for @favoritePlaceMapPickerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get favoritePlaceMapPickerConfirm;
+
+  /// No description provided for @favoritePlaceSuggestedLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested location'**
+  String get favoritePlaceSuggestedLocationTitle;
+
+  /// No description provided for @favoritePlaceSuggestedLocationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This pin is still at the suggested spot.'**
+  String get favoritePlaceSuggestedLocationMessage;
+
+  /// No description provided for @favoritePlacePickDifferentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on map'**
+  String get favoritePlacePickDifferentLocation;
+
+  /// No description provided for @favoritePlaceUseSuggestedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep suggestion'**
+  String get favoritePlaceUseSuggestedLocation;
 
   /// No description provided for @favoritePlaceType.
   ///
@@ -635,7 +689,7 @@ abstract class AppLocalizations {
   /// No description provided for @csedCredit.
   ///
   /// In en, this message translates to:
-  /// **'A team from CSED 28 · Faculty of Engineering'**
+  /// **'SWEet potato'**
   String get csedCredit;
 
   /// No description provided for @editProfile.
@@ -944,6 +998,18 @@ abstract class AppLocalizations {
   /// **'Submitting route…'**
   String get routeSubmitting;
 
+  /// No description provided for @routeGestureTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is too large. Choose an image no larger than 5 MB.'**
+  String get routeGestureTooLarge;
+
+  /// No description provided for @routeGestureUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This image format is not supported. Choose a different image.'**
+  String get routeGestureUnsupported;
+
   /// No description provided for @routeSubmittedTitle.
   ///
   /// In en, this message translates to:
@@ -1153,6 +1219,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bus'**
   String get vehicleBus;
+
+  /// No description provided for @vehicleTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Train / Metro'**
+  String get vehicleTrain;
 
   /// No description provided for @stepDrawRouteOnMap.
   ///
@@ -1607,20 +1679,26 @@ abstract class AppLocalizations {
   /// No description provided for @suggestionReviewButton.
   ///
   /// In en, this message translates to:
-  /// **'Review suggestions'**
+  /// **'Review contributions'**
   String get suggestionReviewButton;
 
   /// No description provided for @suggestionReviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'Suggestion review'**
+  /// **'Contribution review'**
   String get suggestionReviewTitle;
 
   /// No description provided for @suggestionReviewSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Review proposed route changes from the community.'**
+  /// **'Review route contributions and suggestions from the community.'**
   String get suggestionReviewSubtitle;
+
+  /// No description provided for @noPendingReviewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no contributions waiting for review.'**
+  String get noPendingReviewItems;
 
   /// No description provided for @noPendingSuggestions.
   ///
@@ -1711,6 +1789,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a reason to reject this suggestion.'**
   String get rejectionReasonRequired;
+
+  /// No description provided for @routeContributionsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route contributions'**
+  String get routeContributionsSectionTitle;
+
+  /// No description provided for @noPendingRouteContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no route contributions waiting for review.'**
+  String get noPendingRouteContributions;
+
+  /// No description provided for @routeContributionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get routeContributionTag;
+
+  /// No description provided for @applyContributionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyContributionButton;
+
+  /// No description provided for @routeContributionAppliedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution applied. The route is now live.'**
+  String get routeContributionAppliedMessage;
+
+  /// No description provided for @routeContributionRejectedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contribution rejected.'**
+  String get routeContributionRejectedMessage;
+
+  /// No description provided for @rejectContributionDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject contribution'**
+  String get rejectContributionDialogTitle;
+
+  /// No description provided for @sortByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortByLabel;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get sortOldest;
+
+  /// No description provided for @sortByType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get sortByType;
+
+  /// No description provided for @untitledRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled route'**
+  String get untitledRoute;
 
   /// No description provided for @searchByNameOrEmailHint.
   ///
@@ -2017,6 +2167,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Now'**
   String get journeyNow;
+
+  /// No description provided for @tapMapToPlacePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the map to place a point'**
+  String get tapMapToPlacePoint;
+
+  /// No description provided for @tapMapToSetOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the map to set your origin'**
+  String get tapMapToSetOrigin;
+
+  /// No description provided for @tapMapToSetDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap on the map to set your destination'**
+  String get tapMapToSetDestination;
+
+  /// No description provided for @selectedPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected point'**
+  String get selectedPoint;
+
+  /// No description provided for @fromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'From here'**
+  String get fromHere;
+
+  /// No description provided for @toHere.
+  ///
+  /// In en, this message translates to:
+  /// **'To here'**
+  String get toHere;
+
+  /// No description provided for @chooseOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose origin'**
+  String get chooseOrigin;
+
+  /// No description provided for @chooseDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose destination'**
+  String get chooseDestination;
+
+  /// No description provided for @swapEndpointsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap origin and destination'**
+  String get swapEndpointsTooltip;
+
+  /// No description provided for @pickFromMapShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get pickFromMapShort;
+
+  /// No description provided for @useCurrentLocationGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location (GPS)'**
+  String get useCurrentLocationGps;
+
+  /// No description provided for @currentLocationGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Current location (GPS)'**
+  String get currentLocationGps;
+
+  /// No description provided for @setAsOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as origin'**
+  String get setAsOrigin;
+
+  /// No description provided for @setAsDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as destination'**
+  String get setAsDestination;
+
+  /// No description provided for @districtsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Districts'**
+  String get districtsSectionTitle;
+
+  /// No description provided for @searchDistrictsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search districts...'**
+  String get searchDistrictsHint;
+
+  /// No description provided for @couldNotLoadDistricts.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load districts.'**
+  String get couldNotLoadDistricts;
+
+  /// No description provided for @noMatchingDistricts.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching districts found.'**
+  String get noMatchingDistricts;
+
+  /// No description provided for @searchButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchButton;
+
+  /// No description provided for @bestOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best options'**
+  String get bestOptionsTitle;
+
+  /// No description provided for @filterResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter results'**
+  String get filterResults;
+
+  /// No description provided for @filterVehicleTypesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle types'**
+  String get filterVehicleTypesTitle;
+
+  /// No description provided for @filterVehicleTypesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more. We\'ll only show journeys using these vehicles.'**
+  String get filterVehicleTypesSubtitle;
+
+  /// No description provided for @filterMaxFareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum fare (EGP)'**
+  String get filterMaxFareLabel;
+
+  /// No description provided for @filterMaxFareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get filterMaxFareHint;
+
+  /// No description provided for @filterClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get filterClearAll;
+
+  /// No description provided for @filterResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} results'**
+  String filterResultsCount(int shown, int total);
+
+  /// No description provided for @filterNoMatchingJourneys.
+  ///
+  /// In en, this message translates to:
+  /// **'No journeys match your filters'**
+  String get filterNoMatchingJourneys;
+
+  /// No description provided for @filterNoMatchingJourneysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try selecting different vehicle types or increasing the maximum fare.'**
+  String get filterNoMatchingJourneysHint;
+
+  /// No description provided for @sortFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get sortFastest;
+
+  /// No description provided for @sortCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get sortCheapest;
+
+  /// No description provided for @bestBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get bestBadge;
+
+  /// No description provided for @directJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get directJourney;
+
+  /// No description provided for @transfersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transfer} other{{count} transfers}}'**
+  String transfersCount(int count);
+
+  /// No description provided for @journeyStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey steps'**
+  String get journeyStepsTitle;
+
+  /// No description provided for @startFromOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from your origin'**
+  String get startFromOrigin;
+
+  /// No description provided for @arrivedAtDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at destination'**
+  String get arrivedAtDestination;
+
+  /// No description provided for @totalTimeAndFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time · Total fare'**
+  String get totalTimeAndFare;
+
+  /// No description provided for @arrivedSafelyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve arrived safely!'**
+  String get arrivedSafelyTitle;
+
+  /// No description provided for @howWasJourneyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your journey?'**
+  String get howWasJourneyQuestion;
+
+  /// No description provided for @feedbackGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'It was great'**
+  String get feedbackGreat;
+
+  /// No description provided for @feedbackBad.
+  ///
+  /// In en, this message translates to:
+  /// **'It was bad'**
+  String get feedbackBad;
+
+  /// No description provided for @reportDifferentRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route was different? Report it'**
+  String get reportDifferentRoute;
+
+  /// Where to board a ride: the name of a nearby landmark
+  ///
+  /// In en, this message translates to:
+  /// **'Board near {place}'**
+  String rideBoardAt(String place);
+
+  /// Where to get off a ride: the name of a nearby landmark
+  ///
+  /// In en, this message translates to:
+  /// **'Get off near {place}'**
+  String rideAlightAt(String place);
+
+  /// Accessibility label for the picture of the hand signal for a ride
+  ///
+  /// In en, this message translates to:
+  /// **'Hand signal to stop this vehicle'**
+  String get rideGestureLabel;
+
+  /// No description provided for @viewRouteOnMapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap card to view on map'**
+  String get viewRouteOnMapHint;
+
+  /// No description provided for @contributedRouteLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributed route'**
+  String get contributedRouteLegend;
+
+  /// No description provided for @storedRoutesLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored routes'**
+  String get storedRoutesLegend;
+
+  /// No description provided for @routeGeometryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Route path is not available for this contribution.'**
+  String get routeGeometryUnavailable;
+
+  /// No description provided for @storedRoutesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load stored routes.'**
+  String get storedRoutesLoadFailed;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find microbus, minivan, and bus routes across your city.'**
+  String get appTagline;
+
+  /// No description provided for @changingLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing language...'**
+  String get changingLanguage;
+
+  /// No description provided for @alightAlarmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare to get off'**
+  String get alightAlarmTitle;
+
+  /// No description provided for @alightAlarmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are approaching your stop on {route}.'**
+  String alightAlarmBody(String route);
 }
 
 class _AppLocalizationsDelegate

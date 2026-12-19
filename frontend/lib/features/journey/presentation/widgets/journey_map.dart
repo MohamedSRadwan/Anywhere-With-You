@@ -1,18 +1,17 @@
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/journey/domain/services/journey_progress_calculator.dart';
-import 'package:anywhere_with_you/features/journey/presentation/journey_format.dart';
-import 'package:anywhere_with_you/localization/app_localizations.dart';
+import 'package:anywhere_with_you/features/journey/presentation/providers/walking_path_provider.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 LatLng _latLng(GeoPoint point) => LatLng(point.latitude, point.longitude);
 
 /// The map for one journey: every leg drawn in order, plus the rider when
 /// following. It never asks whether the journey is direct.
-class JourneyMap extends StatelessWidget {
+class JourneyMap extends ConsumerWidget {
   const JourneyMap({
     super.key,
     required this.controller,
@@ -46,8 +45,7 @@ class JourneyMap extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheme = Theme.of(context).colorScheme;
 
     return FlutterMap(
@@ -65,27 +63,18 @@ class JourneyMap extends StatelessWidget {
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
         ),
-        PolylineLayer(polylines: _polylines(scheme)),
+        PolylineLayer(polylines: _polylines(scheme, ref)),
         MarkerLayer(markers: _markers(scheme)),
-        RichAttributionWidget(
-          attributions: [
-            TextSourceAttribution(
-              l10n.osmContributors,
-              onTap: () =>
-                  launchUrl(Uri.parse('https://openstreetmap.org/copyright')),
-            ),
-          ],
-        ),
       ],
     );
   }
 
   Color _legColor(JourneyLeg leg, ColorScheme scheme) => switch (leg) {
     WalkLeg() => scheme.outline,
-    RideLeg ride => parseHexColor(ride.vehicle.color, scheme.primary),
+    RideLeg ride => ride.vehicleType.color,
   };
 
-  List<Polyline> _polylines(ColorScheme scheme) {
+  List<Polyline> _polylines(ColorScheme scheme, WidgetRef ref) {
     final current = progress?.legIndex;
 
     return [
@@ -93,16 +82,36 @@ class JourneyMap extends StatelessWidget {
         _polyline(
           journey.legs[i],
           _legColor(journey.legs[i], scheme),
+          ref,
           finished: current != null && i < current,
         ),
     ];
   }
 
-  Polyline _polyline(JourneyLeg leg, Color color, {required bool finished}) {
+  Polyline _polyline(
+    JourneyLeg leg,
+    Color color,
+    WidgetRef ref, {
+    required bool finished,
+  }) {
     final isWalk = leg is WalkLeg;
+    final legPoints = [for (final point in leg.path) _latLng(point)];
+    final points = isWalk && legPoints.length == 2
+        ? ref
+                  .watch(
+                    walkingPathProvider((
+                      fromLat: legPoints[0].latitude,
+                      fromLon: legPoints[0].longitude,
+                      toLat: legPoints[1].latitude,
+                      toLon: legPoints[1].longitude,
+                    )),
+                  )
+                  .value ??
+              legPoints
+        : legPoints;
 
     return Polyline(
-      points: [for (final point in leg.path) _latLng(point)],
+      points: points,
       strokeWidth: isWalk ? 4 : 6,
       color: finished ? color.withValues(alpha: 0.35) : color,
       borderStrokeWidth: isWalk ? 0 : 1.5,
@@ -118,7 +127,7 @@ class JourneyMap extends StatelessWidget {
 
     for (final leg in journey.legs) {
       if (leg is RideLeg) {
-        final color = parseHexColor(leg.vehicle.color, scheme.primary);
+        final color = leg.vehicleType.color;
         markers
           ..add(_dot(_latLng(leg.board), color, 16))
           ..add(_dot(_latLng(leg.alight), color, 16));

@@ -3,4 +3,6 @@ import 'package:anywhere_with_you/features/home/domain/entities/tile_coordinate.
 
 abstract interface class RouteRepository {
   Future<List<RouteGeometry>> getRoutesInTile(TileCoordinate tile);
+
+  Future<List<RouteGeometry>> getAllRoutes();
 }

@@ -8,7 +8,7 @@ import com.sweetpotato.anywherewithyou.routing.model.GeoJsonLineString;
 import com.sweetpotato.anywherewithyou.routing.model.GeoPoint;
 import com.sweetpotato.anywherewithyou.routing.model.Journey;
 import com.sweetpotato.anywherewithyou.routing.model.Leg;
-import com.sweetpotato.anywherewithyou.routing.model.VehicleInfo;
+import com.sweetpotato.anywherewithyou.routing.model.VehicleType;
 import com.sweetpotato.anywherewithyou.routing.repository.DirectJourneyCandidate;
 
 @Component
@@ -46,8 +46,7 @@ public class JourneyCostCalculator {
 
         Leg.Walk first = new Leg.Walk(origin, board, walkMinutes(c.getWalkToBoardMeters()));
         Leg.Ride ride = new Leg.Ride(c.getRevisionId(), c.getTitleEn(), c.getTitleAr(),
-                new VehicleInfo(c.getVehicleCode(), c.getVehicleNameEn(),
-                        c.getVehicleNameAr(), c.getVehicleColor()),
+            VehicleType.valueOf(c.getVehicleType()),
                 board, alight, properties.waitMinutes(),
                 rideMinutes(c.getBoardFraction(), c.getAlightFraction(), c.getDurationMin()),
                 c.getFare(), GeoJsonLineString.parse(c.getRideGeometry()));
