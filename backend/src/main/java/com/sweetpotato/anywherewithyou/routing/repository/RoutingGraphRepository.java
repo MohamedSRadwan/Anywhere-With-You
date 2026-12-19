@@ -30,7 +30,7 @@ public class RoutingGraphRepository {
             long id,
             long fromNodeDbId,
             long toNodeDbId,
-            int lengthM,
+            double lengthM,
             List<GeoPoint> polyline) {}
 
     /** One active route revision. */
@@ -41,7 +41,7 @@ public class RoutingGraphRepository {
             VehicleType vehicleType,
             BigDecimal fare,
             int durationMin,
-            int lengthM) {}
+            double lengthM) {}
 
     /** A row of {@code route_revision_segments}. */
     public record RevisionSegmentRow(
@@ -92,7 +92,7 @@ public class RoutingGraphRepository {
                         rs.getLong("id"),
                         rs.getLong("from_node_id"),
                         rs.getLong("to_node_id"),
-                        rs.getInt("length_m"),
+                        rs.getDouble("length_m"),
                         GeoJsonLineString.parse(rs.getString("geom_json"))));
     }
 
@@ -123,7 +123,7 @@ public class RoutingGraphRepository {
                             VehicleType.valueOf(rs.getString("vehicle_type")),
                             rs.getBigDecimal("fare"),
                             rs.getInt("duration_min"),
-                            rs.getInt("length_m"));
+                            rs.getDouble("length_m"));
                     revisions.put(rev.id(), rev);
                 });
         return new ArrayList<>(revisions.values());

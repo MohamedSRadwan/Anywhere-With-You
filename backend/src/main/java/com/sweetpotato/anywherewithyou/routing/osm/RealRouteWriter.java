@@ -44,11 +44,6 @@ public class RealRouteWriter {
 
 	@Transactional
 	public long write(UUID contributor, Line line, Match match) {
-		List<Long> vehicle = jdbc.queryForList("SELECT id FROM vehicle_types WHERE code = ?", Long.class,
-				line.vehicleCode());
-		if (vehicle.isEmpty()) {
-			throw new IllegalStateException("Unknown vehicle type " + line.vehicleCode());
-		}
 		String from = line.waypoints().getFirst().label();
 		String to = line.waypoints().getLast().label();
 
@@ -56,12 +51,12 @@ public class RealRouteWriter {
 				contributor);
 		Long revisionId = jdbc.queryForObject("""
 				INSERT INTO route_revisions (route_id, revision, author_id, title_en, title_ar, description_en,
-				    description_ar, vehicle_type_id, fare, duration_min, status, reviewer_id, submitted_at, reviewed_at)
+				    description_ar, vehicle_type, fare, duration_min, status, reviewer_id, submitted_at, reviewed_at)
 				VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, 'APPROVED', ?, now(), now())
 				RETURNING id
 				""", Long.class, routeId, contributor, line.titleEn(),
 				from + " - " + to + " (" + line.viaAr() + ")", line.source() + CAVEAT,
-				"المصدر: بيانات منشورة." + CAVEAT_AR, vehicle.getFirst(), line.fare(), line.durationMin(),
+				"المصدر: بيانات منشورة." + CAVEAT_AR, line.vehicleType().name(), line.fare(), line.durationMin(),
 				contributor);
 
 		int[] seq = {0};
@@ -87,4 +82,5 @@ public class RealRouteWriter {
 		jdbc.update("UPDATE routes SET current_revision_id = ? WHERE id = ?", revisionId, routeId);
 		return routeId;
 	}
+
 }

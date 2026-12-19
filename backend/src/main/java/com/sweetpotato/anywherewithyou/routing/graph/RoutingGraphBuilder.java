@@ -32,7 +32,7 @@ public class RoutingGraphBuilder {
     /**
      * A road segment after subdivision: its length and its street node ids, in road direction.
      */
-    private record SegmentChain(int lengthM, List<Integer> nodeIds, List<Double> fractions) {
+    private record SegmentChain(double lengthM, List<Integer> nodeIds, List<Double> fractions) {
         int nearestIndex(double f) {   // nearest node
             int best = 0;
             for (int i = 1; i < fractions.size(); i++) {
@@ -111,7 +111,7 @@ public class RoutingGraphBuilder {
         for (SegmentRow segment : roads.segments()) {
             Integer fromNodeId = graphIdByDbId.get(segment.fromNodeDbId());
             Integer toNodeId = graphIdByDbId.get(segment.toNodeDbId());
-            int lengthM = segment.lengthM();
+            double lengthM = segment.lengthM();
             List<GeoPoint> polyline = segment.polyline();
 
             if (fromNodeId == null || toNodeId == null || lengthM <= 0) {
@@ -144,7 +144,7 @@ public class RoutingGraphBuilder {
         return graphIdByDbId;
     }
 
-    private SegmentChain subdivideSegment(Draft draft, int startId, int endId, int lengthM, List<GeoPoint> polyline, List<Double> cuts) {
+    private SegmentChain subdivideSegment(Draft draft, int startId, int endId, double lengthM, List<GeoPoint> polyline, List<Double> cuts) {
         double tol = 1.0 / lengthM;
         int stepCount = Math.max(1, (int) Math.ceil(lengthM / MAX_STEP_METERS));
 
@@ -201,7 +201,7 @@ public class RoutingGraphBuilder {
                 + graphProps.fareToMinutesAlpha() * fareVal
                 + graphProps.boardingPenaltyBeta();
 
-        double metersPerMin = (double) rev.lengthM() / rev.durationMin();
+        double metersPerMin = rev.lengthM() / rev.durationMin();
 
         draft.routes.add(new RouteMeta(
                 rev.id(),

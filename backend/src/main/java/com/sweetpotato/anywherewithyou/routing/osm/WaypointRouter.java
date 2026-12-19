@@ -54,7 +54,7 @@ public final class WaypointRouter {
 			long id = rs.getLong(1);
 			long from = rs.getLong(2);
 			long to = rs.getLong(3);
-			double length = Math.max(rs.getInt(4), 1);
+			double length = Math.max(rs.getDouble(4), 1);
 			double cost = length * factor(rs.getString(5));
 			boolean oneway = rs.getBoolean(6);
 			router.add(new Edge(id, from, to, false, cost, length));
