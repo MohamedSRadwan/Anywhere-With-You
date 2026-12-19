@@ -689,7 +689,7 @@ abstract class AppLocalizations {
   /// No description provided for @csedCredit.
   ///
   /// In en, this message translates to:
-  /// **'A team from CSED 28 · Faculty of Engineering'**
+  /// **'SWEet potato'**
   String get csedCredit;
 
   /// No description provided for @editProfile.
@@ -2473,6 +2473,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load stored routes.'**
   String get storedRoutesLoadFailed;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find microbus, minivan, and bus routes across your city.'**
+  String get appTagline;
+
+  /// No description provided for @changingLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing language...'**
+  String get changingLanguage;
+
+  /// No description provided for @alightAlarmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare to get off'**
+  String get alightAlarmTitle;
+
+  /// No description provided for @alightAlarmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are approaching your stop on {route}.'**
+  String alightAlarmBody(String route);
 }
 
 class _AppLocalizationsDelegate

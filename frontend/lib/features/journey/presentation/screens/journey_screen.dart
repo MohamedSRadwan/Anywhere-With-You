@@ -7,6 +7,7 @@ import 'package:anywhere_with_you/features/home/presentation/location_failure_me
 import 'package:anywhere_with_you/features/journey/domain/entities/journey.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
 import 'package:anywhere_with_you/features/journey/presentation/providers/journey_providers.dart';
+import 'package:anywhere_with_you/features/journey/presentation/services/arrival_alarm.dart';
 import 'package:anywhere_with_you/features/journey/presentation/states/tracking_state.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_completed_sheet.dart';
 import 'package:anywhere_with_you/features/journey/presentation/widgets/journey_map.dart';
@@ -37,7 +38,11 @@ class JourneyScreen extends ConsumerStatefulWidget {
 class _JourneyScreenState extends ConsumerState<JourneyScreen> {
   static const _followZoom = 16.0;
 
+  static const _alightAlarmMeters = 150.0;
+
   final _controller = MapController();
+  final _arrivalAlarm = ArrivalAlarm();
+  final Set<int> _alertedRideLegs = {};
   int _selected = 0;
   bool _showingSteps = false;
   bool _following = true;
@@ -93,6 +98,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
 
   @override
   void dispose() {
+    _arrivalAlarm.stop();
     _controller.dispose();
     super.dispose();
   }
@@ -110,6 +116,36 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
       return;
     }
 
+    final journeys =
+        ref.read(journeysProvider(_activeQuery)).value ?? _lastJourneys;
+    final journey =
+        journeys.isNotEmpty && _selected < journeys.length
+        ? journeys[_selected]
+        : null;
+    if (journey != null) {
+      final prevLeg = previous?.progress?.legIndex;
+      final nextProgress = next.progress;
+      if (next is TrackingActive &&
+          nextProgress != null &&
+          nextProgress.legIndex < journey.legs.length) {
+        final leg = journey.legs[nextProgress.legIndex];
+        if (leg is RideLeg &&
+            nextProgress.remainingInLegMeters <= _alightAlarmMeters &&
+            _alertedRideLegs.add(nextProgress.legIndex)) {
+          _triggerAlightAlarm(leg);
+        }
+      }
+      if (prevLeg != null &&
+          prevLeg < journey.legs.length &&
+          (next is TrackingArrived ||
+              (nextProgress != null && nextProgress.legIndex > prevLeg))) {
+        final completedLeg = journey.legs[prevLeg];
+        if (completedLeg is RideLeg && _alertedRideLegs.add(prevLeg)) {
+          _triggerAlightAlarm(completedLeg);
+        }
+      }
+    }
+
     final progress = next.progress;
     if (next is TrackingActive && _following && progress != null) {
       final target = LatLng(
@@ -118,6 +154,46 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
       );
       _controller.move(target, max(_controller.camera.zoom, _followZoom));
     }
+  }
+
+  Future<void> _triggerAlightAlarm(RideLeg leg) async {
+    _arrivalAlarm.start();
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    final titleAr = leg.titleAr;
+    final titleEn = leg.titleEn;
+    final routeTitle = (isAr && titleAr != null && titleAr.isNotEmpty)
+        ? titleAr
+        : (titleEn ?? titleAr ?? '');
+
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => AlertDialog(
+        icon: Icon(
+          Icons.notifications_active_rounded,
+          size: 36,
+          color: theme.colorScheme.primary,
+        ),
+        title: Text(l10n.alightAlarmTitle, textAlign: TextAlign.center),
+        content: Text(
+          l10n.alightAlarmBody(routeTitle),
+          textAlign: TextAlign.center,
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          FilledButton(
+            onPressed: () {
+              _arrivalAlarm.stop();
+              Navigator.of(dialogContext).pop();
+            },
+            child: Text(l10n.journeyDone),
+          ),
+        ],
+      ),
+    );
+    _arrivalAlarm.stop();
   }
 
   void _showFailure(Failure failure) {
@@ -169,11 +245,14 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
   }
 
   void _follow(Journey journey) {
+    _alertedRideLegs.clear();
     setState(() => _following = true);
     ref.read(journeyTrackerProvider.notifier).start(journey);
   }
 
   void _stop(Journey journey) {
+    _arrivalAlarm.stop();
+    _alertedRideLegs.clear();
     ref.read(journeyTrackerProvider.notifier).stop();
 
     _controller.fitCamera(JourneyMap.cameraFit(journey, _fitPadding(context)));

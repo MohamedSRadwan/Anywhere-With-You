@@ -312,7 +312,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get madeInAlexandria => 'صنع في الإسكندرية بواسطة';
 
   @override
-  String get csedCredit => 'فريق من CSED 28 · كلية الهندسة';
+  String get csedCredit => 'SWEet potato';
 
   @override
   String get editProfile => 'تعديل الحساب';
@@ -1288,4 +1288,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storedRoutesLoadFailed => 'تعذّر تحميل المسارات المحفوظة.';
+
+  @override
+  String get appTagline => 'اعرف مسارات الميكروباص والفان والأتوبيس في مدينتك.';
+
+  @override
+  String get changingLanguage => 'جاري تغيير اللغة...';
+
+  @override
+  String get alightAlarmTitle => 'استعد للنزول';
+
+  @override
+  String alightAlarmBody(String route) {
+    return 'اقتربت من محطة النزول في $route.';
+  }
 }

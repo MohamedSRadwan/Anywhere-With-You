@@ -2,29 +2,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
 
 abstract final class DarkTheme {
-  static const primary = Color(0xFF3B67B0);
-  static const onPrimary = Color(0xFFFFFFFF);
-  static const accent = Color(0xFFF07A38);
-  static const onAccent = Color(0xFFFFFFFF);
-  static const secondary = Color(0xFF32B8C6);
+  static const primary = Color(0xFF5B9BFF);
+  static const onPrimary = Color(0xFF081322);
+  static const accent = Color(0xFFFF8547);
+  static const onAccent = Color(0xFF1A0C04);
+  static const secondary = Color(0xFF2DD4BF);
 
-  static const error = Color(0xFFEF5350);
-  static const errorContainer = Color(0xFF3A1F23);
-  static const success = Color(0xFF34C77B);
-  static const successContainer = Color(0xFF163325);
-  static const warning = Color(0xFFF07A38);
-  static const warningContainer = Color(0xFF3A2618);
-  static const info = Color(0xFF5B97EB);
-  static const infoContainer = Color(0xFF1A2B45);
-  static const tuktuk = Color(0xFFA78BFA);
-  static const tuktukContainer = Color(0xFF2E1E4A);
+  static const error = Color(0xFFF87171);
+  static const errorContainer = Color(0xFF33171B);
+  static const success = Color(0xFF34D399);
+  static const successContainer = Color(0xFF102B22);
+  static const warning = Color(0xFFFBBF24);
+  static const warningContainer = Color(0xFF2E230F);
+  static const info = Color(0xFF60A5FA);
+  static const infoContainer = Color(0xFF14263E);
+  static const tuktuk = Color(0xFFC084FC);
+  static const tuktukContainer = Color(0xFF271A38);
 
-  static const background = Color(0xFF0F172A);
-  static const surface = Color(0xFF1E293B);
-  static const surfaceVariant = Color(0xFF273549);
-  static const inputBorder = Color(0xFF334155);
-  static const primaryText = Color(0xFFF8FAFC);
-  static const secondaryText = Color(0xFF94A3B8);
+  static const background = Color(0xFF0B0F14);
+  static const surface = Color(0xFF141B23);
+  static const surfaceVariant = Color(0xFF1C2530);
+  static const inputBorder = Color(0xFF283444);
+  static const primaryText = Color(0xFFF1F5F9);
+  static const secondaryText = Color(0xFF9AA7B8);
   static const textHint = Color(0xFF64748B);
 
   static const outlinedButtonForeground = primaryText;

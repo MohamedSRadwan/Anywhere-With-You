@@ -8,6 +8,7 @@ import 'package:anywhere_with_you/core/api/api_client.dart';
 import 'package:anywhere_with_you/core/services/auth_storage.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_logo.dart';
 import 'package:anywhere_with_you/features/login/model/auth_repository.dart';
 import 'package:anywhere_with_you/features/login/model/auth_response.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
@@ -195,11 +196,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Center(
-                      child: Image.asset(
-                        'assets/images/anywhere_with_you.jpeg',
-                        height: 104,
-                        fit: BoxFit.contain,
+                    const Center(
+                      child: AppLogo(
+                        variant: AppLogoVariant.horizontal,
+                        height: 68,
                       ),
                     ),
                     const SizedBox(height: 28),

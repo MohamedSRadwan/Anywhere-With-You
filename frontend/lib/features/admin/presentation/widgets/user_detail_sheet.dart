@@ -164,7 +164,9 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
         : _user.isModerator
         ? colors.secondary
         : (isDark ? colors.surfaceVariant : const Color(0xFFE8EDF5));
-    final avatarFg = (_user.isAdmin || _user.isModerator)
+    final avatarFg = _user.isAdmin
+        ? theme.colorScheme.onPrimary
+        : _user.isModerator
         ? Colors.white
         : theme.colorScheme.primary;
 
@@ -423,7 +425,7 @@ class _UserDetailSheetState extends ConsumerState<UserDetailSheet> {
                     Switch(
                       value: _user.isActive,
                       onChanged: _busy ? null : (_) => _toggleActive(),
-                      activeThumbColor: Colors.white,
+                      activeThumbColor: theme.colorScheme.onPrimary,
                       activeTrackColor: theme.colorScheme.primary,
                       inactiveTrackColor: colors.surfaceVariant,
                     ),

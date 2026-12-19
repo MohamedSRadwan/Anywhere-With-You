@@ -1,9 +1,9 @@
+import 'package:anywhere_with_you/core/widgets/app_map_attribution.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Opens the map picker and returns the location the user pinned, if any.
 typedef FavoritePlaceLocationPicker = Future<GeoPoint?> Function(
@@ -142,16 +142,7 @@ class _FavoritePlaceMapPickerState extends State<FavoritePlaceMapPicker> {
                     ),
                   ],
                 ),
-                RichAttributionWidget(
-                  attributions: [
-                    TextSourceAttribution(
-                      l10n.osmContributors,
-                      onTap: () => launchUrl(
-                        Uri.parse('https://openstreetmap.org/copyright'),
-                      ),
-                    ),
-                  ],
-                ),
+                const AppMapAttribution(),
               ],
             ),
             Positioned(

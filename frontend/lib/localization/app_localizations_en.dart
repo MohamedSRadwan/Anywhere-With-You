@@ -313,7 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get madeInAlexandria => 'Made in Alexandria by';
 
   @override
-  String get csedCredit => 'A team from CSED 28 · Faculty of Engineering';
+  String get csedCredit => 'SWEet potato';
 
   @override
   String get editProfile => 'Edit profile';
@@ -1311,4 +1311,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storedRoutesLoadFailed => 'Could not load stored routes.';
+
+  @override
+  String get appTagline =>
+      'Find microbus, minivan, and bus routes across your city.';
+
+  @override
+  String get changingLanguage => 'Changing language...';
+
+  @override
+  String get alightAlarmTitle => 'Prepare to get off';
+
+  @override
+  String alightAlarmBody(String route) {
+    return 'You are approaching your stop on $route.';
+  }
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/startup/startup_gate.dart';
 import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_logo.dart';
 import 'package:anywhere_with_you/features/login/model/auth_state.dart';
 import 'package:anywhere_with_you/features/login/presentation/signup_view_model.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
@@ -66,11 +67,10 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Center(
-                      child: Image.asset(
-                        'assets/images/anywhere_with_you.jpeg',
-                        height: 92,
-                        fit: BoxFit.contain,
+                    const Center(
+                      child: AppLogo(
+                        variant: AppLogoVariant.horizontal,
+                        height: 64,
                       ),
                     ),
                     const SizedBox(height: 24),

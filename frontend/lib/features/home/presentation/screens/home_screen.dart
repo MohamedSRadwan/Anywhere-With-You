@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -7,22 +6,19 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anywhere_with_you/core/errors/failure.dart';
 import 'package:anywhere_with_you/core/errors/failure_messages.dart';
-import 'package:anywhere_with_you/features/home/domain/entities/geo_bounds.dart';
+import 'package:anywhere_with_you/core/themes/app_theme_colors.dart';
+import 'package:anywhere_with_you/core/widgets/app_svg_icon.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/geo_point.dart';
 import 'package:anywhere_with_you/features/home/domain/entities/journey_endpoint.dart';
 import 'package:anywhere_with_you/features/home/domain/errors/location_failure.dart';
 import 'package:anywhere_with_you/features/home/presentation/location_failure_messages.dart';
 import 'package:anywhere_with_you/features/home/presentation/providers/location_providers.dart';
-import 'package:anywhere_with_you/features/home/presentation/providers/roads_providers.dart';
-import 'package:anywhere_with_you/features/home/presentation/states/map_viewport.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/current_location_layer.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_endpoints_layer.dart';
+import 'package:anywhere_with_you/features/home/presentation/widgets/journey_planner_card.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/journey_search_sheet.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/locate_me_button.dart';
 import 'package:anywhere_with_you/features/home/presentation/widgets/map_point_confirmation_card.dart';
-import 'package:anywhere_with_you/features/home/presentation/widgets/map_search_header.dart';
-import 'package:anywhere_with_you/features/home/presentation/widgets/roads_layer.dart';
-import 'package:anywhere_with_you/features/home/presentation/widgets/routes_layer.dart';
 import 'package:anywhere_with_you/features/journey/domain/entities/journey_query.dart';
 import 'package:anywhere_with_you/features/journey/presentation/journey_route.dart';
 import 'package:anywhere_with_you/localization/app_localizations.dart';
@@ -38,7 +34,6 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  static const _debounce = Duration(milliseconds: 300);
   static const _initialCenter = LatLng(31.206494942391885, 29.925076386251106);
   static const _initialZoom = 14.0;
   static const _locateZoom = 16.0;
@@ -75,45 +70,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   static final _alexandriaBounds = LatLngBounds.fromPoints(_alexandriaBoundary);
 
   final _controller = MapController();
-  Timer? _debounceTimer;
 
   JourneyEndpoint? _origin;
   JourneyEndpoint? _destination;
   GeoPoint? _pendingMapPoint;
   ActiveEndpointField? _pickingFieldFromMap;
+  bool _isPlannerCollapsed = false;
 
   @override
   void dispose() {
-    _debounceTimer?.cancel();
     _controller.dispose();
 
     super.dispose();
-  }
-
-  void _scheduleViewportUpdate(MapCamera camera) {
-    _debounceTimer?.cancel();
-    _debounceTimer = Timer(_debounce, () => _updateViewport(camera));
-  }
-
-  void _updateViewport(MapCamera camera) {
-    if (!mounted) {
-      return;
-    }
-
-    final visible = camera.visibleBounds;
-    ref
-        .read(mapViewportProvider.notifier)
-        .update(
-          MapViewport(
-            bounds: GeoBounds(
-              west: visible.west,
-              south: visible.south,
-              east: visible.east,
-              north: visible.north,
-            ),
-            zoom: camera.zoom,
-          ),
-        );
   }
 
   Future<void> _locateMe() async {
@@ -354,22 +322,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               minZoom: 9,
               onTap: _onMapTap,
-              onMapReady: () => _updateViewport(_controller.camera),
-              onPositionChanged: (camera, hasGesture) =>
-                  _scheduleViewportUpdate(camera),
             ),
             children: [
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                 userAgentPackageName: 'com.sweet_potato.anywhere_with_you',
               ),
-              if (_pickingFieldFromMap == null &&
-                  _pendingMapPoint == null &&
-                  _origin == null &&
-                  _destination == null) ...[
-                const RoadsLayer(),
-                const RoutesLayer(),
-              ],
               const CurrentLocationLayer(),
               JourneyEndpointsLayer(
                 origin: _origin,
@@ -389,46 +347,151 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ],
           ),
           Positioned(
-            top: padding.top + 12,
             left: 16,
             right: 16,
-            child: MapSearchHeader(
-              origin: _origin,
-              destination: _destination,
-              pickingHint: switch (_pickingFieldFromMap) {
-                ActiveEndpointField.origin => l10n.tapMapToSetOrigin,
-                ActiveEndpointField.destination => l10n.tapMapToSetDestination,
-                null => null,
-              },
-              onTapSearch: _openSearchSheet,
-              onCancelPicking: _pickingFieldFromMap == null
-                  ? null
-                  : () => setState(() => _pickingFieldFromMap = null),
+            bottom: padding.bottom + 8,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                LocateMeButton(onPressed: _locateMe),
+                const SizedBox(height: 12),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  child: _pendingMapPoint != null
+                      ? MapPointConfirmationCard(
+                          key: const ValueKey('confirm-point'),
+                          point: _pendingMapPoint!,
+                          onSetOrigin: () => _confirmPendingPointAs(
+                            ActiveEndpointField.origin,
+                          ),
+                          onSetDestination: () => _confirmPendingPointAs(
+                            ActiveEndpointField.destination,
+                          ),
+                          onDismiss: () =>
+                              setState(() => _pendingMapPoint = null),
+                        )
+                      : _pickingFieldFromMap != null
+                      ? _PickingFromMapPill(
+                          key: const ValueKey('picking-pill'),
+                          hint: _pickingFieldFromMap ==
+                                  ActiveEndpointField.origin
+                              ? l10n.tapMapToSetOrigin
+                              : l10n.tapMapToSetDestination,
+                          onCancel: () =>
+                              setState(() => _pickingFieldFromMap = null),
+                        )
+                      : _isPlannerCollapsed
+                      ? Align(
+                          key: const ValueKey('collapsed-pill'),
+                          alignment: AlignmentDirectional.centerStart,
+                          child: CollapsedPlannerPill(
+                            origin: _origin,
+                            destination: _destination,
+                            onExpand: () =>
+                                setState(() => _isPlannerCollapsed = false),
+                          ),
+                        )
+                      : JourneyPlannerCard(
+                          key: const ValueKey('expanded-card'),
+                          origin: _origin,
+                          destination: _destination,
+                          activeField: _pickingFieldFromMap,
+                          onTapOrigin: () => _openSearchSheet(
+                            initialActiveField: ActiveEndpointField.origin,
+                          ),
+                          onTapDestination: () => _openSearchSheet(
+                            initialActiveField:
+                                ActiveEndpointField.destination,
+                          ),
+                          onPickOriginFromMap: () => setState(() {
+                            _pendingMapPoint = null;
+                            _pickingFieldFromMap = ActiveEndpointField.origin;
+                          }),
+                          onPickDestinationFromMap: () => setState(() {
+                            _pendingMapPoint = null;
+                            _pickingFieldFromMap =
+                                ActiveEndpointField.destination;
+                          }),
+                          onClearOrigin: () => setState(() => _origin = null),
+                          onClearDestination: () =>
+                              setState(() => _destination = null),
+                          onSwap: _swapEndpoints,
+                          onSearch: _searchJourney,
+                          onHide: () =>
+                              setState(() => _isPlannerCollapsed = true),
+                        ),
+                ),
+              ],
             ),
           ),
-          // Place LocateMeButton just above the bottom nav bar, or just above
-          // the point confirmation card when a point is selected.
-          PositionedDirectional(
-            end: 16,
-            bottom: padding.bottom + (_pendingMapPoint != null ? 172 : 24),
-            child: LocateMeButton(onPressed: _locateMe),
-          ),
-          if (_pendingMapPoint != null)
-            Positioned(
-              left: 16,
-              right: 16,
-              // Positioned just above the bottom nav bar's raised center button.
-              bottom: padding.bottom + 24,
-              child: MapPointConfirmationCard(
-                point: _pendingMapPoint!,
-                onSetOrigin: () =>
-                    _confirmPendingPointAs(ActiveEndpointField.origin),
-                onSetDestination: () =>
-                    _confirmPendingPointAs(ActiveEndpointField.destination),
-                onDismiss: () => setState(() => _pendingMapPoint = null),
+        ],
+      ),
+    );
+  }
+}
+
+class _PickingFromMapPill extends StatelessWidget {
+  const _PickingFromMapPill({
+    super.key,
+    required this.hint,
+    required this.onCancel,
+  });
+
+  final String hint;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final appColors = theme.extension<AppThemeColors>()!;
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Material(
+      color: theme.colorScheme.surface,
+      elevation: isDark ? 0 : 4,
+      shadowColor: Colors.black.withValues(alpha: 0.14),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: appColors.inputBorder, width: 1),
+      ),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 10, 10),
+        child: Row(
+          children: [
+            AppSvgIcon(
+              'assets/icons/map_pin.svg',
+              size: 18,
+              color: theme.colorScheme.primary,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                hint,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: appColors.primaryText,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
-        ],
+            IconButton(
+              key: const Key('cancel-map-pick-button'),
+              onPressed: onCancel,
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              padding: const EdgeInsetsDirectional.all(4),
+              icon: AppSvgIcon(
+                'assets/icons/close.svg',
+                size: 16,
+                color: appColors.secondaryText,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
