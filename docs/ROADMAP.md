@@ -1,4 +1,4 @@
-# Roadmap — Waslny (tied to course timeline)
+# Roadmap — Anywhere With You (tied to course timeline)
 
 > Course deadlines from the project spec. All dates are 2026.
 

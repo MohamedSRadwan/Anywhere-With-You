@@ -1,4 +1,4 @@
-# User Stories — Waslny
+# User Stories — Anywhere With You
 
 Backlog for Jira. Estimates in story points (1 pt ≈ half a day of one member).
 Epics map to Jira epics; story IDs become Jira tickets.

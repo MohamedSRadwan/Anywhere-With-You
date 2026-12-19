@@ -1,4 +1,4 @@
-# Implementation Plan — Waslny
+# Implementation Plan — Anywhere With You
 
 Agile delivery: each milestone is a complete iteration (requirements → design →
 implementation → testing → demo). Working software every sprint; priorities from

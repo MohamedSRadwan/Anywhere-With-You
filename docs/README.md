@@ -39,7 +39,7 @@ A crowdsourced platform where:
 | Backend | Java 21, Spring Boot 3, Spring Security, Hibernate/JPA |
 | Database | PostgreSQL 16 (+ PostGIS evaluation in Milestone 3) |
 | Mobile client | Flutter (primary), flutter_map + OpenStreetMap |
-| Web client | Optional later phase (React), reuses the same REST API |
+| Web client | Flutter Web (same codebase), Google sign-in via Google Identity Services |
 | Auth | Google OAuth + username/password + hardcoded admin |
 | Languages | Arabic (default) / English — full RTL support |
 
@@ -59,7 +59,7 @@ A crowdsourced platform where:
 
 ## Course Compliance Highlights
 
-- User management: Google OAuth sign-up/in, basic-auth sign-up/in, hardcoded admin (admin@waslny.local / admin) able to promote users. ✅
+- User management: Google OAuth sign-up/in, basic-auth sign-up/in, hardcoded admin (admin@awy.local / admin) able to promote users. ✅
 - 10+ UI forms/listings: see [TEN-UI-FORMS.md](TEN-UI-FORMS.md) (we have 13). ✅
 - Persistent relational store for site data and user data: PostgreSQL. ✅
 - Branching model: `main` ← `milestone_x` ← `milestone_x/feat-[JIRA_ID]-[DESC]`. ✅

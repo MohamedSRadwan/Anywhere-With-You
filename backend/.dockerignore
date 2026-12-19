@@ -1,0 +1,30 @@
+# Version control and IDE metadata
+.git
+.gitignore
+.idea
+.vscode
+.settings
+.classpath
+.project
+.factorypath
+.gitattributes
+
+# Local environment and secrets
+.env
+.env.*
+!env.example
+
+# Build and test output
+target/
+**/target/
+
+# Local and platform build artifacts
+build/
+*.log
+*.tmp
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+
+# Wrapper caches and IDE-generated files
+.mvn/wrapper/maven-wrapper.jar

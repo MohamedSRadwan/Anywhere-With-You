@@ -1,4 +1,4 @@
-# Architecture Decision Records — Waslny
+# Architecture Decision Records — Anywhere With You
 
 Format: context → decision → consequences.
 
