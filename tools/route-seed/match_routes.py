@@ -203,10 +203,13 @@ def match(point_cands, segs, out, max_fill):
         full.append(n)
 
     rows = []
-    for r in full:
+    for idx, r in enumerate(full):
         length = segs[r["seg"]][3]
-        if abs(r["end"] - r["start"]) * length < MIN_PARTIAL_M and len(full) > 1:
-            continue  # sliver at the very start/end
+        # Only trim slivers at the very start/end. Dropping interior slivers (junctions are often
+        # split into 1-2 m segments) would disconnect the chain and fail contiguity checks.
+        is_end = idx == 0 or idx == len(full) - 1
+        if is_end and abs(r["end"] - r["start"]) * length < MIN_PARTIAL_M and len(full) > 1:
+            continue
         if r["d"] == 1:
             frm, to, rev = r["start"], r["end"], False
         else:
