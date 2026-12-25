@@ -35,18 +35,18 @@ public final class QueryGraph {
         this.sourceEdges = new ArrayList<>(startNodes.size() + 1);
         for (Node.Street sn : startNodes) {
             double walkMin = walkMinutes(origin, sn.point(), costProps);
-            sourceEdges.add(new Edge.Walk(sn.id(), walkMin * walkPenaltyGamma, walkMin));
+            sourceEdges.add(new Edge.Walk(sn.id(), walkMin * walkPenaltyGamma, walkMin, List.of(origin, sn.point())));
         }
 
         // 2. Direct s -> t walk edge (in case walking the whole way is faster than riding)
         double directWalkMin = walkMinutes(origin, destination, costProps);
-        sourceEdges.add(new Edge.Walk(sinkId, directWalkMin * walkPenaltyGamma, directWalkMin));
+        sourceEdges.add(new Edge.Walk(sinkId, directWalkMin * walkPenaltyGamma, directWalkMin, List.of(origin, destination)));
 
         // 3. Connect nearby street nodes -> virtual sink t
         this.walkToSink = new Edge[base.nodeCount()];
         for (Node.Street sn : base.findStreetNodesWithin(destination, radiusMeters)) {
             double walkMin = walkMinutes(sn.point(), destination, costProps);
-            walkToSink[sn.id()] = new Edge.Walk(sinkId, walkMin * walkPenaltyGamma, walkMin);
+            walkToSink[sn.id()] = new Edge.Walk(sinkId, walkMin * walkPenaltyGamma, walkMin, List.of(sn.point(), destination));
         }
     }
 
