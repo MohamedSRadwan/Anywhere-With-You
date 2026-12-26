@@ -176,7 +176,10 @@ public class RoutingGraphBuilder {
             double meters = (fractions.get(i + 1) - fractions.get(i)) * lengthM;
             double walkMin = meters / costProps.walkMetersPerMinute();
             double walkScore = walkMin * graphProps.walkPenaltyGamma();
-            List<GeoPoint> slice = GeoMath.slicePolyline(polyline, fractions.get(i), fractions.get(i + 1));
+            List<GeoPoint> slice = withEnds(
+                    GeoMath.slicePolyline(polyline, fractions.get(i), fractions.get(i + 1)),
+                    draft.nodes.get(u).point(),
+                    draft.nodes.get(v).point());
             stepGeometries.add(slice);
             draft.addEdge(u, new Edge.Walk(v, walkScore, walkMin, slice));
             draft.addEdge(v, new Edge.Walk(u, walkScore, walkMin, slice.reversed()));
@@ -184,6 +187,18 @@ public class RoutingGraphBuilder {
 
         return new SegmentChain(
                 lengthM, List.copyOf(nodeChain), List.copyOf(fractions), List.copyOf(stepGeometries));
+    }
+
+    /**
+     * The slice with its ends replaced by the node points. Stored segment geometry need not
+     * end on exactly the same coordinates as its junction nodes, and legs require that it does.
+     */
+    private static List<GeoPoint> withEnds(List<GeoPoint> slice, GeoPoint from, GeoPoint to) {
+        List<GeoPoint> result = new ArrayList<>(slice.size());
+        result.add(from);
+        if (slice.size() > 2) result.addAll(slice.subList(1, slice.size() - 1));
+        result.add(to);
+        return List.copyOf(result);
     }
 
     /**
