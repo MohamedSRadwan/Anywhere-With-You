@@ -88,7 +88,11 @@ class DijkstraAndIterativePenaltyRouterTest {
         adj.get(toStreet).add(new Edge.Board(rEnd, routeIdx, boardScore, waitMin));
         adj.get(rEnd).add(new Edge.Alight(toStreet));
 
-        adj.get(rStart).add(new Edge.Ride(rEnd, rideMin, rideMin));
+        adj.get(rStart).add(new Edge.Ride(
+                rEnd,
+                rideMin,
+                rideMin,
+                List.of(nodes.get(fromStreet).point(), nodes.get(toStreet).point())));
     }
 
     @Test
@@ -158,7 +162,7 @@ class DijkstraAndIterativePenaltyRouterTest {
         addStreet(nodes, adj, 100L, from);
         addStreet(nodes, adj, 101L, to);
         double walkMin = 1400.0 / 80.0;
-        adj.get(0).add(new Edge.Walk(1, walkMin * 1.5, walkMin));
+        adj.get(0).add(new Edge.Walk(1, walkMin * 1.5, walkMin, List.of(from, to)));
         addLine(nodes, adj, routes, 30L, "Bus", VehicleType.BUS, new BigDecimal(fare), 5.0, 0, 1, rideMin);
         return new RoutingGraph(nodes, adj, routes);
     }

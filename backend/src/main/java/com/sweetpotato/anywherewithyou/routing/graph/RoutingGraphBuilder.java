@@ -31,8 +31,13 @@ public class RoutingGraphBuilder {
 
     /**
      * A road segment after subdivision: its length and its street node ids, in road direction.
+     * {@code stepGeometries.get(i)} runs from node {@code i} to node {@code i + 1}.
      */
-    private record SegmentChain(double lengthM, List<Integer> nodeIds, List<Double> fractions) {
+    private record SegmentChain(
+            double lengthM,
+            List<Integer> nodeIds,
+            List<Double> fractions,
+            List<List<GeoPoint>> stepGeometries) {
         int nearestIndex(double f) {   // nearest node
             int best = 0;
             for (int i = 1; i < fractions.size(); i++) {
@@ -164,17 +169,36 @@ public class RoutingGraphBuilder {
         fractions.add(1.0);
         nodeChain.add(endId);
 
+        List<List<GeoPoint>> stepGeometries = new ArrayList<>();
         for (int i = 0; i < nodeChain.size() - 1; i++) {
             int u = nodeChain.get(i);
             int v = nodeChain.get(i + 1);
             double meters = (fractions.get(i + 1) - fractions.get(i)) * lengthM;
             double walkMin = meters / costProps.walkMetersPerMinute();
             double walkScore = walkMin * graphProps.walkPenaltyGamma();
-            draft.addEdge(u, new Edge.Walk(v, walkScore, walkMin));
-            draft.addEdge(v, new Edge.Walk(u, walkScore, walkMin));
+            List<GeoPoint> slice = withEnds(
+                    GeoMath.slicePolyline(polyline, fractions.get(i), fractions.get(i + 1)),
+                    draft.nodes.get(u).point(),
+                    draft.nodes.get(v).point());
+            stepGeometries.add(slice);
+            draft.addEdge(u, new Edge.Walk(v, walkScore, walkMin, slice));
+            draft.addEdge(v, new Edge.Walk(u, walkScore, walkMin, slice.reversed()));
         }
 
-        return new SegmentChain(lengthM, List.copyOf(nodeChain), List.copyOf(fractions));
+        return new SegmentChain(
+                lengthM, List.copyOf(nodeChain), List.copyOf(fractions), List.copyOf(stepGeometries));
+    }
+
+    /**
+     * The slice with its ends replaced by the node points. Stored segment geometry need not
+     * end on exactly the same coordinates as its junction nodes, and legs require that it does.
+     */
+    private static List<GeoPoint> withEnds(List<GeoPoint> slice, GeoPoint from, GeoPoint to) {
+        List<GeoPoint> result = new ArrayList<>(slice.size());
+        result.add(from);
+        if (slice.size() > 2) result.addAll(slice.subList(1, slice.size() - 1));
+        result.add(to);
+        return List.copyOf(result);
     }
 
     /**
@@ -251,7 +275,11 @@ public class RoutingGraphBuilder {
                         ? prevRideNodeId
                         : addStop(draft, routeIndex, fromStreetNodeId, boardScore, waitMin);
                 int toRideNodeId = addStop(draft, routeIndex, toStreetNodeId, boardScore, waitMin);
-                draft.addEdge(fromRideNodeId, new Edge.Ride(toRideNodeId, stepRideMin, stepRideMin));
+                // step i -> i-1 traverses slice i-1 backwards
+                List<GeoPoint> geometry = step == 1
+                        ? chain.stepGeometries().get(i)
+                        : chain.stepGeometries().get(i - 1).reversed();
+                draft.addEdge(fromRideNodeId, new Edge.Ride(toRideNodeId, stepRideMin, stepRideMin, geometry));
 
                 prevRideNodeId = toRideNodeId;
                 prevStreetNodeId = toStreetNodeId;

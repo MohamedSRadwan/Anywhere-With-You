@@ -31,27 +31,34 @@ final class JourneyAssembler {
                     while (i < path.size() && path.get(i) instanceof Edge.Walk walk) {
                         minutes += walk.actualMinutes();
                         tail = walk.to();
-                        geometry.add(graph.pointOf(tail));
+                        append(geometry, walk.geometry());
                         i++;
+                    }
+                    // A zero-length walk still needs two points to be a valid line.
+                    if (geometry.size() < 2) {
+                        geometry.add(graph.pointOf(tail));
                     }
                     legs.add(new Leg.Walk(from, graph.pointOf(tail), minutes, List.copyOf(geometry)));
                     totalMinutes += minutes;
                 }
                 case Edge.Board board -> {
                     RouteMeta meta = graph.route(board.routeIndex());
+                    // A zero-length ride still needs two points to be a valid line.
                     List<GeoPoint> geometry = new ArrayList<>();
                     geometry.add(graph.pointOf(board.to()));
                     double rideMinutes = 0.0;
+                    int rideEdges = 0;
                     tail = board.to();
                     i++;
 
                     while (i < path.size() && path.get(i) instanceof Edge.Ride ride) {
                         rideMinutes += ride.actualMinutes();
-                        geometry.add(graph.pointOf(ride.to()));
+                        append(geometry, ride.geometry());
                         tail = ride.to();
+                        rideEdges++;
                         i++;
                     }
-                    if (geometry.size() < 2) {
+                    if (rideEdges == 0) {
                         throw new IllegalStateException(
                                 "Ride leg on revision " + meta.revisionId()
                                         + " must traverse at least one RIDE edge");
@@ -80,5 +87,14 @@ final class JourneyAssembler {
         }
 
         return new Journey(List.copyOf(legs), totalMinutes, hasUnknownFare ? null : totalFare);
+    }
+
+    /** Appends an edge's points, skipping any that repeats the point before it. */
+    private static void append(List<GeoPoint> geometry, List<GeoPoint> edgeGeometry) {
+        for (GeoPoint point : edgeGeometry) {
+            if (!point.equals(geometry.getLast())) {
+                geometry.add(point);
+            }
+        }
     }
 }
