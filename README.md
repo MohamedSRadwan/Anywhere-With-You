@@ -14,6 +14,15 @@ Much of daily transit in Alexandria runs on microbuses and other informal lines 
 
 Built as the CSE322 Software Engineering final project at Alexandria University.
 
+## Demo
+
+
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/401f516b-a903-43dc-ad20-cec83a3ed98b" width="250" controls></video>
+</div>
+
+
+
 ## Contents
 
 - [Features](#features)
