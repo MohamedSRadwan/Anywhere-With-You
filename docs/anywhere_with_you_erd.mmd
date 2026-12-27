@@ -1,89 +1,89 @@
+%% Anywhere With You: database schema after Flyway migrations V1 to V14
 erDiagram
   users {
     uuid id PK
-    string email UK
-    string name
-    string password_hash "null for Google-only"
-    string authentication_provider "LOCAL, GOOGLE"
-    string role "USER, MODERATOR, ADMIN"
-    string status "ACTIVE, DEACTIVATED"
+    varchar email UK "unique on lower(email)"
+    varchar name
+    varchar password_hash "nullable for Google accounts"
+    varchar authentication_provider "LOCAL, GOOGLE"
+    varchar role "USER, MODERATOR, ADMIN"
+    varchar status "ACTIVATED, DEACTIVATED"
     timestamptz created_at
     timestamptz updated_at
   }
   refresh_tokens {
     uuid id PK
     uuid user_id FK
-    string token_hash UK
+    varchar token_hash UK
     timestamptz created_at
     timestamptz expires_at
     timestamptz revoked_at
   }
-
   assets {
     bigint id PK
     uuid uploader_id FK
-    string storage_key UK
-    string content_type
-    int size_bytes
+    varchar storage_key UK
+    varchar content_type
+    bigint size_bytes
+    varchar status "PENDING, READY, PUBLISHING, DELETING, DELETED"
+    varchar access "PRIVATE, PUBLIC"
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  gestures {
+    bigint id PK
+    bigint asset_id FK, UK
+    uuid remover_id FK
+    timestamptz removed_at
     timestamptz created_at
   }
-
-  vehicle_types {
-    smallint id PK
-    string code UK
-    string name_en
-    string name_ar
-    string color
-    bigint icon_asset_id FK
-  }
-
   routes {
     bigint id PK
-    uuid contributor_id FK "original creator"
-    bigint current_revision_id FK "live revision, null until first approval"
+    uuid contributor_id FK
+    bigint current_revision_id FK "null until first approval"
     timestamptz archived_at
     timestamptz created_at
     timestamptz updated_at
   }
   route_revisions {
     bigint id PK
-    bigint route_id FK
-    int revision "unique per route"
-    bigint based_on_revision_id FK "null for the first revision"
-    uuid author_id FK "contributor, moderator or admin"
-    string title_en
-    string title_ar
-    string description_en
-    string description_ar
-    smallint vehicle_type_id FK
-    bigint gesture_asset_id FK
-    decimal fare
-    int duration_min
-    geometry path "LineString 4326, directed"
-    geometry start_point "generated from path"
-    geometry end_point "generated from path"
-    int length_m "generated from path"
-    string status "DRAFT, UNDER_REVIEW, APPROVED, REJECTED, WITHDRAWN"
-    string rejection_reason
+    bigint route_id FK "unique with revision"
+    int revision
+    bigint based_on_revision_id FK
+    uuid author_id FK
     uuid reviewer_id FK
+    bigint gesture_id FK
+    varchar vehicle_type "MICROBUS, MINIVAN, BUS"
+    varchar title_en
+    varchar title_ar
+    text description_en
+    text description_ar
+    numeric fare
+    int duration_min
+    geometry path "LineString 4326"
+    geometry start_point "generated"
+    geometry end_point "generated"
+    double length_m "generated"
+    varchar status "DRAFT, UNDER_REVIEW, APPROVED, REJECTED, WITHDRAWN"
+    text rejection_reason
     timestamptz submitted_at
     timestamptz reviewed_at
+    timestamptz segments_matched_at "null until map-matched"
     timestamptz created_at
     timestamptz updated_at
   }
-  
   confirmations {
     bigint id PK
-    uuid user_id FK
-    bigint revision_id FK "revision confirmed against"
+    uuid user_id FK "unique with revision_id"
+    bigint revision_id FK
     timestamptz created_at
   }
   comments {
     bigint id PK
     bigint route_id FK
     uuid author_id FK
-    string body
-    string status "VISIBLE, HIDDEN, REMOVED"
+    text body
+    varchar status "VISIBLE, HIDDEN, REMOVED"
     timestamptz created_at
     timestamptz updated_at
   }
@@ -91,15 +91,15 @@ erDiagram
     bigint id PK
     uuid suggester_id FK
     bigint route_id FK
-    bigint base_revision_id FK "revision suggested against"
-    string field_name
-    jsonb proposed_value
-    string note
-    string status "PENDING, APPROVED, REJECTED, STALE"
-    string rejection_reason
+    bigint base_revision_id FK
+    bigint applied_revision_id FK
     uuid reviewer_id FK
+    varchar field_name
+    jsonb proposed_value
+    text note
+    varchar status "PENDING, APPROVED, REJECTED, STALE"
+    text rejection_reason
     timestamptz reviewed_at
-    bigint applied_revision_id FK "revision created on approval"
     timestamptz created_at
     timestamptz updated_at
   }
@@ -107,12 +107,12 @@ erDiagram
     bigint id PK
     uuid reporter_id FK
     bigint route_id FK
-    bigint revision_id FK "revision reported against"
-    string reason "WRONG_PATH, WRONG_FARE, OUTDATED, OTHER"
-    string note
-    string status "OPEN, RESOLVED, DISMISSED"
-    string resolution_note
+    bigint revision_id FK
     uuid reviewer_id FK
+    varchar reason "WRONG_PATH, WRONG_FARE, OUTDATED, OTHER"
+    text note
+    varchar status "OPEN, RESOLVED, DISMISSED"
+    text resolution_note
     timestamptz created_at
     timestamptz reviewed_at
   }
@@ -120,60 +120,113 @@ erDiagram
     bigint id PK
     uuid reporter_id FK
     bigint comment_id FK
-    string reason "SPAM, ABUSE, OTHER"
-    string note
-    string status "OPEN, RESOLVED, DISMISSED"
-    string resolution_note
     uuid reviewer_id FK
+    varchar reason "SPAM, ABUSE, OTHER"
+    text note
+    varchar status "OPEN, RESOLVED, DISMISSED"
+    text resolution_note
     timestamptz created_at
     timestamptz reviewed_at
   }
   favorite_places {
     bigint id PK
     uuid user_id FK
-    string name
+    varchar name
+    geometry location "Point 4326"
+    timestamptz created_at
+  }
+  roads {
+    bigint id PK
+    bigint osm_id UK
+    varchar name_en
+    varchar name_ar
+    varchar type "OSM highway class"
+    geometry geom "LineString 4326"
+    boolean oneway
+    boolean walk_access
+    boolean ride_access
+  }
+  road_nodes {
+    bigint id PK
+    bigint osm_node_id UK
+    geometry geom "Point 4326"
+  }
+  road_segments {
+    bigint id PK
+    bigint road_id FK "unique with seq"
+    int seq
+    bigint from_node_id FK
+    bigint to_node_id FK
+    geometry geom "LineString 4326"
+    double length_m "generated"
+    bigint from_osm_node
+    bigint to_osm_node
+    smallint piece_idx
+  }
+  route_revision_segments {
+    bigint revision_id PK, FK
+    int seq PK
+    bigint segment_id FK
+    boolean reversed
+    double from_fraction
+    double to_fraction
+  }
+  road_access_overrides {
+    bigint osm_id PK "matches roads.osm_id, no FK"
+    boolean walk_access
+    boolean ride_access
+    text note
+  }
+  districts {
+    bigint id PK
+    varchar code UK
+    varchar name_en
+    varchar name_ar
+    geometry point "Point 4326"
+  }
+  landmarks {
+    bigint id PK
+    bigint osm_id UK
+    varchar name_en
+    varchar name_ar
+    varchar category
     geometry location "Point 4326"
     timestamptz created_at
   }
 
-  roads {
-    bigint id PK
-    bigint osm_id UK
-    string name_en
-    string name_ar
-    string type "MOTORWAY, TRUNK, PRIMARY, SECONDARY, TERTIARY, UNCLASSIFIED, RESIDENTIAL, SERVICE, PEDESTRIAN, OTHER"
-    geometry geom "LineString 4326"
-  }
-  users ||--o{ refresh_tokens : "has"
-  users ||--o{ assets : "uploads"
-  users ||--o{ routes : "contributes"
-  users ||--o{ route_revisions : "authors"
-  users |o--o{ route_revisions : "reviews"
-  users ||--o{ confirmations : "confirms"
-  users ||--o{ comments : "writes"
-  users ||--o{ suggestions : "suggests"
-  users |o--o{ suggestions : "reviews"
-  users ||--o{ route_reports : "files"
-  users |o--o{ route_reports : "reviews"
-  users ||--o{ comment_reports : "files"
-  users |o--o{ comment_reports : "reviews"
-  users ||--o{ favorite_places : "saves"
+  users ||--o{ refresh_tokens : has
+  users ||--o{ assets : uploads
+  users |o--o{ gestures : removes
+  users ||--o{ routes : contributes
+  users ||--o{ route_revisions : authors
+  users |o--o{ route_revisions : reviews
+  users ||--o{ confirmations : makes
+  users ||--o{ comments : writes
+  users ||--o{ suggestions : proposes
+  users |o--o{ suggestions : reviews
+  users ||--o{ route_reports : files
+  users |o--o{ route_reports : reviews
+  users ||--o{ comment_reports : files
+  users |o--o{ comment_reports : reviews
+  users ||--o{ favorite_places : saves
 
-  assets |o--o{ vehicle_types : "icon of"
-  assets |o--o{ route_revisions : "signal of"
+  assets ||--o| gestures : "is image of"
+  gestures |o--o{ route_revisions : "hails"
 
-  vehicle_types ||--o{ route_revisions : "classifies"
-
-  routes ||--o{ route_revisions : "versioned as"
-  routes }o--o| route_revisions : "current version"
-  routes ||--o{ comments : "gets"
-  routes ||--o{ suggestions : "gets"
-  routes ||--o{ route_reports : "reported in"
-
+  routes ||--o{ route_revisions : "has versions"
+  route_revisions |o--o| routes : "is current"
   route_revisions |o--o{ route_revisions : "based on"
-  route_revisions ||--o{ confirmations : "confirmed against"
-  route_revisions ||--o{ suggestions : "suggested against"
-  route_revisions ||--o{ route_reports : "reported against"
+  route_revisions ||--o{ confirmations : receives
+  routes ||--o{ comments : has
+  comments ||--o{ comment_reports : receives
+  routes ||--o{ suggestions : receives
+  route_revisions ||--o{ suggestions : "base of"
   route_revisions |o--o{ suggestions : "applied as"
+  routes ||--o{ route_reports : receives
+  route_revisions ||--o{ route_reports : "reported in"
 
-  comments ||--o{ comment_reports : "reported in"
+  roads ||--o{ road_segments : "cut into"
+  road_nodes ||--o{ road_segments : starts
+  road_nodes ||--o{ road_segments : ends
+  route_revisions ||--o{ route_revision_segments : "matched to"
+  road_segments ||--o{ route_revision_segments : "used by"
